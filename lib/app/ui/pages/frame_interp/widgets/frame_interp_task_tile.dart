@@ -21,6 +21,7 @@ import 'package:i_iwara/app/ui/widgets/glass/glass_alert_dialog.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_menu.dart';
 import 'package:i_iwara/app/ui/widgets/motion/ios_motion.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 enum _TaskAction { play, revealInFolder, cancel, retry, delete }
 
@@ -348,7 +349,7 @@ class FrameInterpTaskTile extends StatelessWidget {
     if (thumbnail == null || thumbnail.isEmpty) return placeholder;
     if (thumbnail.startsWith('http://') || thumbnail.startsWith('https://')) {
       return LayoutBuilder(
-        builder: (context, constraints) => CachedNetworkImage(
+        builder: (context, constraints) => CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
           imageUrl: thumbnail,
           fit: BoxFit.cover,
           memCacheWidth: LocalCoverImage.cacheWidthFor(

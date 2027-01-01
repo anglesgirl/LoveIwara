@@ -25,6 +25,7 @@ import 'package:shimmer/shimmer.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 import 'package:i_iwara/app/ui/widgets/aspect_corrected_video.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 enum MediaItemType { image, video }
 
@@ -757,7 +758,7 @@ class _HorizontalImageListState extends State<HorizontalImageList>
     final BoxFit fit =
         widget.imageFitBuilder?.call(imageItem) ?? widget.imageFit;
 
-    return CachedNetworkImage(
+    return CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
       imageUrl: imageItem.url,
       // 主查看器需保留原图清晰度，因此不做显示降采样；仅设置一个较高的磁盘缓存
       // 上限（4096px），让典型图片不受影响，只对超大图（>4K）限制以避免全分辨率
@@ -1091,7 +1092,7 @@ class _VideoThumbnailWidgetState extends State<_VideoThumbnailWidget> {
   Widget _buildPoster(BuildContext context) {
     final poster = widget.imageItem.poster;
     if (poster.startsWith('file://')) return _buildErrorWidget();
-    return CachedNetworkImage(
+    return CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
       imageUrl: poster,
       httpHeaders: widget.headers,
       fit: widget.fit,

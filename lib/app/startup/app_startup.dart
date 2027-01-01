@@ -18,6 +18,7 @@ import 'package:i_iwara/app/services/batch_download_service.dart';
 import 'package:i_iwara/app/services/comment_service.dart';
 import 'package:i_iwara/app/services/config_backup_service.dart';
 import 'package:i_iwara/app/services/config_service.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 import 'package:i_iwara/app/startup/restored_install_guard.dart';
 import 'package:i_iwara/app/services/content_block_service.dart';
 import 'package:i_iwara/app/services/player_keybinding/keybinding_service.dart';
@@ -611,12 +612,17 @@ class AppStartupCoordinator implements AppStartupRunner {
         proxyUrl = null;
       }
 
+      // 内置 Go ECH 代理模式（Android + 本机 8080）：API/图片/下载走
+      // 应用层 path-prefix 转发（真 ECH），CONNECT 隧道只作兜底
+      // （CONNECT 隐藏不了 SNI）。外部代理不改写。
+      EchProxyRouting.builtinProxy =
+          (Platform.isAndroid && useProxy && proxyUrl == '127.0.0.1:8080')
+          ? proxyUrl
+          : null;
+
       if (useProxy && proxyUrl != null && proxyUrl.isNotEmpty) {
         HttpOverrides.global = MyHttpOverrides(proxyUrl);
         HttpClientFactory.instance.setProxy(proxyUrl);
-
-        // 普通 CONNECT 隧道（无 MITM）：客户端 TLS 直连真实服务器，证书天然有效，
-        // 无需导出/安装 CA 证书，无需跳过证书校验
         LogUtils.i('代理设置完成: $proxyUrl', '启动初始化');
         return;
       }

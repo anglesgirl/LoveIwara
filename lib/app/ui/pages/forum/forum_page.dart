@@ -34,6 +34,7 @@ import 'package:shimmer/shimmer.dart';
 import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:i_iwara/app/ui/widgets/glass/liquid_glass_material.dart';
 import 'package:i_iwara/app/ui/widgets/glass/scroll_to_top_fab.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// 论坛页——社区栏目的「论坛」半边。
 ///
@@ -1010,7 +1011,7 @@ class ForumPageState extends State<ForumPage> {
                             color: colorScheme.primary,
                             size: 22,
                           )
-                        : CachedNetworkImage(
+                        : CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
                             imageUrl: digest.imageUrl!,
                             fit: BoxFit.cover,
                             memCacheWidth:

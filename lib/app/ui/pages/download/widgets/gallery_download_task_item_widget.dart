@@ -7,6 +7,7 @@ import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/ui/pages/download/widgets/download_task_tile.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 class GalleryDownloadTaskItem extends StatelessWidget {
   final DownloadTask task;
@@ -45,7 +46,7 @@ class GalleryDownloadTaskItem extends StatelessWidget {
       ),
       cover: extData.previewUrls.isEmpty
           ? const Center(child: Icon(Icons.image_not_supported, size: 32))
-          : CachedNetworkImage(
+          : CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
               // ⛔ 过一道 [iwaraPosterUrlFrom]：这张地址是**下载任务建起来那天**
               // 存进 ext_data 的，视频那几条指向原文件（webm），拿去当封面画不出来。
               // 那些数据库行不会因为代码改了就自己重写，只能在渲染这一侧改写。

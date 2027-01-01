@@ -12,6 +12,7 @@ import 'package:get/get.dart' hide Response;
 import 'package:html/parser.dart' show parse;
 
 import '../../utils/logger_utils.dart';
+import 'ech_proxy_routing.dart';
 
 class IwaraNetworkService extends GetxService {
   static const String _tag = 'IwaraNetworkService';
@@ -71,6 +72,7 @@ class IwaraNetworkService extends GetxService {
     bool decodeJsonAfterChallenge = true,
     bool interactiveChallenge = true,
   }) {
+    installEchProxyAdapter(dio);
     if (_registeredDios.add(dio)) {
       LogUtils.d('$_tag registerDio: ${dio.hashCode}');
     }

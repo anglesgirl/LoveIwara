@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/widgets.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// Cached thumbnail or avatar for a lazily built list item. A loaded image
 /// paints directly: the crossfade used by CachedNetworkImage can keep an
@@ -39,7 +40,7 @@ class CachedListImage extends StatelessWidget {
       image: ResizeImage.resizeIfNeeded(
         memCacheWidth,
         null,
-        CachedNetworkImageProvider(imageUrl, headers: httpHeaders),
+        CachedNetworkImageProvider(imageUrl, headers: httpHeaders, cacheManager: EchImageCacheManager.instance),
       ),
       width: width,
       fit: fit,

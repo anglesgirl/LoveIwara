@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:i_iwara/common/constants.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 class AnimatedPreview extends StatefulWidget {
   final String videoId;
@@ -70,7 +71,7 @@ class _AnimatedPreviewState extends State<AnimatedPreview> {
         String url = entry.value;
         return Opacity(
           opacity: idx == currentIndex ? 1.0 : 0.0,
-          child: CachedNetworkImage(
+          child: CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
             imageUrl: url,
             width: widget.width,
             height: widget.height,

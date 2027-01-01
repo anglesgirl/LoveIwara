@@ -67,6 +67,7 @@ import 'package:i_iwara/app/ui/widgets/glass/glass_selection.dart';
 import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:i_iwara/app/ui/widgets/glass/scroll_to_top_fab.dart';
 import 'package:i_iwara/app/ui/widgets/paged_search/paged_search_row.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 class AuthorProfilePage extends StatefulWidget {
   final String username;
@@ -729,7 +730,7 @@ class _AuthorProfilePageState extends State<AuthorProfilePage>
                         // 已于 2026-09-05 移除，进大图页只走路由自己的淡入。
                         child: MouseRegion(
                           cursor: SystemMouseCursors.click,
-                          child: CachedNetworkImage(
+                          child: CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
                             imageUrl:
                                 profileController.headerBackgroundUrl.value ??
                                 CommonConstants.defaultProfileHeaderUrl,

@@ -32,6 +32,7 @@ import 'package:i_iwara/app/ui/widgets/media_preview_dialog.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/utils/common_utils.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// 用户在抽屉里点播了一条。
 class PlaybackQueueSelection {
@@ -2473,7 +2474,7 @@ class _QueueRow extends StatelessWidget {
         errorBuilder: (_, _, _) => broken(),
       );
     }
-    return CachedNetworkImage(
+    return CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
       imageUrl: url,
       fit: BoxFit.cover,
       errorWidget: (context, url, error) => broken(),

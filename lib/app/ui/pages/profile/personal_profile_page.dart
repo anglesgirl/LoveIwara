@@ -28,6 +28,7 @@ import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_alert_dialog.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_composer.dart';
 import 'package:i_iwara/app/ui/widgets/hide_sensitive_switch_tile.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 class PersonalProfilePage extends StatefulWidget {
   const PersonalProfilePage({super.key});
@@ -624,7 +625,7 @@ class _PersonalProfilePageState extends State<PersonalProfilePage> {
                 aspectRatio: 1500 / 430,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(8),
-                  child: CachedNetworkImage(
+                  child: CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
                     imageUrl: headerUrl ?? fallbackUrl,
                     fit: BoxFit.cover,
                     placeholder: (context, url) => Container(
@@ -633,7 +634,7 @@ class _PersonalProfilePageState extends State<PersonalProfilePage> {
                       ).colorScheme.surfaceContainerHighest,
                       child: const Center(child: CircularProgressIndicator()),
                     ),
-                    errorWidget: (context, url, error) => CachedNetworkImage(
+                    errorWidget: (context, url, error) => CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
                       imageUrl: fallbackUrl,
                       fit: BoxFit.cover,
                     ),

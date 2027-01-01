@@ -22,6 +22,7 @@ import '../../services/user_service.dart';
 import '../../services/login_service.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/app/utils/show_app_dialog.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// 底部悬浮按钮留白（渐变高度、列表底部留白都由此派生）。
 /// 按钮尺寸本身交给 [GlassTokens.pillHeight]，不再本地重复定义。
@@ -508,7 +509,7 @@ class GlobalDrawerColumns extends StatelessWidget {
             child: Stack(
               children: [
                 Positioned.fill(
-                  child: CachedNetworkImage(
+                  child: CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
                     imageUrl: headerUrl,
                     fit: BoxFit.cover,
                     errorWidget: (context, url, error) =>

@@ -32,13 +32,9 @@ class IwaraApplication : Application() {
             private set
 
         /** DoH 端点：seed TXT 下发的 Cloudflare Gateway（海外干净、JSON 格式） */
-        private val DOH = "https://pieqllv9i7.cloudflare-gateway.com/dns-query," +
-            "https://al62jgpda0.cloudflare-gateway.com/dns-query," +
-            "https://2w59vnepne.cloudflare-gateway.com/dns-query," +
-            "https://m2b4x7vw98.cloudflare-gateway.com/dns-query," +
-            "https://xzam891f5d.cloudflare-gateway.com/dns-query," +
-            "https://dz1598pphb.cloudflare-gateway.com/dns-query," +
-            "https://e6i0vltnvu.cloudflare-gateway.com/dns-query"
+        // DoH 端点不硬编码：传空给 Go，先用阿里+360 基础 DoH，
+        // 种子 TXT 拉到 Gateway 端点后热更新（私人端点不进源码/APK）。
+        private const val DOH = ""
     }
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -58,7 +54,7 @@ class IwaraApplication : Application() {
             for (attempt in 1..3) {
                 try {
                     val cachePath = File(cacheDir, "ech-cache").absolutePath
-                    Echproxy.start(LISTEN, DOH, cachePath, false)
+                    Echproxy.start(LISTEN, DOH, cachePath, true) // noDowngrade: ECH 失败不降级明文 SNI
                     // Start 是异步拉起的：以 Go 侧 IsRunning 为准，别谎报运行中
                     // （端口被占时 ListenAndServe 会立刻失败）。
                     delay(300)

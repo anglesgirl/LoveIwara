@@ -13,6 +13,7 @@ import 'package:i_iwara/app/ui/widgets/glass/glass_overflow_menu_button.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_selection.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
 import 'package:i_iwara/app/ui/widgets/app_toast.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 class EmojiGroupDetailSheet extends StatefulWidget {
   final EmojiGroup group;
@@ -357,7 +358,7 @@ class _EmojiGroupDetailSheetState extends State<EmojiGroupDetailSheet> {
                   children: [
                     // 图片
                     Image.network(
-                      image.thumbnailUrl ?? image.url,
+                      EchProxyRouting.rewriteUrl(image.thumbnailUrl ?? image.url),
                       fit: BoxFit.cover,
                       headers: const {'referer': CommonConstants.iwaraBaseUrl},
                       loadingBuilder: (context, child, loadingProgress) {
@@ -460,7 +461,7 @@ class _EmojiGroupDetailSheetState extends State<EmojiGroupDetailSheet> {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(8),
                         child: Image.network(
-                          image.url,
+                          EchProxyRouting.rewriteUrl(image.url),
                           fit: BoxFit.contain,
                           headers: const {
                             'referer': CommonConstants.iwaraBaseUrl,

@@ -24,6 +24,7 @@ import 'package:i_iwara/utils/common_utils.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:i_iwara/app/ui/widgets/glass/scroll_to_top_fab.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 class NewsDetailPage extends StatefulWidget {
   const NewsDetailPage({super.key, this.postId, this.postUrl, this.previewData})
@@ -670,7 +671,7 @@ class _NewsDetailContent extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
                 child: AspectRatio(
                   aspectRatio: 16 / 9,
-                  child: CachedNetworkImage(
+                  child: CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
                     imageUrl: resolved.featuredImageUrl!,
                     fit: BoxFit.cover,
                     errorWidget: (context, url, error) => ColoredBox(

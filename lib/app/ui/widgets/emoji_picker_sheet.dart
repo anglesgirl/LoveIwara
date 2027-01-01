@@ -15,6 +15,7 @@ import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
 import 'package:i_iwara/common/constants.dart';
 import 'package:i_iwara/common/enums/emoji_size_enum.dart';
 import 'package:i_iwara/i18n/strings.g.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// 表情选择器。
 ///
@@ -401,7 +402,7 @@ class _EmojiPickerSheetState extends State<EmojiPickerSheet>
       height: size,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(4),
-        child: CachedNetworkImage(
+        child: CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
           imageUrl: url,
           fit: BoxFit.cover,
           httpHeaders: const {'referer': CommonConstants.iwaraBaseUrl},
@@ -663,7 +664,7 @@ class _EmojiCellState extends State<_EmojiCell> {
             borderRadius: BorderRadius.circular(10),
           ),
           clipBehavior: Clip.antiAlias,
-          child: CachedNetworkImage(
+          child: CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
             imageUrl: widget.thumbnailUrl,
             fit: BoxFit.contain,
             httpHeaders: const {'referer': CommonConstants.iwaraBaseUrl},

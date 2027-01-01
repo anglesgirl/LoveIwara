@@ -11,6 +11,7 @@ import 'package:i_iwara/utils/common_utils.dart';
 
 import '../../../../models/video.model.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 class VideoTileListItem extends StatefulWidget {
   final Video video;
@@ -167,7 +168,7 @@ class _VideoTileListItemState extends State<VideoTileListItem>
               child:
                   (_showAnimatedPreview &&
                       widget.video.animatedPreviewUrl != null)
-                  ? CachedNetworkImage(
+                  ? CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
                       imageUrl: widget.video.animatedPreviewUrl!,
                       width: 120,
                       height: 90,
@@ -186,7 +187,7 @@ class _VideoTileListItemState extends State<VideoTileListItem>
                         ),
                       ),
                     )
-                  : CachedNetworkImage(
+                  : CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
                       imageUrl: widget.video.isExternalVideo
                           ? widget.video.externalVideoThumbnail
                           : widget.video.thumbnailUrl,

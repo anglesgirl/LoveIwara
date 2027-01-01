@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:i_iwara/utils/logger_utils.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// 模糊缩略图背景：用于视频播放页剧院模式背景、站外视频提示背景等场景的通用组件。
 class BlurredThumbnailBackground extends StatelessWidget {
@@ -43,7 +44,7 @@ class BlurredThumbnailBackground extends StatelessWidget {
                         sigmaX: blurSigma,
                         sigmaY: blurSigma,
                       ),
-                      child: CachedNetworkImage(
+                      child: CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
                         imageUrl: thumbnailUrl!,
                         fit: BoxFit.cover,
                         fadeInDuration: const Duration(milliseconds: 200),

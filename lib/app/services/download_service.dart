@@ -12,6 +12,7 @@ import 'package:i_iwara/app/models/download/download_category.model.dart';
 import 'package:i_iwara/app/repositories/download_task_repository.dart';
 import 'package:i_iwara/app/repositories/local_media_repository.dart';
 import 'package:i_iwara/app/services/config_service.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 import 'package:i_iwara/app/services/download/download_keep_alive.dart';
 import 'package:i_iwara/app/services/download/download_state_log.dart';
 import 'package:i_iwara/app/services/download/download_task_store.dart';
@@ -181,6 +182,7 @@ class DownloadService extends GetxService {
   }
 
   final dio = Dio()
+    ..httpClientAdapter = EchProxyAdapter(dioDefaultAdapter())
     ..options.persistentConnection = false
     // 不设的话建连只受系统 TCP 超时管（最长可到两分钟），这期间任务干挂在
     // 「下载中」、白占一个并发位。

@@ -5,6 +5,7 @@ import 'package:i_iwara/utils/common_utils.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:url_launcher/url_launcher.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// 图片组件，带有加载进度条与网络错误展示
 class ImageWidget extends StatefulWidget {
@@ -78,7 +79,7 @@ class _ImageWidgetState extends State<ImageWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return CachedNetworkImage(
+    return CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
       imageUrl: _effectiveUrl,
       cacheKey: _effectiveCacheKey,
       httpHeaders: widget.headers,

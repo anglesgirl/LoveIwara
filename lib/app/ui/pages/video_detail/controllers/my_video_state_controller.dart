@@ -6805,7 +6805,8 @@ class MyVideoStateController extends GetxController
     if (url.isEmpty || !url.startsWith('http')) return url; // file:// 等原样
     final bool useProxy = _configService[ConfigKey.USE_PROXY] ?? false;
     final String proxyUrl = _configService[ConfigKey.PROXY_URL] ?? '';
-    if (!useProxy || proxyUrl.isEmpty) return url;
+    // 只对内置 Go ECH 代理改写 path-prefix；外部代理不懂这个协议
+    if (!useProxy || proxyUrl != '127.0.0.1:8080') return url;
     try {
       final u = Uri.parse(url);
       if (!u.hasAuthority) return url;
@@ -6814,7 +6815,7 @@ class MyVideoStateController extends GetxController
       final path = u.path.isEmpty ? '/' : u.path;
       final q = u.hasQuery ? '?${u.query}' : '';
       final rewritten = 'http://$proxy/${u.authority}$path$q';
-      LogUtils.d('播放器 URL 改写: $url -> $rewritten', 'MyVideoStateController');
+      LogUtils.d('播放器 URL 改写: ${u.host}${u.path}', 'MyVideoStateController');
       return rewritten;
     } catch (e) {
       LogUtils.w('播放器 URL 改写失败，使用原 URL: $e', 'MyVideoStateController');

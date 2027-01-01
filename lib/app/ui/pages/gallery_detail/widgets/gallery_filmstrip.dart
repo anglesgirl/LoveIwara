@@ -8,6 +8,7 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:i_iwara/app/ui/pages/gallery_detail/widgets/horizontial_image_list.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// 大图页最底下那条胶片：把整本图库摆成一排缩略图，当前这张钉在正中。
 ///
@@ -464,7 +465,7 @@ class _FilmstripTile extends StatelessWidget {
               placeholder: _videoFallback,
             )
           else
-            CachedNetworkImage(
+            CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
               imageUrl: poster,
               httpHeaders: item.headers,
               fit: BoxFit.cover,
@@ -494,7 +495,7 @@ class _FilmstripTile extends StatelessWidget {
       );
     }
 
-    return CachedNetworkImage(
+    return CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
       imageUrl: item.url,
       httpHeaders: item.headers,
       fit: BoxFit.cover,

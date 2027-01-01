@@ -45,6 +45,7 @@ import 'package:i_iwara/app/ui/pages/settings/keybinding_settings_page.dart';
 import 'package:i_iwara/app/ui/widgets/color_vision_filter_wrapper.dart';
 import 'package:i_iwara/app/ui/widgets/color_vision_settings_widget.dart';
 import 'package:i_iwara/app/ui/widgets/media_query_insets_fix.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 class MyGalleryPhotoViewWrapper extends StatefulWidget {
   const MyGalleryPhotoViewWrapper({
@@ -904,6 +905,7 @@ class _MyGalleryPhotoViewWrapperState extends State<MyGalleryPhotoViewWrapper>
         imageUrl,
         headers: headers,
         cacheKey: cacheKey,
+        cacheManager: EchImageCacheManager.instance,
       );
 
       // 预加载到缓存

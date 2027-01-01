@@ -13,6 +13,7 @@ import 'package:i_iwara/app/ui/widgets/user_card.dart';
 import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:i_iwara/common/constants.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// 特别关注列表（本地数据，可拖拽排序）。
 ///
@@ -207,7 +208,7 @@ class _SpecialFollowCard extends StatelessWidget {
     return SizedBox(
       width: 40,
       height: 40,
-      child: CachedNetworkImage(
+      child: CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
         imageUrl: user.avatarUrl,
         imageBuilder: (context, imageProvider) =>
             CircleAvatar(radius: 20, backgroundImage: imageProvider),

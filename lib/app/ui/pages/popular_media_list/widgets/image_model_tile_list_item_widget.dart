@@ -8,6 +8,7 @@ import 'package:i_iwara/utils/common_utils.dart';
 import '../../../../models/image.model.dart';
 import '../../../../models/playback_queue.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// 图库行（列表模式）。
 ///
@@ -98,7 +99,7 @@ class _ImageModelTileListItemState extends State<ImageModelTileListItem>
           onTap: () => _navigateToDetailPage(),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(8),
-            child: CachedNetworkImage(
+            child: CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
               imageUrl: imageModel.thumbnailUrl,
               width: 120,
               height: 90,

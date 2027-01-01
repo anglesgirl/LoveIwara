@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 const String _tag = 'GalleryVideoPoster';
 
@@ -40,7 +41,7 @@ Future<String?> ensureGalleryVideoPoster({
   }
   if (!posterUrl.startsWith('http')) return null;
   try {
-    final cached = await DefaultCacheManager().getSingleFile(posterUrl);
+    final cached = await EchImageCacheManager.instance.getSingleFile(posterUrl);
     if (!await cached.exists()) return null;
     await cached.copy(target);
     LogUtils.d('图库视频封面已落盘：$target', _tag);

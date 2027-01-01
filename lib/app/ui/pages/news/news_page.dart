@@ -16,6 +16,7 @@ import 'package:i_iwara/utils/common_utils.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:i_iwara/app/ui/widgets/glass/liquid_glass_material.dart';
 import 'package:i_iwara/app/ui/widgets/glass/scroll_to_top_fab.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// 新闻页——社区栏目的「新闻」半边。
 ///
@@ -952,7 +953,7 @@ class _NewsCardThumbnail extends StatelessWidget {
     final borderRadius = BorderRadius.circular(featured ? 22 : 18);
     final image = ClipRRect(
       borderRadius: borderRadius,
-      child: CachedNetworkImage(
+      child: CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
         imageUrl: imageUrl!,
         fit: BoxFit.cover,
         errorWidget: (context, url, error) => ColoredBox(

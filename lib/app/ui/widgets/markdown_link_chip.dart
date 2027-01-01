@@ -7,6 +7,7 @@ import 'package:i_iwara/app/utils/markdown_formatter.dart';
 import 'package:i_iwara/app/utils/url_utils.dart';
 import 'package:markdown_widget/markdown_widget.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// 正文里的网址链接画成一枚胶囊：
 /// - 站内链接（视频、图库、作者、播放列表、论坛、帖子、规则、投票）：类型色 + 实心图标；
@@ -299,7 +300,7 @@ class _ChipHead extends StatelessWidget {
                 else
                   ClipRRect(
                     borderRadius: BorderRadius.circular(fontSize * 0.22),
-                    child: CachedNetworkImage(
+                    child: CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
                       imageUrl: favicon,
                       width: fontSize,
                       height: fontSize,

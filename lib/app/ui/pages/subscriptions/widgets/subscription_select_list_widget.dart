@@ -6,6 +6,7 @@ import 'package:i_iwara/app/ui/widgets/horizontal_wheel_scroll.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:shimmer/shimmer.dart';
 import '../../../../../common/constants.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// 订阅列表选择框
 class SubscriptionSelectItem {
@@ -217,7 +218,7 @@ class SubscriptionSelectListState extends State<SubscriptionSelectList> {
                     borderRadius: BorderRadius.circular(
                       isSmallScreen ? 16 : 18,
                     ),
-                    child: CachedNetworkImage(
+                    child: CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
                       imageUrl: selectItem.avatarUrl,
                       placeholder: (context, url) => Shimmer.fromColors(
                         baseColor: Colors.grey[300]!,

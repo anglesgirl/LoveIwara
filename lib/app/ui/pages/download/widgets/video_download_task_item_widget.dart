@@ -20,6 +20,7 @@ import 'package:i_iwara/utils/logger_utils.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:path/path.dart' as path;
 import 'package:i_iwara/app/ui/widgets/app_toast.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 class VideoDownloadTaskItem extends StatelessWidget {
   final DownloadTask task;
@@ -67,7 +68,7 @@ class VideoDownloadTaskItem extends StatelessWidget {
             ),
       cover: videoData.thumbnail == null
           ? const Center(child: Icon(Icons.video_library, size: 32))
-          : CachedNetworkImage(
+          : CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
               imageUrl: videoData.thumbnail!,
               fit: BoxFit.cover,
               errorWidget: (context, url, error) =>

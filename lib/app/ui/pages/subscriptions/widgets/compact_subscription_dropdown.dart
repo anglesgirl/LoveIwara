@@ -7,6 +7,7 @@ import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
 import 'package:i_iwara/common/constants.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:shimmer/shimmer.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// 订阅下拉选择项
 class SubscriptionDropdownItem {
@@ -87,7 +88,7 @@ class _CompactSubscriptionDropdownState
     return ClipOval(
       child: SizedBox.square(
         dimension: size,
-        child: CachedNetworkImage(
+        child: CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
           imageUrl: item.avatarUrl,
           fit: BoxFit.cover,
           httpHeaders: const {'referer': CommonConstants.iwaraBaseUrl},
@@ -96,7 +97,7 @@ class _CompactSubscriptionDropdownState
             highlightColor: cs.surface,
             child: const ColoredBox(color: Colors.white),
           ),
-          errorWidget: (context, url, error) => CachedNetworkImage(
+          errorWidget: (context, url, error) => CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
             imageUrl: CommonConstants.defaultAvatarUrl,
             fit: BoxFit.cover,
             errorWidget: (context, url, error) =>
@@ -164,7 +165,7 @@ class _CompactSubscriptionDropdownState
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(outerRadius - 1.6),
-              child: CachedNetworkImage(
+              child: CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
                 imageUrl: selected.avatarUrl,
                 fit: BoxFit.cover,
                 httpHeaders: const {'referer': CommonConstants.iwaraBaseUrl},
@@ -173,7 +174,7 @@ class _CompactSubscriptionDropdownState
                   highlightColor: cs.surface,
                   child: const ColoredBox(color: Colors.white),
                 ),
-                errorWidget: (context, url, error) => CachedNetworkImage(
+                errorWidget: (context, url, error) => CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
                   imageUrl: CommonConstants.defaultAvatarUrl,
                   fit: BoxFit.cover,
                   errorWidget: (context, url, error) =>

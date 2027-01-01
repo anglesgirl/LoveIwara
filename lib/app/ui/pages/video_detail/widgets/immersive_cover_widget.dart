@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:i_iwara/app/ui/pages/video_detail/widgets/blurred_thumbnail_background.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_touch.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// Quest 详情页里代替播放器的那块：剧院模式模糊底 + 封面 + 顶栏 + 播放钮 + 「接着看」。
 ///
@@ -68,7 +69,7 @@ class ImmersiveCover extends StatelessWidget {
           ),
           // 封面本体：contain，宽图铺宽、高图铺高。
           if (hasThumb)
-            CachedNetworkImage(
+            CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
               imageUrl: thumbnailUrl,
               fit: BoxFit.contain,
               fadeInDuration: const Duration(milliseconds: 200),

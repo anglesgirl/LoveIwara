@@ -23,6 +23,7 @@ import 'package:i_iwara/app/ui/widgets/paged_search/paged_search_controller.dart
 import 'package:i_iwara/app/ui/widgets/paged_search/paged_search_row.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/utils/common_utils.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// 「稍后再看」列表页。
 ///
@@ -857,7 +858,7 @@ class _WatchLaterTile extends StatelessWidget {
           children: [
             ColoredBox(color: cs.surfaceContainerHighest),
             if ((item.thumbnailUrl ?? '').isNotEmpty)
-              CachedNetworkImage(
+              CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
                 imageUrl: item.thumbnailUrl!,
                 fit: BoxFit.cover,
                 // 视频被删掉之后 CDN 上的封面也可能 404，得有占位兜底，

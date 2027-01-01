@@ -25,6 +25,7 @@ import 'package:i_iwara/common/gallery_image_quality.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/utils/common_utils.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// 把当前视频交给 XR 沉浸空间去呈现。
 ///
@@ -1364,7 +1365,7 @@ class XrImmersiveService extends GetxService {
         // ⛔ 幕布上若正放着视频：它的 ended 会随 presentGallery 补发回来，nowPlayingId 由那条路清。
         final localeTag = slang.LocaleSettings.currentLocale.languageTag;
         _pushedLocaleTag = localeTag;
-        final cache = DefaultCacheManager();
+        final cache = EchImageCacheManager.instance;
         final rows = <Map<String, dynamic>>[];
         for (final item in items) {
           // ⛔ 面板那条胶片是 Coil 解码的，给它一个 `.webm` 只会解出一格空白。
@@ -1442,7 +1443,7 @@ class XrImmersiveService extends GetxService {
       return '';
     }
     try {
-      final file = await DefaultCacheManager().getSingleFile(url);
+      final file = await EchImageCacheManager.instance.getSingleFile(url);
       return file.path;
     } catch (e) {
       LogUtils.w('空间画廊下载文件失败 id=$id url=$url: $e', 'XrImmersive');

@@ -12,6 +12,7 @@ import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
 import 'package:i_iwara/app/ui/widgets/media_query_insets_fix.dart';
 import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:i_iwara/i18n/strings.g.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// 表情包库（分组列表）。与 download_category_manage_page 同构：
 /// 玻璃 header（返回圆钮 / 标题胶囊 / 动作胶囊）+ 可拖拽排序的分组卡片列表。
@@ -182,7 +183,7 @@ class _EmojiLibraryPageState extends State<EmojiLibraryPage> {
                   ? ClipRRect(
                       borderRadius: BorderRadius.circular(8),
                       child: Image.network(
-                        group.coverUrl!,
+                        EchProxyRouting.rewriteUrl(group.coverUrl!),
                         fit: BoxFit.cover,
                         errorBuilder: (context, error, stackTrace) =>
                             _buildGroupInitial(colorScheme, group.name),

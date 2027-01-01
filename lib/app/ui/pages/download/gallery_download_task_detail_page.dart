@@ -21,6 +21,7 @@ import 'package:i_iwara/app/ui/pages/gallery_detail/widgets/horizontial_image_li
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:path/path.dart' as path_lib;
 import 'package:i_iwara/app/ui/widgets/glass/scroll_to_top_fab.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 class GalleryDownloadTaskDetailPage extends StatefulWidget {
   final String taskId;
@@ -476,7 +477,7 @@ class _GalleryDownloadTaskDetailPageState
                                                   ),
                                             )
                                     : Image.network(
-                                        item.url,
+                                        EchProxyRouting.rewriteUrl(item.url),
                                         fit: BoxFit.cover,
                                         errorBuilder:
                                             (context, error, stackTrace) =>

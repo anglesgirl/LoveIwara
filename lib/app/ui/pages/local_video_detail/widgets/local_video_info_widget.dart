@@ -22,6 +22,7 @@ import 'package:i_iwara/i18n/strings.g.dart';
 import 'package:open_file/open_file.dart';
 import 'package:path/path.dart' as path;
 import 'package:i_iwara/utils/common_utils.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// 本地视频信息展示组件
 /// 显示视频元数据（来自下载任务）或文件信息（纯本地文件）
@@ -455,7 +456,7 @@ class _LocalVideoInfoWidgetState extends State<LocalVideoInfoWidget> {
     Widget remoteOrPlaceholder() {
       final cover = _remoteCover;
       if (cover == null) return placeholder();
-      return CachedNetworkImage(
+      return CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
         imageUrl: cover,
         fit: BoxFit.cover,
         memCacheWidth: 960,

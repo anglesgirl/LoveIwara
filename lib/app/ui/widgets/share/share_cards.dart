@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:i_iwara/app/ui/widgets/avatar_widget.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// 分享卡片里的一个统计项（观看数、评论数、粉丝数……）。
 class ShareCardStat {
@@ -69,7 +70,7 @@ class MediaShareCard extends StatelessWidget {
           // 封面
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
-            child: CachedNetworkImage(
+            child: CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
               imageUrl: coverUrl,
               width: double.infinity,
               height: 200,

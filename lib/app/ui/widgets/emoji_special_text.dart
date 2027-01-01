@@ -5,6 +5,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:i_iwara/common/enums/emoji_size_enum.dart';
 import 'package:i_iwara/common/constants.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// 表情包特殊文本类
 class EmojiText extends SpecialText {
@@ -42,6 +43,7 @@ class EmojiText extends SpecialText {
       CachedNetworkImageProvider(
         imageUrl,
         headers: const {'referer': CommonConstants.iwaraBaseUrl},
+        cacheManager: EchImageCacheManager.instance,
       ),
       imageWidth: emojiSize.displaySize,
       imageHeight: emojiSize.displaySize,

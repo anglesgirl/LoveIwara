@@ -24,6 +24,7 @@ import 'package:i_iwara/app/utils/local_vr_filename_detector.dart';
 import 'package:i_iwara/utils/common_utils.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:visibility_detector/visibility_detector.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// 本机文件浏览页里的一个媒体条目：视频是「封面 + 标题 + 出处」，图片是一格纯方图。
 ///
@@ -710,7 +711,7 @@ class _Cover extends StatelessWidget {
   }
 
   Widget _remote(ColorScheme scheme) => LayoutBuilder(
-    builder: (context, constraints) => CachedNetworkImage(
+    builder: (context, constraints) => CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
       imageUrl: remoteCover!,
       fit: BoxFit.cover,
       memCacheWidth: LocalCoverImage.cacheWidthFor(

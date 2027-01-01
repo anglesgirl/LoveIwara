@@ -5,6 +5,7 @@ import 'package:i_iwara/i18n/strings.g.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_alert_dialog.dart';
 import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/app/utils/show_app_dialog.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 class EmojiPreviewDialog extends StatelessWidget {
   final String emojiUrl;
@@ -40,7 +41,7 @@ class EmojiPreviewDialog extends StatelessWidget {
       content: Center(
         child: ClipRRect(
           borderRadius: BorderRadius.circular(12),
-          child: CachedNetworkImage(
+          child: CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
             imageUrl: emojiUrl,
             placeholder: (context, url) => Container(
               width: 200,

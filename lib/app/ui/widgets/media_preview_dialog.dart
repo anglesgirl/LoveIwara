@@ -156,6 +156,7 @@ import 'package:i_iwara/app/ui/widgets/user_name_widget.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/utils/common_utils.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 /// 「这张图此刻在屏幕上占哪儿、以及它现在被裁成什么形状」。
 ///
@@ -998,7 +999,7 @@ class _MediaPreviewDialogState extends State<MediaPreviewDialog>
       ? _morphImage(url)
       : ClipRRect(borderRadius: borderRadius, child: _morphImage(url));
 
-  Widget _morphImage(String url) => CachedNetworkImage(
+  Widget _morphImage(String url) => CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
     imageUrl: url,
     fit: BoxFit.cover,
     maxWidthDiskCache: 4096,
@@ -1988,7 +1989,7 @@ class _MediaPreviewCoverState extends State<MediaPreviewCover> {
             ),
           )
         else
-          CachedNetworkImage(
+          CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
             imageUrl: _thumbnailUrl,
             fit: _fit,
             fadeInDuration: const Duration(milliseconds: 50),
@@ -1997,7 +1998,7 @@ class _MediaPreviewCoverState extends State<MediaPreviewCover> {
             errorWidget: (context, url, error) => _coverBroken(),
           ),
         if (animated != null)
-          CachedNetworkImage(
+          CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
             imageUrl: animated,
             fit: _fit,
             fadeInDuration: const Duration(milliseconds: 300),
@@ -2560,7 +2561,7 @@ class _MediaPreviewGalleryPagerState extends State<MediaPreviewGalleryPager> {
   }
 
   Widget _buildImage(String url, {required bool isCover}) {
-    return CachedNetworkImage(
+    return CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
       imageUrl: url,
       fit: BoxFit.cover,
       // 超大图全解码爆内存，同图库详情页的处置（`ImageWidget`）。这两处的上限
@@ -2579,7 +2580,7 @@ class _MediaPreviewGalleryPagerState extends State<MediaPreviewGalleryPager> {
       placeholder: (context, _) => isCover
           // 封面那张缩略图列表里刚看过、还在内存里，拿它顶着大图那段空窗：
           // Hero 落地才不会先闪一格灰。
-          ? CachedNetworkImage(
+          ? CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
               imageUrl: _coverThumbnailUrl,
               fit: BoxFit.cover,
               fadeInDuration: Duration.zero,

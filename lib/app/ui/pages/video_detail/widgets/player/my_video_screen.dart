@@ -45,6 +45,7 @@ import 'seek_preview.dart';
 import '../../controllers/my_video_state_controller.dart';
 import '../../../../../../i18n/strings.g.dart' as slang;
 import 'package:i_iwara/app/ui/widgets/aspect_corrected_video.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 class VideoDetailHorizontalDragSeekLogic {
   const VideoDetailHorizontalDragSeekLogic._();
@@ -1829,7 +1830,7 @@ class _MyVideoScreenState extends State<MyVideoScreen>
           fit: StackFit.expand,
           children: [
             if (coverUrl != null && coverUrl.isNotEmpty)
-              CachedNetworkImage(
+              CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
                 imageUrl: coverUrl,
                 fit: BoxFit.contain,
                 placeholder: (context, url) =>

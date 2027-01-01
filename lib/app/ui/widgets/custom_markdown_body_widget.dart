@@ -30,6 +30,7 @@ import 'package:i_iwara/common/enums/emoji_size_enum.dart';
 import 'package:i_iwara/app/ui/widgets/emoji_preview_dialog.dart';
 import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:i_iwara/app/ui/widgets/glass/glass_alert_dialog.dart';
+import 'package:i_iwara/app/services/ech_proxy_routing.dart';
 
 class CustomMarkdownBody extends StatefulWidget {
   final String data;
@@ -957,7 +958,7 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
       margin: emojiSize.margin,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(emojiSize.borderRadius),
-        child: CachedNetworkImage(
+        child: CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
           imageUrl: normalizedUrl,
           httpHeaders: _iwaraImageHeaders,
           placeholder: (context, url) => Container(
@@ -1013,7 +1014,7 @@ class _CustomMarkdownBodyState extends State<CustomMarkdownBody> {
           duration: _normalImageResizeDuration,
           curve: Curves.easeOutCubic,
           alignment: Alignment.topCenter,
-          child: CachedNetworkImage(
+          child: CachedNetworkImage(cacheManager: EchImageCacheManager.instance, 
             imageUrl: normalizedUrl,
             httpHeaders: _iwaraImageHeaders,
             fadeInDuration: _normalImageFadeInDuration,
