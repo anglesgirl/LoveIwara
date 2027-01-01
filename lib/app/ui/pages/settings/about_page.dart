@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/services/config_service.dart';
 import 'package:i_iwara/app/services/version_service.dart';
@@ -9,8 +9,9 @@ import 'package:i_iwara/utils/common_utils.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/app/ui/widgets/translation_dialog_widget.dart';
-import 'package:i_iwara/app/ui/pages/settings/history_update_logs_page.dart';
 import 'package:i_iwara/app/utils/show_app_dialog.dart';
+import 'package:i_iwara/app/ui/pages/settings/settings_navigation.dart';
+import 'package:i_iwara/app/ui/pages/settings/settings_section.dart';
 
 class AboutPage extends StatefulWidget {
   final bool isWideScreen;
@@ -188,7 +189,13 @@ class _AboutPageState extends State<AboutPage> {
             );
           }
 
-          if (_versionService.errorMessage.value.isNotEmpty) {
+          // ⛔ 错误态不许盖住"有新版本"。
+          // VersionService 现在会在「远端说有新版、但取不到那一版的更新日志」
+          // 时同时置上 hasUpdate=true 和 errorMessage——那种情况下用户最需要看到
+          // 的恰恰是更新按钮（下面那个分支对 updateInfo==null 是安全的：日期和
+          // 更新日志按钮会自动隐藏，更新按钮照常可点）。
+          if (_versionService.errorMessage.value.isNotEmpty &&
+              !_versionService.hasUpdate.value) {
             return Column(
               children: [
                 Text(
@@ -235,6 +242,16 @@ class _AboutPageState extends State<AboutPage> {
                       ? Text('${t.settings.releaseDate} ${updateInfo.date}')
                       : null,
                 ),
+                if (_versionService.errorMessage.value.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Text(
+                      _versionService.errorMessage.value,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.error,
+                      ),
+                    ),
+                  ),
                 if (changes.isNotEmpty) ...[
                   const Divider(),
                   Padding(
@@ -298,12 +315,7 @@ class _AboutPageState extends State<AboutPage> {
         title: Text(t.settings.historyUpdateLogs),
         trailing: const Icon(Icons.chevron_right),
         onTap: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => const HistoryUpdateLogsPage(),
-            ),
-          );
+          SettingsNavigation.openSubPage(SettingsSubRoutes.aboutChangelog);
         },
       ),
     );
@@ -363,27 +375,22 @@ class _AboutPageState extends State<AboutPage> {
     final t = slang.Translations.of(context);
     final bottomInset = computeBottomSafeInset(MediaQuery.of(context));
 
-    return Scaffold(
-      body: CustomScrollView(
-        slivers: [
-          BlurredSliverAppBar(
-            title: t.settings.about,
-            isWideScreen: widget.isWideScreen,
+    return GlassSettingsScaffold(
+      title: t.settings.about,
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.all(16),
+          sliver: SliverList(
+            delegate: SliverChildListDelegate([
+              _buildAppInfoSection(),
+              _buildUpdateSection(),
+              _buildHistoryUpdatesSection(),
+              _buildLinksSection(),
+              SizedBox(height: bottomInset),
+            ]),
           ),
-          SliverPadding(
-            padding: const EdgeInsets.all(16),
-            sliver: SliverList(
-              delegate: SliverChildListDelegate([
-                _buildAppInfoSection(),
-                _buildUpdateSection(),
-                _buildHistoryUpdatesSection(),
-                _buildLinksSection(),
-                SizedBox(height: bottomInset),
-              ]),
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

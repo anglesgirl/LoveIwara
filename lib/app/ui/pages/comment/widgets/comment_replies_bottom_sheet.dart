@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:i_iwara/app/ui/widgets/loading_content_transition.dart';
 import 'package:get/get.dart';
+import 'package:i_iwara/app/services/signature_service.dart';
 import 'package:i_iwara/app/ui/pages/comment/controllers/comment_controller.dart';
 
 import '../../../../models/comment.model.dart';
@@ -8,8 +10,11 @@ import 'comment_item_widget.dart';
 import 'comment_skeleton_item_widget.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'comment_input_bottom_sheet.dart';
-import 'package:i_iwara/app/ui/widgets/md_toast_widget.dart';
-import 'package:oktoast/oktoast.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_bottom_sheet.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
+import 'package:i_iwara/app/utils/comment_markup.dart';
 
 class CommentRepliesBottomSheet extends StatefulWidget {
   final Comment parentComment;
@@ -130,22 +135,50 @@ class _CommentRepliesBottomSheetState extends State<CommentRepliesBottomSheet> {
     }
   }
 
+  /// 子回复编辑成功：原地替换列表项（父评论 numReplies 不变）
+  void _onReplyEdited(Comment updated) {
+    if (!mounted) return;
+    setState(() {
+      final index = _replies.indexWhere((r) => r.id == updated.id);
+      if (index != -1) {
+        _replies[index] = updated;
+      }
+    });
+  }
+
+  /// 子回复删除成功：移除列表项 + 回复数减一，
+  /// 并让主列表同步父评论的 numReplies
+  void _onReplyDeleted(String commentId) {
+    if (!mounted) return;
+    setState(() {
+      _replies.removeWhere((r) => r.id == commentId);
+      if (_replyCount > 0) {
+        _replyCount--;
+      }
+    });
+    widget.controller?.onReplyDeleted(widget.parentComment.id);
+  }
+
   void _showReplyDialog() {
-    showModalBottomSheet(
+    showGlassBottomSheet(
       context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
       builder: (context) => CommentInputBottomSheet(
         title: slang.t.common.replyComment,
         submitText: slang.t.common.reply,
+        // 页面上下文由 controller 供；没有 controller 的场合（从通知里直接打开
+        // 一串子回复）就只剩「回给谁」，其余变量照常自己消失。
+        signatureContext:
+            (widget.controller?.signatureContext ?? SignatureContext.empty)
+                .withReplyTo(
+                  widget.parentComment.user?.name,
+                  text: CommentMarkup.parse(widget.parentComment.body).body,
+                ),
         onSubmit: (text) async {
           if (text.trim().isEmpty) {
-            showToastWidget(
-              MDToastWidget(
-                message: slang.t.errors.commentCanNotBeEmpty,
-                type: MDToastType.error,
-              ),
-              position: ToastPosition.bottom,
+            showAppToast(
+              slang.t.errors.commentCanNotBeEmpty,
+              type: AppToastType.error,
+              position: AppToastPosition.bottom,
             );
             return;
           }
@@ -180,12 +213,10 @@ class _CommentRepliesBottomSheetState extends State<CommentRepliesBottomSheet> {
                 type = CommentType.post.name;
                 id = widget.parentComment.postId!;
               } else {
-                showToastWidget(
-                  MDToastWidget(
-                    message: 'Unknown comment type',
-                    type: MDToastType.error,
-                  ),
-                  position: ToastPosition.bottom,
+                showAppToast(
+                  'Unknown comment type',
+                  type: AppToastType.error,
+                  position: AppToastPosition.bottom,
                 );
                 return;
               }
@@ -205,35 +236,33 @@ class _CommentRepliesBottomSheetState extends State<CommentRepliesBottomSheet> {
             }
 
             if (success) {
-              showToastWidget(
-                MDToastWidget(
-                  message: slang.t.common.commentPostedSuccessfully,
-                  type: MDToastType.success,
-                ),
+              showAppToast(
+                slang.t.common.commentPostedSuccessfully,
+                type: AppToastType.success,
               );
-              if (mounted) {
+              // context 来自 showModalBottomSheet 的 builder，与 State 的 mounted 无关，
+              // 需用该 context 自身的 mounted 判断。
+              if (context.mounted) {
                 Navigator.pop(context); // Close input sheet
               }
-              setState(() {
-                _replyCount++;
-              });
-              _loadReplies(refresh: true); // Refresh replies
+              if (mounted) {
+                setState(() {
+                  _replyCount++;
+                });
+                _loadReplies(refresh: true); // Refresh replies
+              }
             } else {
-              showToastWidget(
-                MDToastWidget(
-                  message: errorMessage ?? slang.t.common.commentPostedFailed,
-                  type: MDToastType.error,
-                ),
-                position: ToastPosition.bottom,
+              showAppToast(
+                errorMessage ?? slang.t.common.commentPostedFailed,
+                type: AppToastType.error,
+                position: AppToastPosition.bottom,
               );
             }
           } catch (e) {
-            showToastWidget(
-              MDToastWidget(
-                message: slang.t.common.commentPostedFailed,
-                type: MDToastType.error,
-              ),
-              position: ToastPosition.bottom,
+            showAppToast(
+              slang.t.common.commentPostedFailed,
+              type: AppToastType.error,
+              position: AppToastPosition.bottom,
             );
           }
         },
@@ -403,112 +432,70 @@ class _CommentRepliesBottomSheetState extends State<CommentRepliesBottomSheet> {
   Widget build(BuildContext context) {
     final t = slang.Translations.of(context);
 
-    // DraggableScrollableSheet 需要我们使用它提供的 scrollController
-    return DraggableScrollableSheet(
-      initialChildSize: 0.75, // 初始高度 75%
-      minChildSize: 0.2, // 最小高度 20%
-      maxChildSize: 0.92, // 最大高度 92%
-      expand: false, // 不强制填满剩余空间
-      snap: true, // 启用吸附行为
-      builder: (context, scrollController) {
-        // 如果内部滚动控制器不同，应切换到使用此控制器。
-        // 但由于在 build 中，可以直接将 scrollController 传递给 ListView。
-        // 然而，initState 中已将 _onScroll 逻辑绑定到 _scrollController。
-        // 可能需要将监听器绑定到此控制器或进行
-
-        return Container(
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.surface,
-            borderRadius: const BorderRadius.vertical(
-              top: Radius.circular(16.0),
-            ),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // 拖拽条
-              Center(
-                child: Container(
-                  margin: const EdgeInsets.only(top: 12, bottom: 4),
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: Theme.of(
-                      context,
-                    ).colorScheme.onSurfaceVariant.withOpacity(0.4),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              ),
-              // 头部标题栏
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16.0,
-                  vertical: 8.0,
-                ),
-                decoration: const BoxDecoration(
-                  borderRadius: BorderRadius.vertical(
-                    top: Radius.circular(16.0),
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.comment_outlined,
-                      color: Theme.of(context).colorScheme.primary,
-                      size: 20.0,
-                    ),
-                    const SizedBox(width: 8.0),
-                    Text(
-                      '$_replyCount ${t.common.replies}',
-                      style: TextStyle(
-                        fontSize: 16.0,
-                        fontWeight: FontWeight.w600,
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
-                    ),
-                    const Spacer(),
-                    IconButton(
-                      onPressed: _showReplyDialog,
-                      icon: const Icon(Icons.reply),
-                      visualDensity: VisualDensity.compact,
-                      tooltip: t.common.reply,
-                    ),
-                    IconButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      icon: const Icon(Icons.close_rounded),
-                      visualDensity: VisualDensity.compact,
-                    ),
-                  ],
-                ),
-              ),
-              // 内容区域
-              Expanded(
-                child: NotificationListener<ScrollNotification>(
-                  onNotification: (ScrollNotification scrollInfo) {
-                    if (scrollInfo.metrics.pixels >=
-                            scrollInfo.metrics.maxScrollExtent - 200 &&
-                        !_isLoading &&
-                        _hasMore) {
-                      _loadReplies();
-                    }
-                    return false;
-                  },
-                  child: _buildContent(scrollController),
-                ),
-              ),
-            ],
-          ),
+    // 壳 + 版式（玻璃材质 / 圆角 / 拖拽条 / 安全区 / 浮在列表之上的标题行）
+    // 全部收口到 GlassFloatingHeaderSheet，这里只给标题内容与列表；
+    // headerExtent 是实测的标题行高，当列表 padding.top 用，回复从标题行
+    // 背后滚过去。
+    return GlassFloatingHeaderSheet(
+      title: '$_replyCount ${t.common.replies}',
+      // 同评论列表弹层：默认壳底色与条目里的动作胶囊同值，见
+      // [GlassTokens.commentSheetFill]。
+      backgroundColor: GlassTokens.commentSheetFill(
+        Theme.of(context).colorScheme,
+      ),
+      leading: Icon(
+        Icons.comment_outlined,
+        color: Theme.of(context).colorScheme.primary,
+        size: 20.0,
+      ),
+      actions: [
+        GlassIconButton(
+          standalone: true,
+          icon: const Icon(Icons.reply),
+          tooltip: t.common.reply,
+          onPressed: _showReplyDialog,
+        ),
+      ],
+      bodyBuilder: (context, scrollController, headerExtent, _) {
+        return NotificationListener<ScrollNotification>(
+          onNotification: (ScrollNotification scrollInfo) {
+            if (scrollInfo.metrics.pixels >=
+                    scrollInfo.metrics.maxScrollExtent - 200 &&
+                !_isLoading &&
+                _hasMore) {
+              _loadReplies();
+            }
+            return false;
+          },
+          child: _buildContent(scrollController, headerExtent),
         );
       },
     );
   }
 
-  Widget _buildContent(ScrollController scrollController) {
+  Widget _buildContent(ScrollController scrollController, double topPadding) {
+    return LoadingContentTransition(
+      isLoading: _isLoading && _replies.isEmpty,
+      retainLoading:
+          false, // The sheet supplies the same controller to both lists.
+      child: _buildContentBody(scrollController, topPadding),
+    );
+  }
+
+  Widget _buildContentBody(
+    ScrollController scrollController,
+    double topPadding,
+  ) {
+    final EdgeInsets listPadding = EdgeInsets.fromLTRB(
+      8.0,
+      topPadding + 8.0,
+      8.0,
+      8.0,
+    );
     if (_isLoading && _replies.isEmpty) {
       return ListView.separated(
         controller: scrollController,
-        padding: const EdgeInsets.all(8.0),
+        padding: listPadding,
         itemCount: 5,
         itemBuilder: (context, index) =>
             const CommentSkeletonItem(isReply: true),
@@ -522,14 +509,20 @@ class _CommentRepliesBottomSheetState extends State<CommentRepliesBottomSheet> {
         ),
       );
     } else if (_errorMessage != null && _replies.isEmpty) {
-      return _buildErrorState();
+      return Padding(
+        padding: EdgeInsets.only(top: topPadding),
+        child: _buildErrorState(),
+      );
     } else if (!_isLoading && _replies.isEmpty) {
-      return _buildEmptyState();
+      return Padding(
+        padding: EdgeInsets.only(top: topPadding),
+        child: _buildEmptyState(),
+      );
     }
 
     return ListView.separated(
       controller: scrollController,
-      padding: const EdgeInsets.all(8.0),
+      padding: listPadding,
       itemCount: _replies.length + 1,
       separatorBuilder: (context, index) => Container(
         margin: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -548,6 +541,8 @@ class _CommentRepliesBottomSheetState extends State<CommentRepliesBottomSheet> {
             controller: null,
             isReply: true,
             onTimestampSeek: widget.onTimestampSeek,
+            onCommentEdited: _onReplyEdited,
+            onCommentDeleted: _onReplyDeleted,
           );
         } else {
           return _buildLoadMoreIndicator();

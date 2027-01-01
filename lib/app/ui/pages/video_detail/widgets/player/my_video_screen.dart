@@ -1,39 +1,50 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, TargetPlatform;
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/models/inner_playlist.model.dart';
-import 'package:i_iwara/app/models/video_fullscreen_handoff.model.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_touch.dart';
 import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/services/config_service.dart';
 import 'package:i_iwara/app/services/player_keybinding/keybinding_service.dart';
 import 'package:i_iwara/app/services/player_keybinding/shortcut_action.dart';
 import 'package:i_iwara/app/services/player_keybinding/shortcut_scope.dart';
-import 'package:i_iwara/app/ui/widgets/md_toast_widget.dart';
-import 'package:i_iwara/app/ui/pages/video_detail/widgets/blurred_thumbnail_background.dart';
+import 'package:i_iwara/app/services/overlay_tracker.dart';
+import 'package:i_iwara/app/services/player_keybinding/shortcut_target_registry.dart';
+import 'package:i_iwara/app/services/player_keybinding/text_input_focus.dart';
+import 'package:i_iwara/app/services/user_service.dart';
+import 'package:i_iwara/app/ui/pages/video_detail/widgets/player/ambient/ambient_glow_layer.dart';
 import 'package:i_iwara/app/ui/pages/video_detail/widgets/player/rapple_painter.dart';
 import 'package:i_iwara/app/ui/widgets/color_vision_filter_wrapper.dart';
+import 'package:i_iwara/app/ui/pages/video_detail/widgets/player/vr/vr_panorama_gesture_area.dart';
+import 'package:i_iwara/app/ui/pages/video_detail/widgets/player/vr/vr_video_view.dart';
 import 'package:i_iwara/common/constants.dart';
-import 'package:i_iwara/utils/common_utils.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
 import 'package:i_iwara/utils/vibrate_utils.dart';
-import 'package:media_kit_video/media_kit_video.dart';
-import 'package:oktoast/oktoast.dart';
 import 'package:window_manager/window_manager.dart';
 
 import 'bottom_toolbar_widget.dart';
-import 'fullscreen_inner_playlist_drawer.dart';
+import 'player_icon.dart';
 import 'gesture_area_widget.dart';
 import 'top_toolbar_widget.dart';
 import 'video_zoom_view.dart';
 import 'widgets/playback_speed_animation_widget.dart';
 import 'widgets/loading_state_widget.dart';
 import 'widgets/error_state_widget.dart';
+import 'widgets/playback_issue_sheet.dart';
+import 'widgets/player_notice_chip.dart';
+import 'player_box_scope.dart';
+import 'player_stack_builder.dart';
+import 'seek_preview.dart';
 import '../../controllers/my_video_state_controller.dart';
 import '../../../../../../i18n/strings.g.dart' as slang;
+import 'package:i_iwara/app/ui/widgets/aspect_corrected_video.dart';
 
 class VideoDetailHorizontalDragSeekLogic {
   const VideoDetailHorizontalDragSeekLogic._();
@@ -71,12 +82,30 @@ class MyVideoScreen extends StatefulWidget {
   final bool enableBottomSafeArea;
   final InnerPlaylistContext? innerPlaylistContext;
 
+  /// 抽屉里有没有东西可看。没有就连贴边把手都不出现——给用户开一扇通往空房间
+  /// 的门比不给更糟。
+  final bool hasPlaybackQueue;
+
+  /// 打开「接着看」抽屉。抽屉本体是一条 root 路由（见 playback_queue_drawer.dart），
+  /// 不再是播放器里那条横向列表，所以这里只负责发起。
+  final VoidCallback? onOpenQueueDrawer;
+
+  /// 池里还有下一条（或者还有下一页没拉）。底栏那枚「下一个」据此在场/退场。
+  final bool canPlayNextInQueue;
+
+  /// 手动播下一条。与自动续播同一条路，但不受「池内续播」开关约束。
+  final Future<void> Function()? onPlayNextInQueue;
+
   const MyVideoScreen({
     super.key,
     this.isFullScreen = false,
     this.enableBottomSafeArea = false,
     required this.myVideoStateController,
     this.innerPlaylistContext,
+    this.hasPlaybackQueue = false,
+    this.onOpenQueueDrawer,
+    this.canPlayNextInQueue = false,
+    this.onPlayNextInQueue,
   });
 
   @override
@@ -85,18 +114,26 @@ class MyVideoScreen extends StatefulWidget {
 
 class _MyVideoScreenState extends State<MyVideoScreen>
     with TickerProviderStateMixin, WindowListener, WidgetsBindingObserver {
+  /// 视频画面那层的重绘边界，剧院模式从这里取帧。
+  final GlobalKey _videoFrameBoundaryKey = GlobalKey(
+    debugLabel: 'videoFrameBoundary',
+  );
+
   final FocusNode _focusNode = FocusNode();
+  // 帧末焦点回收是否已排队，避免同一帧多次 didChangeDependencies 排重复回调。
+  bool _focusReclaimScheduled = false;
   final ConfigService _configService = Get.find();
   final AppService _appService = Get.find();
   final KeybindingService _keybindingService = Get.find();
   // 静音切换前的音量，用于「取消静音」时恢复。
   double? _volumeBeforeMute;
   bool _isSyncingDesktopFullscreenExit = false;
-  bool _innerPlaylistExpanded = false;
-  bool _isSwitchingInnerPlaylistVideo = false;
-  InnerPlaylistItemSnapshot? _loadingInnerPlaylistItem;
 
-  Timer? _autoHideTimer;
+  /// 底部细进度条上那扇预览窗口的最后位置。留着是为了让它**原地淡出**——
+  /// 直接把组件摘掉就成了硬切，出现与消失都要有过渡。
+  double? _bottomSeekPreviewX;
+  Duration? _bottomSeekPreviewTime;
+
   Timer? _volumeInfoTimer; // 添加音量提示计时器
   Timer? _playbackSpeedInfoTimer; // 倍速调整的临时提示计时器
 
@@ -142,11 +179,6 @@ class _MyVideoScreenState extends State<MyVideoScreen>
   Duration? _horizontalDragStartPosition;
   static const int maxSeekSeconds = 90;
 
-  // 底部预览 tooltip 状态：用于淡出时保持最后位置
-  double? _bottomTooltipX;
-  Duration? _bottomTooltipTime;
-  bool _bottomTooltipVisible = false;
-
   @override
   void initState() {
     LogUtils.d("[${widget.isFullScreen ? '全屏' : '内嵌'} 初始化]", 'MyVideoScreen');
@@ -155,6 +187,15 @@ class _MyVideoScreenState extends State<MyVideoScreen>
     // KeyUpEvent 可能不再回到本 KeyboardListener，需要主动收尾长按倍速，避免卡在倍速态。
     WidgetsBinding.instance.addObserver(this);
     _focusNode.addListener(_handleFocusChange);
+    // 视频域按键不再依赖「焦点恰好落在本子树」——那会让快捷键在绝大多数时候
+    // 静默失效（真机实测：新开视频页 20 秒内注入 5 次按键一条都收不到）。
+    // 改由应用根部统一收键后询问本表，见 ShortcutTargetRegistry 的说明。
+    ShortcutTargetRegistry.instance.register(
+      owner: this,
+      scope: ShortcutScope.video,
+      handle: _handlePlayerKeyEvent,
+      isEligible: _acceptsShortcutsNow,
+    );
     // 如果是全屏状态
     if (widget.isFullScreen) {
       _appService.hideSystemUI();
@@ -170,9 +211,6 @@ class _MyVideoScreenState extends State<MyVideoScreen>
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _focusNode.requestFocus();
       });
-
-      // 在全屏状态下监听重力感应变化
-      _startGravityOrientationListener();
     }
 
     _initializeAnimationControllers();
@@ -182,7 +220,53 @@ class _MyVideoScreenState extends State<MyVideoScreen>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // 在依赖变化时重新请求焦点
+    // 依赖变化（主题、尺寸、安全区…）后把键盘焦点拿回播放器，保证快捷键继续可用。
+    //
+    // 但**只能在焦点本来就在播放器所在的 FocusScope 里时**才抢：尺寸、安全区或
+    // 主题变化仍会走到这里，而此时焦点可能正落在弹层的输入框上
+    // （登录弹窗、评论回复框…），无条件 requestFocus 会把它顶掉 —— 表现为输入法
+    // 刚弹出就被立刻关闭、输入框失焦，并在「弹出→失焦→收起→再次布局」之间反复。
+    // 弹层挂在 root navigator 上、播放器在 shell 路由里，两边的 ModalRoute 各自
+    // 都是 current，所以路由层面拦不住这次抢焦点，只能按 FocusScope 判断。
+    _scheduleFocusReclaim();
+  }
+
+  /// 把焦点回收推迟到本帧末尾再做。
+  ///
+  /// didChangeDependencies 完全可能发生在「旧播放器子树刚被 deactivate、新子树
+  /// 正在 mount」的同一帧里（布局宽窄切换、全屏叠加层进出、Obx 换掉整棵
+  /// MyVideoScreen 都会这样）。此刻 FocusManager.primaryFocus 仍指向那个**已
+  /// deactivate 但还没 unmount** 的 Focus 元素，对它做祖先查找会直接抛
+  /// “Looking up a deactivated widget's ancestor is unsafe”——`Element.mounted`
+  /// 只有 unmount 之后才变 false，拦不住 inactive 态，所以查不出来也躲不掉。
+  ///
+  /// 帧末（buildOwner.finalizeTree() 之后）再判断即可安全：inactive 的元素这时
+  /// 要么已被 GlobalKey 复用回活跃态，要么已 unmount（mounted == false）。
+  void _scheduleFocusReclaim() {
+    if (_focusReclaimScheduled) return;
+    _focusReclaimScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _focusReclaimScheduled = false;
+      if (!mounted) return;
+      // 本帧里路由 setFirstFocus、旧焦点节点 detach 造成的焦点变化，FocusManager
+      // 只排了一个 microtask，要等整帧跑完才生效；不先落实，这里看到的还是
+      // 上一页的焦点（或 null），首次进入详情页、宽窄屏切换后就永远拿不回焦点。
+      FocusManager.instance.applyFocusChangesIfNeeded();
+      _reclaimFocusIfStillOwned();
+    });
+  }
+
+  /// 仅当焦点仍属于播放器所在的 FocusScope 时才重新请求焦点。
+  void _reclaimFocusIfStillOwned() {
+    if (_focusNode.hasFocus) return;
+    // 任何文本输入正在编辑（不论它在弹层还是在本路由内）都不抢，
+    // 否则等于替用户关掉输入法。
+    // 只在帧末调用（见 [_scheduleFocusReclaim]），此时 mounted 才足以区分
+    // “已随子树销毁”的元素，祖先查找是安全的。
+    if (isTextInputFocused()) return;
+    // createDependency: false —— 只读当前 scope，不给这棵重子树再加一条
+    // 会随焦点变化重建的依赖。
+    if (!FocusScope.of(context, createDependency: false).hasFocus) return;
     _focusNode.requestFocus();
   }
 
@@ -223,53 +307,9 @@ class _MyVideoScreenState extends State<MyVideoScreen>
     );
   }
 
-  // 重力感应监听相关变量
-  Timer? _orientationCheckTimer;
-  Orientation? _lastOrientation;
-
-  /// 开始监听重力感应变化
-  void _startGravityOrientationListener() {
-    // 仅在移动端启用
-    if (!GetPlatform.isAndroid && !GetPlatform.isIOS) {
-      return;
-    }
-
-    // 使用定时器定期检查方向变化
-    _orientationCheckTimer = Timer.periodic(
-      const Duration(milliseconds: 1000),
-      (timer) {
-        if (!mounted || !widget.isFullScreen) {
-          timer.cancel();
-          return;
-        }
-        _checkOrientationChange();
-      },
-    );
-  }
-
-  /// 检查方向变化
-  void _checkOrientationChange() {
-    if (!mounted || !widget.isFullScreen) {
-      return;
-    }
-
-    // 获取当前方向
-    final currentOrientation = MediaQuery.of(context).orientation;
-
-    // 检查方向是否发生变化
-    if (_lastOrientation != currentOrientation) {
-      _lastOrientation = currentOrientation;
-
-      // 只在横屏状态下处理
-      if (currentOrientation == Orientation.landscape) {
-        LogUtils.d('进入横屏模式 jui', 'MyVideoScreen');
-        // 可以在这里添加横屏状态下的处理逻辑
-      }
-    }
-  }
-
   @override
   void dispose() {
+    ShortcutTargetRegistry.instance.unregister(this);
     if (widget.isFullScreen) {
       // 路由内全屏接力时，不要在旧的 fullscreen overlay dispose 时闪回系统 UI。
       final suppressCleanup = widget.myVideoStateController
@@ -300,10 +340,8 @@ class _MyVideoScreenState extends State<MyVideoScreen>
     _rightRippleController1.dispose();
     _rightRippleController2.dispose();
     _infoMessageFadeController.dispose();
-    _autoHideTimer?.cancel();
     _volumeInfoTimer?.cancel(); // 取消音量提示计时器
     _playbackSpeedInfoTimer?.cancel(); // 取消倍速提示计时器
-    _orientationCheckTimer?.cancel(); // 取消重力感应监听
     widget.myVideoStateController.setMouseHoverToolbarRevealSuppressed(false);
     super.dispose();
   }
@@ -324,18 +362,16 @@ class _MyVideoScreenState extends State<MyVideoScreen>
       'MyVideoScreen',
     );
 
-    widget.myVideoStateController.isDesktopAppFullScreen.value = false;
-    widget.myVideoStateController.isFullscreen.value = false;
-    _appService.showSystemUI();
-    unawaited(
-      widget.myVideoStateController.restoreDesktopWindowGeometryAfterFullscreen(
-        reason: 'windowListener.onWindowLeaveFullScreen',
-      ),
+    // 全屏是系统侧退出的（绿灯钮 / WM 快捷键），没走我们的 exitFullscreen。
+    // 标记、会话登记、Flutter 侧状态、窗口几何一次性收在控制器的这一个方法里
+    // ——分开写迟早漏一半，漏掉会话登记那一笔尤其致命（见其文档）。
+    widget.myVideoStateController.syncFullscreenExitedBySystem(
+      reason: 'windowListener.onWindowLeaveFullScreen',
     );
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      widget.myVideoStateController.isDesktopAppFullScreen.value = false;
+      widget.myVideoStateController.exitDesktopAppFullscreen();
       widget.myVideoStateController.isFullscreen.value = false;
       _appService.showSystemUI();
     });
@@ -377,8 +413,35 @@ class _MyVideoScreenState extends State<MyVideoScreen>
     _triggerRightRipple();
   }
 
+  /// 本层此刻是否应该接管视频域按键。
+  ///
+  /// 每次派发都实时求值（不能用事件标记：本项目已踩过「RouteObserver 不把
+  /// removeRoute / pushReplacement 转成 didPopNext，事件标记会永久冻结」的坑）。
+  /// 四道闸门缺一不可：
+  /// 1. 本层与当前全屏态一致——内嵌层与全屏叠加层会**同时挂载**，只能有一个接；
+  /// 2. 本页仍是所在 Navigator 的栈顶——视频页可层层叠加（A 在播→push B），
+  ///    被盖住的 A 不能抢 B 的按键；本应用所有页面路由都在 shell navigator 上，
+  ///    因此这一条对「另一个视频页 / 作者页 / 设置页压上来」全部成立；
+  /// 3. 没有弹窗浮层——对话框/底部弹层开着时按键不该被播放器吃掉；
+  /// 4. 应用在前台——PiP / 后台时不响应。
+  bool _acceptsShortcutsNow() {
+    if (!mounted) return false;
+    if (widget.isFullScreen !=
+        widget.myVideoStateController.isFullscreen.value) {
+      return false;
+    }
+    if (ModalRoute.isCurrentOf(context) != true) return false;
+    if (OverlayTracker.instance.hasOverlay) return false;
+    if (WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
+      return false;
+    }
+    return true;
+  }
+
   /// 播放器键盘事件入口：区分按下/松开，以支持进度键长按倍速。
-  KeyEventResult _handlePlayerKeyEvent(FocusNode node, KeyEvent event) {
+  ///
+  /// 由 [ShortcutTargetRegistry] 从应用根部派发进来，不再是 Focus 回调。
+  KeyEventResult _handlePlayerKeyEvent(KeyEvent event) {
     // 松开进度键：决定是点按 seek 还是退出长按倍速。
     if (event is KeyUpEvent) {
       if (_heldSeekKeyId != null && event.logicalKey.keyId == _heldSeekKeyId) {
@@ -387,30 +450,81 @@ class _MyVideoScreenState extends State<MyVideoScreen>
       }
       return KeyEventResult.ignored;
     }
-    // 仅处理首次按下；KeyRepeatEvent 交给定时器判定长按。
-    if (event is! KeyDownEvent) return KeyEventResult.ignored;
+    // 按下与「按住不放」的重复事件都要看；其余（如 KeyUpEvent 未命中）忽略。
+    if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
+      return KeyEventResult.ignored;
+    }
 
     final action = _keybindingService.resolve(event, ShortcutScope.video);
-    if (action == null) return KeyEventResult.ignored;
+    if (event is KeyDownEvent) {
+      // 诊断：与设置页「[录入]」那行打同样的字段。自定义键不生效时，对比两行的
+      // keyId / 修饰键即可分家——keyId 不同＝录入与运行时拿到的逻辑键不是一个；
+      // keyId 相同但 matched=false＝修饰键状态对不上（_modifiersMatch 要求完全一致）。
+      // 只在按下时打：重复事件每秒几十条，跟着打会把日志淹掉。
+      final keyboard = HardwareKeyboard.instance;
+      LogUtils.d(
+        '[按下] keyId=${event.logicalKey.keyId} '
+            'debugName=${event.logicalKey.debugName} '
+            'ctrl=${keyboard.isControlPressed} shift=${keyboard.isShiftPressed} '
+            'alt=${keyboard.isAltPressed} meta=${keyboard.isMetaPressed} '
+            'matched=${action?.id}',
+        'Keybinding',
+      );
+    }
+    if (action == null) {
+      // 这次不执行，不代表可以放它走：如果这个键**确实**绑在视频域上（典型是
+      // 按住方向键产生的重复事件，而进度/音量另有长按逻辑或不可重复），放过去
+      // 会一路冒泡到 WidgetsApp 的默认快捷键，被翻译成 DirectionalFocusIntent
+      // 把焦点挪走——表现就是「按住方向键之后播放器忽然不听话了」。
+      final matched = _keybindingService.matchIgnoringRepeatPolicy(
+        event,
+        ShortcutScope.video,
+      );
+      return matched != null ? KeyEventResult.handled : KeyEventResult.ignored;
+    }
 
-    // 初始播放封面阶段只允许「播放/暂停」唤起首次播放。
+    // 命中视频域绑定即视为已消费，阻止事件冒泡到全局快捷键层造成重复触发。
+    _dispatchVideoShortcut(
+      action,
+      // 长按倍速只属于键盘的首次按下：重复事件由 _beginSeekHold 自己的定时器
+      // 判定，鼠标侧键则是一次性点按 seek。
+      seekHoldKeyId: event is KeyDownEvent ? event.logicalKey.keyId : null,
+    );
+    return KeyEventResult.handled;
+  }
+
+  /// 解析出视频域动作之后的**唯一**分派出口，键盘与鼠标两条入口共用。
+  ///
+  /// 收成一个出口是有前情的：锁定闸门、封面放行名单、长按倍速这三件事原本各自
+  /// 散在两条入口里，于是同一个缺陷总是「键盘好了鼠标还坏着」（Work Item 1 就是
+  /// 这么来的）。新增任何「要不要执行」的判断都放这里，两条入口自动同步。
+  void _dispatchVideoShortcut(ShortcutAction action, {int? seekHoldKeyId}) {
+    // 锁定闸门：与触摸走同一条规则（见 [_onTap]）——不执行动作，只把锁按钮
+    // 亮出来告诉用户「现在是锁着的」。
+    //
+    // 锁定是**整个播放器的输入闸门**，不是「只挡手指」。之前只有 onTap 检查了
+    // 锁定态、遮罩层也只吃 onTap，于是锁上之后空格照样暂停、鼠标侧键照样跳转，
+    // 用户报的正是这个。
+    if (widget.myVideoStateController.isToolbarsLocked.value) {
+      widget.myVideoStateController.showLockButton();
+      return;
+    }
+
+    // 初始播放封面阶段只放行不依赖「已打开媒体」的动作。
     if (widget.myVideoStateController.shouldShowInitialPlaybackCover) {
-      if (action == ShortcutAction.playPause) {
-        unawaited(widget.myVideoStateController.requestInitialPlayback());
-      }
-      // 命中视频域绑定即视为已消费，阻止事件冒泡到全局快捷键层造成重复触发。
-      return KeyEventResult.handled;
+      _dispatchOnInitialPlaybackCover(action);
+      return;
     }
 
     // 进度键：按下先挂起，松开时再区分点按/长按。
-    if (action == ShortcutAction.seekForward ||
-        action == ShortcutAction.seekBackward) {
-      _beginSeekHold(action, event.logicalKey.keyId);
-      return KeyEventResult.handled;
+    if (seekHoldKeyId != null &&
+        (action == ShortcutAction.seekForward ||
+            action == ShortcutAction.seekBackward)) {
+      _beginSeekHold(action, seekHoldKeyId);
+      return;
     }
 
     _dispatchKeybindingAction(action);
-    return KeyEventResult.handled;
   }
 
   /// 播放器鼠标按下入口：仅处理鼠标侧键/中键绑定（左右键留给点按/手势系统）。
@@ -424,16 +538,36 @@ class _MyVideoScreenState extends State<MyVideoScreen>
       ShortcutScope.video,
     );
     if (action == null) return;
+    _dispatchVideoShortcut(action);
+  }
 
-    // 初始播放封面阶段只允许「播放/暂停」唤起首次播放。
-    if (widget.myVideoStateController.shouldShowInitialPlaybackCover) {
-      if (action == ShortcutAction.playPause) {
-        unawaited(widget.myVideoStateController.requestInitialPlayback());
-      }
-      return;
+  /// 初始播放封面阶段的动作分派：键盘与鼠标两条入口共用这一处。
+  ///
+  /// 放行名单由 [isShortcutAllowedOnInitialPlaybackCover] 单点持有，两条入口不再
+  /// 各自判断，避免出现「一边能用一边被静默吞掉」的不对称。
+  void _dispatchOnInitialPlaybackCover(ShortcutAction action) {
+    if (!isShortcutAllowedOnInitialPlaybackCover(action)) return;
+    final controller = widget.myVideoStateController;
+    switch (action) {
+      case ShortcutAction.playPause:
+        // 封面上的「播放/暂停」也必须是**开关**，不能只会往一个方向走。
+        //
+        // 关掉「首次进入自动播放」之后，点了播放就会停在封面上转圈
+        // （正在添加监听器…）。此刻再按一次，用户的意思显然是「别播了」，
+        // 而原来这里无条件再调一次 requestInitialPlayback()——在媒体已经打开、
+        // videoPlayerReady 还没置位的那个窗口里，它会第二次 player.open 同一个
+        // 地址，于是转圈从头再来，怎么按都停不下来。真机复现过。
+        unawaited(controller.togglePlayback());
+        break;
+      case ShortcutAction.toggleFullscreen:
+        // 只切换呈现方式，不打开媒体、不开始播放：全屏不是播放意图。
+        _toggleFullscreen();
+        break;
+      default:
+        // 名单里新增了动作却没在这里接线时暴露出来，别静默吞掉。
+        assert(false, '初始播放封面放行名单新增了 $action 但未接线');
+        break;
     }
-
-    _dispatchKeybindingAction(action);
   }
 
   /// 将解析出的快捷键动作分派到对应的播放器行为。
@@ -444,11 +578,7 @@ class _MyVideoScreenState extends State<MyVideoScreen>
     final controller = widget.myVideoStateController;
     switch (action) {
       case ShortcutAction.playPause:
-        if (controller.videoPlaying.value) {
-          controller.pausePlayback();
-        } else {
-          unawaited(controller.playFromUserAction());
-        }
+        unawaited(controller.togglePlayback());
         break;
       case ShortcutAction.speedUp:
         _adjustPlaybackSpeed(1);
@@ -596,60 +726,81 @@ class _MyVideoScreenState extends State<MyVideoScreen>
     _seekLongPressActive = false;
   }
 
+  // ---------------------------------------------------------------------------
+  // 快进 / 快退：跳转与波纹动画是两件事，必须分开
+  //
+  // 此前两者揉在一处，且「动画还在放就 return」的闸门写在跳转**之前**——波纹活跃
+  // 窗口约 1 秒（800ms 控制器 + 200ms 错峰），于是这 1 秒内连按会把跳转连同动画
+  // 一起丢掉，表现为「方向键/双击连按不累加，第 2、3 次毫无反应」。
+  //
+  // 现在：跳转永远执行；只有动画受闸门节流（动画正在放就不重起，避免闪烁）。
+  // ---------------------------------------------------------------------------
+
   void _triggerLeftRipple() {
-    if (_isLeftRippleActive1 || _isLeftRippleActive2) return;
-    setState(() {
-      _isLeftRippleActive1 = true;
-      _isLeftRippleActive2 = false;
-    });
-    _leftRippleController1.forward(from: 0);
-    Future.delayed(const Duration(milliseconds: 200), () {
-      if (mounted) {
-        setState(() {
-          _isLeftRippleActive2 = true;
-        });
-        _leftRippleController2.forward(from: 0);
-      }
-    });
-
-    // 获取当前的时间
-    Duration currentPosition = widget.myVideoStateController.currentPosition;
-    int seconds = _configService[ConfigKey.REWIND_SECONDS_KEY] as int;
-    if (currentPosition.inSeconds - seconds > 0) {
-      currentPosition = Duration(seconds: currentPosition.inSeconds - seconds);
-    } else {
-      currentPosition = Duration.zero;
-    }
-
-    widget.myVideoStateController.handleSeek(currentPosition);
+    _seekByConfiguredStep(forward: false);
+    _playSeekRipple(forward: false);
   }
 
   void _triggerRightRipple() {
-    if (_isRightRippleActive1 || _isRightRippleActive2) return;
+    _seekByConfiguredStep(forward: true);
+    _playSeekRipple(forward: true);
+  }
+
+  /// 按设置里的步长跳一步。
+  ///
+  /// [MyVideoStateController.handleSeek] 会**同步**推进 `currentPosition`，
+  /// 所以连按时后一次是从前一次的新位置继续累加，而不是都从同一个基准算。
+  void _seekByConfiguredStep({required bool forward}) {
+    final controller = widget.myVideoStateController;
+    final Duration current = controller.currentPosition;
+
+    final int seconds = forward
+        ? _configService[ConfigKey.FAST_FORWARD_SECONDS_KEY]
+        : _configService[ConfigKey.REWIND_SECONDS_KEY];
+    final Duration target = MyVideoStateController.resolveSeekStepTarget(
+      current: current,
+      total: controller.totalDuration.value,
+      stepSeconds: seconds,
+      forward: forward,
+    );
+
+    // 不传 startPlayback：暂停态跳转就该保持暂停。
+    unawaited(controller.handleSeek(target));
+  }
+
+  /// 播放快进/快退的双层波纹。纯装饰，正在放就不重起。
+  void _playSeekRipple({required bool forward}) {
+    final bool active = forward
+        ? (_isRightRippleActive1 || _isRightRippleActive2)
+        : (_isLeftRippleActive1 || _isLeftRippleActive2);
+    if (active) return;
+
     setState(() {
-      _isRightRippleActive1 = true;
-      _isRightRippleActive2 = false;
-    });
-    _rightRippleController1.forward(from: 0);
-    Future.delayed(const Duration(milliseconds: 200), () {
-      if (mounted) {
-        setState(() {
-          _isRightRippleActive2 = true;
-        });
-        _rightRippleController2.forward(from: 0);
+      if (forward) {
+        _isRightRippleActive1 = true;
+        _isRightRippleActive2 = false;
+      } else {
+        _isLeftRippleActive1 = true;
+        _isLeftRippleActive2 = false;
       }
     });
+    (forward ? _rightRippleController1 : _leftRippleController1).forward(
+      from: 0,
+    );
 
-    // 获取当前的时间
-    Duration currentPosition = widget.myVideoStateController.currentPosition;
-    Duration totalDuration = widget.myVideoStateController.totalDuration.value;
-    int seconds = _configService[ConfigKey.FAST_FORWARD_SECONDS_KEY] as int;
-    if (currentPosition.inSeconds + seconds < totalDuration.inSeconds) {
-      currentPosition = Duration(seconds: currentPosition.inSeconds + seconds);
-    } else {
-      currentPosition = totalDuration;
-    }
-    widget.myVideoStateController.handleSeek(currentPosition);
+    Future.delayed(const Duration(milliseconds: 200), () {
+      if (!mounted) return;
+      setState(() {
+        if (forward) {
+          _isRightRippleActive2 = true;
+        } else {
+          _isLeftRippleActive2 = true;
+        }
+      });
+      (forward ? _rightRippleController2 : _leftRippleController2).forward(
+        from: 0,
+      );
+    });
   }
 
   // 单击事件
@@ -723,151 +874,18 @@ class _MyVideoScreenState extends State<MyVideoScreen>
     });
   }
 
-  InnerPlaylistContext? get _effectiveInnerPlaylistContext {
-    final context = widget.innerPlaylistContext;
-    final currentVideo = widget.myVideoStateController.videoInfo.value;
-    if (context == null || currentVideo == null) {
-      return context;
-    }
-
-    final liked = currentVideo.liked;
-    final numLikes = currentVideo.numLikes;
-    if (liked == null || numLikes == null) {
-      return context;
-    }
-
-    return context.copyWithVideoLikeState(
-      videoId: currentVideo.id,
-      liked: liked,
-      numLikes: numLikes,
-    );
-  }
-
-  List<InnerPlaylistItemSnapshot> get _orderedInnerPlaylistItems {
-    return _effectiveInnerPlaylistContext?.itemsStartingAfterCurrent() ??
-        const <InnerPlaylistItemSnapshot>[];
-  }
-
+  /// 贴边把手要不要在场。
+  ///
+  /// ⛔ 与旧版的两处不同：
+  /// 1. **不再只在全屏时出现**——抽屉改成了整页的侧边抽屉，非全屏一样能开；
+  /// 2. **跟着播放控制栏一起显隐**（`shouldShowOverlayHud` 那条），而不是常驻
+  ///    压着画面右侧——横屏移动端播放器的垂直空间本来就小。
   bool _canShowInnerPlaylistOverlay() {
     final hintEnabled =
         _configService[ConfigKey.SHOW_FULLSCREEN_UP_NEXT_HINT] as bool;
-    // 竖屏全屏视频同样需要保留“接着看”入口，不能只在横屏时渲染。
-    return widget.isFullScreen &&
-        _orderedInnerPlaylistItems.isNotEmpty &&
-        (_innerPlaylistExpanded || hintEnabled);
-  }
-
-  void _syncMouseHoverToolbarSuppression() {
-    widget.myVideoStateController.setMouseHoverToolbarRevealSuppressed(
-      _innerPlaylistExpanded,
-    );
-  }
-
-  void _openInnerPlaylistDrawer() {
-    if (_orderedInnerPlaylistItems.isEmpty || _isSwitchingInnerPlaylistVideo) {
-      return;
-    }
-
-    setState(() {
-      _innerPlaylistExpanded = true;
-    });
-    _syncMouseHoverToolbarSuppression();
-    widget.myVideoStateController.hideToolbars();
-  }
-
-  void _closeInnerPlaylistDrawer({bool restoreToolbars = true}) {
-    if (!_innerPlaylistExpanded) {
-      return;
-    }
-
-    setState(() {
-      _innerPlaylistExpanded = false;
-    });
-    _syncMouseHoverToolbarSuppression();
-
-    if (restoreToolbars) {
-      widget.myVideoStateController.showToolbars();
-    }
-  }
-
-  void _showInnerPlaylistErrorToast(String message) {
-    if (message.trim().isEmpty) {
-      return;
-    }
-    showToastWidget(
-      MDToastWidget(message: message, type: MDToastType.error),
-      position: ToastPosition.top,
-    );
-  }
-
-  Future<void> _handleInnerPlaylistSelection(
-    InnerPlaylistItemSnapshot item,
-  ) async {
-    if (_isSwitchingInnerPlaylistVideo ||
-        item.id == widget.myVideoStateController.videoId) {
-      return;
-    }
-
-    setState(() {
-      _isSwitchingInnerPlaylistVideo = true;
-      _innerPlaylistExpanded = true;
-      _loadingInnerPlaylistItem = item;
-    });
-
-    // 不再阻塞式预加载视频详情：直接用侧边栏快照携带的原始视频信息立即跳转。
-    // 目标页用 initialVideoInfo 先渲染缩略图/标题等播放器框架，播放源在后台加载；
-    // 站内/站外的判断也直接复用快照里的 isExternalVideo，无需联网。
-    final targetVideo = item.sourceVideo;
-    final nextContext = _effectiveInnerPlaylistContext?.copyForSelection(
-      item.id,
-    );
-
-    try {
-      late final Future<Object?> navigationFuture;
-      if (item.isExternalVideo) {
-        await widget.myVideoStateController.exitFullscreen();
-        navigationFuture = NaviService.navigateToVideoDetailPage(
-          item.id,
-          innerPlaylistContext: nextContext,
-          initialVideoInfo: targetVideo,
-        );
-      } else {
-        final VideoFullscreenHandoff? fullscreenHandoff = widget
-            .myVideoStateController
-            .buildFullscreenHandoff();
-        navigationFuture = NaviService.navigateToVideoDetailPage(
-          item.id,
-          innerPlaylistContext: nextContext,
-          forceAutoPlay: true,
-          forceEnterFullscreen: true,
-          initialVideoInfo: targetVideo,
-          fullscreenHandoff: fullscreenHandoff,
-        );
-        widget.myVideoStateController.relinquishFullscreenForRouteHandoff();
-      }
-
-      unawaited(
-        navigationFuture.whenComplete(() {
-          if (!mounted) {
-            return;
-          }
-          setState(() {
-            _isSwitchingInnerPlaylistVideo = false;
-            _loadingInnerPlaylistItem = null;
-          });
-        }),
-      );
-    } catch (e) {
-      if (!mounted) {
-        return;
-      }
-
-      _showInnerPlaylistErrorToast(CommonUtils.parseExceptionMessage(e));
-      setState(() {
-        _isSwitchingInnerPlaylistVideo = false;
-        _loadingInnerPlaylistItem = null;
-      });
-    }
+    return widget.hasPlaybackQueue &&
+        widget.onOpenQueueDrawer != null &&
+        hintEnabled;
   }
 
   @override
@@ -884,9 +902,8 @@ class _MyVideoScreenState extends State<MyVideoScreen>
     return Scaffold(
       backgroundColor: Colors.black,
       body: ColorVisionFilterWrapper(
-        child: Video(
+        child: AspectCorrectedVideo(
           controller: widget.myVideoStateController.videoController,
-          controls: null,
         ),
       ),
     );
@@ -899,18 +916,20 @@ class _MyVideoScreenState extends State<MyVideoScreen>
       backgroundColor: Colors.black,
       body: Stack(
         children: [
-          // 剧院模式背景
+          // 剧院模式背景：环境光，见 ambient/ 目录。
           Obx(() {
             final isTheaterMode =
                 _configService[ConfigKey.THEATER_MODE_KEY] as bool;
             if (!isTheaterMode) {
               return const SizedBox.shrink();
             }
-
-            final thumbnailUrl =
-                widget.myVideoStateController.videoInfo.value?.thumbnailUrl;
             return Positioned.fill(
-              child: BlurredThumbnailBackground(thumbnailUrl: thumbnailUrl),
+              child: AmbientGlowLayer(
+                controller: widget.myVideoStateController,
+                frameBoundaryKey: _videoFrameBoundaryKey,
+                videoAspectRatio:
+                    widget.myVideoStateController.aspectRatio.value,
+              ),
             );
           }),
           // 主要内容
@@ -928,8 +947,12 @@ class _MyVideoScreenState extends State<MyVideoScreen>
               final double bufferingSize = playPauseIconSize * 0.8;
               final double maxRadius = (screenSize.height - paddingTop) * 2 / 3;
 
+              // ⛔ 不要加 autofocus：子树每次重建（首帧就绪换壳、宽窄屏切换、
+              // 进出全屏）它都会对外层路由 scope 生效一次，而那条判定不看主焦点
+              // 此刻在哪——会把焦点从 root navigator 上的评论弹层直接拽回播放器，
+              // 输入框中途失焦、Windows 上输入法组字被中止（只剩英文字母）。
+              // 首次拿焦点和重建后拿回焦点都只走 [_reclaimFocusIfStillOwned]。
               return FocusScope(
-                autofocus: true,
                 canRequestFocus: true,
                 child: MouseRegion(
                   onEnter: (_) {
@@ -946,9 +969,11 @@ class _MyVideoScreenState extends State<MyVideoScreen>
                   },
                   child: Listener(
                     onPointerDown: _handlePlayerPointerDown,
+                    // 这只 Focus 只保留「焦点归属」用途（长按倍速要靠失焦收尾），
+                    // **不再挂 onKeyEvent**：按键统一从应用根部经
+                    // ShortcutTargetRegistry 派发进来，两处都收会双触发。
                     child: Focus(
                       focusNode: _focusNode,
-                      onKeyEvent: _handlePlayerKeyEvent,
                       child: Container(
                         padding: EdgeInsets.only(top: paddingTop),
                         // 画面缩放/平移手势层：作为整个播放器栈的祖先，可靠侦测双指捏合
@@ -959,12 +984,31 @@ class _MyVideoScreenState extends State<MyVideoScreen>
                               true;
                           return VideoZoomGestureLayer(
                             controller: widget.myVideoStateController,
-                            enabled: zoomEnabled,
-                            child: _buildPlayerStack(
-                              screenSize,
-                              playPauseIconSize,
-                              bufferingSize,
-                              maxRadius,
+                            // 环视模式下捏合改的是视野角，不是画面缩放；两套缩放
+                            // 同时开着会互相打架，这里整只让位（见
+                            // VrPanoramaGestureArea 的说明）。
+                            enabled:
+                                zoomEnabled &&
+                                !widget.myVideoStateController.isVrPanorama,
+                            // 播放器画面区域的真实尺寸只有这里算得到，
+                            // 供给栈内需要按「播放器多大」自适应的浮层
+                            // （Seek Preview 是第一个）。高度要减掉状态栏那一段：
+                            // 外层 Container 带 padding.top = paddingTop。
+                            child: PlayerBoxScope(
+                              size: Size(
+                                screenSize.width,
+                                (screenSize.height - paddingTop).clamp(
+                                  0.0,
+                                  double.infinity,
+                                ),
+                              ),
+                              child: _buildPlayerStack(
+                                screenSize,
+                                paddingTop,
+                                playPauseIconSize,
+                                bufferingSize,
+                                maxRadius,
+                              ),
                             ),
                           );
                         }),
@@ -975,56 +1019,190 @@ class _MyVideoScreenState extends State<MyVideoScreen>
               );
             },
           ),
+          // 顶部遮罩的上半截：状态栏那一条。
+          //
+          // ⛔ 必须画在这里——播放器栈的原点已经在状态栏下面，栈里画不到这一段
+          // （详见 [PlayerTopScrimStrip] 的说明）。跟工具栏同一条动画、同一档黑，
+          // 显隐与深浅都对得上。
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            height: paddingTop,
+            child: PlayerStackBuilder(
+              // 本地模式下这个 getter 是常量，Obx 会因为"没有可跟踪的依赖"而抛，
+              // 与栈里那只同款处理。
+              observeChanges: !widget.myVideoStateController.isLocalVideoMode,
+              builder: () =>
+                  widget.myVideoStateController.shouldShowPlaybackChrome
+                  ? PlayerTopScrimStrip(
+                      animation:
+                          widget.myVideoStateController.animationController,
+                    )
+                  : const SizedBox.shrink(),
+            ),
+          ),
         ],
       ),
     );
 
     // 内嵌播放器不参与系统 back 链，避免与页面级返回处理叠加。
     // 全屏返回由视频详情页的 PopScope 统一处理（先退出全屏，再正常返回）。
-    return playerScaffold;
+
+    // ⛔ 播放器一律不许画到自己的盒子外面。
+    //
+    // 底栏那层装饰带着 `BoxShadow(offset: (0, 60), blurRadius: 60)`：全屏时这团
+    // 黑落在屏幕外没人看得见，竖屏内联时却整片糊到播放器下面的 Tab 栏上。
+    // Stack 只在子节点**布局**溢出时才裁剪，装饰画出边界它不管，Scaffold 也不
+    // 裁，所以收口在这里——阴影/辉光这类越界绘制到此为止，不必再一处一处按住。
+    return ClipRect(child: playerScaffold);
   }
 
   Widget _buildPlayerStack(
     Size screenSize,
+    double paddingTop,
     double playPauseIconSize,
     double bufferingSize,
     double maxRadius,
   ) {
-    return Obx(() {
-      final controller = widget.myVideoStateController;
-      final showInitialPlaybackCover =
-          controller.shouldShowInitialPlaybackCover;
-      final showPlaybackChrome = controller.shouldShowPlaybackChrome;
+    final controller = widget.myVideoStateController;
+    return PlayerStackBuilder(
+      // In local mode every visibility getter below is constant because it
+      // short-circuits on isLocalVideoMode. Wrapping that path in Obx leaves
+      // GetX with no dependency to track and throws before Video is mounted.
+      observeChanges: !controller.isLocalVideoMode,
+      builder: () {
+        final showInitialPlaybackCover =
+            controller.shouldShowInitialPlaybackCover;
+        final showPlaybackChrome = controller.shouldShowPlaybackChrome;
 
-      return Stack(
-        children: [
-          // 视频播放区域
-          _buildVideoPlayer(),
-          if (showInitialPlaybackCover) _buildInitialPlaybackCover(),
-          // 手势监听区域（抽取后减少整体重绘）
-          if (showPlaybackChrome) ..._buildGestureAreas(screenSize),
-          // 工具栏部分
-          if (showPlaybackChrome) ..._buildToolbars(),
-          // 双击波纹动画等效果
-          if (showPlaybackChrome) _buildRippleEffects(screenSize, maxRadius),
-          // 中央控制面板，比如播放/暂停按钮
-          _buildVideoControlOverlay(playPauseIconSize, bufferingSize),
-          if (controller.shouldShowLoadingBackButton) _buildLoadingBackButton(),
-          // InfoMessage 提示区域
-          if (controller.shouldShowOverlayHud) _buildInfoMessage(),
-          // 播放速度信息提示（左下角）
-          if (controller.shouldShowOverlayHud) _buildPlaybackSpeedInfoMessage(),
-          // 添加底部进度条
-          if (controller.shouldShowOverlayHud) _buildBottomProgressBar(),
-          // 添加遮罩层
-          if (showPlaybackChrome) _buildMaskLayer(),
-          // 添加锁定按钮
-          if (showPlaybackChrome) _buildLockButton(),
-          if (controller.shouldShowOverlayHud)
-            _buildInnerPlaylistOverlay(screenSize),
-        ],
-      );
-    });
+        return Stack(
+          children: [
+            // 视频播放区域
+            _buildVideoPlayer(),
+            if (showInitialPlaybackCover) _buildInitialPlaybackCover(),
+            // 播放提示胶囊：刻意排在手势层之前。后面的兄弟节点天然画在它上面，
+            // 双击快进胶囊、音量/亮度 HUD、错误浮层因此都会盖住它，不用额外处理。
+            if (controller.shouldShowOverlayHud)
+              _buildPlayerNotice(screenSize, paddingTop),
+            // 手势监听区域（抽取后减少整体重绘）
+            if (showPlaybackChrome) ..._buildGestureAreas(screenSize),
+            // 双击波纹动画等效果
+            if (showPlaybackChrome) _buildRippleEffects(screenSize, maxRadius),
+            // 中央控制面板，比如播放/暂停按钮
+            _buildVideoControlOverlay(
+              screenSize,
+              paddingTop,
+              playPauseIconSize,
+              bufferingSize,
+            ),
+            // ⛔ 工具栏必须排在**中央控制面板之后**。
+            //
+            // 续播提示（`ResumePositionTip`，那条带「从头播放 / 知道了」的胶囊）
+            // 住在底栏的 Column 里（几何唯一真相是
+            // [bottomToolbarEstimatedHeight]，见那边的说明），而中央那枚播放/
+            // 暂停按钮是一层 `Positioned.fill`——播放器一矮（竖屏内联、分屏、
+            // 折叠），两者的矩形就叠上了。工具栏排在前面时，后来的中央按钮既
+            // 画在提示上面、又先被命中测试，于是提示被压掉一角、「知道了」还
+            // 点不动。提示是**有时限**的一次性告知，优先级本来就该压过一枚
+            // 常驻按钮，所以整条 chrome 排到中央面板后面去。
+            //
+            // 顺带把源错误浮层（也在中央面板那一层）挪到工具栏底下——它一直
+            // 靠 `Padding(bottom: reserved)` 给播放条让位，现在层序本身也保证
+            // 它吃不掉播放条的点击（issue #110 那类问题的机制性兜底）。
+            if (showPlaybackChrome) ..._buildToolbars(),
+            if (controller.shouldShowLoadingBackButton)
+              _buildLoadingBackButton(),
+            // InfoMessage 提示区域
+            if (controller.shouldShowOverlayHud) _buildInfoMessage(),
+            // 播放速度信息提示（左下角）
+            if (controller.shouldShowOverlayHud)
+              _buildPlaybackSpeedInfoMessage(),
+            // 添加底部进度条
+            if (controller.shouldShowOverlayHud) _buildBottomProgressBar(),
+            // 添加遮罩层
+            if (showPlaybackChrome) _buildMaskLayer(),
+            // 添加锁定按钮
+            if (showPlaybackChrome) _buildLockButton(),
+            if (controller.shouldShowOverlayHud) _buildInnerPlaylistOverlay(),
+          ],
+        );
+      },
+    );
+  }
+
+  /// 播放提示胶囊的锚点。几何全部在这里算好，胶囊只管渲染，
+  /// 这样图库那两个小播放器可以复用同一个组件配另一套几何。
+  Widget _buildPlayerNotice(Size screenSize, double paddingTop) {
+    final Size displaySize = MediaQuery.sizeOf(context);
+    final EdgeInsets padding = MediaQuery.paddingOf(context);
+    final EdgeInsets viewPadding = MediaQuery.viewPaddingOf(context);
+    final TextScaler textScaler = MediaQuery.textScalerOf(context);
+
+    // 顶部工具栏是 Positioned(top: -paddingTop) 配 height: toolbarHeight + 状态栏，
+    // 所以不论状态栏内边距是多少，它的下边缘在 Stack 坐标系里恰好等于 toolbarHeight。
+    final double toolbarHeight = playerTopToolbarHeight(widget.isFullScreen);
+    const double gap = 8.0; // 纯设计留白，这里唯一的自由数字
+
+    // 要的是 Stack 的高度而不是窗口高度：外层 Container 带 padding.top = paddingTop。
+    final double stackH = screenSize.height - paddingTop;
+    final double stackW = screenSize.width;
+
+    // 中央播放/暂停按钮的上边缘。它的尺寸只由宽度推导，宽而扁的画面里会异常大。
+    final double centreSize = (stackW * 0.15).clamp(40.0, 100.0);
+    final double centreTop = (stackH - centreSize) / 2;
+
+    // 工具栏与中央按钮之间这一条才是提示条的地盘，别处都已经有主人了。
+    final double band = centreTop - (toolbarHeight + gap);
+
+    // 胶囊高度 = 上下各 6 的内边距 + max(图标 16, 行数 × 行盒)。
+    // 字号看播放器实际宽度而不是 widget.isFullScreen：桌面端「应用内全屏」传的是
+    // isFullScreen: false，但它其实占满整个窗口。
+    final double fontSize = stackW >= 900 ? 13.0 : 12.0;
+    final double line = textScaler.scale(fontSize) * 1.45; // 中日韩最坏行高比
+    final double oneLine = 12.0 + math.max(16.0, line);
+    final double twoLine = 12.0 + math.max(16.0, line * 2);
+
+    // 暂停后下滑看评论时播放器会折叠到 56px，此时 band 为负。Stack 默认
+    // Clip.hardEdge，硬画只会被整条裁掉，提示的停留时间在看不见的地方白烧完，
+    // 之后也没有补发，所以宁可不渲染并让中枢先挂起这条提示。
+    if (band < oneLine) {
+      widget.myVideoStateController.noticeCenter.setSurfaceAvailable(false);
+      return const SizedBox.shrink();
+    }
+    widget.myVideoStateController.noticeCenter.setSurfaceAvailable(true);
+
+    // 水平内边距按本仓库惯例是「安全区 + 外边距」而不是取 max。沉浸式下 padding
+    // 会漏报，所以和 computeBottomSafeInset 一样再兜一层 viewPadding；并且只有
+    // 播放器真的贴到屏幕边缘时才让位 —— 宽屏分栏里右侧是 350px 的信息栏。
+    final bool spansDisplayEdge =
+        widget.isFullScreen || stackW >= displaySize.width - 1.0;
+    final double safeRight = spansDisplayEdge
+        ? math.max(padding.right, viewPadding.right)
+        : 0.0;
+    const double margin = 12.0; // 与全屏播放列表抽屉的右边距保持一致
+
+    // 让开全屏「接着看」把手：它宽 64、右移 14，占的正是同一条横带，
+    // 而且是 Stack 的最后一个孩子，不让位就会被它的不透明缩略图盖住。
+    final double hintReserve = _canShowInnerPlaylistOverlay()
+        ? (64.0 - 14.0) + 8.0
+        : 0.0;
+
+    final double right = safeRight + margin + hintReserve;
+
+    return Positioned(
+      top: toolbarHeight + gap,
+      right: right,
+      child: PlayerNoticeChip(
+        center: widget.myVideoStateController.noticeCenter,
+        fontSize: fontSize,
+        maxLines: band >= twoLine ? 2 : 1,
+        // 只给 top/right 的 Positioned 子节点拿到的是无界约束，这个夹取是它唯一的
+        // 宽度上限；超宽会被从「左」边裁掉（x = 宽 - right - 子宽），图标先没。
+        // 320 是可读性上限：一行更长只会更难读。
+        maxWidth: math.max(0.0, math.min(320.0, stackW - right - margin)),
+      ),
+    );
   }
 
   Widget _buildVideoPlayer() {
@@ -1059,22 +1237,33 @@ class _MyVideoScreenState extends State<MyVideoScreen>
 
   /// 按「画面尺寸」模式构建视频画面（外层已有 ClipRect + Center 提供裁剪与居中）。
   Widget _buildFittedVideo(MyVideoStateController controller) {
+    // VR / 立体片源交给专门的呈现层：整帧直接放会是「两个挤扁的画面」或者被摊平
+    // 拉烂的等距图，常规的 BoxFit 那套救不了。平面单目片走不到这里，零开销。
+    if (controller.needsVrPresentation) {
+      return VrVideoView(controller: controller);
+    }
     final fitMode = controller.screenFitMode.value;
-    final Widget videoWidget = ColorVisionFilterWrapper(
-      child: Video(
-        controller: controller.videoController,
-        controls: null,
-        fit: switch (fitMode) {
-          // 适应：帧比例即视频比例，contain 恰好铺满且不裁剪
-          PlayerScreenFitMode.fit => BoxFit.contain,
-          // 填充：保持比例铺满播放区域；Video 内部自带 FittedBox+ClipRect，
-          // 溢出在其自身盒内裁剪（外层 ClipRect 只负责兜住缩放 Transform 的越界绘制）
-          PlayerScreenFitMode.cover => BoxFit.cover,
-          // 拉伸 / 强制比例：把画面拉伸到目标帧
-          PlayerScreenFitMode.stretch ||
-          PlayerScreenFitMode.ratio16x9 ||
-          PlayerScreenFitMode.ratio4x3 => BoxFit.fill,
-        },
+    // 包一层重绘边界给剧院模式取帧（只含画面，不含控制层和缩放变换）。
+    final Widget videoWidget = RepaintBoundary(
+      key: _videoFrameBoundaryKey,
+      child: ColorVisionFilterWrapper(
+        // ⛔ 用 [AspectCorrectedVideo] 而不是裸 [Video]：Windows/Linux 软件渲染
+        // 会把纹理钳成 1080p 且不保比例，竖屏片的黑边是烤进纹理的，裸 contain
+        // 会把黑边当画面一起缩（见该组件的文档）。
+        child: AspectCorrectedVideo(
+          controller: controller.videoController,
+          fit: switch (fitMode) {
+            // 适应：帧比例即视频比例，contain 恰好铺满且不裁剪
+            PlayerScreenFitMode.fit => BoxFit.contain,
+            // 填充：保持比例铺满播放区域；Video 内部自带 FittedBox+ClipRect，
+            // 溢出在其自身盒内裁剪（外层 ClipRect 只负责兜住缩放 Transform 的越界绘制）
+            PlayerScreenFitMode.cover => BoxFit.cover,
+            // 拉伸 / 强制比例：把画面拉伸到目标帧
+            PlayerScreenFitMode.stretch ||
+            PlayerScreenFitMode.ratio16x9 ||
+            PlayerScreenFitMode.ratio4x3 => BoxFit.fill,
+          },
+        ),
       ),
     );
     switch (fitMode) {
@@ -1113,8 +1302,8 @@ class _MyVideoScreenState extends State<MyVideoScreen>
             type: MaterialType.transparency,
             child: IconButton(
               tooltip: t.common.back,
-              icon: Icon(
-                Icons.arrow_back,
+              icon: PlayerIcon(
+                PlayerSymbol.back,
                 color: Colors.white,
                 size: iconSize,
               ),
@@ -1132,7 +1321,82 @@ class _MyVideoScreenState extends State<MyVideoScreen>
     );
   }
 
+  bool get _horizontalDragSeekEnabled =>
+      _configService[ConfigKey.ENABLE_HORIZONTAL_DRAG_SEEK] == true;
+
+  void _handleHorizontalDragStart(DragStartDetails details) {
+    VibrateUtils.vibrate();
+    final controller = widget.myVideoStateController;
+    _horizontalDragStartX = details.localPosition.dx;
+    _horizontalDragStartPosition = controller.currentPosition;
+    controller.setInteracting(true);
+    controller.showSeekPreview(true);
+    controller.updateSeekPreview(_horizontalDragStartPosition!);
+    controller.isHorizontalDragging.value = true;
+  }
+
+  void _handleHorizontalDragUpdate(
+    DragUpdateDetails details,
+    double screenWidth,
+  ) {
+    final startX = _horizontalDragStartX;
+    final startPosition = _horizontalDragStartPosition;
+    if (startX == null || startPosition == null) return;
+
+    final dragDistance = details.localPosition.dx - startX;
+    const edgeThreshold = CommonConstants.videoPlayerEdgeGestureThreshold;
+    final startedAtEdge =
+        (startX < edgeThreshold && dragDistance > 0) ||
+        (startX > screenWidth - edgeThreshold && dragDistance < 0);
+    if (startedAtEdge && widget.myVideoStateController.isFullscreen.value) {
+      return;
+    }
+
+    widget.myVideoStateController.updateSeekPreview(
+      VideoDetailHorizontalDragSeekLogic.calculatePreviewPosition(
+        dragStartPosition: startPosition,
+        dragDistance: dragDistance,
+        screenWidth: screenWidth,
+        totalDuration: widget.myVideoStateController.totalDuration.value,
+        maxSeekSeconds: maxSeekSeconds,
+      ),
+    );
+  }
+
+  void _handleHorizontalDragEnd(DragEndDetails details) {
+    final controller = widget.myVideoStateController;
+    if (_horizontalDragStartPosition != null) {
+      unawaited(controller.handleSeek(controller.previewPosition.value));
+    }
+    _horizontalDragStartX = null;
+    _horizontalDragStartPosition = null;
+    controller.setInteracting(false);
+    controller.showSeekPreview(false);
+  }
+
   List<Widget> _buildGestureAreas(Size screenSize) {
+    // 环视模式下画面区的拖动整只归「转头」。这里刻意自带一只 Obx 而不是靠外层：
+    // 本地视频模式的 PlayerStackBuilder 走的是非响应式分支（observeChanges 为
+    // false），指望它会让本地 VR 文件切了模式却不换手势。
+    return [
+      Positioned.fill(
+        child: Obx(() {
+          if (widget.myVideoStateController.isVrPanorama) {
+            return VrPanoramaGestureArea(
+              controller: widget.myVideoStateController,
+              onTap: _onTap,
+              onDoubleTap: () =>
+                  unawaited(widget.myVideoStateController.togglePlayback()),
+            );
+          }
+          return Stack(children: _buildStandardGestureAreas(screenSize));
+        }),
+      ),
+    ];
+  }
+
+  /// 常规（非环视）画面区手势：左右两条控制区 + 中央区。
+  List<Widget> _buildStandardGestureAreas(Size screenSize) {
     return [
       Obx(
         () => Positioned(
@@ -1149,85 +1413,15 @@ class _MyVideoScreenState extends State<MyVideoScreen>
             myVideoStateController: widget.myVideoStateController,
             onDoubleTapLeft: _triggerLeftRipple,
             screenSize: screenSize,
-            onHorizontalDragStart:
-                _configService[ConfigKey.ENABLE_HORIZONTAL_DRAG_SEEK] == true
-                ? (details) {
-                    // 开始横向拖动 seek 时给一次触觉反馈（与进度条拖动开始保持一致）。
-                    VibrateUtils.vibrate();
-                    _horizontalDragStartX = details.localPosition.dx;
-                    _horizontalDragStartPosition =
-                        widget.myVideoStateController.currentPosition;
-                    widget.myVideoStateController.setInteracting(true);
-                    widget.myVideoStateController.showSeekPreview(true);
-                    widget.myVideoStateController.updateSeekPreview(
-                      VideoDetailHorizontalDragSeekLogic.seedPreviewPosition(
-                        _horizontalDragStartPosition!,
-                      ),
-                    );
-                    widget.myVideoStateController.isHorizontalDragging.value =
-                        true;
-                  }
+            onHorizontalDragStart: _horizontalDragSeekEnabled
+                ? _handleHorizontalDragStart
                 : null,
-            onHorizontalDragUpdate:
-                _configService[ConfigKey.ENABLE_HORIZONTAL_DRAG_SEEK] == true
-                ? (details) {
-                    if (_horizontalDragStartX == null ||
-                        _horizontalDragStartPosition == null) {
-                      return;
-                    }
-
-                    // 检查是否从边缘区域开始滑动
-                    const edgeThreshold =
-                        CommonConstants.videoPlayerEdgeGestureThreshold;
-                    final screenWidth = screenSize.width;
-
-                    // 从左侧边缘向右滑动,忽略
-                    if (_horizontalDragStartX! < edgeThreshold &&
-                        details.localPosition.dx - _horizontalDragStartX! > 0) {
-                      if (widget.myVideoStateController.isFullscreen.value) {
-                        return;
-                      }
-                    }
-
-                    // 从右侧边缘向左滑动,忽略
-                    if (_horizontalDragStartX! > screenWidth - edgeThreshold &&
-                        details.localPosition.dx - _horizontalDragStartX! < 0) {
-                      if (widget.myVideoStateController.isFullscreen.value) {
-                        return;
-                      }
-                    }
-
-                    double dragDistance =
-                        details.localPosition.dx - _horizontalDragStartX!;
-                    final Duration targetPosition =
-                        VideoDetailHorizontalDragSeekLogic.calculatePreviewPosition(
-                          dragStartPosition: _horizontalDragStartPosition!,
-                          dragDistance: dragDistance,
-                          screenWidth: screenSize.width,
-                          totalDuration:
-                              widget.myVideoStateController.totalDuration.value,
-                          maxSeekSeconds: maxSeekSeconds,
-                        );
-
-                    widget.myVideoStateController.updateSeekPreview(
-                      targetPosition,
-                    );
-                  }
+            onHorizontalDragUpdate: _horizontalDragSeekEnabled
+                ? (details) =>
+                      _handleHorizontalDragUpdate(details, screenSize.width)
                 : null,
-            onHorizontalDragEnd:
-                _configService[ConfigKey.ENABLE_HORIZONTAL_DRAG_SEEK] == true
-                ? (details) {
-                    if (_horizontalDragStartPosition != null) {
-                      Duration targetPosition =
-                          widget.myVideoStateController.previewPosition.value;
-                      widget.myVideoStateController.handleSeek(targetPosition);
-                    }
-
-                    _horizontalDragStartX = null;
-                    _horizontalDragStartPosition = null;
-                    widget.myVideoStateController.setInteracting(false);
-                    widget.myVideoStateController.showSeekPreview(false);
-                  }
+            onHorizontalDragEnd: _horizontalDragSeekEnabled
+                ? _handleHorizontalDragEnd
                 : null,
           ),
         ),
@@ -1249,85 +1443,15 @@ class _MyVideoScreenState extends State<MyVideoScreen>
             screenSize: screenSize,
             onVolumeChange: (volume) =>
                 widget.myVideoStateController.setVolume(volume, save: false),
-            onHorizontalDragStart:
-                _configService[ConfigKey.ENABLE_HORIZONTAL_DRAG_SEEK] == true
-                ? (details) {
-                    // 开始横向拖动 seek 时给一次触觉反馈（与进度条拖动开始保持一致）。
-                    VibrateUtils.vibrate();
-                    _horizontalDragStartX = details.localPosition.dx;
-                    _horizontalDragStartPosition =
-                        widget.myVideoStateController.currentPosition;
-                    widget.myVideoStateController.setInteracting(true);
-                    widget.myVideoStateController.showSeekPreview(true);
-                    widget.myVideoStateController.updateSeekPreview(
-                      VideoDetailHorizontalDragSeekLogic.seedPreviewPosition(
-                        _horizontalDragStartPosition!,
-                      ),
-                    );
-                    widget.myVideoStateController.isHorizontalDragging.value =
-                        true;
-                  }
+            onHorizontalDragStart: _horizontalDragSeekEnabled
+                ? _handleHorizontalDragStart
                 : null,
-            onHorizontalDragUpdate:
-                _configService[ConfigKey.ENABLE_HORIZONTAL_DRAG_SEEK] == true
-                ? (details) {
-                    if (_horizontalDragStartX == null ||
-                        _horizontalDragStartPosition == null) {
-                      return;
-                    }
-
-                    // 检查是否从边缘区域开始滑动
-                    const edgeThreshold =
-                        CommonConstants.videoPlayerEdgeGestureThreshold;
-                    final screenWidth = screenSize.width;
-
-                    // 从左侧边缘向右滑动,忽略
-                    if (_horizontalDragStartX! < edgeThreshold &&
-                        details.localPosition.dx - _horizontalDragStartX! > 0) {
-                      if (widget.myVideoStateController.isFullscreen.value) {
-                        return;
-                      }
-                    }
-
-                    // 从右侧边缘向左滑动,忽略
-                    if (_horizontalDragStartX! > screenWidth - edgeThreshold &&
-                        details.localPosition.dx - _horizontalDragStartX! < 0) {
-                      if (widget.myVideoStateController.isFullscreen.value) {
-                        return;
-                      }
-                    }
-
-                    double dragDistance =
-                        details.localPosition.dx - _horizontalDragStartX!;
-                    final Duration targetPosition =
-                        VideoDetailHorizontalDragSeekLogic.calculatePreviewPosition(
-                          dragStartPosition: _horizontalDragStartPosition!,
-                          dragDistance: dragDistance,
-                          screenWidth: screenSize.width,
-                          totalDuration:
-                              widget.myVideoStateController.totalDuration.value,
-                          maxSeekSeconds: maxSeekSeconds,
-                        );
-
-                    widget.myVideoStateController.updateSeekPreview(
-                      targetPosition,
-                    );
-                  }
+            onHorizontalDragUpdate: _horizontalDragSeekEnabled
+                ? (details) =>
+                      _handleHorizontalDragUpdate(details, screenSize.width)
                 : null,
-            onHorizontalDragEnd:
-                _configService[ConfigKey.ENABLE_HORIZONTAL_DRAG_SEEK] == true
-                ? (details) {
-                    if (_horizontalDragStartPosition != null) {
-                      Duration targetPosition =
-                          widget.myVideoStateController.previewPosition.value;
-                      widget.myVideoStateController.handleSeek(targetPosition);
-                    }
-
-                    _horizontalDragStartX = null;
-                    _horizontalDragStartPosition = null;
-                    widget.myVideoStateController.setInteracting(false);
-                    widget.myVideoStateController.showSeekPreview(false);
-                  }
+            onHorizontalDragEnd: _horizontalDragSeekEnabled
+                ? _handleHorizontalDragEnd
                 : null,
           ),
         ),
@@ -1345,95 +1469,20 @@ class _MyVideoScreenState extends State<MyVideoScreen>
           child: GestureArea(
             setLongPressing: _setLongPressing,
             onTap: _onTap,
-            onDoubleTap: () {
-              if (widget.myVideoStateController.videoPlaying.value) {
-                widget.myVideoStateController.pausePlayback();
-              } else {
-                unawaited(widget.myVideoStateController.playFromUserAction());
-              }
-            },
+            onDoubleTap: () =>
+                unawaited(widget.myVideoStateController.togglePlayback()),
             region: GestureRegion.center,
             myVideoStateController: widget.myVideoStateController,
             screenSize: screenSize,
-            onHorizontalDragStart:
-                _configService[ConfigKey.ENABLE_HORIZONTAL_DRAG_SEEK] == true
-                ? (details) {
-                    // 开始横向拖动 seek 时给一次触觉反馈（与进度条拖动开始保持一致）。
-                    VibrateUtils.vibrate();
-                    _horizontalDragStartX = details.localPosition.dx;
-                    _horizontalDragStartPosition =
-                        widget.myVideoStateController.currentPosition;
-                    widget.myVideoStateController.setInteracting(true);
-                    widget.myVideoStateController.showSeekPreview(true);
-                    widget.myVideoStateController.updateSeekPreview(
-                      VideoDetailHorizontalDragSeekLogic.seedPreviewPosition(
-                        _horizontalDragStartPosition!,
-                      ),
-                    );
-                    widget.myVideoStateController.isHorizontalDragging.value =
-                        true;
-                  }
+            onHorizontalDragStart: _horizontalDragSeekEnabled
+                ? _handleHorizontalDragStart
                 : null,
-            onHorizontalDragUpdate:
-                _configService[ConfigKey.ENABLE_HORIZONTAL_DRAG_SEEK] == true
-                ? (details) {
-                    if (_horizontalDragStartX == null ||
-                        _horizontalDragStartPosition == null) {
-                      return;
-                    }
-
-                    // 检查是否从边缘区域开始滑动
-                    const edgeThreshold =
-                        CommonConstants.videoPlayerEdgeGestureThreshold;
-                    final screenWidth = screenSize.width;
-
-                    // 从左侧边缘向右滑动,忽略
-                    if (_horizontalDragStartX! < edgeThreshold &&
-                        details.localPosition.dx - _horizontalDragStartX! > 0) {
-                      if (widget.myVideoStateController.isFullscreen.value) {
-                        return;
-                      }
-                    }
-
-                    // 从右侧边缘向左滑动,忽略
-                    if (_horizontalDragStartX! > screenWidth - edgeThreshold &&
-                        details.localPosition.dx - _horizontalDragStartX! < 0) {
-                      if (widget.myVideoStateController.isFullscreen.value) {
-                        return;
-                      }
-                    }
-
-                    double dragDistance =
-                        details.localPosition.dx - _horizontalDragStartX!;
-                    final Duration targetPosition =
-                        VideoDetailHorizontalDragSeekLogic.calculatePreviewPosition(
-                          dragStartPosition: _horizontalDragStartPosition!,
-                          dragDistance: dragDistance,
-                          screenWidth: screenSize.width,
-                          totalDuration:
-                              widget.myVideoStateController.totalDuration.value,
-                          maxSeekSeconds: maxSeekSeconds,
-                        );
-
-                    widget.myVideoStateController.updateSeekPreview(
-                      targetPosition,
-                    );
-                  }
+            onHorizontalDragUpdate: _horizontalDragSeekEnabled
+                ? (details) =>
+                      _handleHorizontalDragUpdate(details, screenSize.width)
                 : null,
-            onHorizontalDragEnd:
-                _configService[ConfigKey.ENABLE_HORIZONTAL_DRAG_SEEK] == true
-                ? (details) {
-                    if (_horizontalDragStartPosition != null) {
-                      Duration targetPosition =
-                          widget.myVideoStateController.previewPosition.value;
-                      widget.myVideoStateController.handleSeek(targetPosition);
-                    }
-
-                    _horizontalDragStartX = null;
-                    _horizontalDragStartPosition = null;
-                    widget.myVideoStateController.setInteracting(false);
-                    widget.myVideoStateController.showSeekPreview(false);
-                  }
+            onHorizontalDragEnd: _horizontalDragSeekEnabled
+                ? _handleHorizontalDragEnd
                 : null,
           ),
         );
@@ -1447,11 +1496,17 @@ class _MyVideoScreenState extends State<MyVideoScreen>
       currentScreenIsFullScreen: widget.isFullScreen,
       applyBottomSafeAreaPadding:
           (!widget.isFullScreen && widget.enableBottomSafeArea),
+      // 「下一个」跟着播放/暂停排在一起。池的事全由详情页算好了下发，底栏不碰池。
+      canPlayNextInQueue: widget.canPlayNextInQueue,
+      onPlayNextInQueue: widget.onPlayNextInQueue,
+      onOpenQueueDrawer: _canShowInnerPlaylistOverlay()
+          ? widget.onOpenQueueDrawer
+          : null,
     );
 
     return [
       Positioned(
-        top: -MediaQuery.paddingOf(context).top,
+        top: 0,
         left: 0,
         right: 0,
         child: TopToolbar(
@@ -1463,46 +1518,39 @@ class _MyVideoScreenState extends State<MyVideoScreen>
     ];
   }
 
-  Widget _buildInnerPlaylistOverlay(Size screenSize) {
-    if (!_canShowInnerPlaylistOverlay()) {
-      return const SizedBox.shrink();
-    }
-
+  /// 「接着看」的贴边把手。
+  ///
+  /// 老版本这里是一整条横向列表（还只在全屏时存在）；现在它只是一枚**发起
+  /// 按钮**，抽屉本体是一条 root 路由的竖排侧边抽屉。这么改的直接好处是横屏
+  /// 移动端不必再为一条横向列表让出垂直空间。
+  ///
+  /// 跟着播放控制栏一起显隐：控制栏藏起来的时候画面右侧就该是干净的。
+  Widget _buildInnerPlaylistOverlay() {
     return Obx(() {
-      final showResumePositionTip =
-          widget.myVideoStateController.showResumePositionTip.value;
-
+      if (!_canShowInnerPlaylistOverlay()) {
+        return const SizedBox.shrink();
+      }
       return AnimatedBuilder(
         animation: widget.myVideoStateController.animationController,
         builder: (context, child) {
-          final toolbarVisibility = widget
+          final visibility = widget
               .myVideoStateController
               .animationController
               .value
               .clamp(0.0, 1.0);
-
-          return FullscreenInnerPlaylistDrawer(
-            items: _orderedInnerPlaylistItems,
-            isExpanded: _innerPlaylistExpanded,
-            showHint:
-                (_configService[ConfigKey.SHOW_FULLSCREEN_UP_NEXT_HINT]
-                    as bool) &&
-                !_innerPlaylistExpanded &&
-                !_isSwitchingInnerPlaylistVideo,
-            isBusy: _isSwitchingInnerPlaylistVideo,
-            loadingItemId: _isSwitchingInnerPlaylistVideo
-                ? _loadingInnerPlaylistItem?.id
-                : null,
-            onExpand: _openInnerPlaylistDrawer,
-            onCollapse: _closeInnerPlaylistDrawer,
-            onDismiss: () => _closeInnerPlaylistDrawer(restoreToolbars: false),
-            toolbarVisibility: toolbarVisibility,
-            showResumePositionTip: showResumePositionTip,
-            onSelectItem: (item) {
-              unawaited(_handleInnerPlaylistSelection(item));
-            },
+          if (visibility <= 0.01) return const SizedBox.shrink();
+          return Opacity(
+            opacity: visibility,
+            child: IgnorePointer(ignoring: visibility < 0.5, child: child),
           );
         },
+        // ⛔ 右侧不留任何缝隙：把手的圆角只开在**左**边（右边是平的），本来就
+        // 是照着「贴死画面右缘」画的。之前这里补了 `padding.right + 4`，于是
+        // 绝大多数设备上它都浮在离边一小段的位置，平的那条边悬空反而更显眼。
+        child: Align(
+          alignment: Alignment.centerRight,
+          child: _QueueEdgeHandle(onTap: widget.onOpenQueueDrawer),
+        ),
       );
     });
   }
@@ -1561,29 +1609,37 @@ class _MyVideoScreenState extends State<MyVideoScreen>
   }
 
   Widget _buildVideoControlOverlay(
+    Size screenSize,
+    double paddingTop,
     double playPauseIconSize,
     double bufferingSize,
   ) {
     return Obx(
       () => Positioned.fill(
-        child: _buildLoadingOrControlContent(playPauseIconSize, bufferingSize),
+        child: _buildLoadingOrControlContent(
+          screenSize,
+          paddingTop,
+          playPauseIconSize,
+          bufferingSize,
+        ),
       ),
     );
   }
 
   // 构建加载或控制内容
   Widget _buildLoadingOrControlContent(
+    Size screenSize,
+    double paddingTop,
     double playPauseIconSize,
     double bufferingSize,
   ) {
     final controller = widget.myVideoStateController;
     switch (controller.centerOverlayState) {
       case VideoCenterOverlayState.sourceError:
-        return Center(
-          child: ErrorStateWidget(
-            controller: controller,
-            size: playPauseIconSize,
-          ),
+        return _buildSourceErrorOverlay(
+          screenSize,
+          paddingTop,
+          playPauseIconSize,
         );
       case VideoCenterOverlayState.loadingVideoInfo:
         return Center(child: _buildCenterOnlySpinner(playPauseIconSize));
@@ -1610,6 +1666,126 @@ class _MyVideoScreenState extends State<MyVideoScreen>
           child: _buildPlayPauseIcon(controller, playPauseIconSize),
         );
     }
+  }
+
+  /// 视频源致命错误的浮层。这一层比工具栏更早被命中测试，所以它的每一处几何
+  /// 都要按「宁可少显示，也不能溢出到播放条上」来算。
+  Widget _buildSourceErrorOverlay(
+    Size screenSize,
+    double paddingTop,
+    double playPauseIconSize,
+  ) {
+    final EdgeInsets padding = MediaQuery.paddingOf(context);
+    final EdgeInsets viewPadding = MediaQuery.viewPaddingOf(context);
+    final EdgeInsets systemGestureInsets = MediaQuery.systemGestureInsetsOf(
+      context,
+    );
+    final TextScaler textScaler = MediaQuery.textScalerOf(context);
+    final double stackH = screenSize.height - paddingTop;
+
+    final double band = bottomToolbarEstimatedHeight(
+      isFullScreen: widget.isFullScreen,
+      isSmallScreen: screenSize.width < 600,
+      showResumeTip: widget.myVideoStateController.showResumePositionTip.value,
+      showVrTip: widget.myVideoStateController.showVrSuggestionTip.value,
+      showQuickActions:
+          widget.isFullScreen && Get.find<UserService>().hasLoadedProfile,
+      bottomInset: (!widget.isFullScreen && widget.enableBottomSafeArea)
+          ? math.max(
+              padding.bottom,
+              math.max(viewPadding.bottom, systemGestureInsets.bottom),
+            )
+          : 0.0,
+      textScaler: textScaler,
+    );
+
+    // 预留绝不能超过播放器给得起的量：BoxConstraints.deflate 会把负数夹到 0，
+    // 超额预留于是安静地变成 RenderFlex 溢出，而 Flex 的 clipBehavior 是 Clip.none，
+    // 子组件照样画到播放条上，ElevatedButton 把那一片点击全吃掉 —— 正是 issue #110
+    // 的翻版，而且发生在为了修它才加的这一层上。0.25 是取舍：250px 的竖屏播放器
+    // 至少要留 3/4 给内容。
+    final double reserved = math.min(band, stackH * 0.25);
+    final double available = math.max(0.0, stackH - reserved);
+
+    // ErrorStateWidget = 图标 + 16 + 标题行 + 12 + 按钮行。按钮行在移动端是 48
+    // （M3 最小 40，再被点击热区撑到 kMinInteractiveDimension），桌面端 32。
+    final double buttonRow = switch (defaultTargetPlatform) {
+      TargetPlatform.android ||
+      TargetPlatform.iOS ||
+      TargetPlatform.fuchsia => kMinInteractiveDimension,
+      _ => 32.0,
+    };
+    final double headline = textScaler.scale(16.0) * 1.45 * 2; // 按两行预留
+    final double chromeH = 16.0 + headline + 12.0 + buttonRow;
+
+    // 先缩图标：playPauseIconSize 只由宽度推导，852x200 这种多窗口比例会要求
+    // 在 92px 的空间里画一个 100px 的圆。
+    final double iconSize = math.max(
+      0.0,
+      math.min(playPauseIconSize, available - chromeH - 8.0),
+    );
+
+    return Padding(
+      // Padding 放在 DecoratedBox 外面：遮罩不盖住播放条，用户想拖回进度时
+      // 不必隔着一层 55% 的黑。
+      padding: EdgeInsets.only(bottom: reserved),
+      child: DecoratedBox(
+        // 只能用 DecoratedBox，不能用 ColoredBox / Container(color:)：
+        // _RenderColoredBox 是以 HitTestBehavior.opaque 构造的，而这一层比工具栏
+        // 更早被命中测试，会直接重演 issue #110。RenderDecoratedBox 只是普通的
+        // RenderProxyBox，hitTestSelf 为 false；Padding/Center 同理，
+        // 真正会吃掉点击的只有里面那两个按钮。
+        decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.55)),
+        child: Center(
+          child: MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.3,
+            child: available < chromeH + 8.0
+                // 图标缩到 0 都放不下完整形态：退到一行结论、不给按钮。
+                // 被裁掉一半的按钮比没有按钮更糟，详情与重试仍可从顶部工具栏进。
+                ? _buildCompactSourceError()
+                : ErrorStateWidget(
+                    controller: widget.myVideoStateController,
+                    size: iconSize,
+                    onShowErrorDetail: () => showPlaybackIssueSheet(
+                      widget.myVideoStateController.noticeCenter,
+                    ),
+                    // 本地视频模式下默认的 onRetry 是 fetchVideoSource()，
+                    // 它在 fileUrl == null 时直接返回，等于一个死按钮。
+                    onRetry: widget.myVideoStateController.isLocalVideoMode
+                        ? () => widget.myVideoStateController.refreshPlayer(
+                            seekTo:
+                                widget.myVideoStateController.currentPosition,
+                          )
+                        : null,
+                  ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// 极窄播放器（多窗口、折叠屏外屏、暂停后折叠到 56px）下的降级形态。
+  Widget _buildCompactSourceError() {
+    final String message =
+        widget.myVideoStateController.videoSourceErrorMessage.value ?? '';
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const PlayerIcon(PlayerSymbol.error, color: Colors.red, size: 16),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              message,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(color: Colors.white, fontSize: 13),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _buildCenterOnlySpinner(double size) {
@@ -1690,8 +1866,8 @@ class _MyVideoScreenState extends State<MyVideoScreen>
                       color: Colors.white.withValues(alpha: 0.18),
                     ),
                   ),
-                  child: const Icon(
-                    Icons.play_arrow_rounded,
+                  child: const PlayerIcon(
+                    PlayerSymbol.play,
                     color: Colors.white,
                     size: 32,
                   ),
@@ -1729,29 +1905,18 @@ class _MyVideoScreenState extends State<MyVideoScreen>
                 // 添加震动反馈
                 VibrateUtils.vibrate();
 
-                if (myVideoStateController.videoPlaying.value) {
-                  myVideoStateController.pausePlayback();
-                } else {
-                  await myVideoStateController.playFromUserAction();
-                }
+                await myVideoStateController.togglePlayback();
               },
               customBorder: const CircleBorder(),
               child: AnimatedScale(
                 scale: myVideoStateController.videoPlaying.value ? 1.0 : 0.9,
                 duration: const Duration(milliseconds: 150),
-                child: Icon(
+                child: PlayerIcon(
                   myVideoStateController.videoPlaying.value
-                      ? Icons.pause
-                      : Icons.play_arrow,
+                      ? PlayerSymbol.pause
+                      : PlayerSymbol.play,
                   color: Colors.white,
                   size: size * 0.6, // 图标大小为容器的60%
-                  shadows: [
-                    Shadow(
-                      blurRadius: 8.0,
-                      color: Colors.black.withValues(alpha: 0.5),
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
                 ),
               ),
             ),
@@ -1812,7 +1977,7 @@ class _MyVideoScreenState extends State<MyVideoScreen>
   // 音量和亮度信息提示（屏幕中心偏上）
   Widget _buildInfoMessage() {
     return Positioned(
-      top: MediaQuery.of(context).padding.top + 100,
+      top: MediaQuery.paddingOf(context).top + 100,
       left: 0,
       right: 0,
       child: Center(child: _buildInfoContent()),
@@ -1874,46 +2039,15 @@ class _MyVideoScreenState extends State<MyVideoScreen>
 
   Widget _buildBrightnessInfoMessage() {
     return Obx(() {
-      var curBrightness = _configService[ConfigKey.BRIGHTNESS_KEY] as double;
-      IconData brightnessIcon;
-      String brightnessText;
-
-      if (curBrightness <= 0.0) {
-        brightnessIcon = Icons.brightness_3_rounded;
-        brightnessText = slang.t.videoDetail.brightnessLowest;
-      } else if (curBrightness > 0.0 && curBrightness <= 0.2) {
-        brightnessIcon = Icons.brightness_2_rounded;
-        brightnessText =
-            '${slang.t.videoDetail.brightness}: ${(curBrightness * 100).toInt()}%';
-      } else if (curBrightness > 0.2 && curBrightness <= 0.5) {
-        brightnessIcon = Icons.brightness_5_rounded;
-        brightnessText =
-            '${slang.t.videoDetail.brightness}: ${(curBrightness * 100).toInt()}%';
-      } else if (curBrightness > 0.5 && curBrightness <= 0.8) {
-        brightnessIcon = Icons.brightness_4_rounded;
-        brightnessText =
-            '${slang.t.videoDetail.brightness}: ${(curBrightness * 100).toInt()}%';
-      } else if (curBrightness > 0.8 && curBrightness <= 1.0) {
-        brightnessIcon = Icons.brightness_7_rounded;
-        brightnessText =
-            '${slang.t.videoDetail.brightness}: ${(curBrightness * 100).toInt()}%';
-      } else {
-        // 处理意外情况，例如亮度超过范围
-        brightnessIcon = Icons.brightness_3_rounded;
-        brightnessText =
-            '${slang.t.videoDetail.brightness}: ${(curBrightness * 100).toInt()}%';
-      }
-
-      return Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(brightnessIcon, color: Colors.white),
-          const SizedBox(width: 4),
-          Text(
-            brightnessText,
-            style: const TextStyle(color: Colors.white, fontSize: 16),
-          ),
-        ],
+      final curBrightness = _configService[ConfigKey.BRIGHTNESS_KEY] as double;
+      // 只有"最低"值得一句专属文案，其余一律报百分比——包括越界值，
+      // 夹回 0..1 后照常显示，免得意外值静默变成"最低"。
+      final clamped = curBrightness.clamp(0.0, 1.0);
+      return PlayerHudMessage(
+        symbol: brightnessSymbolFor(clamped),
+        text: curBrightness <= 0.0
+            ? slang.t.videoDetail.brightnessLowest
+            : '${slang.t.videoDetail.brightness}: ${(clamped * 100).toInt()}%',
       );
     });
   }
@@ -1929,54 +2063,22 @@ class _MyVideoScreenState extends State<MyVideoScreen>
     return Obx(() {
       final double speed =
           widget.myVideoStateController.playerPlaybackSpeed.value;
-      return Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(Icons.speed, color: Colors.white),
-          const SizedBox(width: 4),
-          Text(
-            '${_formatPlaybackSpeed(speed)}x',
-            style: const TextStyle(color: Colors.white, fontSize: 16),
-          ),
-        ],
+      return PlayerHudMessage(
+        symbol: PlayerSymbol.speed,
+        text: '${_formatPlaybackSpeed(speed)}x',
       );
     });
   }
 
   Widget _buildVolumeInfoMessage() {
     return Obx(() {
-      var curVolume = _configService[ConfigKey.VOLUME_KEY] as double;
-      IconData volumeIcon;
-      String volumeText;
-
-      if (curVolume == 0.0) {
-        volumeIcon = Icons.volume_off;
-        volumeText = slang.t.videoDetail.volumeMuted;
-      } else if (curVolume > 0.0 && curVolume <= 0.3) {
-        volumeIcon = Icons.volume_down;
-        volumeText =
-            '${slang.t.videoDetail.volume}: ${(curVolume * 100).toInt()}%';
-      } else if (curVolume > 0.3 && curVolume <= 1.0) {
-        volumeIcon = Icons.volume_up;
-        volumeText =
-            '${slang.t.videoDetail.volume}: ${(curVolume * 100).toInt()}%';
-      } else {
-        // 处理意外情况，例如音量超过范围
-        volumeIcon = Icons.volume_off;
-        volumeText =
-            '${slang.t.videoDetail.volume}: ${(curVolume * 100).toInt()}%';
-      }
-
-      return Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(volumeIcon, color: Colors.white),
-          const SizedBox(width: 4),
-          Text(
-            volumeText,
-            style: const TextStyle(color: Colors.white, fontSize: 16),
-          ),
-        ],
+      final curVolume = _configService[ConfigKey.VOLUME_KEY] as double;
+      final clamped = curVolume.clamp(0.0, 1.0);
+      return PlayerHudMessage(
+        symbol: volumeSymbolFor(clamped),
+        text: curVolume <= 0.0
+            ? slang.t.videoDetail.volumeMuted
+            : '${slang.t.videoDetail.volume}: ${(clamped * 100).toInt()}%',
       );
     });
   }
@@ -2048,42 +2150,28 @@ class _MyVideoScreenState extends State<MyVideoScreen>
                                   totalWidth
                             : 0.0;
 
-                        // 计算 tooltip 的位置（仅在横向拖拽且 toolbar 隐藏时显示）
-                        double? tooltipX;
-                        Duration? tooltipTime;
+                        // 预览窗口（仅在横向拖拽且 toolbar 隐藏时显示）
                         final isPreviewReady = widget
                             .myVideoStateController
                             .isPreviewPlayerReady
                             .value;
-                        // 工具栏完全展开时不渲染底部预览 tooltip
+                        // 预览窗口的高度按视频自身宽高比推，必须在 Obx 里读
+                        final videoAspectRatio =
+                            widget.myVideoStateController.aspectRatio.value;
+                        // 工具栏完全展开时不渲染底部预览窗口
                         final bool isToolbarExpanded = toolbarValue >= 1.0;
-
-                        if (!isToolbarExpanded &&
+                        final bool previewVisible =
+                            !isToolbarExpanded &&
                             isHorizontalDragging &&
-                            opacity > 0.5) {
-                          // toolbar 隐藏时（opacity > 0.5 表示进度条可见）
-                          tooltipX = progressWidth;
-                          tooltipTime = previewPosition;
+                            opacity > 0.5;
 
-                          // 更新预览播放器位置（限流）
-                          if (isPreviewReady) {
-                            widget.myVideoStateController.updatePreviewSeek(
-                              previewPosition,
-                            );
-                          }
+                        // 记住最后一次有效位置，让它**原地淡出**而不是直接消失。
+                        if (previewVisible) {
+                          _bottomSeekPreviewX = progressWidth;
+                          _bottomSeekPreviewTime = previewPosition;
                         }
-
-                        // 底部 tooltip 也保持最后位置，消失时原地淡出
-                        if (tooltipX != null && tooltipTime != null) {
-                          _bottomTooltipX = tooltipX;
-                          _bottomTooltipTime = tooltipTime;
-                          _bottomTooltipVisible = true;
-                        } else if (_bottomTooltipX != null &&
-                            _bottomTooltipTime != null) {
-                          tooltipX = _bottomTooltipX;
-                          tooltipTime = _bottomTooltipTime;
-                          _bottomTooltipVisible = false;
-                        }
+                        final double? tooltipX = _bottomSeekPreviewX;
+                        final Duration? tooltipTime = _bottomSeekPreviewTime;
 
                         return Stack(
                           clipBehavior: Clip.none, // 允许 tooltip 溢出
@@ -2122,17 +2210,26 @@ class _MyVideoScreenState extends State<MyVideoScreen>
                               height: 3,
                               color: colorTheme,
                             ),
-                            // Tooltip（仅在横向拖拽且 toolbar 隐藏时显示，并带有淡入淡出效果）
+                            // 预览窗口：与主进度条上的那扇是同一只组件
                             if (tooltipX != null && tooltipTime != null)
                               Positioned(
                                 left: tooltipX,
                                 bottom: 3 + 12, // 距离底部进度条 12px
-                                child: _buildPreviewTooltip(
-                                  tooltipTime,
-                                  isPreviewReady,
-                                  visible: _bottomTooltipVisible,
-                                  tooltipX: tooltipX,
-                                  totalWidth: totalWidth,
+                                child: SeekPreview(
+                                  time: tooltipTime,
+                                  videoAspectRatio: videoAspectRatio,
+                                  anchorX: tooltipX,
+                                  trackWidth: totalWidth,
+                                  visible: previewVisible,
+                                  showFrame:
+                                      isPreviewReady &&
+                                      widget
+                                              .myVideoStateController
+                                              .previewVideoController !=
+                                          null,
+                                  previewController: widget
+                                      .myVideoStateController
+                                      .previewVideoController,
                                 ),
                               ),
                           ],
@@ -2147,106 +2244,6 @@ class _MyVideoScreenState extends State<MyVideoScreen>
         ),
       );
     });
-  }
-
-  // Tooltip 宽度常量
-  static const double _tooltipWidth = 160.0;
-
-  /// 构建预览 tooltip（包含预览视频画面，带淡入淡出效果）
-  Widget _buildPreviewTooltip(
-    Duration time,
-    bool isPreviewReady, {
-    bool visible = true,
-    required double tooltipX,
-    required double totalWidth,
-  }) {
-    final controller = widget.myVideoStateController;
-
-    // 计算 tooltip 的水平偏移量，确保不超出屏幕边界
-    // tooltip 宽度的一半
-    const double halfTooltipWidth = _tooltipWidth / 2;
-    // 默认居中偏移 -0.5
-    double horizontalOffset = -0.5;
-
-    // 左边界检查：如果 tooltip 左边会超出屏幕
-    if (tooltipX < halfTooltipWidth) {
-      // 计算需要的偏移量，使 tooltip 左边缘对齐到屏幕左边缘（留 4px 边距）
-      horizontalOffset = -(tooltipX - 4) / _tooltipWidth;
-      horizontalOffset = horizontalOffset.clamp(-1.0, 0.0);
-    }
-    // 右边界检查：如果 tooltip 右边会超出屏幕
-    else if (tooltipX > totalWidth - halfTooltipWidth) {
-      // 计算需要的偏移量，使 tooltip 右边缘对齐到屏幕右边缘（留 4px 边距）
-      horizontalOffset = -1.0 + (totalWidth - tooltipX - 4) / _tooltipWidth;
-      horizontalOffset = horizontalOffset.clamp(-1.0, 0.0);
-    }
-
-    return FractionalTranslation(
-      // 根据位置动态调整水平偏移，确保 tooltip 不超出边界
-      translation: Offset(horizontalOffset, 0),
-      child: AnimatedOpacity(
-        duration: const Duration(milliseconds: 150),
-        opacity: visible ? 1.0 : 0.0,
-        child: IgnorePointer(
-          ignoring: !visible,
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.black.withValues(alpha: 0.8),
-              borderRadius: BorderRadius.circular(4),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.2),
-                  blurRadius: 4,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // 优先使用预览视频画面；如果暂不可用，则仅展示时间信息
-                if (isPreviewReady && controller.previewVideoController != null)
-                  Container(
-                    width: 160,
-                    height: 90,
-                    decoration: const BoxDecoration(
-                      color: Colors.black,
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(4),
-                        topRight: Radius.circular(4),
-                      ),
-                    ),
-                    clipBehavior: Clip.antiAlias,
-                    child: ColorVisionFilterWrapper(
-                      child: Video(
-                        controller: controller.previewVideoController!,
-                        controls: null,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  ),
-                // 时间文本（无论是否有预览视频都展示）
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 4,
-                  ),
-                  child: Text(
-                    CommonUtils.formatDuration(time),
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      decoration: TextDecoration.none,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
   }
 
   Widget _buildMaskLayer() {
@@ -2307,8 +2304,8 @@ class _MyVideoScreenState extends State<MyVideoScreen>
                       }
                     },
                     borderRadius: BorderRadius.circular(8),
-                    child: Icon(
-                      isLocked ? Icons.lock_rounded : Icons.lock_open_rounded,
+                    child: PlayerIcon(
+                      isLocked ? PlayerSymbol.lock : PlayerSymbol.lockOpen,
                       color: Colors.white,
                       size: 24,
                     ),
@@ -2321,8 +2318,48 @@ class _MyVideoScreenState extends State<MyVideoScreen>
       ),
     );
   }
-
 }
 
 /// 长按类型 [滑动也属于长按]
 enum LongPressType { brightness, volume, normal }
+
+/// 播放器右缘那枚「接着看」把手。
+///
+/// 刻意做得很窄（一条 28×72 的圆角片）：它常驻在画面上，宽一点就开始碍事。
+/// 点它打开侧边抽屉；不做"按住拖出"——抽屉现在是一条 root 路由，跟手拖出要
+/// 自己重做一整套转场，收益不抵成本。
+class _QueueEdgeHandle extends StatelessWidget {
+  const _QueueEdgeHandle({required this.onTap});
+
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GlassTapArea(
+      onTap: onTap,
+      opensOverlay: true,
+      child: Semantics(
+        // 纯图标按钮，读屏只念得出"按钮"。它是抽屉的唯一入口，必须有名字。
+        label: slang.t.playbackQueue.openQueue,
+        button: true,
+        child: Container(
+          width: 28,
+          height: 72,
+          decoration: BoxDecoration(
+            color: Colors.black.withValues(alpha: 0.45),
+            borderRadius: const BorderRadius.horizontal(
+              left: Radius.circular(14),
+            ),
+          ),
+          child: const Center(
+            child: PlayerIcon(
+              PlayerSymbol.chevronLeft,
+              size: 20,
+              color: Colors.white,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

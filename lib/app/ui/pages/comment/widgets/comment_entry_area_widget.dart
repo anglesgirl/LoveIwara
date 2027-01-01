@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -66,7 +66,7 @@ class CommentEntryAreaButtonWidget extends StatelessWidget {
                         Expanded(
                           child: Text(
                             t.common.totalComments(
-                              count: commentController.totalComments.value,
+                              n: commentController.totalComments.value,
                             ),
                             style: const TextStyle(
                               fontSize: 16,

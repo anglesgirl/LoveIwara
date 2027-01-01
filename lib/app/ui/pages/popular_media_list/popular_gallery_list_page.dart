@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/models/image.model.dart';
 import 'package:i_iwara/common/enums/media_enums.dart';
@@ -14,14 +14,12 @@ class PopularGalleryListPage
           PopularGalleryController,
           PopularGalleryRepository
         > {
-  const PopularGalleryListPage({
-    super.key,
-    super.contentResetVersion = 0,
-  }) : super(
-         controllerTag: 'gallery',
-         searchSegment: SearchSegment.image,
-         emptyIcon: Icons.photo_library_outlined,
-       );
+  const PopularGalleryListPage({super.key, super.contentResetVersion = 0})
+    : super(
+        controllerTag: 'gallery',
+        searchSegment: SearchSegment.image,
+        emptyIcon: Icons.photo_library_outlined,
+      );
 
   // 实现创建 Controller 的方法
   @override

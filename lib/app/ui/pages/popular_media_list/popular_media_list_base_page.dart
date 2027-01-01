@@ -1,36 +1,48 @@
-import 'package:flutter/material.dart';
-import 'dart:io' show Platform;
-import 'dart:ui' show ImageFilter;
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/models/inner_playlist.model.dart';
+import 'package:i_iwara/app/models/image.model.dart';
+import 'package:i_iwara/app/models/media_list_query.dart';
+import 'package:i_iwara/app/models/playback_queue.dart';
 import 'package:i_iwara/app/models/video.model.dart';
+import 'package:i_iwara/app/services/playback_queue_service.dart';
 
 import 'package:i_iwara/app/models/sort.model.dart';
 import 'package:i_iwara/app/models/tag.model.dart';
-import 'package:i_iwara/app/models/saved_search_config.model.dart';
 import 'package:i_iwara/app/services/saved_search_config_service.dart';
 import 'package:i_iwara/app/services/user_service.dart';
 import 'package:i_iwara/app/ui/pages/home_page.dart';
 import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/ui/pages/popular_media_list/controllers/popular_media_list_controller.dart';
 import 'package:i_iwara/app/ui/pages/popular_media_list/controllers/batch_select_controller.dart';
+import 'package:i_iwara/app/ui/pages/popular_media_list/widgets/common_media_list_widgets.dart';
 import 'package:i_iwara/app/ui/pages/popular_media_list/widgets/media_tab_view.dart';
-import 'package:i_iwara/app/ui/pages/popular_media_list/widgets/popular_media_search_config_widget.dart';
+import 'package:i_iwara/app/models/saved_search_config.model.dart';
+import 'package:i_iwara/app/ui/pages/popular_media_list/widgets/media_filter_drawer.dart';
 import 'package:i_iwara/app/ui/pages/popular_media_list/widgets/saved_search_config_drawer.dart';
-import 'package:i_iwara/app/ui/widgets/batch_action_fab_widget.dart';
-import 'package:i_iwara/app/ui/widgets/md_toast_widget.dart';
-import 'package:oktoast/oktoast.dart';
-import 'package:i_iwara/app/ui/pages/search/search_dialog.dart';
-import 'package:i_iwara/app/ui/widgets/avatar_widget.dart';
+import 'package:i_iwara/app/ui/pages/popular_media_list/widgets/batch_download_selection.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_selection.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_header_overlay.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_menu.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_morph.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_adaptive_segmented_control.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_segmented_control.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_side_drawer.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
 import 'package:i_iwara/common/constants.dart';
 import 'package:i_iwara/i18n/strings.g.dart' show t;
 import 'package:i_iwara/common/enums/media_enums.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:loading_more_list/loading_more_list.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
 import 'package:i_iwara/app/ui/pages/popular_media_list/controllers/base_media_controller.dart';
-import 'package:i_iwara/app/utils/show_app_dialog.dart';
+import 'package:i_iwara/app/ui/pages/popular_media_list/controllers/base_media_repository.dart';
+import 'package:i_iwara/app/ui/widgets/identity_avatar_button.dart';
+import 'package:i_iwara/app/ui/widgets/search_mode_menu.dart';
+import 'package:i_iwara/app/ui/widgets/glass/scroll_to_top_fab.dart';
 
 // 定义抽象基类，包含泛型 T (媒体模型), C (特定媒体控制器), R (特定媒体仓库)
 abstract class PopularMediaListPageBase<
@@ -83,19 +95,15 @@ class PopularMediaListPageBaseState<
     with SingleTickerProviderStateMixin {
   final List<Sort> sorts = CommonConstants.mediaSorts;
   late TabController _tabController;
-  late ScrollController _tabBarScrollController;
-  final List<GlobalKey> _tabKeys = [];
 
   late PopularMediaListController _mediaListController;
   late BatchSelectController<T> _batchSelectController;
   final UserService userService = Get.find<UserService>();
 
   /// 用于打开右侧「已保存筛选」抽屉。
-  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  late final SavedSearchConfigService _savedConfigService;
 
-  /// 当前栏目的 segment 标识（video / image），用于区分保存的筛选配置。
-  String get _segmentKey => widget.searchSegment.name;
+  /// 已保存筛选的存储池：热门视频/图库与订阅页共用同一份配置。
+  String get _segmentKey => SavedSearchConfigService.sharedSegment;
 
   final Map<SortId, R> _repositories = {};
   final Map<SortId, C> _controllers = {};
@@ -104,19 +112,8 @@ class PopularMediaListPageBaseState<
   String year = '';
   String rating = '';
 
-  // Tab bar scroll indicators for gradient fade
-  final RxBool _tabBarAtStart = true.obs;
-  final RxBool _tabBarAtEnd = true.obs;
-
-  // Current tab index for dropdown sync
+  // Current tab index for segmented control / dropdown sync
   final RxInt _currentTabIndex = 0.obs;
-
-  void _updateTabBarScrollIndicators() {
-    if (!_tabBarScrollController.hasClients) return;
-    final pos = _tabBarScrollController.position;
-    _tabBarAtStart.value = pos.pixels <= pos.minScrollExtent;
-    _tabBarAtEnd.value = pos.pixels >= pos.maxScrollExtent - 1;
-  }
 
   void tryRefreshCurrentSort() {
     if (mounted) {
@@ -134,10 +131,10 @@ class PopularMediaListPageBaseState<
   /// 已访问过的其他子 tab 也一并刷新。
   void refreshOnReselect() {
     if (!mounted) return;
-    final activeSortId = sorts[_tabController.index].id;
     // 重置头部折叠状态并把当前列表滚动到顶部
     _mediaListController.scrollToTop();
 
+    final activeSortId = _activeTabId();
     if (_mediaListController.isPaginated.value) {
       // 分页模式：当前子 tab 立即重建并重新加载第 0 页（MediaListView.initState 会触发），
       // 其他已访问子 tab 标记为待刷新（下次切换到它时重建并重载）。
@@ -151,21 +148,47 @@ class PopularMediaListPageBaseState<
     }
   }
 
-  // 打开搜索对话框
+  // 打开搜索页面
   void _openSearchDialog() {
-    showAppDialog(
-      SearchDialog(
-        userInputKeywords: '',
-        initialSegment: widget.searchSegment,
-        onSearch: (searchInfo, segment, filters, sort) {
-          NaviService.toSearchPage(
-            searchInfo: searchInfo,
-            segment: segment,
-            filters: filters,
-            sort: sort,
-          );
-        },
-      ),
+    NaviService.navigateToSearchPage(initialSegment: widget.searchSegment);
+  }
+
+  /// 这一栏**真正发出去的那份查询**（排序 + 标签 + 年月 + 评级）。
+  ///
+  /// 交给详情页之后，「接着看」的来源池就不再是一份到底就没了的快照，而是顺着
+  /// 同一份查询一直翻下去（见 [MediaListQuery] / `RemoteListPlaybackQueue`）。
+  ///
+  /// ⛔ 参数从仓库的 [BaseMediaRepository.buildQueryParams] 上取，**不在这里
+  /// 重拼一份**：筛选状态住在仓库里（`updateSearchParams`），页面这边的
+  /// `tags/year/rating` 只是抽屉的回填值，两者在"抽屉改了但还没提交"的那一刻
+  /// 是不一样的。重拼出来的池就不是用户正在看的那份列表了。
+  MediaListQuery? _listQueryFor(SortId sortId) {
+    final repository = _repositories[sortId];
+    if (repository is! BaseMediaRepository<T>) return null;
+    return MediaListQuery.pruned(
+      mediaType: T == ImageModel
+          ? PlaybackMediaType.gallery
+          : PlaybackMediaType.video,
+      params: repository.buildQueryParams(0, 20),
+    );
+  }
+
+  /// 图库卡片的池引用：与视频那条走同一份查询，只是图库没有
+  /// `innerPlaylistContext` 这条通道，改由列表页自己把池登记好、只传一个 ref。
+  PlaybackQueueRef? _galleryQueueRef(SortId sortId, String galleryId) {
+    final query = _listQueryFor(sortId);
+    if (query == null) return null;
+    final repository = _repositories[sortId];
+    final seed = <InnerPlaylistItemSnapshot>[
+      if (repository != null)
+        for (final item in repository)
+          if (item is ImageModel) InnerPlaylistItemSnapshot.fromGallery(item),
+    ];
+    return PlaybackQueueRef(
+      queueId: PlaybackQueueService.to
+          .openRemoteList(query, seed: seed)
+          .queueId,
+      currentItemId: galleryId,
     );
   }
 
@@ -186,6 +209,7 @@ class PopularMediaListPageBaseState<
       source: InnerPlaylistSource.popularVideoList,
       videos: loadedVideos,
       currentVideoId: videoId,
+      query: _listQueryFor(sorts[_tabController.index].id),
     );
 
     await NaviService.navigateToVideoDetailPage(
@@ -196,13 +220,14 @@ class PopularMediaListPageBaseState<
     );
   }
 
+  SortId _activeTabId() => sorts[_tabController.index].id;
+
   @override
   void initState() {
     super.initState();
     if (!Get.isRegistered<SavedSearchConfigService>()) {
       Get.put(SavedSearchConfigService(), permanent: true);
     }
-    _savedConfigService = Get.find<SavedSearchConfigService>();
     _mediaListController = Get.put(
       PopularMediaListController(),
       tag: widget.controllerTag,
@@ -216,7 +241,6 @@ class PopularMediaListPageBaseState<
     PopularMediaListPageBase.stateInstances[widget.controllerTag] = this;
 
     for (var sort in sorts) {
-      _tabKeys.add(GlobalKey());
       // 使用 widget 的抽象方法创建 Controller
       final controller = widget.createSpecificController(sort.id.name);
       _controllers[sort.id] = controller;
@@ -224,21 +248,16 @@ class PopularMediaListPageBaseState<
       _repositories[sort.id] = widget.getSpecificRepository(controller);
     }
     _tabController = TabController(length: sorts.length, vsync: this);
-    _tabBarScrollController = ScrollController();
-    _tabBarScrollController.addListener(_updateTabBarScrollIndicators);
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => _updateTabBarScrollIndicators(),
-    );
     _tabController.addListener(_onTabChange);
-    _mediaListController.setActiveSort(sorts[_tabController.index].id);
+    _mediaListController.setActiveSort(_activeTabId());
+    // 不再有可折叠的 header 行
+    _mediaListController.configureHeaderExtent(0);
   }
 
   @override
   void dispose() {
     _tabController.removeListener(_onTabChange);
     _tabController.dispose();
-    _tabBarScrollController.removeListener(_updateTabBarScrollIndicators);
-    _tabBarScrollController.dispose();
     Get.delete<PopularMediaListController>(tag: widget.controllerTag);
     Get.delete<BatchSelectController<T>>(tag: '${widget.controllerTag}_batch');
 
@@ -279,17 +298,14 @@ class PopularMediaListPageBaseState<
     if (_tabController.index != 0) {
       _tabController.index = 0;
     }
-    _mediaListController.setActiveSort(sorts[_tabController.index].id);
-    if (_tabBarScrollController.hasClients) {
-      _tabBarScrollController.jumpTo(0);
-    }
+    final activeSortId = _activeTabId();
+    _mediaListController.setActiveSort(activeSortId);
     _currentTabIndex.value = 0;
-    _mediaListController.invalidateLoadedSorts(
-      activeSortId: sorts[_tabController.index].id,
-    );
+    _mediaListController.invalidateLoadedSorts(activeSortId: activeSortId);
     _mediaListController.resetHeaderState();
-    _mediaListController.currentScrollOffset.value = 0.0;
-    _mediaListController.lastScrollDirection.value = ScrollDirection.idle;
+    _mediaListController.currentScrollOffset = 0.0;
+    _mediaListController.lastScrollDirection = ScrollDirection.idle;
+    _mediaListController.canScrollToTop.value = false;
 
     if (mounted) {
       setState(() {});
@@ -331,390 +347,76 @@ class PopularMediaListPageBaseState<
       }
     }
     _mediaListController.refreshPageUI();
+    // 顶栏的筛选小红点读的是本 State 的字段，refreshPageUI 只动 controller 的
+    // Rx，这里必须自己触发一次重建，否则红点要等下一次无关重建才亮/灭。
+    if (mounted) {
+      setState(() {});
+    }
   }
+
+  /// 当前是否有生效中的筛选（决定筛选入口是否显示小红点）。
+  bool get _hasActiveFilter =>
+      tags.isNotEmpty || year.isNotEmpty || rating.isNotEmpty;
 
   void _onTabChange() {
     _currentTabIndex.value = _tabController.index;
-    _scrollToSelectedTab();
-    _mediaListController.setActiveSort(sorts[_tabController.index].id);
+    _mediaListController.setActiveSort(_activeTabId());
   }
 
-  void _scrollToSelectedTab() {
-    if (!mounted ||
-        _tabKeys.isEmpty ||
-        _tabController.index >= _tabKeys.length) {
-      return;
-    }
-    final GlobalKey currentTabKey = _tabKeys[_tabController.index];
-    final RenderBox? renderBox =
-        currentTabKey.currentContext?.findRenderObject() as RenderBox?;
-
-    if (renderBox != null && _tabBarScrollController.hasClients) {
-      final position = renderBox.localToGlobal(Offset.zero);
-      final screenWidth = MediaQuery.of(context).size.width;
-      final tabWidth = renderBox.size.width;
-      final targetScroll =
-          _tabBarScrollController.offset +
-          position.dx -
-          (screenWidth / 2) +
-          (tabWidth / 2);
-      final double finalScroll = targetScroll.clamp(
-        0.0,
-        _tabBarScrollController.position.maxScrollExtent,
-      );
-
-      _tabBarScrollController.animateTo(
-        finalScroll,
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      );
-    }
+  /// 打开右侧「筛选」抽屉。改动即时生效，抽屉常驻不关。
+  void _openFilterDrawer() {
+    showMediaFilterDrawer(
+      context: context,
+      tags: tags,
+      date: year,
+      rating: rating,
+      // 本页的排序是 TabBar，这里不需要抽屉里的排序区，回调的 sortId 恒为 null
+      onChanged: (tags, date, rating, _) {
+        setParams(tags: tags, year: date, rating: rating);
+      },
+    );
   }
 
-  void _handleScroll(double delta) {
-    if (_tabBarScrollController.hasClients) {
-      final double newOffset = _tabBarScrollController.offset + delta;
-      if (newOffset < 0) {
-        _tabBarScrollController.jumpTo(0);
-      } else if (newOffset > _tabBarScrollController.position.maxScrollExtent) {
-        _tabBarScrollController.jumpTo(
-          _tabBarScrollController.position.maxScrollExtent,
-        );
-      } else {
-        _tabBarScrollController.jumpTo(newOffset);
-      }
-    }
-  }
-
-  void _openParamsModal() {
-    showAppDialog(
-      PopularMediaSearchConfig(
-        searchTags: tags,
-        searchYear: year,
-        searchRating: rating,
-        onConfirm: (tags, year, rating) {
-          setParams(tags: tags, year: year, rating: rating);
+  /// 打开右侧「已保存筛选」抽屉（独立于筛选抽屉的一份清单，走同一条路由）。
+  void _openSavedConfigDrawer() {
+    showGlassSideDrawer<void>(
+      context: context,
+      builder: (drawerContext) => SavedSearchConfigDrawer(
+        segment: _segmentKey,
+        onApply: (config) {
+          Navigator.of(drawerContext).pop();
+          _applySavedConfig(config);
+        },
+        onAddCurrent: () {
+          Navigator.of(drawerContext).pop();
+          SavedSearchConfigDrawer.promptSaveCurrent(
+            segment: _segmentKey,
+            tags: tags,
+            date: year,
+            rating: rating,
+          );
         },
       ),
     );
   }
 
-  /// 打开右侧「已保存筛选」抽屉。
-  void _openSavedConfigDrawer() {
-    _scaffoldKey.currentState?.openEndDrawer();
-  }
-
-  /// 根据筛选条件生成一个默认名称（评级/日期/标签数）。
-  String _buildDefaultConfigName({
-    required List<Tag> tags,
-    required String date,
-    required String rating,
-  }) {
-    final parts = <String>[];
-    if (rating.isNotEmpty) {
-      final r = MediaRating.values.firstWhere(
-        (e) => e.value == rating,
-        orElse: () => MediaRating.ALL,
-      );
-      if (r != MediaRating.ALL) parts.add(r.label);
-    }
-    if (date.isNotEmpty) parts.add(date);
-    if (tags.isNotEmpty) {
-      parts.add(t.savedSearchConfig.tagsCount(count: tags.length));
-    }
-    return parts.isEmpty ? t.savedSearchConfig.noConditions : parts.join(' · ');
-  }
-
-  /// 弹出命名对话框，将给定筛选条件保存为一条新的快速筛选配置。
-  Future<void> _promptSaveConfig({
-    required List<Tag> tags,
-    required String date,
-    required String rating,
-  }) async {
-    final controller = TextEditingController(
-      text: _buildDefaultConfigName(tags: tags, date: date, rating: rating),
-    );
-    final name = await showAppDialog<String>(
-      Builder(
-        builder: (dialogContext) => AlertDialog(
-          title: Text(t.savedSearchConfig.namePromptTitle),
-          content: TextField(
-            controller: controller,
-            autofocus: true,
-            decoration: InputDecoration(
-              labelText: t.savedSearchConfig.nameLabel,
-              hintText: t.savedSearchConfig.nameHint,
-            ),
-            onSubmitted: (v) =>
-                Navigator.of(dialogContext).pop(v.trim()),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(),
-              child: Text(t.common.cancel),
-            ),
-            TextButton(
-              onPressed: () =>
-                  Navigator.of(dialogContext).pop(controller.text.trim()),
-              child: Text(t.common.save),
-            ),
-          ],
-        ),
-      ),
-    );
-    if (name == null) return;
-
-    final config = SavedSearchConfig(
-      id: DateTime.now().microsecondsSinceEpoch.toString(),
-      name: name.isEmpty
-          ? _buildDefaultConfigName(tags: tags, date: date, rating: rating)
-          : name,
-      tags: List<Tag>.from(tags),
-      date: date,
-      rating: rating,
-    );
-    await _savedConfigService.add(_segmentKey, config);
-    showToastWidget(
-      MDToastWidget(
-        message: t.savedSearchConfig.saveSuccess,
-        type: MDToastType.success,
-      ),
-      position: ToastPosition.bottom,
-    );
-  }
-
-  /// 应用一条已保存的筛选配置，并关闭抽屉。
+  /// 应用一条已保存的筛选配置。
   void _applySavedConfig(SavedSearchConfig config) {
     setParams(
       tags: List<Tag>.from(config.tags),
       year: config.date,
       rating: config.rating,
     );
-    _scaffoldKey.currentState?.closeEndDrawer();
   }
 
-  Widget _buildTabDropdown(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final index = _currentTabIndex.value;
-    final currentSort = sorts[index];
-
-    return Theme(
-      data: Theme.of(context).copyWith(
-        splashFactory: NoSplash.splashFactory,
-        highlightColor: Colors.transparent,
-      ),
-      child: PopupMenuButton<int>(
-        initialValue: index,
-        onSelected: (newIndex) {
-          _tabController.animateTo(newIndex);
-        },
-        position: PopupMenuPosition.under,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            color: colorScheme.secondaryContainer,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              AnimatedSwitcher(
-                duration: const Duration(milliseconds: 200),
-                switchInCurve: Curves.easeInOut,
-                switchOutCurve: Curves.easeInOut,
-                child: Row(
-                  key: ValueKey(index),
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (currentSort.icon != null) ...[
-                      IconTheme(
-                        data: IconThemeData(
-                          size: 16,
-                          color: colorScheme.onSecondaryContainer,
-                        ),
-                        child: currentSort.icon!,
-                      ),
-                      const SizedBox(width: 4),
-                    ],
-                    Text(
-                      currentSort.label,
-                      style: TextStyle(color: colorScheme.onSecondaryContainer),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 2),
-              Icon(
-                Icons.arrow_drop_down,
-                size: 20,
-                color: colorScheme.onSecondaryContainer,
-              ),
-            ],
-          ),
-        ),
-        itemBuilder: (context) => sorts.asMap().entries.map((entry) {
-          return PopupMenuItem<int>(
-            value: entry.key,
-            child: Row(
-              children: [
-                if (entry.value.icon != null) ...[
-                  entry.value.icon!,
-                  const SizedBox(width: 8),
-                ],
-                Text(entry.value.label),
-                if (entry.key == index) ...[
-                  const Spacer(),
-                  Icon(Icons.check, size: 18, color: colorScheme.primary),
-                ],
-              ],
-            ),
-          );
-        }).toList(),
-      ),
-    );
-  }
-
-  static const double _topBarButtonSize = 40.0;
-
-  Widget _buildCollapsedDrawerButton(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return Obx(() {
-      if (userService.hasLoadedProfile && userService.currentUser.value != null) {
-        return SizedBox(
-          width: _topBarButtonSize,
-          height: _topBarButtonSize,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              AvatarWidget(
-                user: userService.currentUser.value,
-                size: 28,
-                onTap: () {
-                  AppService.switchGlobalDrawer();
-                },
-              ),
-              Positioned(
-                right: 4,
-                top: 4,
-                child: Obx(() {
-                  final count =
-                      userService.notificationCount.value +
-                      userService.messagesCount.value;
-                  if (count > 0) {
-                    return Container(
-                      width: 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: colorScheme.error,
-                        shape: BoxShape.circle,
-                      ),
-                    );
-                  }
-                  return const SizedBox.shrink();
-                }),
-              ),
-            ],
-          ),
-        );
-      }
-
-      return SizedBox(
-        width: _topBarButtonSize,
-        height: _topBarButtonSize,
-        child: IconButton(
-          padding: EdgeInsets.zero,
-          constraints: const BoxConstraints.tightFor(
-            width: _topBarButtonSize,
-            height: _topBarButtonSize,
-          ),
-          icon: const Icon(Icons.account_circle),
-          onPressed: () {
-            AppService.switchGlobalDrawer();
-          },
-          tooltip: t.common.me,
-        ),
-      );
-    });
-  }
-
-  Widget _buildCollapsedSearchButton() {
-    return SizedBox(
-      width: _topBarButtonSize,
-      height: _topBarButtonSize,
-      child: IconButton(
-        constraints: const BoxConstraints.tightFor(
-          width: _topBarButtonSize,
-          height: _topBarButtonSize,
-        ),
-        padding: EdgeInsets.zero,
-        icon: const Icon(Icons.search, size: 22),
-        onPressed: _openSearchDialog,
-        tooltip: t.common.search,
-      ),
-    );
-  }
-
-  // 创建可动画的 IconButton
-  Widget _buildAnimatedIconButton({
-    required Widget child,
-    required bool isVisible,
-  }) {
-    // 检查当前平台是否为 Windows 或 macOS
-    final bool isDesktop = Platform.isWindows || Platform.isMacOS;
-
-    // 如果是桌面平台，则始终可见，禁用动画收缩效果
-    if (isDesktop) {
-      return SizedBox(width: _topBarButtonSize, child: child);
-    }
-
-    return ClipRect(
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        curve: Curves.easeInOut,
-        width: isVisible ? _topBarButtonSize : 0.0,
-        child: child,
-      ),
-    );
-  }
-
-  static const double _topBarBlurSigma = 10.0;
-  static const double _topBarSurfaceAlpha = 0.8;
-
-  Widget _buildUnifiedTopBarFrostedLayer({
-    required BuildContext context,
-    required Widget child,
-  }) {
-    return ClipRect(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(
-          sigmaX: _topBarBlurSigma,
-          sigmaY: _topBarBlurSigma,
-        ),
-        child: ColoredBox(
-          color: Theme.of(
-            context,
-          ).colorScheme.surface.withValues(alpha: _topBarSurfaceAlpha),
-          child: child,
-        ),
-      ),
-    );
-  }
-
-  static const String _menuActionOpenDrawer = 'open_drawer';
   static const String _menuActionOpenSearch = 'open_search';
   static const String _menuActionRefresh = 'refresh';
   static const String _menuActionScrollTop = 'scroll_top';
   static const String _menuActionTogglePagination = 'toggle_pagination';
-  static const String _menuActionFilter = 'filter';
-  static const String _menuActionToggleBatch = 'toggle_batch';
+  static const String _menuActionToggleBatchSelect = 'toggle_batch_select';
 
   void _handleTopBarMenuAction(String action) {
     switch (action) {
-      case _menuActionOpenDrawer:
-        AppService.switchGlobalDrawer();
-        break;
       case _menuActionOpenSearch:
         _openSearchDialog();
         break;
@@ -729,21 +431,14 @@ class PopularMediaListPageBaseState<
           !_mediaListController.isPaginated.value,
         );
         break;
-      case _menuActionFilter:
-        _openParamsModal();
-        break;
-      case _menuActionToggleBatch:
+      case _menuActionToggleBatchSelect:
         _batchSelectController.toggleMultiSelect();
         break;
     }
   }
 
-  List<PopupMenuEntry<String>> _buildTopBarMenuItems({
-    required double maxWidth,
-    required bool showHeader,
-  }) {
-    final List<PopupMenuEntry<String>> items = [];
-    final bool showCollapsedQuickActions = !showHeader && maxWidth >= 420;
+  List<GlassMenuEntry> _buildTopBarMenuItems({required bool isWide}) {
+    final List<GlassMenuEntry> items = [];
 
     void addMenuItem({
       required String value,
@@ -751,45 +446,41 @@ class PopularMediaListPageBaseState<
       required String label,
     }) {
       items.add(
-        PopupMenuItem<String>(
-          value: value,
-          child: Row(
-            children: [Icon(icon), const SizedBox(width: 12), Text(label)],
-          ),
-        ),
+        GlassMenuOption<String>(value: value, icon: icon, label: label),
       );
     }
 
-    if (!showCollapsedQuickActions) {
-      addMenuItem(
-        value: _menuActionOpenDrawer,
-        icon: Icons.account_circle,
-        label: t.common.me,
-      );
+    // 窄屏的搜索在底部独立圆钮上，宽屏在右侧胶囊里；菜单里再留一个兜底入口。
+    if (!isWide) {
       addMenuItem(
         value: _menuActionOpenSearch,
         icon: Icons.search,
         label: t.common.search,
       );
     }
-
-    if (!showHeader) {
-      addMenuItem(
-        value: _menuActionRefresh,
-        icon: Icons.refresh,
-        label: t.common.refresh,
-      );
-      addMenuItem(
-        value: _menuActionScrollTop,
-        icon: Icons.vertical_align_top,
-        label: t.common.scrollToTop,
-      );
-    }
-
-    if (items.isNotEmpty) {
-      items.add(const PopupMenuDivider());
-    }
-
+    addMenuItem(
+      value: _menuActionRefresh,
+      icon: Icons.refresh,
+      label: t.common.refresh,
+    );
+    addMenuItem(
+      value: _menuActionScrollTop,
+      icon: Icons.vertical_align_top,
+      label: t.common.scrollToTop,
+    );
+    // 批量选择：默认只收在菜单里；开启后按钮才会冒到右侧胶囊中，
+    // 菜单里的入口同步换成「退出编辑模式」。
+    items.add(const GlassMenuSeparator());
+    addMenuItem(
+      value: _menuActionToggleBatchSelect,
+      icon: _batchSelectController.isMultiSelect.value
+          ? Icons.close
+          : Icons.checklist,
+      label: _batchSelectController.isMultiSelect.value
+          ? t.common.exitEditMode
+          : t.common.editMode,
+    );
+    items.add(const GlassMenuSeparator());
     addMenuItem(
       value: _menuActionTogglePagination,
       icon: _mediaListController.isPaginated.value
@@ -799,519 +490,242 @@ class PopularMediaListPageBaseState<
           ? t.common.pagination.waterfall
           : t.common.pagination.pagination,
     );
-    addMenuItem(
-      value: _menuActionFilter,
-      icon: Icons.filter_list,
-      label: t.searchFilter.filterSettings,
-    );
-    addMenuItem(
-      value: _menuActionToggleBatch,
-      icon: _batchSelectController.isMultiSelect.value
-          ? Icons.close
-          : Icons.checklist,
-      label: _batchSelectController.isMultiSelect.value
-          ? t.common.exitEditMode
-          : t.common.editMode,
-    );
-
     return items;
   }
 
-  Widget _buildTopBarOverflowMenu({
-    required double maxWidth,
-    required bool showHeader,
-  }) {
-    return SizedBox(
-      width: 40,
-      height: 40,
-      child: PopupMenuButton<String>(
-        icon: const Icon(Icons.more_vert),
-        position: PopupMenuPosition.under,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        onSelected: _handleTopBarMenuAction,
-        itemBuilder: (context) =>
-            _buildTopBarMenuItems(maxWidth: maxWidth, showHeader: showHeader),
-      ),
-    );
+  /// 右侧动作胶囊：[搜索(仅宽屏)] 筛选 · 已保存筛选 · [退出批量(多选中才冒出)] 更多。
+  Widget _buildActionGroup(BuildContext context, {required bool isWide}) {
+    return Obx(() {
+      final isMultiSelect = _batchSelectController.isMultiSelect.value;
+      return GlassButtonGroup(
+        // 液态档下整只胶囊接跟手拉伸；宽度会随 isWide/isMultiSelect 动画
+        // 过渡，签名变化时 LiquidGlassSettledTouch 会先退回自然布局、
+        // 等过渡跑完再重新量出精确宽度并开 touch（见该类说明）。
+        touchFlex: true,
+        children: [
+          GlassGroupSlot(
+            visible: isWide,
+            // 点按进搜索页（本页默认分段），长按挑搜索模式。
+            child: SearchActionButton(segment: widget.searchSegment),
+          ),
+          GlassIconButton(
+            icon: const Icon(Icons.filter_list),
+            tooltip: t.searchFilter.filterSettings,
+            showBadge: _hasActiveFilter,
+            onPressed: _openFilterDrawer,
+          ),
+          GlassIconButton(
+            icon: const Icon(Icons.bookmarks_outlined),
+            tooltip: t.savedSearchConfig.title,
+            onPressed: _openSavedConfigDrawer,
+          ),
+          // 批量模式的入口在「更多」菜单里；开启后这里只承担退出职责
+          GlassGroupSlot(
+            visible: isMultiSelect,
+            child: GlassIconButton(
+              icon: const Icon(Icons.close),
+              tooltip: t.common.exitEditMode,
+              onPressed: _batchSelectController.toggleMultiSelect,
+            ),
+          ),
+          Builder(
+            builder: (anchorContext) => GlassIconButton(
+              icon: const Icon(Icons.more_vert),
+              // 这枚键就是菜单的触发钮：长按也能打开，且长按不抬手可以直接划到某一条上
+              // 松手选中（见 GlassTapArea.opensOverlay）。
+              opensOverlay: true,
+              onPressed: () async {
+                final action = await showGlassMenu<String>(
+                  anchorContext: anchorContext,
+                  entries: _buildTopBarMenuItems(isWide: isWide),
+                  touchFlex: true,
+                );
+                if (action != null) _handleTopBarMenuAction(action);
+              },
+            ),
+          ),
+        ],
+      );
+    });
+  }
+
+  /// 滚过约一屏后出现在右下角的「回到顶部」浮钮。
+  ///
+  /// 读的是阈值化之后的 [PopularMediaListController.canScrollToTop]，**不是**
+  /// 每帧都在变的 `currentScrollOffset`——后者当依赖等于每帧重建这棵子树。
+  Widget _buildScrollToTopFab(BuildContext context) {
+    return Obx(() {
+      final visible =
+          _mediaListController.canScrollToTop.value &&
+          !_batchSelectController.isMultiSelect.value;
+      return Positioned(
+        // 移动端底栏可见时与搜索圆钮中心共轴；宽屏（rail 布局）用普通右边距
+        right: isFloatingBarInsetActive(context)
+            ? GlassTokens.floatingActionCoAxisRight(GlassTokens.pillHeight)
+            : 16,
+        // 分页模式下底部固定着分页栏，浮钮要在安全区之上再避开栏体
+        bottom:
+            MediaQuery.paddingOf(context).bottom +
+            16 +
+            (_mediaListController.isPaginated.value
+                ? PaginationBar.barHeight
+                : 0),
+        child: ScrollToTopFab(
+          visible: visible,
+          onPressed: _mediaListController.scrollToTop,
+        ),
+      );
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    const double tabBarHeight = 40.0;
-    const double headerHeight = 44.0;
-    final systemStatusBarHeight = MediaQuery.of(context).padding.top;
-    _mediaListController.configureHeaderExtent(headerHeight);
+    final double statusBarHeight = MediaQuery.of(context).padding.top;
+    const double headerRowHeight = GlassTokens.headerRowHeight;
+    final double headerExtent = statusBarHeight + headerRowHeight;
 
     return Scaffold(
-      key: _scaffoldKey,
-      endDrawer: SavedSearchConfigDrawer(
-        segment: _segmentKey,
-        onApply: _applySavedConfig,
-        onAddCurrent: () {
-          _scaffoldKey.currentState?.closeEndDrawer();
-          _promptSaveConfig(tags: tags, date: year, rating: rating);
-        },
-      ),
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return Stack(
-            children: [
-              // 内容区域 - 填充整个Stack，列表通过paddingTop留出头部空间
-              Obx(() {
+          final bool isWide = MediaQuery.sizeOf(context).width > 600;
+
+          return BatchDownloadSelectionScope(
+            controllers: [_batchSelectController],
+            // 交给通用键鼠多选
+            loadedItems: (_) => _repositories[_activeTabId()],
+            child: GlassHeaderOverlay(
+              // 热门视频 / 图库：header 与浮层 chrome 走真折射透镜，列表本体
+              // 留在传统档（见 GlassHeaderOverlay.liquid）。
+              liquid: true,
+              // 这一页是全站最需要内容感知字色的地方：满屏封面图，深浅完全
+              // 由内容决定，header 底下压着什么谁也说不准
+              // （见 GlassHeaderOverlay.contentAware）。
+              contentAware: true,
+              headerExtent: headerExtent,
+              headerTop: statusBarHeight,
+              solidExtent: statusBarHeight,
+              body: Obx(() {
+                // 内容区域：列表铺满整页，通过 paddingTop 让出 header
                 final isPaginated = _mediaListController.isPaginated.value;
-                final bool showHeader = _mediaListController.showHeader.value;
-                final shouldApplyBottomSafeAreaPadding =
-                    !Get.find<AppService>().showBottomNavi ||
-                    MediaQuery.sizeOf(context).width > 600;
                 final rebuildKey = _mediaListController.rebuildKey.value
                     .toString();
                 final isMultiSelectMode =
                     _batchSelectController.isMultiSelect.value;
-                final selectedMediaIds = _batchSelectController.selectedMediaIds
-                    .toSet();
+                // ⛔ 这里**绝对不要**去读 selectedMediaIds（哪怕只是 .toSet() 拷一份）。
+                // 这个 Obx 的 builder 里装着 TabBarView + 6 个 keepAlive 的子 tab，
+                // 读它一次就等于把整页登记成选中集合的依赖：多选模式下点一下卡片，
+                // 6 个 tab 全部重建，每个 tab 里已构建的卡片再全部重新 build
+                //（SliverChildBuilderDelegate 每次都是新实例、shouldRebuild 恒真，
+                // performRebuild() 一个都不落）。
+                //
+                // 只取集合对象本身不构成依赖；订阅下沉到每张卡片的勾选层，
+                // 见 MediaTabView.selectionSource。
+                final selectionSource = _batchSelectController.selectedMediaIds;
 
                 _batchSelectController.setPaginatedMode(isPaginated);
 
-                return AnimatedPadding(
-                  duration: const Duration(milliseconds: 220),
-                  curve: Curves.easeInOut,
-                  padding: EdgeInsets.only(
-                    top:
-                        systemStatusBarHeight +
-                        tabBarHeight +
-                        (showHeader ? headerHeight : 0),
-                  ),
-                  child: TabBarView(
-                    controller: _tabController,
-                    children: sorts.map((sort) {
-                      final sortReloadVersion = _mediaListController
-                          .reloadVersionFor(sort.id);
-                      return MediaTabView<T>(
-                        key: ValueKey(
-                          '${sort.id}_${sortReloadVersion}_$isPaginated$rebuildKey',
-                        ),
-                        sortId: sort.id,
-                        repository: _repositories[sort.id]!,
-                        emptyIcon: widget.emptyIcon,
-                        isPaginated: isPaginated,
-                        showBottomPadding: shouldApplyBottomSafeAreaPadding,
-                        rebuildKey: rebuildKey,
-                        paddingTop: 0,
-                        mediaListController: _mediaListController,
-                        isMultiSelectMode: isMultiSelectMode,
-                        selectedItemIds: selectedMediaIds,
-                        onItemSelect: (media) =>
-                            _batchSelectController.toggleSelection(media),
-                        onPageChanged: () =>
-                            _batchSelectController.onPageChanged(),
-                        onOpenVideo:
-                            T == Video &&
-                                widget.searchSegment == SearchSegment.video
-                            ? ({
-                                required videoId,
-                                required loadedVideos,
-                                Map<String, dynamic>? extData,
-                              }) => _openVideoFromPopularList(
-                                videoId: videoId,
-                                loadedVideos: loadedVideos,
-                                extData: extData,
-                              )
-                            : null,
-                      );
-                    }).toList(),
-                  ),
+                // 视口必须铺满整页（不能在外面套 Padding，否则内容会在 header
+                // 下边缘被视口裁掉、永远滚不到 header 背后）；留白交给列表自身的
+                // paddingTop，这样首屏从 header 下方开始、滚动时从 header 背后经过。
+                return TabBarView(
+                  controller: _tabController,
+                  children: sorts.map((sort) {
+                    final sortReloadVersion = _mediaListController
+                        .reloadVersionFor(sort.id);
+                    return MediaTabView<T>(
+                      key: ValueKey(
+                        '${sort.id}_${sortReloadVersion}_$isPaginated$rebuildKey',
+                      ),
+                      sortId: sort.id,
+                      repository: _repositories[sort.id]!,
+                      emptyIcon: widget.emptyIcon,
+                      isPaginated: isPaginated,
+                      // 底部安全区由 MediaQuery.padding.bottom 统一提供
+                      //（窄屏时 Shell 已把浮动底栏的高度加进去）
+                      showBottomPadding: true,
+                      rebuildKey: rebuildKey,
+                      paddingTop: headerExtent,
+                      mediaListController: _mediaListController,
+                      isMultiSelectMode: isMultiSelectMode,
+                      selectionSource: selectionSource,
+                      onItemSelect: (media) =>
+                          _batchSelectController.toggleSelection(media),
+                      onPageChanged: () =>
+                          _batchSelectController.onPageChanged(),
+                      playbackQueueRefBuilder: T == ImageModel
+                          ? (galleryId) => _galleryQueueRef(sort.id, galleryId)
+                          : null,
+                      onOpenVideo:
+                          T == Video &&
+                              widget.searchSegment == SearchSegment.video
+                          ? ({
+                              required videoId,
+                              required loadedVideos,
+                              Map<String, dynamic>? extData,
+                            }) => _openVideoFromPopularList(
+                              videoId: videoId,
+                              loadedVideos: loadedVideos,
+                              extData: extData,
+                            )
+                          : null,
+                    );
+                  }).toList(),
                 );
               }),
-              // 毛玻璃头部叠加层
-              Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                child: _buildUnifiedTopBarFrostedLayer(
-                  context: context,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      // 顶部空间（状态栏 + 动态折叠的头部）
-                      Obx(() {
-                        final bool showHeader =
-                            _mediaListController.showHeader.value;
-                        return AnimatedContainer(
-                          duration: const Duration(milliseconds: 220),
-                          curve: Curves.easeInOut,
-                          clipBehavior: Clip.hardEdge,
-                          height: showHeader
-                              ? systemStatusBarHeight + headerHeight
-                              : systemStatusBarHeight,
-                          decoration: const BoxDecoration(),
-                          child: Column(
-                            children: [
-                              SizedBox(height: systemStatusBarHeight),
-                              Expanded(
-                                child: IgnorePointer(
-                                  ignoring: !showHeader,
-                                  child: AnimatedOpacity(
-                                    opacity: showHeader ? 1.0 : 0.0,
-                                    duration: const Duration(milliseconds: 180),
-                                    child: Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 12,
-                                      ),
-                                      child: Row(
-                                        children: [
-                                          // Compact avatar
-                                          Obx(() {
-                                            if (userService.hasLoadedProfile &&
-                                                userService.currentUser.value !=
-                                                    null) {
-                                              return SizedBox(
-                                                width: _topBarButtonSize,
-                                                height: _topBarButtonSize,
-                                                child: Stack(
-                                                  alignment: Alignment.center,
-                                                  children: [
-                                                    AvatarWidget(
-                                                      user: userService
-                                                          .currentUser
-                                                          .value,
-                                                      size: 32,
-                                                      onTap: () =>
-                                                          AppService.switchGlobalDrawer(),
-                                                    ),
-                                                    Positioned(
-                                                      right: 4,
-                                                      top: 4,
-                                                      child: Obx(() {
-                                                        final count =
-                                                            userService
-                                                                .notificationCount
-                                                                .value +
-                                                            userService
-                                                                .messagesCount
-                                                                .value;
-                                                        if (count > 0) {
-                                                          return Container(
-                                                            width: 8,
-                                                            height: 8,
-                                                            decoration: BoxDecoration(
-                                                              color: Theme.of(
-                                                                context,
-                                                              ).colorScheme.error,
-                                                              shape: BoxShape
-                                                                  .circle,
-                                                            ),
-                                                          );
-                                                        }
-                                                        return const SizedBox.shrink();
-                                                      }),
-                                                    ),
-                                                  ],
-                                                ),
-                                              );
-                                            }
-                                            return SizedBox(
-                                              width: _topBarButtonSize,
-                                              height: _topBarButtonSize,
-                                              child: IconButton(
-                                                constraints:
-                                                    const BoxConstraints.tightFor(
-                                                      width: _topBarButtonSize,
-                                                      height: _topBarButtonSize,
-                                                    ),
-                                                padding: EdgeInsets.zero,
-                                                icon: const Icon(
-                                                  Icons.account_circle,
-                                                  size: 24,
-                                                ),
-                                                onPressed: () =>
-                                                    AppService.switchGlobalDrawer(),
-                                              ),
-                                            );
-                                          }),
-                                          const SizedBox(width: 8),
-                                          // Compact search pill
-                                          Expanded(
-                                            child: GestureDetector(
-                                              onTap: _openSearchDialog,
-                                              child: Container(
-                                                height: 32,
-                                                decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(16),
-                                                  color: Theme.of(context)
-                                                      .colorScheme
-                                                      .surfaceContainerHighest
-                                                      .withValues(alpha: 0.5),
-                                                ),
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                      horizontal: 12,
-                                                    ),
-                                                child: Row(
-                                                  children: [
-                                                    Icon(
-                                                      Icons.search,
-                                                      size: 18,
-                                                      color: Theme.of(context)
-                                                          .colorScheme
-                                                          .onSurfaceVariant,
-                                                    ),
-                                                    const SizedBox(width: 8),
-                                                    Text(
-                                                      t.common.search,
-                                                      style: TextStyle(
-                                                        color: Theme.of(context)
-                                                            .colorScheme
-                                                            .onSurfaceVariant,
-                                                        fontSize: 14,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                          const SizedBox(width: 4),
-                                          // Compact refresh button
-                                          SizedBox(
-                                            width: _topBarButtonSize,
-                                            height: _topBarButtonSize,
-                                            child: IconButton(
-                                              constraints:
-                                                  const BoxConstraints.tightFor(
-                                                    width: _topBarButtonSize,
-                                                    height: _topBarButtonSize,
-                                                  ),
-                                              padding: EdgeInsets.zero,
-                                              icon: const Icon(Icons.refresh),
-                                              onPressed: tryRefreshCurrentSort,
-                                              tooltip: t.common.refresh,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
+              header: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Row(
+                  children: [
+                    const IdentityAvatarButton(),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Obx(() {
+                        final bool selecting =
+                            _batchSelectController.isMultiSelect.value;
+                        return GlassAdaptiveSegmentedControl(
+                          selectedIndex: _currentTabIndex.value,
+                          progress: _tabController.animation,
+                          onChanged: (i) => _tabController.animateTo(i),
+                          items: [
+                            for (final sort in sorts)
+                              GlassSegmentItem(
+                                label: sort.label,
+                                icon: sort.icon,
                               ),
-                            ],
-                          ),
+                          ],
+                          replacement: selecting
+                              ? SizedBox(
+                                  key: const ValueKey('selection'),
+                                  width: 168,
+                                  child: GlassSelectionSummary(
+                                    selectedCount:
+                                        _batchSelectController.selectedCount,
+                                    allSelected: false,
+                                    onToggleAll: null,
+                                  ),
+                                )
+                              : null,
                         );
                       }),
-                      // TabBar 区域 - 始终显示
-                      SizedBox(
-                        height: tabBarHeight,
-                        child: Obx(() {
-                          final showHeader =
-                              _mediaListController.showHeader.value;
-                          final showScrollToTopButton = !showHeader;
-                          final showCollapsedQuickActions =
-                              !showHeader && constraints.maxWidth >= 420;
+                    ),
+                    const SizedBox(width: 8),
+                    _buildActionGroup(context, isWide: isWide),
+                  ],
+                ),
+              ),
+              extra: [
+                _buildScrollToTopFab(context),
 
-                          return Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 12),
-                            child: Row(
-                              children: [
-                                if (showCollapsedQuickActions) ...[
-                                  _buildCollapsedDrawerButton(context),
-                                  const SizedBox(width: 4),
-                                  _buildCollapsedSearchButton(),
-                                  const SizedBox(width: 8),
-                                ],
-                                if (constraints.maxWidth < 600)
-                                  Expanded(
-                                    child: Align(
-                                      alignment: Alignment.centerLeft,
-                                      child: Obx(
-                                        () => _buildTabDropdown(context),
-                                      ),
-                                    ),
-                                  )
-                                else
-                                  Expanded(
-                                    child: Obx(() {
-                                      final atStart = _tabBarAtStart.value;
-                                      final atEnd = _tabBarAtEnd.value;
-
-                                      Widget tabContent = MouseRegion(
-                                        child: Listener(
-                                          onPointerSignal: (pointerSignal) {
-                                            if (pointerSignal
-                                                is PointerScrollEvent) {
-                                              _handleScroll(
-                                                pointerSignal.scrollDelta.dy,
-                                              );
-                                            }
-                                          },
-                                          child: SingleChildScrollView(
-                                            controller: _tabBarScrollController,
-                                            scrollDirection: Axis.horizontal,
-                                            physics:
-                                                const ClampingScrollPhysics(),
-                                            child: TabBar(
-                                              isScrollable: true,
-                                              overlayColor:
-                                                  WidgetStateProperty.all(
-                                                    Colors.transparent,
-                                                  ),
-                                              tabAlignment: TabAlignment.start,
-                                              dividerColor: Colors.transparent,
-                                              padding: EdgeInsets.zero,
-                                              controller: _tabController,
-                                              tabs: sorts.asMap().entries.map((
-                                                entry,
-                                              ) {
-                                                int index = entry.key;
-                                                Sort sort = entry.value;
-                                                return Container(
-                                                  key: _tabKeys[index],
-                                                  child: Tab(
-                                                    child: Row(
-                                                      children: [
-                                                        sort.icon ??
-                                                            const SizedBox(),
-                                                        const SizedBox(
-                                                          width: 4,
-                                                        ),
-                                                        Text(sort.label),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                );
-                                              }).toList(),
-                                            ),
-                                          ),
-                                        ),
-                                      );
-
-                                      if (atStart && atEnd) return tabContent;
-
-                                      return ShaderMask(
-                                        shaderCallback: (Rect rect) {
-                                          return LinearGradient(
-                                            colors: [
-                                              atStart
-                                                  ? Colors.white
-                                                  : Colors.transparent,
-                                              Colors.white,
-                                              Colors.white,
-                                              atEnd
-                                                  ? Colors.white
-                                                  : Colors.transparent,
-                                            ],
-                                            stops: const [0.0, 0.05, 0.85, 1.0],
-                                          ).createShader(rect);
-                                        },
-                                        blendMode: BlendMode.dstIn,
-                                        child: tabContent,
-                                      );
-                                    }),
-                                  ),
-                                _buildAnimatedIconButton(
-                                  isVisible: showScrollToTopButton,
-                                  child: IconButton(
-                                    icon: const Icon(Icons.vertical_align_top),
-                                    onPressed: () =>
-                                        _mediaListController.scrollToTop(),
-                                    tooltip: t.common.scrollToTop,
-                                  ),
-                                ),
-                                if (constraints.maxWidth >= 600) ...[
-                                  Obx(() {
-                                    return _buildAnimatedIconButton(
-                                      isVisible: showHeader,
-                                      child: IconButton(
-                                        icon: Icon(
-                                          _mediaListController.isPaginated.value
-                                              ? Icons.grid_view
-                                              : Icons.view_stream,
-                                        ),
-                                        onPressed: () {
-                                          _mediaListController.setPaginatedMode(
-                                            !_mediaListController
-                                                .isPaginated
-                                                .value,
-                                          );
-                                        },
-                                        tooltip:
-                                            _mediaListController
-                                                .isPaginated
-                                                .value
-                                            ? t.common.pagination.waterfall
-                                            : t.common.pagination.pagination,
-                                      ),
-                                    );
-                                  }),
-                                  Obx(() {
-                                    return _buildAnimatedIconButton(
-                                      isVisible: showHeader,
-                                      child: IconButton(
-                                        icon: Icon(
-                                          _batchSelectController
-                                                  .isMultiSelect
-                                                  .value
-                                              ? Icons.close
-                                              : Icons.checklist,
-                                        ),
-                                        onPressed: () => _batchSelectController
-                                            .toggleMultiSelect(),
-                                        tooltip:
-                                            _batchSelectController
-                                                .isMultiSelect
-                                                .value
-                                            ? t.common.exitEditMode
-                                            : t.common.editMode,
-                                      ),
-                                    );
-                                  }),
-                                ],
-                                // 快捷筛选入口（所有宽度始终可见）
-                                SizedBox(
-                                  width: 40,
-                                  height: 40,
-                                  child: IconButton(
-                                    padding: EdgeInsets.zero,
-                                    icon: const Icon(Icons.filter_list),
-                                    tooltip: t.searchFilter.filterSettings,
-                                    onPressed: _openParamsModal,
-                                  ),
-                                ),
-                                // 已保存筛选入口（始终显示）
-                                SizedBox(
-                                  width: 40,
-                                  height: 40,
-                                  child: IconButton(
-                                    padding: EdgeInsets.zero,
-                                    icon: const Icon(
-                                      Icons.bookmarks_outlined,
-                                    ),
-                                    tooltip: t.savedSearchConfig.title,
-                                    onPressed: _openSavedConfigDrawer,
-                                  ),
-                                ),
-                                _buildTopBarOverflowMenu(
-                                  maxWidth: constraints.maxWidth,
-                                  showHeader: showHeader,
-                                ),
-                              ],
-                            ),
-                          );
-                        }),
-                      ),
-                    ],
+                // 批量动作：瀑布流模式下的底部玻璃坞。分页模式下动作行由分页栏
+                // 自己承载（见 BatchSelectionScope），这里自动隐身，底部不会
+                // 出现第二条玻璃。
+                Obx(
+                  () => GlassSelectionDock(
+                    paginated: _mediaListController.isPaginated.value,
                   ),
                 ),
-              ),
-
-              // 多选操作按钮
-              Obx(
-                () => BatchActionFabColumn<T>(
-                  controller: _batchSelectController,
-                  heroTagPrefix: 'popular_media_list',
-                  isPaginated: _mediaListController.isPaginated.value,
-                ),
-              ),
-            ],
+              ],
+            ),
           );
         },
       ),

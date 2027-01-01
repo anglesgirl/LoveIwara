@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/services/user_service.dart';
 import 'package:i_iwara/app/services/login_service.dart';
@@ -6,9 +6,9 @@ import 'package:i_iwara/app/ui/pages/comment/controllers/comment_controller.dart
 import 'package:i_iwara/app/ui/pages/comment/widgets/comment_input_bottom_sheet.dart';
 import 'package:i_iwara/app/ui/pages/comment/widgets/comment_section_widget.dart';
 import 'package:i_iwara/app/ui/pages/video_detail/controllers/my_video_state_controller.dart';
-import 'package:i_iwara/app/ui/widgets/md_toast_widget.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_bottom_sheet.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/app/ui/widgets/grid_speed_dial.dart';
-import 'package:oktoast/oktoast.dart';
 
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 
@@ -128,31 +128,25 @@ class CommentsTabWidget extends StatelessWidget {
   ) {
     final t = slang.Translations.of(context);
     if (!Get.find<UserService>().isAuthenticated) {
-      showToastWidget(
-        MDToastWidget(
-          message: t.errors.pleaseLoginFirst,
-          type: MDToastType.error,
-        ),
-      );
+      showAppToast(t.errors.pleaseLoginFirst, type: AppToastType.error);
       LoginService.showLogin();
       return;
     }
-    showModalBottomSheet(
+    showGlassBottomSheet(
       context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
       builder: (context) => CommentInputBottomSheet(
         title: t.common.sendComment,
         submitText: t.common.send,
+        // 小尾巴里写了 `{title}` / `{author}` / `{playtime}` 的人，在这儿才
+        // 填得出值。上下文挂在 controller 上，由视频详情页统一供给。
+        signatureContext: commentController.signatureContext,
         onSubmit: (text) async {
           if (text.trim().isNotEmpty) {
             await commentController.postComment(text);
           } else {
-            showToastWidget(
-              MDToastWidget(
-                message: t.errors.commentCanNotBeEmpty,
-                type: MDToastType.error,
-              ),
+            showAppToast(
+              t.errors.commentCanNotBeEmpty,
+              type: AppToastType.error,
             );
           }
         },

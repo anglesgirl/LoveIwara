@@ -1,70 +1,62 @@
 import 'package:get/get.dart';
+import 'package:i_iwara/app/models/page_data.model.dart';
 import 'package:i_iwara/app/models/play_list.model.dart';
 import 'package:i_iwara/app/services/play_list_service.dart';
+import 'package:i_iwara/app/ui/pages/popular_media_list/widgets/media_list_view.dart';
+import 'package:i_iwara/app/ui/widgets/paged_search/paged_search_controller.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
-import 'package:loading_more_list/loading_more_list.dart';
 
-class PlayListRepository extends LoadingMoreBase<PlaylistModel> {
+class PlayListRepository extends ExtendedLoadingMoreBase<PlaylistModel> {
   final PlayListService _playListService = Get.find<PlayListService>();
   final String userId;
 
-  PlayListRepository({required this.userId});
-  int _pageIndex = 0;
-  bool _hasMore = true;
-  bool forceRefresh = false;
-  @override
-  bool get hasMore => _hasMore || forceRefresh;
+  /// 搜索快照：浏览时加载到的每一页都喂给它，「已加载」范围的搜索就靠这些。
+  /// 作者主页的播放列表 tab 没有搜索，不传。
+  final PagedSearchController<PlaylistModel>? search;
+
+  PlayListRepository({required this.userId, this.search});
 
   @override
-  Future<bool> refresh([bool notifyStateChanged = false]) async {
-    _hasMore = true;
-    _pageIndex = 0;
-    //force to refresh list when you don't want clear list before request
-    //for the case, if your list already has 20 items.
-    forceRefresh = !notifyStateChanged;
-    final bool result = await super.refresh(notifyStateChanged);
-    forceRefresh = false;
-    return result;
+  void resetPagingState() {
+    super.resetPagingState();
+    search?.reset();
   }
 
-  Future<List<PlaylistModel>> loadPageData(int pageKey, int pageSize) async {
+  @override
+  Future<Map<String, dynamic>> fetchDataFromSource(
+    Map<String, dynamic> params,
+    int page,
+    int limit,
+  ) async {
+    final generation = currentGeneration;
     final result = await _playListService.getPlaylists(
       userId: userId,
-      page: pageKey,
-      limit: pageSize,
+      page: page,
+      limit: limit,
+      cancelToken: cancelToken,
     );
-
-    if (result.isSuccess && result.data != null) {
-      return result.data!.results;
+    if (!result.isSuccess || result.data == null) {
+      throw Exception(result.message);
     }
-
-    throw Exception('加载失败');
+    if (!isStaleGeneration(generation)) search?.recordLoaded(result.data!);
+    return {'data': result.data!};
   }
 
   @override
-  Future<bool> loadData([bool isLoadMoreAction = false]) async {
-    bool isSuccess = false;
-    try {
-      //to show loading more clearly, in your app,remove this
-      //await Future.delayed(const Duration(milliseconds: 500));
-      List<PlaylistModel> feedList = await loadPageData(_pageIndex, 10);
+  List<PlaylistModel> extractDataList(Map<String, dynamic> response) =>
+      (response['data'] as PageData<PlaylistModel>).results;
 
-      if (_pageIndex == 0) {
-        clear();
-      }
+  @override
+  int extractTotalCount(Map<String, dynamic> response) =>
+      (response['data'] as PageData<PlaylistModel>).count;
 
-      for (final PlaylistModel item in feedList) {
-        add(item);
-      }
-
-      _hasMore = feedList.isNotEmpty;
-      _pageIndex++;
-      isSuccess = true;
-    } catch (exception, stack) {
-      isSuccess = false;
-      LogUtils.e('加载播放列表失败',
-          error: exception, stack: stack, tag: 'PlayListRepository');
-    }
-    return isSuccess;
+  @override
+  void logError(String message, dynamic error, [StackTrace? stackTrace]) {
+    LogUtils.e(
+      '加载播放列表失败: $message',
+      error: error,
+      stack: stackTrace,
+      tag: 'PlayListRepository',
+    );
   }
 }

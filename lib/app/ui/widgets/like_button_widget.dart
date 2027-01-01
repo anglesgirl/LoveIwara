@@ -1,13 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 import 'package:i_iwara/app/services/user_service.dart';
 import 'package:i_iwara/app/services/login_service.dart';
-import 'package:i_iwara/app/ui/widgets/md_toast_widget.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/i18n/strings.g.dart';
 import 'package:i_iwara/utils/vibrate_utils.dart';
 import 'package:i_iwara/utils/common_utils.dart';
-import 'package:oktoast/oktoast.dart';
 import 'package:shimmer/shimmer.dart';
 
 class LikeButtonWidget extends StatefulWidget {
@@ -61,7 +60,7 @@ class _LikeButtonWidgetState extends State<LikeButtonWidget> {
     // 如果 liked 为 null，说明正在加载状态，不允许操作
     if (_isLiked == null) return;
     if (!_userService.isAuthenticated) {
-      showToastWidget(MDToastWidget(message: t.errors.pleaseLoginFirst, type: MDToastType.error));
+      showAppToast(t.errors.pleaseLoginFirst, type: AppToastType.error);
       LoginService.showLogin();
       return;
     }
@@ -72,32 +71,40 @@ class _LikeButtonWidgetState extends State<LikeButtonWidget> {
       _isLoading = true;
     });
 
+    // 方向在发请求前定死：请求期间父组件可能经 didUpdateWidget 改写 _isLiked
+    // （同一视频的另一个点赞按钮先成功了），回来再取反就会算反。
+    final bool wasLiked = _isLiked!;
     try {
-      final bool success = _isLiked!
+      final bool success = wasLiked
           ? await widget.onUnlike(widget.mediaId)
           : await widget.onLike(widget.mediaId);
 
       if (success) {
-        setState(() {
-          _isLiked = !_isLiked!;
-          _likeCount += _isLiked! ? 1 : -1;
-        });
-        widget.onLikeChanged?.call(_isLiked!);
+        // 请求期间页面可能已退出：本地状态只在还挂着时改，
+        // 但点赞已在服务端生效，仍要通知外部同步状态。
+        final bool newLiked = !wasLiked;
+        if (mounted) {
+          setState(() {
+            _isLiked = newLiked;
+            _likeCount += newLiked ? 1 : -1;
+          });
+        }
+        widget.onLikeChanged?.call(newLiked);
       }
     } catch (e) {
       // 使用 CommonUtils.parseExceptionMessage 来获取详细的错误信息
       final errorMessage = CommonUtils.parseExceptionMessage(e);
-      showToastWidget(
-        MDToastWidget(
-          message: errorMessage,
-          type: MDToastType.error,
-        ),
-        position: ToastPosition.top,
+      showAppToast(
+        errorMessage,
+        type: AppToastType.error,
+        position: AppToastPosition.top,
       );
     } finally {
-      setState(() {
-        _isLoading = false;
-      });
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
     }
   }
 
@@ -112,10 +119,7 @@ class _LikeButtonWidgetState extends State<LikeButtonWidget> {
           ? Shimmer.fromColors(
               baseColor: Colors.grey.shade300,
               highlightColor: Colors.grey.shade100,
-              child: const Icon(
-                Icons.favorite_border,
-                color: Colors.grey,
-              ),
+              child: const Icon(Icons.favorite_border, color: Colors.grey),
             )
           : Icon(
               _isLiked! ? Icons.favorite : Icons.favorite_border,
@@ -124,9 +128,11 @@ class _LikeButtonWidgetState extends State<LikeButtonWidget> {
       label: Text(
         _likeCount.toString(),
         style: TextStyle(
-          color: _isLiked == null ? Colors.grey : (_isLiked! ? Colors.pink : null),
+          color: _isLiked == null
+              ? Colors.grey
+              : (_isLiked! ? Colors.pink : null),
         ),
       ),
     );
   }
-} 
+}

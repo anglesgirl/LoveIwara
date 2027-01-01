@@ -1,5 +1,5 @@
 import 'package:app_links/app_links.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/routes/app_router.dart';
@@ -29,6 +29,9 @@ class DeepLinkService extends GetxService {
         case '/':
         case '/gallery':
         case '/subscriptions':
+        case '/community':
+        // 论坛 / 新闻已并入 `/community`，这两条仍会被路由重定向过去；
+        // 它们同样是 tab 根，必须 `go` 而不是 `push`。
         case '/forum':
         case '/news':
           return true;
@@ -105,6 +108,29 @@ class DeepLinkService extends GetxService {
     _pendingInitialLink = await _appLinks.getInitialLink();
     LogUtils.i('获取到初始链接: $_pendingInitialLink', 'DeepLinkService');
   }
+
+  /// 冷启动时那条把应用拉起来的链接属于哪个站点；无法在应用内处理时返回 null。
+  ///
+  /// 应用冷启动恒为主站（见 [AppService.syncSiteModeFromConfig]），所以一条 AI 站
+  /// 链接进来一定要切站，而切站要重启整棵树——用户会看到应用"自己重开了一次"。
+  /// 启动阶段先问一次这里，就能直接以正确的站点起步，把那次重启省掉。
+  /// 冷启动是不是被一条链接拉起来的、而且那条链接还没处理完。
+  ///
+  /// 一次性提醒（[GlassMaterialIntro]）要看它：链接是在 [markReady] 之后延迟
+  /// 1.5s 才导航的，这段时间里首页看着一切正常，弹窗一旦这时候冒出来，紧接着
+  /// 就会被链接目标页盖住 / 打断。
+  bool get hasPendingInitialLink => _pendingInitialLink != null;
+
+  IwaraSite? get pendingInitialLinkSite {
+    final uri = _pendingInitialLink;
+    if (uri == null || !canHandleInternally(uri)) {
+      return null;
+    }
+    return IwaraSiteUtils.fromHost(uri.host);
+  }
+
+  @visibleForTesting
+  void setPendingInitialLinkForTest(Uri? uri) => _pendingInitialLink = uri;
 
   // 标记服务已准备就绪
   void markReady() {
@@ -287,6 +313,13 @@ class DeepLinkService extends GetxService {
             site,
             () async => NaviService.navigateToPostDetailPage(postId, null),
           );
+        }
+        break;
+
+      case 'poll':
+        // 投票不分站（带 AI 站的 x-site 请求主站投票照样 200），不切站。
+        if (pathSegments.length > 1) {
+          NaviService.navigateToPollDetailPage(pathSegments[1]);
         }
         break;
     }

@@ -1,6 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:dio/dio.dart' show CancelToken;
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -11,13 +12,17 @@ import 'package:i_iwara/app/models/user.model.dart';
 import 'package:i_iwara/app/models/video.model.dart';
 import 'package:i_iwara/app/routes/app_router.dart';
 import 'package:i_iwara/app/services/play_list_service.dart';
+import 'package:i_iwara/app/ui/pages/popular_media_list/widgets/common_media_list_widgets.dart';
 import 'package:i_iwara/app/ui/pages/play_list/controllers/play_list_controller.dart';
 import 'package:i_iwara/app/ui/pages/play_list/controllers/play_list_detail_controller.dart';
 import 'package:i_iwara/app/ui/pages/play_list/play_list.dart';
 import 'package:i_iwara/app/ui/pages/play_list/play_list_detail.dart';
+import 'package:i_iwara/app/ui/pages/play_list/widgets/playlist_item_widget.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_selection.dart';
 import 'package:i_iwara/i18n/strings.g.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
-import 'package:oktoast/oktoast.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -58,8 +63,27 @@ void main() {
       );
       await _pumpPlaylistPage(tester);
 
-      expect(find.byIcon(Icons.more_vert), findsOneWidget);
+      // 默认态：卡片干干净净，没有勾选蒙版也没有批量删除浮钮
+      expect(find.byIcon(Icons.checklist), findsOneWidget);
+      expect(_selectionTicks(), findsNothing);
+      expect(find.byIcon(Icons.delete), findsNothing);
 
+      // 进编辑态：卡片长出勾选片，勾一个才在底部坞里点亮批量删除
+      await _enterEditMode(tester);
+      expect(_selectionTicks(selected: false), findsOneWidget);
+
+      await tester.tap(find.byType(PlaylistItemWidget).first);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(_selectionTicks(selected: true), findsOneWidget);
+      expect(find.byIcon(Icons.delete), findsOneWidget);
+
+      // 别人的播放列表：没有编辑键，也进不了多选。
+      // 先卸载再挂载，否则 State（含 _isEditMode）会被复用，上一段留下的
+      // 编辑态会漏到这一段来。
+      await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpWidget(
         _buildTestApp(
           child: const PlayListPage(userId: 'user-1', isMine: false),
@@ -67,7 +91,8 @@ void main() {
       );
       await _pumpPlaylistPage(tester);
 
-      expect(find.byIcon(Icons.more_vert), findsNothing);
+      expect(find.byIcon(Icons.checklist), findsNothing);
+      expect(_selectionTicks(), findsNothing);
     });
 
     testWidgets(
@@ -93,13 +118,14 @@ void main() {
         await _pumpPlaylistPage(tester);
 
         expect(find.text('Owned Playlist'), findsOneWidget);
-        expect(find.byIcon(Icons.more_vert), findsOneWidget);
 
         await _openDeleteDialog(tester);
 
         expect(find.text(t.common.confirmDelete), findsOneWidget);
 
-        await tester.tap(find.widgetWithText(TextButton, t.common.delete).last);
+        await tester.tap(
+          find.widgetWithText(GlassTextActionButton, t.common.delete).last,
+        );
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
         await tester.pump(const Duration(milliseconds: 300));
@@ -136,11 +162,13 @@ void main() {
 
         await _openDeleteDialog(tester);
 
-        await tester.tap(find.widgetWithText(TextButton, t.common.delete).last);
+        await tester.tap(
+          find.widgetWithText(GlassTextActionButton, t.common.delete).last,
+        );
         await tester.pump();
 
-        final cancelButton = tester.widget<TextButton>(
-          find.widgetWithText(TextButton, t.common.cancel),
+        final cancelButton = tester.widget<GlassTextActionButton>(
+          find.widgetWithText(GlassTextActionButton, t.common.cancel),
         );
         expect(cancelButton.onPressed, isNull);
         expect(find.byType(CircularProgressIndicator), findsWidgets);
@@ -161,6 +189,117 @@ void main() {
         expect(find.text('Owned Playlist'), findsNothing);
       },
     );
+  });
+
+  group('PlayListPage batch delete', () {
+    testWidgets('deletes several selected playlists in one pass', (
+      tester,
+    ) async {
+      final fakeService = _FakePlayListService(
+        playlists: [
+          PlaylistModel(
+            id: 'playlist-1',
+            title: 'First Playlist',
+            numVideos: 1,
+            user: User(id: 'user-1'),
+          ),
+          PlaylistModel(
+            id: 'playlist-2',
+            title: 'Second Playlist',
+            numVideos: 2,
+            user: User(id: 'user-1'),
+          ),
+          PlaylistModel(
+            id: 'playlist-3',
+            title: 'Third Playlist',
+            numVideos: 3,
+            user: User(id: 'user-1'),
+          ),
+        ],
+      );
+      Get.put<PlayListService>(fakeService);
+
+      await tester.pumpWidget(
+        _buildTestApp(
+          child: const PlayListPage(userId: 'user-1', isMine: true),
+        ),
+      );
+      await _pumpPlaylistPage(tester);
+
+      await _enterEditMode(tester);
+      expect(_selectionTicks(selected: false), findsNWidgets(3));
+
+      // 勾前两张：勾完第一张后它变成已选，未勾的又顶到 at(0)
+      await _tapFirstUnselectedCard(tester);
+      await _tapFirstUnselectedCard(tester);
+      expect(_selectionTicks(selected: true), findsNWidgets(2));
+
+      await tester.tap(find.byIcon(Icons.delete));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.pump(const Duration(milliseconds: 200));
+
+      expect(find.text(t.common.confirmDelete), findsOneWidget);
+
+      await tester.tap(
+        find.widgetWithText(GlassTextActionButton, t.common.delete).last,
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(seconds: 3));
+
+      // 两条都删了，剩下的还在，删完自动退出编辑态
+      expect(fakeService.deletedPlaylistIds, ['playlist-1', 'playlist-2']);
+      expect(find.text('First Playlist'), findsNothing);
+      expect(find.text('Second Playlist'), findsNothing);
+      expect(find.text('Third Playlist'), findsOneWidget);
+      expect(_selectionTicks(), findsNothing);
+      expect(find.byIcon(Icons.checklist), findsOneWidget);
+    });
+  });
+
+  group('PlayListPage pagination mode', () {
+    testWidgets('toggles between waterfall and pagination', (tester) async {
+      final fakeService = _FakePlayListService(
+        playlists: [
+          PlaylistModel(
+            id: 'playlist-1',
+            title: 'Owned Playlist',
+            numVideos: 3,
+            user: User(id: 'user-1'),
+          ),
+        ],
+      );
+      Get.put<PlayListService>(fakeService);
+
+      await tester.pumpWidget(
+        _buildTestApp(
+          child: const PlayListPage(userId: 'user-1', isMine: true),
+        ),
+      );
+      await _pumpPlaylistPage(tester);
+
+      // 默认瀑布流：没有底部分页栏
+      expect(find.byType(PaginationBar), findsNothing);
+      expect(find.text('Owned Playlist'), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.view_stream));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 400));
+
+      // 切到分页：底部分页栏出现，数据仍在
+      expect(find.byType(PaginationBar), findsOneWidget);
+      expect(find.text('Owned Playlist'), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.grid_view));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 400));
+
+      expect(find.byType(PaginationBar), findsNothing);
+    });
   });
 
   group('PlayListDetailPage delete flow', () {
@@ -240,11 +379,13 @@ void main() {
 
         await _openOwnedDetailDeleteDialog(tester);
 
-        await tester.tap(find.widgetWithText(TextButton, t.common.delete).last);
+        await tester.tap(
+          find.widgetWithText(GlassTextActionButton, t.common.delete).last,
+        );
         await tester.pump();
 
-        final cancelButton = tester.widget<TextButton>(
-          find.widgetWithText(TextButton, t.common.cancel),
+        final cancelButton = tester.widget<GlassTextActionButton>(
+          find.widgetWithText(GlassTextActionButton, t.common.cancel),
         );
         expect(cancelButton.onPressed, isNull);
         expect(find.byType(CircularProgressIndicator), findsWidgets);
@@ -290,7 +431,9 @@ void main() {
 
       await _openOwnedDetailDeleteDialog(tester);
 
-      await tester.tap(find.widgetWithText(TextButton, t.common.delete).last);
+      await tester.tap(
+        find.widgetWithText(GlassTextActionButton, t.common.delete).last,
+      );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       await tester.pump(const Duration(milliseconds: 300));
@@ -301,11 +444,11 @@ void main() {
       expect(find.text(t.common.confirmDelete), findsOneWidget);
       expect(find.byType(CircularProgressIndicator), findsNothing);
 
-      final cancelButton = tester.widget<TextButton>(
-        find.widgetWithText(TextButton, t.common.cancel),
+      final cancelButton = tester.widget<GlassTextActionButton>(
+        find.widgetWithText(GlassTextActionButton, t.common.cancel),
       );
-      final deleteButton = tester.widget<TextButton>(
-        find.widgetWithText(TextButton, t.common.delete).last,
+      final deleteButton = tester.widget<GlassTextActionButton>(
+        find.widgetWithText(GlassTextActionButton, t.common.delete).last,
       );
       expect(cancelButton.onPressed, isNotNull);
       expect(deleteButton.onPressed, isNotNull);
@@ -358,7 +501,9 @@ void main() {
       await tester.pumpAndSettle();
 
       await _openOwnedDetailDeleteDialog(tester);
-      await tester.tap(find.widgetWithText(TextButton, t.common.delete).last);
+      await tester.tap(
+        find.widgetWithText(GlassTextActionButton, t.common.delete).last,
+      );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       await tester.pump(const Duration(milliseconds: 300));
@@ -436,7 +581,7 @@ void main() {
 
 Widget _buildTestApp({required Widget child}) {
   return TranslationProvider(
-    child: OKToast(
+    child: AppToastHost(
       child: MaterialApp(
         navigatorKey: rootNavigatorKey,
         home: Scaffold(body: child),
@@ -447,7 +592,7 @@ Widget _buildTestApp({required Widget child}) {
 
 Widget _buildRouterTestApp(GoRouter router) {
   return TranslationProvider(
-    child: OKToast(child: MaterialApp.router(routerConfig: router)),
+    child: AppToastHost(child: MaterialApp.router(routerConfig: router)),
   );
 }
 
@@ -457,33 +602,56 @@ Future<void> _pumpPlaylistPage(WidgetTester tester) async {
   await tester.pump(const Duration(milliseconds: 200));
 }
 
-Future<void> _openDeleteDialog(WidgetTester tester) async {
-  final popupFinder = find.byWidgetPredicate(
-    (widget) => widget is PopupMenuButton,
-  );
-  final dynamic popupState = tester.state(popupFinder);
-  popupState.showButtonMenu();
+/// 列表页的删除入口：先进编辑态，卡片右上角才长出玻璃删除圆钮。
+/// 选择态下卡片长出的勾选片（[GlassSelectableOverlay]）。
+///
+/// 收口后不再是居中的 `Icons.circle_outlined` / `Icons.check_circle` 大图标，
+/// 而是右上角的角标 + 选中描边，所以这里按 widget 属性找而不是按图标找。
+Finder _selectionTicks({bool? selected}) => find.byWidgetPredicate(
+  (w) =>
+      w is GlassSelectableOverlay &&
+      w.selectionMode &&
+      (selected == null || w.selected == selected),
+);
+
+Future<void> _enterEditMode(WidgetTester tester) async {
+  await tester.tap(find.byIcon(Icons.checklist));
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 200));
   await tester.pump(const Duration(milliseconds: 200));
+}
 
-  expect(find.text(t.common.delete), findsOneWidget);
+/// 进编辑态 → 勾选第一张卡片 → 点批量删除浮钮 → 弹确认框。
+/// 勾选当前第一张还没被勾上的卡片。
+Future<void> _tapFirstUnselectedCard(WidgetTester tester) async {
+  // 勾选片挂在卡片上，点卡片本身即可切换（选择态下卡片顶层是勾选 InkWell）
+  final unselected = find.byWidgetPredicate(
+    (w) => w is PlaylistItemWidget && w.isMultiSelect && !w.isSelected,
+  );
+  await tester.tap(unselected.first);
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 300));
+  await tester.pump(const Duration(milliseconds: 300));
+}
 
-  await tester.tap(find.text(t.common.delete));
+Future<void> _openDeleteDialog(WidgetTester tester) async {
+  await _enterEditMode(tester);
+
+  await tester.tap(find.byType(PlaylistItemWidget).first);
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 300));
+  await tester.pump(const Duration(milliseconds: 300));
+
+  await tester.tap(find.byIcon(Icons.delete));
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 200));
   await tester.pump(const Duration(milliseconds: 200));
 }
 
 Future<void> _openDetailMenu(WidgetTester tester) async {
-  final popupFinder = find.byWidgetPredicate(
-    (widget) => widget is PopupMenuButton<String>,
-  );
-  final dynamic popupState = tester.state(popupFinder);
-  popupState.showButtonMenu();
-  await tester.pump();
-  await tester.pump(const Duration(milliseconds: 200));
-  await tester.pump(const Duration(milliseconds: 200));
+  // 收口后「更多」是玻璃圆钮 + showGlassMenu 独立路由，不再是 PopupMenuButton。
+  await tester.tap(find.byIcon(Icons.more_vert));
+  await tester.pumpAndSettle();
 }
 
 Future<void> _openOwnedDetailDeleteDialog(WidgetTester tester) async {
@@ -517,6 +685,8 @@ class _FakePlayListService extends GetxService implements PlayListService {
     required String userId,
     required int page,
     int limit = 20,
+    CancelToken? cancelToken,
+    bool rethrowErrors = false,
   }) async {
     final results = page == 0
         ? List<PlaylistModel>.from(_playlists)
@@ -544,13 +714,18 @@ class _FakePlayListService extends GetxService implements PlayListService {
   }
 
   @override
-  Future<ApiResult<String>> getPlaylistName({
+  Future<ApiResult<PlaylistInfo>> getPlaylistInfo({
     required String playlistId,
   }) async {
     final playlist = _playlists.firstWhereOrNull(
       (item) => item.id == playlistId,
     );
-    return ApiResult.success(data: playlist?.title ?? 'Unknown Playlist');
+    return ApiResult.success(
+      data: (
+        title: playlist?.title ?? 'Unknown Playlist',
+        user: playlist?.user,
+      ),
+    );
   }
 
   @override
@@ -558,6 +733,8 @@ class _FakePlayListService extends GetxService implements PlayListService {
     required String playlistId,
     int page = 0,
     int limit = 32,
+    CancelToken? cancelToken,
+    bool rethrowErrors = false,
   }) async {
     return ApiResult.success(
       data: PageData<Video>(

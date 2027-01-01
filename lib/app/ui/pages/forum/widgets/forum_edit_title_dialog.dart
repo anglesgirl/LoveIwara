@@ -1,23 +1,27 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/services/forum_service.dart';
 import 'package:i_iwara/app/services/app_service.dart';
-import 'package:i_iwara/app/ui/pages/forum/controllers/thread_detail_repository.dart';
-import 'package:i_iwara/app/ui/widgets/md_toast_widget.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_composer.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
-import 'package:oktoast/oktoast.dart';
 
 class ForumEditTitleDialog extends StatefulWidget {
   final String postId;
   final String initialTitle;
-  final ThreadDetailRepository repository;
+
+  /// 接口要的两个定位 id。原先是整只收下数据源再从它身上读这两个字段——
+  /// 让一个纯输入对话框认得列表数据源，正是「刷新打错数据源」那类 bug 的温床。
+  final String categoryId;
+  final String threadId;
   final VoidCallback? onSubmit;
 
   const ForumEditTitleDialog({
     super.key,
     required this.postId,
     required this.initialTitle,
-    required this.repository,
+    required this.categoryId,
+    required this.threadId,
     this.onSubmit,
   });
 
@@ -57,12 +61,7 @@ class _ForumEditTitleDialogState extends State<ForumEditTitleDialog> {
 
     // 检查标题是否为空
     if (_titleController.text.trim().isEmpty) {
-      showToastWidget(
-        MDToastWidget(
-          message: slang.t.errors.titleCanNotBeEmpty,
-          type: MDToastType.error,
-        ),
-      );
+      showAppToast(slang.t.errors.titleCanNotBeEmpty, type: AppToastType.error);
       return;
     }
 
@@ -71,8 +70,8 @@ class _ForumEditTitleDialogState extends State<ForumEditTitleDialog> {
     });
 
     final result = await _forumService.editThreadTitle(
-      widget.repository.categoryId,
-      widget.repository.threadId,
+      widget.categoryId,
+      widget.threadId,
       _titleController.text,
     );
 
@@ -85,12 +84,7 @@ class _ForumEditTitleDialogState extends State<ForumEditTitleDialog> {
         widget.onSubmit?.call();
         AppService.tryPop();
       } else {
-        showToastWidget(
-          MDToastWidget(
-            message: result.message,
-            type: MDToastType.error,
-          ),
-        );
+        showAppToast(result.message, type: AppToastType.error);
       }
     }
   }
@@ -100,6 +94,7 @@ class _ForumEditTitleDialogState extends State<ForumEditTitleDialog> {
     final t = slang.Translations.of(context);
 
     return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
       child: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(16.0),
@@ -107,48 +102,33 @@ class _ForumEditTitleDialogState extends State<ForumEditTitleDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Text(
-                      slang.t.forum.editTitle,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                  IconButton(
-                    onPressed: AppService.tryPop,
-                    icon: const Icon(Icons.close),
-                    tooltip: t.common.close,
-                  ),
-                ],
+              GlassComposerHeader(
+                title: slang.t.forum.editTitle,
+                icon: Icons.title,
+                onClose: AppService.tryPop,
               ),
               const SizedBox(height: 16),
-              TextField(
-                controller: _titleController,
-                maxLength: maxTitleLength,
-                decoration: InputDecoration(
-                  labelText: slang.t.forum.title,
-                  border: const OutlineInputBorder(),
-                  counterText: '$_currentTitleLength / $maxTitleLength',
+              GlassInputSurface(
+                child: TextField(
+                  controller: _titleController,
+                  maxLength: maxTitleLength,
+                  decoration: glassFieldDecoration(
+                    context,
+                    label: slang.t.forum.title,
+                    counterText: '$_currentTitleLength / $maxTitleLength',
+                  ),
+                  enabled: !_isLoading,
                 ),
-                enabled: !_isLoading,
               ),
               const SizedBox(height: 16),
-              ElevatedButton(
-                onPressed: _isLoading ? null : _handleSubmit,
-                child: _isLoading
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                        ),
-                      )
-                    : Text(slang.t.forum.submit),
+              GlassComposerActions(
+                onSubmit:
+                    _currentTitleLength > 0 &&
+                        _currentTitleLength <= maxTitleLength
+                    ? _handleSubmit
+                    : null,
+                submitText: t.forum.submit,
+                isLoading: _isLoading,
               ),
             ],
           ),

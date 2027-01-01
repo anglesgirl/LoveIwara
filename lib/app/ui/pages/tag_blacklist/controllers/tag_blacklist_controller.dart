@@ -1,9 +1,8 @@
 import 'package:get/get.dart';
 import 'package:i_iwara/app/models/tag.model.dart';
 import 'package:i_iwara/app/services/user_service.dart';
-import 'package:i_iwara/app/ui/widgets/md_toast_widget.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/i18n/strings.g.dart';
-import 'package:oktoast/oktoast.dart';
 import 'package:flutter/foundation.dart';
 
 class TagBlacklistController extends GetxController {
@@ -43,24 +42,22 @@ class TagBlacklistController extends GetxController {
       final result = await _userService.fetchProfileUser();
       if (result.isSuccess && result.data != null) {
         blacklistTags.value = result.data!.tagBlacklist ?? [];
+        // 顺带把账号的「隐藏敏感内容」同步到本地，页面顶部的开关读的是它
+        final hideSensitive = result.data!.user?.hideSensitive;
+        if (hideSensitive != null) {
+          _userService.syncHideSensitive(hideSensitive);
+        }
         // 记录初始的 tag 列表状态
         initialTagIds.value = blacklistTags.map((tag) => tag.id).toList();
       } else {
         hasError.value = true;
         errorMessage.value = result.message;
-        showToastWidget(
-          MDToastWidget(message: result.message, type: MDToastType.error),
-        );
+        showAppToast(result.message, type: AppToastType.error);
       }
     } catch (e) {
       hasError.value = true;
       errorMessage.value = e.toString();
-      showToastWidget(
-        MDToastWidget(
-          message: t.errors.failedToFetchData,
-          type: MDToastType.error,
-        ),
-      );
+      showAppToast(t.errors.failedToFetchData, type: AppToastType.error);
     } finally {
       isLoading.value = false;
     }
@@ -74,23 +71,14 @@ class TagBlacklistController extends GetxController {
         tagBlacklist: blacklistTags.map((tag) => tag.id).toList(),
       );
       if (result.isSuccess) {
-        showToastWidget(
-          MDToastWidget(message: t.common.success, type: MDToastType.success),
-        );
+        showAppToast(t.common.success, type: AppToastType.success);
         // 更新初始状态为当前保存成功的状态
         initialTagIds.value = blacklistTags.map((tag) => tag.id).toList();
       } else {
-        showToastWidget(
-          MDToastWidget(message: result.message, type: MDToastType.error),
-        );
+        showAppToast(result.message, type: AppToastType.error);
       }
     } catch (e) {
-      showToastWidget(
-        MDToastWidget(
-          message: t.errors.failedToOperate,
-          type: MDToastType.error,
-        ),
-      );
+      showAppToast(t.errors.failedToOperate, type: AppToastType.error);
     } finally {
       isSaving.value = false;
     }
@@ -105,11 +93,9 @@ class TagBlacklistController extends GetxController {
   bool addTags(List<Tag> tags) {
     // 检查是否超出限制
     if (blacklistTags.length + tags.length > tagLimit) {
-      showToastWidget(
-        MDToastWidget(
-          message: t.errors.tagLimitExceeded(limit: tagLimit),
-          type: MDToastType.error,
-        ),
+      showAppToast(
+        t.errors.tagLimitExceeded(limit: tagLimit),
+        type: AppToastType.error,
       );
       return false;
     }

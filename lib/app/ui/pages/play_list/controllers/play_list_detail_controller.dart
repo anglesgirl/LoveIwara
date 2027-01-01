@@ -1,23 +1,54 @@
 import 'package:get/get.dart';
+import 'package:i_iwara/app/models/user.model.dart';
 import 'package:i_iwara/app/services/play_list_service.dart';
 import 'package:i_iwara/app/ui/pages/play_list/controllers/play_list_detail_repository.dart';
-import 'package:i_iwara/app/ui/widgets/md_toast_widget.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
+import 'package:i_iwara/app/models/video.model.dart';
+import 'package:i_iwara/app/ui/widgets/paged_search/paged_search_controller.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
-import 'package:oktoast/oktoast.dart';
 
 class PlayListDetailController extends GetxController {
   final PlayListService _playListService = Get.find<PlayListService>();
   late PlayListDetailRepository repository;
 
+  /// 列表内搜索：只在本地过滤已加载的项，或另起一套请求扫完整张列表，
+  /// 都不会动浏览列表的翻页游标。
+  late final PagedSearchController<Video> search;
+
   final RxBool isMultiSelect = false.obs;
   final RxSet<String> selectedVideos = <String>{}.obs;
   final RxString playlistTitle = ''.obs;
+
+  /// 这张播放列表是谁的。用来告诉「接着看」抽屉"这是他人的播放列表"
+  /// （见 `PlaylistPlaybackQueue.owner`）。拿不到就保持 null，不影响别的。
+  final Rxn<User> playlistOwner = Rxn<User>();
   final RxBool isDeleting = false.obs;
 
   final String playlistId;
 
   PlayListDetailController({required this.playlistId}) {
-    repository = PlayListDetailRepository(playlistId: playlistId);
+    search = PagedSearchController<Video>(
+      fetchPage: (page, limit, token) async {
+        final result = await _playListService.getPlaylistVideos(
+          playlistId: playlistId,
+          page: page,
+          limit: limit,
+          cancelToken: token,
+          rethrowErrors: true,
+        );
+        if (!result.isSuccess || result.data == null) {
+          throw Exception(result.message);
+        }
+        return result.data!;
+      },
+      idOf: (video) => video.id,
+      matches: (query, video) =>
+          matchesMediaSearch(query, video.title, video.user),
+    );
+    repository = PlayListDetailRepository(
+      playlistId: playlistId,
+      search: search,
+    );
   }
 
   @override
@@ -26,12 +57,19 @@ class PlayListDetailController extends GetxController {
     loadPlaylistName();
   }
 
+  @override
+  void onClose() {
+    search.dispose();
+    super.onClose();
+  }
+
   Future<void> loadPlaylistName() async {
-    final result = await _playListService.getPlaylistName(
+    final result = await _playListService.getPlaylistInfo(
       playlistId: playlistId,
     );
     if (result.isSuccess) {
-      playlistTitle.value = result.data!;
+      playlistTitle.value = result.data!.title;
+      playlistOwner.value = result.data!.user;
     }
   }
 
@@ -43,9 +81,10 @@ class PlayListDetailController extends GetxController {
     if (result.isSuccess) {
       playlistTitle.value = newTitle;
     } else {
-      showToastWidget(
-        MDToastWidget(message: result.message, type: MDToastType.error),
-        position: ToastPosition.bottom,
+      showAppToast(
+        result.message,
+        type: AppToastType.error,
+        position: AppToastPosition.bottom,
       );
     }
   }
@@ -87,24 +126,17 @@ class PlayListDetailController extends GetxController {
       // 删除成功后清空选择状态
       selectedVideos.clear();
 
-      // 刷新列表数据
-      await repository.refresh();
+      // 列表刷新交给页面：分页模式下只有 MediaListView 自己 refresh 才会
+      // 换掉当前显示的那一页，数据源自刷新是刷不到的。
 
       // 显示成功提示
-      showToastWidget(
-        MDToastWidget(
-          message: slang.t.common.success,
-          type: MDToastType.success,
-        ),
-      );
+      showAppToast(slang.t.common.success, type: AppToastType.success);
     } catch (error) {
       // 如果删除失败，显示错误
-      showToastWidget(
-        MDToastWidget(
-          message: 'Delete failed: $error',
-          type: MDToastType.error,
-        ),
-        position: ToastPosition.bottom,
+      showAppToast(
+        'Delete failed: $error',
+        type: AppToastType.error,
+        position: AppToastPosition.bottom,
       );
     } finally {
       isDeleting.value = false;
@@ -122,19 +154,15 @@ class PlayListDetailController extends GetxController {
         playlistId: playlistId,
       );
       if (!result.isSuccess) {
-        showToastWidget(
-          MDToastWidget(message: result.message, type: MDToastType.error),
-          position: ToastPosition.bottom,
+        showAppToast(
+          result.message,
+          type: AppToastType.error,
+          position: AppToastPosition.bottom,
         );
         return false;
       }
 
-      showToastWidget(
-        MDToastWidget(
-          message: slang.t.common.success,
-          type: MDToastType.success,
-        ),
-      );
+      showAppToast(slang.t.common.success, type: AppToastType.success);
       return true;
     } finally {
       isDeleting.value = false;

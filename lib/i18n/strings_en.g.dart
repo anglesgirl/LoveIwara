@@ -40,60 +40,79 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	Translations $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => Translations(meta: meta ?? this.$meta);
 
 	// Translations
-	late final TranslationsPersonalProfileEn personalProfile = TranslationsPersonalProfileEn._(_root);
-	late final TranslationsTutorialEn tutorial = TranslationsTutorialEn._(_root);
-	late final TranslationsCommonEn common = TranslationsCommonEn._(_root);
-	late final TranslationsAuthEn auth = TranslationsAuthEn._(_root);
-	late final TranslationsErrorsEn errors = TranslationsErrorsEn._(_root);
-	late final TranslationsFriendsEn friends = TranslationsFriendsEn._(_root);
-	late final TranslationsAuthorProfileEn authorProfile = TranslationsAuthorProfileEn._(_root);
-	late final TranslationsFavoritesEn favorites = TranslationsFavoritesEn._(_root);
-	late final TranslationsGalleryDetailEn galleryDetail = TranslationsGalleryDetailEn._(_root);
-	late final TranslationsPlayListEn playList = TranslationsPlayListEn._(_root);
-	late final TranslationsSearchEn search = TranslationsSearchEn._(_root);
-	late final TranslationsMediaListEn mediaList = TranslationsMediaListEn._(_root);
-	late final TranslationsSettingsEn settings = TranslationsSettingsEn._(_root);
-	late final TranslationsFavoriteTagsEn favoriteTags = TranslationsFavoriteTagsEn._(_root);
-	late final TranslationsOreno3dEn oreno3d = TranslationsOreno3dEn._(_root);
-	late final TranslationsSignInEn signIn = TranslationsSignInEn._(_root);
-	late final TranslationsSubscriptionsEn subscriptions = TranslationsSubscriptionsEn._(_root);
-	late final TranslationsVideoDetailEn videoDetail = TranslationsVideoDetailEn._(_root);
-	late final TranslationsShareEn share = TranslationsShareEn._(_root);
-	late final TranslationsMarkdownEn markdown = TranslationsMarkdownEn._(_root);
-	late final TranslationsForumEn forum = TranslationsForumEn._(_root);
-	late final TranslationsNotificationsEn notifications = TranslationsNotificationsEn._(_root);
-	late final TranslationsConversationEn conversation = TranslationsConversationEn._(_root);
-	late final TranslationsSplashEn splash = TranslationsSplashEn._(_root);
-	late final TranslationsDownloadEn download = TranslationsDownloadEn._(_root);
-	late final TranslationsDownloadNotificationsEn downloadNotifications = TranslationsDownloadNotificationsEn._(_root);
-	late final TranslationsFavoriteEn favorite = TranslationsFavoriteEn._(_root);
-	late final TranslationsTranslationEn translation = TranslationsTranslationEn._(_root);
-	late final TranslationsNavigationOrderSettingsEn navigationOrderSettings = TranslationsNavigationOrderSettingsEn._(_root);
-	late final TranslationsNewsEn news = TranslationsNewsEn._(_root);
-	late final TranslationsDisplaySettingsEn displaySettings = TranslationsDisplaySettingsEn._(_root);
-	late final TranslationsLayoutSettingsEn layoutSettings = TranslationsLayoutSettingsEn._(_root);
-	late final TranslationsMediaPlayerEn mediaPlayer = TranslationsMediaPlayerEn._(_root);
-	late final TranslationsDiagnosticsEn diagnostics = TranslationsDiagnosticsEn._(_root);
-	late final TranslationsLogViewerEn logViewer = TranslationsLogViewerEn._(_root);
-	late final TranslationsCrashRecoveryDialogEn crashRecoveryDialog = TranslationsCrashRecoveryDialogEn._(_root);
-	late final TranslationsLinkInputDialogEn linkInputDialog = TranslationsLinkInputDialogEn._(_root);
-	late final TranslationsLogEn log = TranslationsLogEn._(_root);
-	late final TranslationsEmojiEn emoji = TranslationsEmojiEn._(_root);
-	late final TranslationsSearchFilterEn searchFilter = TranslationsSearchFilterEn._(_root);
-	late final TranslationsFirstTimeSetupEn firstTimeSetup = TranslationsFirstTimeSetupEn._(_root);
-	late final TranslationsProxyHelperEn proxyHelper = TranslationsProxyHelperEn._(_root);
-	late final TranslationsTagSelectorEn tagSelector = TranslationsTagSelectorEn._(_root);
-	late final TranslationsAnime4kEn anime4k = TranslationsAnime4kEn._(_root);
-	late final TranslationsSiteModeEn siteMode = TranslationsSiteModeEn._(_root);
-	late final TranslationsSavedSearchConfigEn savedSearchConfig = TranslationsSavedSearchConfigEn._(_root);
-	late final TranslationsSavedSearchEn savedSearch = TranslationsSavedSearchEn._(_root);
-	late final TranslationsDefaultBlacklistReminderEn defaultBlacklistReminder = TranslationsDefaultBlacklistReminderEn._(_root);
-	late final TranslationsColorVisionAssistEn colorVisionAssist = TranslationsColorVisionAssistEn._(_root);
+	late final TranslationsPersonalProfileEn personalProfile = TranslationsPersonalProfileEn.internal(_root);
+	late final TranslationsTutorialEn tutorial = TranslationsTutorialEn.internal(_root);
+	late final TranslationsCommonEn common = TranslationsCommonEn.internal(_root);
+	late final TranslationsAuthEn auth = TranslationsAuthEn.internal(_root);
+	late final TranslationsErrorsEn errors = TranslationsErrorsEn.internal(_root);
+	late final TranslationsFriendsEn friends = TranslationsFriendsEn.internal(_root);
+	late final TranslationsAuthorProfileEn authorProfile = TranslationsAuthorProfileEn.internal(_root);
+	late final TranslationsFavoritesEn favorites = TranslationsFavoritesEn.internal(_root);
+	late final TranslationsGalleryDetailEn galleryDetail = TranslationsGalleryDetailEn.internal(_root);
+	late final TranslationsPlayListEn playList = TranslationsPlayListEn.internal(_root);
+	late final TranslationsSearchEn search = TranslationsSearchEn.internal(_root);
+	late final TranslationsMediaListEn mediaList = TranslationsMediaListEn.internal(_root);
+	late final TranslationsSettingsEn settings = TranslationsSettingsEn.internal(_root);
+	late final TranslationsFavoriteTagsEn favoriteTags = TranslationsFavoriteTagsEn.internal(_root);
+	late final TranslationsOreno3dEn oreno3d = TranslationsOreno3dEn.internal(_root);
+	late final TranslationsSignInEn signIn = TranslationsSignInEn.internal(_root);
+	late final TranslationsSubscriptionsEn subscriptions = TranslationsSubscriptionsEn.internal(_root);
+	late final TranslationsVideoDetailEn videoDetail = TranslationsVideoDetailEn.internal(_root);
+	late final TranslationsShareEn share = TranslationsShareEn.internal(_root);
+	late final TranslationsMarkdownEn markdown = TranslationsMarkdownEn.internal(_root);
+	late final TranslationsForumEn forum = TranslationsForumEn.internal(_root);
+	late final TranslationsNotificationsEn notifications = TranslationsNotificationsEn.internal(_root);
+	late final TranslationsConversationEn conversation = TranslationsConversationEn.internal(_root);
+	late final TranslationsSplashEn splash = TranslationsSplashEn.internal(_root);
+	late final TranslationsDownloadEn download = TranslationsDownloadEn.internal(_root);
+	late final TranslationsDownloadNotificationsEn downloadNotifications = TranslationsDownloadNotificationsEn.internal(_root);
+	late final TranslationsFavoriteEn favorite = TranslationsFavoriteEn.internal(_root);
+	late final TranslationsTranslationEn translation = TranslationsTranslationEn.internal(_root);
+	late final TranslationsBottomNavEn bottomNav = TranslationsBottomNavEn.internal(_root);
+	late final TranslationsNavigationOrderSettingsEn navigationOrderSettings = TranslationsNavigationOrderSettingsEn.internal(_root);
+	late final TranslationsNewsEn news = TranslationsNewsEn.internal(_root);
+	late final TranslationsDisplaySettingsEn displaySettings = TranslationsDisplaySettingsEn.internal(_root);
+	late final TranslationsLayoutSettingsEn layoutSettings = TranslationsLayoutSettingsEn.internal(_root);
+	late final TranslationsMediaPlayerEn mediaPlayer = TranslationsMediaPlayerEn.internal(_root);
+	late final TranslationsDiagnosticsEn diagnostics = TranslationsDiagnosticsEn.internal(_root);
+	late final TranslationsLogViewerEn logViewer = TranslationsLogViewerEn.internal(_root);
+	late final TranslationsCrashRecoveryDialogEn crashRecoveryDialog = TranslationsCrashRecoveryDialogEn.internal(_root);
+	late final TranslationsLinkInputDialogEn linkInputDialog = TranslationsLinkInputDialogEn.internal(_root);
+	late final TranslationsLogEn log = TranslationsLogEn.internal(_root);
+	late final TranslationsEmojiEn emoji = TranslationsEmojiEn.internal(_root);
+	late final TranslationsSearchFilterEn searchFilter = TranslationsSearchFilterEn.internal(_root);
+	late final TranslationsFirstTimeSetupEn firstTimeSetup = TranslationsFirstTimeSetupEn.internal(_root);
+	late final TranslationsProxyHelperEn proxyHelper = TranslationsProxyHelperEn.internal(_root);
+	late final TranslationsTagSelectorEn tagSelector = TranslationsTagSelectorEn.internal(_root);
+	late final TranslationsAnime4kEn anime4k = TranslationsAnime4kEn.internal(_root);
+	late final TranslationsSiteModeEn siteMode = TranslationsSiteModeEn.internal(_root);
+	late final TranslationsSavedSearchConfigEn savedSearchConfig = TranslationsSavedSearchConfigEn.internal(_root);
+	late final TranslationsSavedSearchEn savedSearch = TranslationsSavedSearchEn.internal(_root);
+	late final TranslationsDefaultBlacklistReminderEn defaultBlacklistReminder = TranslationsDefaultBlacklistReminderEn.internal(_root);
+	late final TranslationsHideSensitiveReminderEn hideSensitiveReminder = TranslationsHideSensitiveReminderEn.internal(_root);
+	late final TranslationsColorVisionAssistEn colorVisionAssist = TranslationsColorVisionAssistEn.internal(_root);
+	late final TranslationsExternalPlayerEn externalPlayer = TranslationsExternalPlayerEn.internal(_root);
+	late final TranslationsWatchLaterEn watchLater = TranslationsWatchLaterEn.internal(_root);
+	late final TranslationsMediaMenuEn mediaMenu = TranslationsMediaMenuEn.internal(_root);
+	late final TranslationsMediaPreviewEn mediaPreview = TranslationsMediaPreviewEn.internal(_root);
+	late final TranslationsPlaybackQueueEn playbackQueue = TranslationsPlaybackQueueEn.internal(_root);
+	late final TranslationsVrFormatEn vrFormat = TranslationsVrFormatEn.internal(_root);
+	late final TranslationsLocalMediaEn localMedia = TranslationsLocalMediaEn.internal(_root);
+	late final TranslationsHistoryPageEn historyPage = TranslationsHistoryPageEn.internal(_root);
+	late final TranslationsAiEn ai = TranslationsAiEn.internal(_root);
+	late final TranslationsFollowSearchEn followSearch = TranslationsFollowSearchEn.internal(_root);
+	late final TranslationsPagedSearchEn pagedSearch = TranslationsPagedSearchEn.internal(_root);
+	late final TranslationsPollEn poll = TranslationsPollEn.internal(_root);
+	late final TranslationsFrameInterpEn frameInterp = TranslationsFrameInterpEn.internal(_root);
+	late final TranslationsTagsPromoEn tagsPromo = TranslationsTagsPromoEn.internal(_root);
+	late final TranslationsUserRoleEn userRole = TranslationsUserRoleEn.internal(_root);
+	late final TranslationsDonateEn donate = TranslationsDonateEn.internal(_root);
+	late final TranslationsTagPickerEn tagPicker = TranslationsTagPickerEn.internal(_root);
 }
 
 // Path: personalProfile
 class TranslationsPersonalProfileEn {
-	TranslationsPersonalProfileEn._(this._root);
+	TranslationsPersonalProfileEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -231,55 +250,40 @@ class TranslationsPersonalProfileEn {
 
 // Path: tutorial
 class TranslationsTutorialEn {
-	TranslationsTutorialEn._(this._root);
+	TranslationsTutorialEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// en: 'Special Follow Feature'
-	String get specialFollowFeature => 'Special Follow Feature';
+	/// en: 'Special Follow'
+	String get specialFollowFeature => 'Special Follow';
 
-	/// en: 'This shows authors you follow specially. Go to video, gallery, or author detail pages, click the follow button, then select "Add as Special Follow".'
-	String get specialFollowDescription => 'This shows authors you follow specially. Go to video, gallery, or author detail pages, click the follow button, then select "Add as Special Follow".';
+	/// en: 'Mark the authors you watch most as special follows, then jump straight to their latest uploads from here.'
+	String get specialFollowDescription => 'Mark the authors you watch most as special follows, then jump straight to their latest uploads from here.';
 
-	/// en: 'Example: Author Info Row'
-	String get exampleAuthorInfoRow => 'Example: Author Info Row';
+	/// en: 'Three steps'
+	String get stepsTitle => 'Three steps';
 
-	/// en: 'Author Name'
-	String get authorName => 'Author Name';
+	/// en: 'Tap Follow on the author's video, gallery, or profile page.'
+	String get stepFollowAuthor => 'Tap Follow on the author\'s video, gallery, or profile page.';
 
-	/// en: 'Followed'
-	String get followed => 'Followed';
+	/// en: 'Tap Followed again, then pick Special Follow from the menu.'
+	String get stepPickSpecial => 'Tap Followed again, then pick Special Follow from the menu.';
 
-	/// en: 'Click "Followed" button → Select "Add as Special Follow"'
-	String get specialFollowInstruction => 'Click "Followed" button → Select "Add as Special Follow"';
+	/// en: 'Come back here and switch to that author with the avatar picker above.'
+	String get stepSwitchHere => 'Come back here and switch to that author with the avatar picker above.';
 
-	/// en: 'Follow Button Locations:'
-	String get followButtonLocations => 'Follow Button Locations:';
+	/// en: 'Manage the special follow list under Sidebar - Following List - Special Follows.'
+	String get specialFollowManagementTip => 'Manage the special follow list under Sidebar - Following List - Special Follows.';
 
-	/// en: 'Video Detail Page'
-	String get videoDetailPage => 'Video Detail Page';
-
-	/// en: 'Gallery Detail Page'
-	String get galleryDetailPage => 'Gallery Detail Page';
-
-	/// en: 'Author Detail Page'
-	String get authorDetailPage => 'Author Detail Page';
-
-	/// en: 'After Special Follow, you can quickly view the latest content of the author!'
-	String get afterSpecialFollow => 'After Special Follow, you can quickly view the latest content of the author!';
-
-	/// en: 'Special Follow list can be managed in Sidebar - Following List - Special Follow List page'
-	String get specialFollowManagementTip => 'Special Follow list can be managed in Sidebar - Following List - Special Follow List page';
-
-	/// en: 'Skip'
-	String get skip => 'Skip';
+	/// en: 'Got it'
+	String get gotIt => 'Got it';
 }
 
 // Path: common
 class TranslationsCommonEn {
-	TranslationsCommonEn._(this._root);
+	TranslationsCommonEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -287,6 +291,9 @@ class TranslationsCommonEn {
 
 	/// en: 'Sort'
 	String get sort => 'Sort';
+
+	/// en: 'Filter'
+	String get filter => 'Filter';
 
 	/// en: 'Love Iwara'
 	String get appName => 'Love Iwara';
@@ -315,8 +322,8 @@ class TranslationsCommonEn {
 	/// en: 'Scroll to Top'
 	String get scrollToTop => 'Scroll to Top';
 
-	/// en: 'Privacy content, not displayed'
-	String get privacyHint => 'Privacy content, not displayed';
+	/// en: 'Privacy mode is on, content is hidden'
+	String get privacyHint => 'Privacy mode is on, content is hidden';
 
 	/// en: 'Latest'
 	String get latest => 'Latest';
@@ -414,8 +421,11 @@ class TranslationsCommonEn {
 	/// en: 'Comment Updated Successfully'
 	String get commentUpdatedSuccessfully => 'Comment Updated Successfully';
 
-	/// en: '${count} Comments'
-	String totalComments({required Object count}) => '${count} Comments';
+	/// en: '(one) {${n} Comment} (other) {${n} Comments}'
+	String totalComments({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} Comment',
+		other: '${n} Comments',
+	);
 
 	/// en: 'Write your comment here...'
 	String get writeYourCommentHere => 'Write your comment here...';
@@ -447,14 +457,23 @@ class TranslationsCommonEn {
 	/// en: 'Just Now'
 	String get justNow => 'Just Now';
 
-	/// en: '${num} minutes ago'
-	String minutesAgo({required Object num}) => '${num} minutes ago';
+	/// en: '(one) {${n} minute ago} (other) {${n} minutes ago}'
+	String minutesAgo({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} minute ago',
+		other: '${n} minutes ago',
+	);
 
-	/// en: '${num} hours ago'
-	String hoursAgo({required Object num}) => '${num} hours ago';
+	/// en: '(one) {${n} hour ago} (other) {${n} hours ago}'
+	String hoursAgo({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} hour ago',
+		other: '${n} hours ago',
+	);
 
-	/// en: '${num} days ago'
-	String daysAgo({required Object num}) => '${num} days ago';
+	/// en: '(one) {${n} day ago} (other) {${n} days ago}'
+	String daysAgo({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} day ago',
+		other: '${n} days ago',
+	);
 
 	/// en: '${num} edited'
 	String editedAt({required Object num}) => '${num} edited';
@@ -555,6 +574,9 @@ class TranslationsCommonEn {
 	/// en: 'Select All'
 	String get selectAll => 'Select All';
 
+	/// en: 'Invert Selection'
+	String get invertSelection => 'Invert Selection';
+
 	/// en: 'Exit Edit Mode'
 	String get exitEditMode => 'Exit Edit Mode';
 
@@ -570,8 +592,11 @@ class TranslationsCommonEn {
 	/// en: 'Subscriptions'
 	String get subscriptions => 'Subscriptions';
 
-	/// en: '${num} videos'
-	String videoCount({required Object num}) => '${num} videos';
+	/// en: '(one) {${n} video} (other) {${n} videos}'
+	String videoCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} video',
+		other: '${n} videos',
+	);
 
 	/// en: 'Share'
 	String get share => 'Share';
@@ -638,6 +663,12 @@ class TranslationsCommonEn {
 
 	/// en: 'Clear Selection'
 	String get clearSelection => 'Clear Selection';
+
+	/// en: 'Select items to continue'
+	String get selectItemsToContinue => 'Select items to continue';
+
+	/// en: 'and ${num} more'
+	String andMoreItems({required Object num}) => 'and ${num} more';
 
 	/// en: 'Batch Delete'
 	String get batchDelete => 'Batch Delete';
@@ -729,6 +760,18 @@ class TranslationsCommonEn {
 	/// en: 'Original Text'
 	String get originalText => 'Original Text';
 
+	/// en: 'Translated'
+	String get translatedTag => 'Translated';
+
+	/// en: 'Translation'
+	String get translationText => 'Translation';
+
+	/// en: 'Already in the target language'
+	String get alreadyInTargetLanguage => 'Already in the target language';
+
+	/// en: 'Translating'
+	String get translatingShort => 'Translating';
+
 	/// en: 'Show Original Text'
 	String get showOriginalText => 'Show Original Text';
 
@@ -749,6 +792,15 @@ class TranslationsCommonEn {
 
 	/// en: 'Agree to Rules'
 	String get agreeToRules => 'Agree to Rules';
+
+	/// en: 'Tap to read again'
+	String get tapToReread => 'Tap to read again';
+
+	/// en: 'Read and agree to the community rules before posting'
+	String get rulesRequiredHint => 'Read and agree to the community rules before posting';
+
+	/// en: 'Read & agree'
+	String get readAndAgree => 'Read & agree';
 
 	/// en: 'Markdown Syntax Help'
 	String get markdownSyntaxHelp => 'Markdown Syntax Help';
@@ -819,6 +871,9 @@ class TranslationsCommonEn {
 	/// en: 'Select Quality'
 	String get selectQuality => 'Select Quality';
 
+	/// en: 'Source'
+	String get videoQualitySource => 'Source';
+
 	/// en: 'Select image quality'
 	String get selectImageQuality => 'Select image quality';
 
@@ -849,6 +904,9 @@ class TranslationsCommonEn {
 	/// en: 'Followed successfully, click again to special follow'
 	String get followSuccessClickAgainToSpecialFollow => 'Followed successfully, click again to special follow';
 
+	/// en: 'Added to special follows — pick them from the selector at the top-right of the Subscriptions page for quick access'
+	String get specialFollowTip => 'Added to special follows — pick them from the selector at the top-right of the Subscriptions page for quick access';
+
 	/// en: 'Are you sure you want to exit?'
 	String get exitConfirmTip => 'Are you sure you want to exit?';
 
@@ -864,11 +922,20 @@ class TranslationsCommonEn {
 	/// en: 'You have unsaved changes'
 	String get unsavedChanges => 'You have unsaved changes';
 
-	/// en: 'Drag to reorder • Swipe left to remove'
-	String get specialFollowsManagementTip => 'Drag to reorder • Swipe left to remove';
+	/// en: 'Drag the handle to reorder • Tap the button to remove'
+	String get specialFollowsManagementTip => 'Drag the handle to reorder • Tap the button to remove';
 
 	/// en: 'Special Follows Management'
 	String get specialFollowsManagement => 'Special Follows Management';
+
+	/// en: 'Remove special follow'
+	String get removeSpecialFollow => 'Remove special follow';
+
+	/// en: 'Remove ${name} from special follows?'
+	String removeSpecialFollowConfirm({required Object name}) => 'Remove ${name} from special follows?';
+
+	/// en: 'No special follows yet'
+	String get noSpecialFollows => 'No special follows yet';
 
 	/// en: 'Create Time Desc'
 	String get createTimeDesc => 'Create Time Desc';
@@ -876,7 +943,7 @@ class TranslationsCommonEn {
 	/// en: 'Create Time Asc'
 	String get createTimeAsc => 'Create Time Asc';
 
-	late final TranslationsCommonPaginationEn pagination = TranslationsCommonPaginationEn._(_root);
+	late final TranslationsCommonPaginationEn pagination = TranslationsCommonPaginationEn.internal(_root);
 
 	/// en: 'Notice'
 	String get notice => 'Notice';
@@ -902,6 +969,9 @@ class TranslationsCommonEn {
 	/// en: 'Copy'
 	String get copy => 'Copy';
 
+	/// en: 'Select & Copy'
+	String get selectCopy => 'Select & Copy';
+
 	/// en: 'Copied to clipboard'
 	String get copiedToClipboard => 'Copied to clipboard';
 
@@ -922,6 +992,9 @@ class TranslationsCommonEn {
 
 	/// en: 'Like This Video'
 	String get likeThisVideo => 'Like This Video';
+
+	/// en: 'Like This Gallery'
+	String get likeThisGallery => 'Like This Gallery';
 
 	/// en: 'Operation'
 	String get operation => 'Operation';
@@ -944,7 +1017,7 @@ class TranslationsCommonEn {
 
 // Path: auth
 class TranslationsAuthEn {
-	TranslationsAuthEn._(this._root);
+	TranslationsAuthEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -1037,7 +1110,7 @@ class TranslationsAuthEn {
 
 // Path: errors
 class TranslationsErrorsEn {
-	TranslationsErrorsEn._(this._root);
+	TranslationsErrorsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -1214,12 +1287,12 @@ class TranslationsErrorsEn {
 	/// en: 'Content not found or has been deleted'
 	String get notFound => 'Content not found or has been deleted';
 
-	late final TranslationsErrorsNetworkEn network = TranslationsErrorsNetworkEn._(_root);
+	late final TranslationsErrorsNetworkEn network = TranslationsErrorsNetworkEn.internal(_root);
 }
 
 // Path: friends
 class TranslationsFriendsEn {
-	TranslationsFriendsEn._(this._root);
+	TranslationsFriendsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -1252,7 +1325,7 @@ class TranslationsFriendsEn {
 
 // Path: authorProfile
 class TranslationsAuthorProfileEn {
-	TranslationsAuthorProfileEn._(this._root);
+	TranslationsAuthorProfileEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -1267,7 +1340,7 @@ class TranslationsAuthorProfileEn {
 
 // Path: favorites
 class TranslationsFavoritesEn {
-	TranslationsFavoritesEn._(this._root);
+	TranslationsFavoritesEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -1278,21 +1351,39 @@ class TranslationsFavoritesEn {
 
 	/// en: 'My Favorites'
 	String get myFavorites => 'My Favorites';
+
+	/// en: 'Remove selected favorites'
+	String get batchCancelFavorite => 'Remove selected favorites';
+
+	/// en: 'Remove the ${count} selected item(s) from favorites? You can restore them by tapping the cards afterwards.'
+	String batchCancelFavoriteConfirm({required Object count}) => 'Remove the ${count} selected item(s) from favorites? You can restore them by tapping the cards afterwards.';
+
+	/// en: 'Removed ${count} item(s) from favorites'
+	String batchCancelFavoriteSuccess({required Object count}) => 'Removed ${count} item(s) from favorites';
+
+	/// en: 'Removed ${success} item(s), ${failed} failed'
+	String batchCancelFavoriteResult({required Object success, required Object failed}) => 'Removed ${success} item(s), ${failed} failed';
 }
 
 // Path: galleryDetail
 class TranslationsGalleryDetailEn {
-	TranslationsGalleryDetailEn._(this._root);
+	TranslationsGalleryDetailEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
+
+	/// en: 'Browse in space'
+	String get browseInSpace => 'Browse in space';
 
 	/// en: 'Gallery Detail'
 	String get galleryDetail => 'Gallery Detail';
 
 	/// en: 'View Gallery Detail'
 	String get viewGalleryDetail => 'View Gallery Detail';
+
+	/// en: 'Reset zoom'
+	String get zoomReset => 'Reset zoom';
 
 	/// en: 'Copy Link'
 	String get copyLink => 'Copy Link';
@@ -1348,13 +1439,25 @@ class TranslationsGalleryDetailEn {
 	/// en: 'No related galleries'
 	String get noRelatedGalleries => 'No related galleries';
 
+	/// en: 'Scroll left'
+	String get scrollLeft => 'Scroll left';
+
+	/// en: 'Scroll right'
+	String get scrollRight => 'Scroll right';
+
 	/// en: 'Click Left and Right Edge to Switch Image'
 	String get clickLeftAndRightEdgeToSwitchImage => 'Click Left and Right Edge to Switch Image';
+
+	/// en: 'Landscape Fullscreen'
+	String get rotateToLandscape => 'Landscape Fullscreen';
+
+	/// en: 'Back to Portrait'
+	String get backToPortrait => 'Back to Portrait';
 }
 
 // Path: playList
 class TranslationsPlayListEn {
-	TranslationsPlayListEn._(this._root);
+	TranslationsPlayListEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -1411,7 +1514,7 @@ class TranslationsPlayListEn {
 
 // Path: search
 class TranslationsSearchEn {
-	TranslationsSearchEn._(this._root);
+	TranslationsSearchEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -1431,6 +1534,24 @@ class TranslationsSearchEn {
 
 	/// en: 'Please enter search content'
 	String get pleaseEnterSearchContent => 'Please enter search content';
+
+	/// en: 'Exact'
+	String get exactMatch => 'Exact';
+
+	/// en: 'Matching the phrase exactly, and searching Chinese and Japanese titles too. Tap for a looser search.'
+	String get exactMatchOnHint => 'Matching the phrase exactly, and searching Chinese and Japanese titles too. Tap for a looser search.';
+
+	/// en: 'Loose matching — Iwara splits the words up. Tap to match the exact phrase.'
+	String get exactMatchOffHint => 'Loose matching — Iwara splits the words up. Tap to match the exact phrase.';
+
+	/// en: 'Also search the tag'
+	String get tagExpansion => 'Also search the tag';
+
+	/// en: 'Also searching the tag “${tags}” and its Japanese/English names — many uploads never put your word in the title.'
+	String tagExpansionOnHint({required Object tags}) => 'Also searching the tag “${tags}” and its Japanese/English names — many uploads never put your word in the title.';
+
+	/// en: 'Searching only your exact words. Turn on to also search the tag “${tags}” and its names in other languages.'
+	String tagExpansionOffHint({required Object tags}) => 'Searching only your exact words. Turn on to also search the tag “${tags}” and its names in other languages.';
 
 	/// en: 'Search History'
 	String get searchHistory => 'Search History';
@@ -1501,7 +1622,7 @@ class TranslationsSearchEn {
 
 // Path: mediaList
 class TranslationsMediaListEn {
-	TranslationsMediaListEn._(this._root);
+	TranslationsMediaListEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -1513,7 +1634,7 @@ class TranslationsMediaListEn {
 
 // Path: settings
 class TranslationsSettingsEn {
-	TranslationsSettingsEn._(this._root);
+	TranslationsSettingsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -1537,11 +1658,29 @@ class TranslationsSettingsEn {
 	/// en: 'This configuration determines whether the video progress bottom bar will be shown when the toolbar is hidden.'
 	String get showVideoProgressBottomBarWhenToolbarHiddenDesc => 'This configuration determines whether the video progress bottom bar will be shown when the toolbar is hidden.';
 
-	/// en: 'Show Up Next Edge Hint'
-	String get showFullscreenUpNextHint => 'Show Up Next Edge Hint';
+	/// en: 'Seek Preview Size'
+	String get seekPreviewSize => 'Seek Preview Size';
 
-	/// en: 'Show a small edge tab in fullscreen so you can quickly open the Up Next drawer.'
-	String get showFullscreenUpNextHintDesc => 'Show a small edge tab in fullscreen so you can quickly open the Up Next drawer.';
+	/// en: 'How large the preview window above the progress bar is. It already follows the player size and the video's aspect ratio; this only nudges it.'
+	String get seekPreviewSizeDesc => 'How large the preview window above the progress bar is. It already follows the player size and the video\'s aspect ratio; this only nudges it.';
+
+	/// en: 'Small'
+	String get seekPreviewSizeSmall => 'Small';
+
+	/// en: 'Standard'
+	String get seekPreviewSizeStandard => 'Standard';
+
+	/// en: 'Large'
+	String get seekPreviewSizeLarge => 'Large';
+
+	/// en: 'The size derived from the player and the video'
+	String get seekPreviewSizeStandardDesc => 'The size derived from the player and the video';
+
+	/// en: 'Show the "Up next" handle'
+	String get showFullscreenUpNextHint => 'Show the "Up next" handle';
+
+	/// en: 'Shows a small handle on the right edge of the player that opens the queue drawer (source / playlist / watch later). There is no other way in once it is off.'
+	String get showFullscreenUpNextHintDesc => 'Shows a small handle on the right edge of the player that opens the queue drawer (source / playlist / watch later). There is no other way in once it is off.';
 
 	/// en: 'Basic Settings'
 	String get basicSettings => 'Basic Settings';
@@ -1644,6 +1783,8 @@ class TranslationsSettingsEn {
 
 	/// en: 'Proxy Config'
 	String get proxyConfig => 'Proxy Config';
+
+	late final TranslationsSettingsProxyEditorEn proxyEditor = TranslationsSettingsProxyEditorEn.internal(_root);
 
 	/// en: 'This is http proxy address'
 	String get thisIsHttpProxyAddress => 'This is http proxy address';
@@ -1759,9 +1900,6 @@ class TranslationsSettingsEn {
 	/// en: 'Ignore This Version'
 	String get ignoreThisVersion => 'Ignore This Version';
 
-	/// en: 'Current version is too low, please update as soon as possible'
-	String get minVersionUpdateRequired => 'Current version is too low, please update as soon as possible';
-
 	/// en: 'This is a mandatory update. Please update to the latest version as soon as possible'
 	String get forceUpdateTip => 'This is a mandatory update. Please update to the latest version as soon as possible';
 
@@ -1813,17 +1951,158 @@ class TranslationsSettingsEn {
 	/// en: 'Privacy Mode'
 	String get activeBackgroundPrivacyMode => 'Privacy Mode';
 
-	/// en: 'Prevent screenshots, hide screen when running in the background...'
-	String get activeBackgroundPrivacyModeDesc => 'Prevent screenshots, hide screen when running in the background...';
+	/// en: 'Block screenshots and screen recording, and hide the screen in the background'
+	String get activeBackgroundPrivacyModeDesc => 'Block screenshots and screen recording, and hide the screen in the background';
+
+	/// en: 'Hide the screen when the app goes to the background (this platform cannot block screenshots)'
+	String get activeBackgroundPrivacyModeDescNonAndroid => 'Hide the screen when the app goes to the background (this platform cannot block screenshots)';
+
+	/// en: 'Block screenshots and screen recording'
+	String get activeBackgroundPrivacyModeDescScreenshotOnly => 'Block screenshots and screen recording';
 
 	/// en: 'Privacy'
 	String get privacy => 'Privacy';
+
+	/// en: 'App Lock'
+	String get appLock => 'App Lock';
+
+	/// en: 'Enable app lock'
+	String get appLockEnabled => 'Enable app lock';
+
+	/// en: 'Require a PIN or biometrics to open the app; the background preview is hidden automatically'
+	String get appLockEnabledDesc => 'Require a PIN or biometrics to open the app; the background preview is hidden automatically';
+
+	/// en: 'On · PIN protected'
+	String get appLockEnabledSummary => 'On · PIN protected';
+
+	/// en: 'Off'
+	String get appLockDisabledSummary => 'Off';
+
+	/// en: 'Lock after leaving app'
+	String get appLockTimeout => 'Lock after leaving app';
+
+	/// en: 'Time allowed in the background before authentication is required'
+	String get appLockTimeoutDesc => 'Time allowed in the background before authentication is required';
+
+	/// en: 'Lock after screen lock'
+	String get appLockAfterScreenOff => 'Lock after screen lock';
+
+	/// en: 'Require authentication after the device screen is locked'
+	String get appLockAfterScreenOffDesc => 'Require authentication after the device screen is locked';
+
+	/// en: 'Disabled'
+	String get appLockTimeoutDisabled => 'Disabled';
+
+	/// en: 'Immediately'
+	String get appLockImmediately => 'Immediately';
+
+	/// en: '${seconds} seconds'
+	String appLockSeconds({required Object seconds}) => '${seconds} seconds';
+
+	/// en: '${minutes} minutes'
+	String appLockMinutes({required Object minutes}) => '${minutes} minutes';
+
+	/// en: 'Use biometrics'
+	String get appLockUseBiometrics => 'Use biometrics';
+
+	/// en: 'Unlock with fingerprint or face recognition'
+	String get appLockUseBiometricsDesc => 'Unlock with fingerprint or face recognition';
+
+	/// en: 'No enrolled biometrics are available on this device'
+	String get appLockBiometricsUnavailable => 'No enrolled biometrics are available on this device';
+
+	/// en: 'Set PIN'
+	String get appLockSetPin => 'Set PIN';
+
+	/// en: 'Enter PIN'
+	String get appLockEnterPin => 'Enter PIN';
+
+	/// en: 'Confirm PIN'
+	String get appLockConfirmPin => 'Confirm PIN';
+
+	/// en: 'Enter current PIN'
+	String get appLockCurrentPin => 'Enter current PIN';
+
+	/// en: 'Enter new PIN'
+	String get appLockNewPin => 'Enter new PIN';
+
+	/// en: 'PIN must contain 4–8 digits'
+	String get appLockPinRequirements => 'PIN must contain 4–8 digits';
+
+	/// en: 'PINs do not match'
+	String get appLockPinsDoNotMatch => 'PINs do not match';
+
+	/// en: 'Incorrect PIN'
+	String get appLockInvalidPin => 'Incorrect PIN';
+
+	/// en: 'Could not securely save the PIN'
+	String get appLockSetupFailed => 'Could not securely save the PIN';
+
+	/// en: 'Enter PIN to disable app lock'
+	String get appLockDisable => 'Enter PIN to disable app lock';
+
+	/// en: 'Change PIN'
+	String get appLockChangePin => 'Change PIN';
+
+	/// en: 'Lock now'
+	String get appLockNow => 'Lock now';
+
+	/// en: 'Unlock'
+	String get appLockUnlock => 'Unlock';
+
+	/// en: 'Locked'
+	String get appLockLockedTitle => 'Locked';
+
+	/// en: 'Authenticate to continue'
+	String get appLockLockedDesc => 'Authenticate to continue';
+
+	/// en: 'Authenticate to unlock'
+	String get appLockAuthenticateReason => 'Authenticate to unlock';
+
+	/// en: 'Authenticate to enable biometric unlock'
+	String get appLockEnableBiometricsReason => 'Authenticate to enable biometric unlock';
+
+	/// en: 'Biometric authentication was not completed'
+	String get appLockBiometricFailed => 'Biometric authentication was not completed';
+
+	/// en: 'Too many attempts. Try again in ${seconds}s'
+	String appLockTooManyAttempts({required Object seconds}) => 'Too many attempts. Try again in ${seconds}s';
+
+	/// en: 'Can't read the app lock credential'
+	String get appLockCredentialUnavailableTitle => 'Can\'t read the app lock credential';
+
+	/// en: 'The system secure storage is temporarily unavailable, or the credential is corrupted. The app stays locked. Try again first; if it keeps failing you can reset the app lock, which turns it off and clears the saved PIN.'
+	String get appLockCredentialUnavailableDesc => 'The system secure storage is temporarily unavailable, or the credential is corrupted. The app stays locked. Try again first; if it keeps failing you can reset the app lock, which turns it off and clears the saved PIN.';
+
+	/// en: 'Retry'
+	String get appLockRetry => 'Retry';
+
+	/// en: 'Reset app lock'
+	String get appLockReset => 'Reset app lock';
+
+	/// en: 'Reset'
+	String get appLockResetAction => 'Reset';
+
+	/// en: 'Reset app lock?'
+	String get appLockResetConfirmTitle => 'Reset app lock?';
+
+	/// en: 'This turns off the app lock and clears the saved PIN and biometric setting. You can set it up again afterwards.'
+	String get appLockResetConfirmDesc => 'This turns off the app lock and clears the saved PIN and biometric setting. You can set it up again afterwards.';
+
+	/// en: 'Credential read succeeded. Enter your PIN.'
+	String get appLockRetrySucceeded => 'Credential read succeeded. Enter your PIN.';
+
+	/// en: 'Still unable to read the credential'
+	String get appLockRetryFailed => 'Still unable to read the credential';
 
 	/// en: 'Forum'
 	String get forum => 'Forum';
 
 	/// en: 'News'
 	String get news => 'News';
+
+	/// en: 'Community'
+	String get community => 'Community';
 
 	/// en: 'Disable Forum Reply Quote'
 	String get disableForumReplyQuote => 'Disable Forum Reply Quote';
@@ -1834,8 +2113,8 @@ class TranslationsSettingsEn {
 	/// en: 'Theater Mode'
 	String get theaterMode => 'Theater Mode';
 
-	/// en: 'After opening, the player background will be set to the blurred version of the video cover'
-	String get theaterModeDesc => 'After opening, the player background will be set to the blurred version of the video cover';
+	/// en: 'The black bars around the video glow with soft light from the current frame, following the video'
+	String get theaterModeDesc => 'The black bars around the video glow with soft light from the current frame, following the video';
 
 	/// en: 'App Links'
 	String get appLinks => 'App Links';
@@ -1851,6 +2130,87 @@ class TranslationsSettingsEn {
 
 	/// en: 'This configuration determines the theme mode of the app'
 	String get themeModeDesc => 'This configuration determines the theme mode of the app';
+
+	/// en: 'Rendering quality'
+	String get glassQuality => 'Rendering quality';
+
+	/// en: 'Automatic'
+	String get glassQualityAuto => 'Automatic';
+
+	/// en: 'Adapts to frame time; refraction can change as quality adjusts'
+	String get glassQualityAutoDesc => 'Adapts to frame time; refraction can change as quality adjusts';
+
+	/// en: 'Smooth'
+	String get glassQualityStandard => 'Smooth';
+
+	/// en: 'Full refraction'
+	String get glassQualityPremium => 'Full refraction';
+
+	/// en: 'Preview'
+	String get glassPreview => 'Preview';
+
+	/// en: 'Opacity'
+	String get glassOpacity => 'Opacity';
+
+	/// en: 'Background blur (sigma)'
+	String get glassBlur => 'Background blur (sigma)';
+
+	/// en: 'Navigation'
+	String get glassTargetNav => 'Navigation';
+
+	/// en: 'Menu'
+	String get glassTargetMenu => 'Menu';
+
+	/// en: 'Lens thickness'
+	String get glassThickness => 'Lens thickness';
+
+	/// en: 'Refractive index'
+	String get glassRefractiveIndex => 'Refractive index';
+
+	/// en: 'Highlight intensity'
+	String get glassLightIntensity => 'Highlight intensity';
+
+	/// en: 'Background saturation'
+	String get glassSaturation => 'Background saturation';
+
+	/// en: 'Chromatic aberration'
+	String get glassChromaticAberration => 'Chromatic aberration';
+
+	/// en: 'Shadows'
+	String get glassShadows => 'Shadows';
+
+	/// en: 'Restore glass defaults'
+	String get glassResetParameters => 'Restore glass defaults';
+
+	/// en: 'Interface Material'
+	String get glassEffect => 'Interface Material';
+
+	/// en: 'Chooses the material used across the app — header capsules, menus, dialog buttons and the bottom navigation bar'
+	String get glassEffectDesc => 'Chooses the material used across the app — header capsules, menus, dialog buttons and the bottom navigation bar';
+
+	/// en: 'Liquid Glass'
+	String get liquidGlassEffect => 'Liquid Glass';
+
+	/// en: 'Configurable glass tint, refraction and blur, with liquid interactions'
+	String get liquidGlassEffectDesc => 'Configurable glass tint, refraction and blur, with liquid interactions';
+
+	/// en: 'Material'
+	String get plainGlassEffect => 'Material';
+
+	/// en: 'Standard Material 3 surfaces — opaque, no blur, no shadows. Best performance and battery life'
+	String get plainGlassEffectDesc => 'Standard Material 3 surfaces — opaque, no blur, no shadows. Best performance and battery life';
+
+	/// en: 'Pick your interface material'
+	String get glassEffectIntroTitle => 'Pick your interface material';
+
+	/// en: 'Headers, the tab bar and menus use liquid glass — real blur and refraction. If it feels slow on your device, or you prefer something plainer, switch to Material now (opaque surfaces, no blur, no shadows).'
+	String get glassEffectIntroContent => 'Headers, the tab bar and menus use liquid glass — real blur and refraction. If it feels slow on your device, or you prefer something plainer, switch to Material now (opaque surfaces, no blur, no shadows).';
+
+	/// en: 'You can change this any time in Settings → Theme → Interface Material.'
+	String get glassEffectIntroHint => 'You can change this any time in Settings → Theme → Interface Material.';
+
+	/// en: 'Keep it'
+	String get glassEffectIntroDone => 'Keep it';
 
 	/// en: 'Dynamic Color'
 	String get dynamicColor => 'Dynamic Color';
@@ -1869,6 +2229,9 @@ class TranslationsSettingsEn {
 
 	/// en: 'Custom Colors'
 	String get customColors => 'Custom Colors';
+
+	/// en: 'Dynamic color is on, so preset/custom colors are unavailable. Turn off dynamic color first.'
+	String get customColorsDisabledByDynamicColor => 'Dynamic color is on, so preset/custom colors are unavailable. Turn off dynamic color first.';
 
 	/// en: 'Pick Color'
 	String get pickColor => 'Pick Color';
@@ -1891,6 +2254,54 @@ class TranslationsSettingsEn {
 	/// en: 'This setting determines whether the video starts playing automatically when first entering the video page.'
 	String get autoPlayVideoOnFirstEnterDesc => 'This setting determines whether the video starts playing automatically when first entering the video page.';
 
+	/// en: 'Enter Fullscreen Automatically'
+	String get autoEnterFullscreen => 'Enter Fullscreen Automatically';
+
+	/// en: 'When the player should go fullscreen on its own. Private, deleted and external videos are always left alone, as is picture-in-picture.'
+	String get autoEnterFullscreenDesc => 'When the player should go fullscreen on its own. Private, deleted and external videos are always left alone, as is picture-in-picture.';
+
+	/// en: 'Off'
+	String get autoEnterFullscreenOff => 'Off';
+
+	/// en: 'Never enter fullscreen on its own'
+	String get autoEnterFullscreenOffDesc => 'Never enter fullscreen on its own';
+
+	/// en: 'When Playback Starts'
+	String get autoEnterFullscreenOnPlaybackStart => 'When Playback Starts';
+
+	/// en: 'Go fullscreen the moment playback actually starts'
+	String get autoEnterFullscreenOnPlaybackStartDesc => 'Go fullscreen the moment playback actually starts';
+
+	/// en: 'On Opening The Video'
+	String get autoEnterFullscreenOnDetailPageEnter => 'On Opening The Video';
+
+	/// en: 'Go fullscreen as soon as the video page opens, without waiting for playback'
+	String get autoEnterFullscreenOnDetailPageEnterDesc => 'Go fullscreen as soon as the video page opens, without waiting for playback';
+
+	/// en: 'Fullscreen Type'
+	String get autoEnterFullscreenKind => 'Fullscreen Type';
+
+	/// en: 'Which kind of fullscreen to enter automatically. Desktop only.'
+	String get autoEnterFullscreenKindDesc => 'Which kind of fullscreen to enter automatically. Desktop only.';
+
+	/// en: 'System Fullscreen'
+	String get autoEnterFullscreenKindSystem => 'System Fullscreen';
+
+	/// en: 'Let the window manager take the window fullscreen'
+	String get autoEnterFullscreenKindSystemDesc => 'Let the window manager take the window fullscreen';
+
+	/// en: 'App Fullscreen'
+	String get autoEnterFullscreenKindApp => 'App Fullscreen';
+
+	/// en: 'Keep the window as it is and turn the whole app into the player'
+	String get autoEnterFullscreenKindAppDesc => 'Keep the window as it is and turn the whole app into the player';
+
+	/// en: 'Picture-in-picture when leaving'
+	String get autoEnterPipOnLeave => 'Picture-in-picture when leaving';
+
+	/// en: 'While a video is playing on its detail page or in fullscreen, going home or switching apps shrinks it into picture-in-picture. Not when paused, or while app lock or background privacy mode is on'
+	String get autoEnterPipOnLeaveDesc => 'While a video is playing on its detail page or in fullscreen, going home or switching apps shrinks it into picture-in-picture. Not when paused, or while app lock or background privacy mode is on';
+
 	/// en: 'Signature'
 	String get signature => 'Signature';
 
@@ -1908,6 +2319,582 @@ class TranslationsSettingsEn {
 
 	/// en: 'Signature Content'
 	String get signatureContent => 'Signature Content';
+
+	/// en: 'Preview'
+	String get signaturePreview => 'Preview';
+
+	/// en: 'Your message goes here'
+	String get signatureSampleBody => 'Your message goes here';
+
+	/// en: 'Regenerate'
+	String get signatureRegenerate => 'Regenerate';
+
+	/// en: 'Not set'
+	String get signatureNotSet => 'Not set';
+
+	/// en: 'Your signature is appended after the body, separated by a horizontal rule. The app adds the rule for you — just write the line below.'
+	String get signatureRuleHint => 'Your signature is appended after the body, separated by a horizontal rule. The app adds the rule for you — just write the line below.';
+
+	/// en: 'Insert a variable'
+	String get signatureInsertVariable => 'Insert a variable';
+
+	/// en: 'Date'
+	String get varDate => 'Date';
+
+	/// en: 'Time'
+	String get varTime => 'Time';
+
+	/// en: 'Date & time'
+	String get varDatetime => 'Date & time';
+
+	/// en: 'Weekday'
+	String get varWeekday => 'Weekday';
+
+	/// en: 'Platform'
+	String get varPlatform => 'Platform';
+
+	/// en: 'Random pick'
+	String get varPick => 'Random pick';
+
+	/// en: 'Title'
+	String get varTitle => 'Title';
+
+	/// en: 'Author'
+	String get varAuthor => 'Author';
+
+	/// en: 'Tags'
+	String get varTags => 'Tags';
+
+	/// en: 'Section'
+	String get varSection => 'Section';
+
+	/// en: 'Replying to'
+	String get varReplyTo => 'Replying to';
+
+	/// en: 'Playback position'
+	String get varPlaytime => 'Playback position';
+
+	/// en: 'Context variables'
+	String get signatureContextGroup => 'Context variables';
+
+	/// en: 'Filled in from wherever you post: a video page knows the title, author, tags and playback position; the forum knows the section and the floor. The column on the right shows sample values — anything that cannot be filled simply disappears when you send.'
+	String get signatureContextHint => 'Filled in from wherever you post: a video page knows the title, author, tags and playback position; the forum knows the section and the floor. The column on the right shows sample values — anything that cannot be filled simply disappears when you send.';
+
+	/// en: 'Depends on the page'
+	String get signatureContextValue => 'Depends on the page';
+
+	/// en: 'Floor'
+	String get varFloor => 'Floor';
+
+	/// en: 'Video length'
+	String get varDuration => 'Video length';
+
+	/// en: 'Not sure what to write? Tap one to use it, then edit it. What you see below is how it will actually look.'
+	String get signatureRecipesHint => 'Not sure what to write? Tap one to use it, then edit it. What you see below is how it will actually look.';
+
+	/// en: 'What I am watching'
+	String get recipeWatchingName => 'What I am watching';
+
+	/// en: 'Watching %title% · %date%'
+	String get recipeWatchingTemplate => 'Watching %title% · %date%';
+
+	/// en: 'Where I got to'
+	String get recipeTimestampName => 'Where I got to';
+
+	/// en: 'At %playtime% of %duration%'
+	String get recipeTimestampTemplate => 'At %playtime% of %duration%';
+
+	/// en: 'Quote of the day'
+	String get recipeHitokotoName => 'Quote of the day';
+
+	/// en: 'Quote of the day: %hitokoto%'
+	String get recipeHitokotoTemplate => 'Quote of the day: %hitokoto%';
+
+	/// en: 'Let the AI write it'
+	String get recipeAiName => 'Let the AI write it';
+
+	/// en: '%ai_hitokoto%'
+	String get recipeAiTemplate => '%ai_hitokoto%';
+
+	/// en: 'Say hi when replying'
+	String get recipeReplyName => 'Say hi when replying';
+
+	/// en: 'Re: %reply_to% · sent from %platform%'
+	String get recipeReplyTemplate => 'Re: %reply_to% · sent from %platform%';
+
+	/// en: 'Rotating mood'
+	String get recipeMoodName => 'Rotating mood';
+
+	/// en: 'Mood today: %pick:great|so-so|do not ask%'
+	String get recipeMoodTemplate => 'Mood today: %pick:great|so-so|do not ask%';
+
+	/// en: 'Examples'
+	String get signatureRecipesTitle => 'Examples';
+
+	/// en: 'More examples'
+	String get signatureRecipesMore => 'More examples';
+
+	/// en: 'On a video'
+	String get signatureSceneVideo => 'On a video';
+
+	/// en: 'In the forum'
+	String get signatureSceneForum => 'In the forum';
+
+	/// en: 'On a profile'
+	String get signatureSceneAuthor => 'On a profile';
+
+	/// en: 'No context'
+	String get signatureSceneNone => 'No context';
+
+	/// en: 'The sample content comes from what you watched most recently. When you actually post, it uses the page you are on.'
+	String get signatureSceneFromHistory => 'The sample content comes from what you watched most recently. When you actually post, it uses the page you are on.';
+
+	/// en: 'No history yet, so a stand-in example is used. When you actually post, it uses the page you are on.'
+	String get signatureSceneFromDemo => 'No history yet, so a stand-in example is used. When you actually post, it uses the page you are on.';
+
+	/// en: 'Dancing in the Moonlight'
+	String get signatureDemoVideoTitle => 'Dancing in the Moonlight';
+
+	/// en: 'Hoshino'
+	String get signatureDemoAuthor => 'Hoshino';
+
+	/// en: 'mmd 4k 60fps'
+	String get signatureDemoTags => 'mmd 4k 60fps';
+
+	/// en: 'Any advice on quality settings?'
+	String get signatureDemoThreadTitle => 'Any advice on quality settings?';
+
+	/// en: 'General'
+	String get signatureDemoSection => 'General';
+
+	/// en: 'Slow is smooth, smooth is fast.'
+	String get signatureDemoQuote => 'Slow is smooth, smooth is fast.';
+
+	/// en: 'That turn around the three-minute mark was worth the whole thing.'
+	String get signatureDemoAiQuote => 'That turn around the three-minute mark was worth the whole thing.';
+
+	/// en: 'While watching'
+	String get signatureRecipeGroupWatching => 'While watching';
+
+	/// en: 'When replying'
+	String get signatureRecipeGroupReplying => 'When replying';
+
+	/// en: 'In the forum'
+	String get signatureRecipeGroupForum => 'In the forum';
+
+	/// en: 'A new line every day'
+	String get signatureRecipeGroupDaily => 'A new line every day';
+
+	/// en: 'Let the AI write it'
+	String get signatureRecipeGroupAi => 'Let the AI write it';
+
+	/// en: 'Author and tags'
+	String get recipeAuthorTagsName => 'Author and tags';
+
+	/// en: '%author% · %tags%'
+	String get recipeAuthorTagsTemplate => '%author% · %tags%';
+
+	/// en: 'Replying to a floor'
+	String get recipeFloorName => 'Replying to a floor';
+
+	/// en: 'From floor %floor% · re %reply_to%'
+	String get recipeFloorTemplate => 'From floor %floor% · re %reply_to%';
+
+	/// en: 'Name the board'
+	String get recipeSectionName => 'Name the board';
+
+	/// en: 'From the %section% board'
+	String get recipeSectionTemplate => 'From the %section% board';
+
+	/// en: 'Date plus a quote'
+	String get recipeDailyName => 'Date plus a quote';
+
+	/// en: '%date% %weekday% · %hitokoto%'
+	String get recipeDailyTemplate => '%date% %weekday% · %hitokoto%';
+
+	/// en: 'Data sources'
+	String get signatureSources => 'Data sources';
+
+	/// en: 'Translate into my language'
+	String get signatureAutoTranslate => 'Translate into my language';
+
+	/// en: 'Quote sources like Hitokoto only serve Chinese. The line is translated right before it goes out.'
+	String get signatureAutoTranslateDesc => 'Quote sources like Hitokoto only serve Chinese. The line is translated right before it goes out.';
+
+	/// en: 'Add a data source'
+	String get signatureWizardTitle => 'Add a data source';
+
+	/// en: 'Endpoint address'
+	String get signatureWizardUrlTitle => 'Endpoint address';
+
+	/// en: 'Enter a URL that returns a line of text. The button below actually calls it, so you can see what comes back.'
+	String get signatureWizardUrlHint => 'Enter a URL that returns a line of text. The button below actually calls it, so you can see what comes back.';
+
+	/// en: 'Fetch it'
+	String get signatureWizardFetch => 'Fetch it';
+
+	/// en: 'Skip and just rename'
+	String get signatureWizardSkipTest => 'Skip and just rename';
+
+	/// en: 'Pick the part you want'
+	String get signatureWizardPickTitle => 'Pick the part you want';
+
+	/// en: 'This is what that endpoint returned. Tap the line you want your signature to show.'
+	String get signatureWizardPickHint => 'This is what that endpoint returned. Tap the line you want your signature to show.';
+
+	/// en: 'This endpoint returned plain text, so the whole thing is what gets shown.'
+	String get signatureWizardPickPlainHint => 'This endpoint returned plain text, so the whole thing is what gets shown.';
+
+	/// en: 'The whole response'
+	String get signatureWizardWholeBody => 'The whole response';
+
+	/// en: 'Give it a name'
+	String get signatureWizardNameTitle => 'Give it a name';
+
+	/// en: 'The name is just for you. The reference name below is what your signature uses to point at it.'
+	String get signatureWizardNameHint => 'The name is just for you. The reference name below is what your signature uses to point at it.';
+
+	/// en: 'Next'
+	String get signatureWizardNext => 'Next';
+
+	/// en: 'Done'
+	String get signatureWizardDone => 'Done';
+
+	/// en: 'Remove HTML tags'
+	String get signatureWizardStripHtml => 'Remove HTML tags';
+
+	/// en: 'Advanced: extract with a pattern'
+	String get signatureWizardAdvanced => 'Advanced: extract with a pattern';
+
+	/// en: 'Regular expression; the first capture group wins'
+	String get signatureWizardExtractHint => 'Regular expression; the first capture group wins';
+
+	/// en: 'That pattern did not match, so the text is left as is'
+	String get signatureWizardExtractMissed => 'That pattern did not match, so the text is left as is';
+
+	/// en: 'Pick a source'
+	String get signatureWizardChooseTitle => 'Pick a source';
+
+	/// en: 'Tap a ready-made one and you are done. Or point at any endpoint of your own.'
+	String get signatureWizardChooseHint => 'Tap a ready-made one and you are done. Or point at any endpoint of your own.';
+
+	/// en: 'Use my own endpoint'
+	String get signatureWizardCustomSource => 'Use my own endpoint';
+
+	/// en: 'Show where it came from'
+	String get signatureWizardWithOrigin => 'Show where it came from';
+
+	/// en: 'Pick a different one every time'
+	String get signatureWizardRandomItem => 'Pick a different one every time';
+
+	/// en: 'Append another field'
+	String get signatureWizardSuffixTitle => 'Append another field';
+
+	/// en: 'Nothing'
+	String get signatureWizardSuffixNone => 'Nothing';
+
+	/// en: 'Content'
+	String get signatureOptFlavor => 'Content';
+
+	/// en: 'Anything'
+	String get signatureOptFlavorAny => 'Anything';
+
+	/// en: 'Anime, manga & games'
+	String get signatureOptFlavorOtaku => 'Anime, manga & games';
+
+	/// en: 'Literature & poetry'
+	String get signatureOptFlavorLiterary => 'Literature & poetry';
+
+	/// en: 'Internet culture'
+	String get signatureOptFlavorMeme => 'Internet culture';
+
+	/// en: 'Length'
+	String get signatureOptLength => 'Length';
+
+	/// en: 'Any length'
+	String get signatureOptLengthAny => 'Any length';
+
+	/// en: 'Short lines only'
+	String get signatureOptLengthShort => 'Short lines only';
+
+	/// en: 'Restore default'
+	String get signatureRestoreDefault => 'Restore default';
+
+	/// en: 'Hitokoto (random quote)'
+	String get signatureSourceHitokoto => 'Hitokoto (random quote)';
+
+	/// en: 'AI-written line'
+	String get signatureAiSourceName => 'AI-written line';
+
+	/// en: 'This is the signature already written into this comment — the quote line and the AI line are plain text now, edit them however you like. Clear it to drop the signature.'
+	String get signatureEditTextHint => 'This is the signature already written into this comment — the quote line and the AI line are plain text now, edit them however you like. Clear it to drop the signature.';
+
+	/// en: 'Generating ${name}…'
+	String signatureResolving({required Object name}) => 'Generating ${name}…';
+
+	/// en: '(generated when you send)'
+	String get signaturePendingValue => '(generated when you send)';
+
+	/// en: 'A line the AI writes on the spot, new for every comment, using the AI provider you set up. Open it to see what it can see and tell it what to write.'
+	String get signatureAiHint => 'A line the AI writes on the spot, new for every comment, using the AI provider you set up. Open it to see what it can see and tell it what to write.';
+
+	/// en: 'No AI provider configured yet, so this source stays hidden in the variable panel.'
+	String get signatureAiUnavailable => 'No AI provider configured yet, so this source stays hidden in the variable panel.';
+
+	/// en: 'Restore default'
+	String get signaturePromptReset => 'Restore default';
+
+	/// en: 'Try it'
+	String get signaturePromptTry => 'Try it';
+
+	/// en: 'edited'
+	String get signaturePromptEdited => 'edited';
+
+	/// en: 'How the AI line is written'
+	String get signatureAiSheetTitle => 'How the AI line is written';
+
+	/// en: 'What the AI can see'
+	String get signatureAiSeeTitle => 'What the AI can see';
+
+	/// en: 'not available here'
+	String get signatureAiFactUnavailable => 'not available here';
+
+	/// en: 'Tap one to insert it into your instruction below.'
+	String get signatureAiFactTapHint => 'Tap one to insert it into your instruction below.';
+
+	/// en: 'Let it read what they said'
+	String get signatureAiReadReply => 'Let it read what they said';
+
+	/// en: 'When you reply to someone, also show it the text of their comment. Off by default: those are someone else's words.'
+	String get signatureAiReadReplyDesc => 'When you reply to someone, also show it the text of their comment. Off by default: those are someone else\'s words.';
+
+	/// en: 'Can't see: ${items}'
+	String signatureAiCannotSee({required Object items}) => 'Can\'t see: ${items}';
+
+	/// en: 'the comment you're writing'
+	String get signatureAiCannotSeeDraft => 'the comment you\'re writing';
+
+	/// en: 'what they said'
+	String get signatureAiCannotSeeReply => 'what they said';
+
+	/// en: 'your account'
+	String get signatureAiCannotSeeAccount => 'your account';
+
+	/// en: 'What it can see is sent only to the provider you set up in AI settings.'
+	String get signatureAiPrivacy => 'What it can see is sent only to the provider you set up in AI settings.';
+
+	/// en: 'What should it write'
+	String get signatureAiWhatTitle => 'What should it write';
+
+	/// en: 'A sentence or two in your own language is enough. Tap a chip above to insert it; anything this page can't provide simply disappears.'
+	String get signatureAiWhatHint => 'A sentence or two in your own language is enough. Tap a chip above to insert it; anything this page can\'t provide simply disappears.';
+
+	/// en: 'Filled in for "${scene}"'
+	String signatureAiWhatPreview({required Object scene}) => 'Filled in for "${scene}"';
+
+	/// en: 'Riff on what I'm looking at in one offhand line. Don't repeat the title.'
+	String get signatureAiDefaultInstruction => 'Riff on what I\'m looking at in one offhand line. Don\'t repeat the title.';
+
+	/// en: 'Format'
+	String get signatureAiFormatTitle => 'Format';
+
+	/// en: 'One line · no quotes · no attribution'
+	String get signatureAiFormatFixed => 'One line · no quotes · no attribution';
+
+	/// en: 'Length'
+	String get signatureAiLength => 'Length';
+
+	/// en: 'Short · ~40 chars'
+	String get signatureAiLengthShort => 'Short · ~40 chars';
+
+	/// en: 'Medium · ~70 chars'
+	String get signatureAiLengthMedium => 'Medium · ~70 chars';
+
+	/// en: 'Long · ~95 chars'
+	String get signatureAiLengthLong => 'Long · ~95 chars';
+
+	/// en: 'Language'
+	String get signatureAiLanguage => 'Language';
+
+	/// en: 'App language'
+	String get signatureAiLanguageUi => 'App language';
+
+	/// en: 'Match my comment'
+	String get signatureAiLanguageDraft => 'Match my comment';
+
+	/// en: 'Uses whatever script your comment is written in. The comment itself is never sent to the AI; if it can't tell, it uses the app language.'
+	String get signatureAiLanguageDraftHint => 'Uses whatever script your comment is written in. The comment itself is never sent to the AI; if it can\'t tell, it uses the app language.';
+
+	/// en: 'Allow emoji'
+	String get signatureAiAllowEmoji => 'Allow emoji';
+
+	/// en: 'Ideas'
+	String get signatureAiRecipesTitle => 'Ideas';
+
+	/// en: 'Tap one to use its instruction, then tweak it. The line underneath is a written example; tap Try it to see a real one.'
+	String get signatureAiRecipesHint => 'Tap one to use its instruction, then tweak it. The line underneath is a written example; tap Try it to see a real one.';
+
+	/// en: 'Example'
+	String get signatureAiExample => 'Example';
+
+	/// en: 'Turn on "Let it read what they said" above first'
+	String get signatureAiRecipeNeedsReply => 'Turn on "Let it read what they said" above first';
+
+	/// en: 'Try it'
+	String get signatureAiTryTitle => 'Try it';
+
+	/// en: 'Not tried yet. It will write one using the "${scene}" context.'
+	String signatureAiTryEmpty({required Object scene}) => 'Not tried yet. It will write one using the "${scene}" context.';
+
+	/// en: 'Set up an AI provider first to try it.'
+	String get signatureAiTryNeedsProvider => 'Set up an AI provider first to try it.';
+
+	/// en: 'What the AI actually receives'
+	String get signatureAiWireTitle => 'What the AI actually receives';
+
+	/// en: 'System prompt (built from the format above)'
+	String get signatureAiWireSystem => 'System prompt (built from the format above)';
+
+	/// en: 'User message (what it can see + your instruction)'
+	String get signatureAiWireUser => 'User message (what it can see + your instruction)';
+
+	/// en: 'The camera work is so much smoother than last time. New lighting too?'
+	String get signatureDemoReplyText => 'The camera work is so much smoother than last time. New lighting too?';
+
+	/// en: 'A quick reaction'
+	String get aiRecipeFeelName => 'A quick reaction';
+
+	/// en: 'Write the kind of line that slips out right after watching "%title%". Don't repeat the title.'
+	String get aiRecipeFeelInstruction => 'Write the kind of line that slips out right after watching "%title%". Don\'t repeat the title.';
+
+	/// en: 'Didn't know summer could look this quiet.'
+	String get aiRecipeFeelExample => 'Didn\'t know summer could look this quiet.';
+
+	/// en: 'Roast the title'
+	String get aiRecipeRoastName => 'Roast the title';
+
+	/// en: 'Roast the title "%title%" a little. Cheeky, not mean.'
+	String get aiRecipeRoastInstruction => 'Roast the title "%title%" a little. Cheeky, not mean.';
+
+	/// en: 'The title is braver than the video.'
+	String get aiRecipeRoastExample => 'The title is braver than the video.';
+
+	/// en: 'Hype the creator'
+	String get aiRecipePraiseName => 'Hype the creator';
+
+	/// en: 'Hype up %author% in one line. Be specific, and don't just shout their name.'
+	String get aiRecipePraiseInstruction => 'Hype up %author% in one line. Be specific, and don\'t just shout their name.';
+
+	/// en: 'That timing and taste can't be from this planet.'
+	String get aiRecipePraiseExample => 'That timing and taste can\'t be from this planet.';
+
+	/// en: '5-7-5 haiku'
+	String get aiRecipeHaikuName => '5-7-5 haiku';
+
+	/// en: 'Write a 5-7-5 haiku inspired by "%title%", with " / " between the three parts.'
+	String get aiRecipeHaikuInstruction => 'Write a 5-7-5 haiku inspired by "%title%", with " / " between the three parts.';
+
+	/// en: 'fan keeps on turning / screen light pooling on my face / night sinks one more inch'
+	String get aiRecipeHaikuExample => 'fan keeps on turning / screen light pooling on my face / night sinks one more inch';
+
+	/// en: 'Anime battle cry'
+	String get aiRecipeChuuniName => 'Anime battle cry';
+
+	/// en: 'Write a line an over-the-top anime character would shout, loosely tied to %tags%.'
+	String get aiRecipeChuuniInstruction => 'Write a line an over-the-top anime character would shout, loosely tied to %tags%.';
+
+	/// en: 'I'll take every last bit of this heat!'
+	String get aiRecipeChuuniExample => 'I\'ll take every last bit of this heat!';
+
+	/// en: 'Tag acrostic'
+	String get aiRecipeAcrosticName => 'Tag acrostic';
+
+	/// en: 'Work the words from %tags% into one sentence, in order, and make it read naturally.'
+	String get aiRecipeAcrosticInstruction => 'Work the words from %tags% into one sentence, in order, and make it read naturally.';
+
+	/// en: 'Every frame in 4K and my heart still can't keep up.'
+	String get aiRecipeAcrosticExample => 'Every frame in 4K and my heart still can\'t keep up.';
+
+	/// en: 'Time-of-day greeting'
+	String get aiRecipeGreetName => 'Time-of-day greeting';
+
+	/// en: 'It's %time% right now. Say hi in a way that fits the hour, then add a passing thought.'
+	String get aiRecipeGreetInstruction => 'It\'s %time% right now. Say hi in a way that fits the hour, then add a passing thought.';
+
+	/// en: '2 a.m. and still scrolling, so sleep is off the table again.'
+	String get aiRecipeGreetExample => '2 a.m. and still scrolling, so sleep is off the table again.';
+
+	/// en: 'Riff on their joke'
+	String get aiRecipeEchoName => 'Riff on their joke';
+
+	/// en: 'Pick up what %reply_to% just said and add one line that runs with it.'
+	String get aiRecipeEchoInstruction => 'Pick up what %reply_to% just said and add one line that runs with it.';
+
+	/// en: 'You're right, and I'm already on my third loop.'
+	String get aiRecipeEchoExample => 'You\'re right, and I\'m already on my third loop.';
+
+	/// en: 'Built-in variables'
+	String get signatureVariablesGroup => 'Built-in variables';
+
+	/// en: 'Needs network'
+	String get signatureNeedsNetwork => 'Needs network';
+
+	/// en: 'Built-in'
+	String get signatureBuiltinSource => 'Built-in';
+
+	/// en: 'That name is taken by a built-in variable'
+	String get signatureSourceIdReserved => 'That name is taken by a built-in variable';
+
+	/// en: 'Custom data sources'
+	String get signatureSourcesTitle => 'Custom data sources';
+
+	/// en: 'Point at any endpoint that returns a line of text and you can pull it into your signature.'
+	String get signatureSourcesHint => 'Point at any endpoint that returns a line of text and you can pull it into your signature.';
+
+	/// en: 'No data sources yet'
+	String get signatureSourcesEmpty => 'No data sources yet';
+
+	/// en: 'Add'
+	String get signatureAddSource => 'Add';
+
+	/// en: 'Edit data source'
+	String get signatureEditSource => 'Edit data source';
+
+	/// en: 'Name'
+	String get signatureSourceName => 'Name';
+
+	/// en: 'Reference name'
+	String get signatureSourceId => 'Reference name';
+
+	/// en: 'How your signature will refer to this source'
+	String get signatureSourceIdHint => 'How your signature will refer to this source';
+
+	/// en: 'Endpoint URL'
+	String get signatureSourceUrl => 'Endpoint URL';
+
+	/// en: 'Value path'
+	String get signatureSourcePath => 'Value path';
+
+	/// en: 'Leave empty if the whole response is the text. Use data.text to pick that field out of a JSON response.'
+	String get signatureSourcePathHint => 'Leave empty if the whole response is the text. Use data.text to pick that field out of a JSON response.';
+
+	/// en: 'Test'
+	String get signatureSourceTest => 'Test';
+
+	/// en: 'Got it'
+	String get signatureSourceTestOk => 'Got it';
+
+	/// en: 'Nothing came back'
+	String get signatureSourceTestFailed => 'Nothing came back';
+
+	/// en: 'Reference names take lowercase letters, digits and underscores only'
+	String get signatureSourceIdInvalid => 'Reference names take lowercase letters, digits and underscores only';
+
+	/// en: 'That reference name is already taken'
+	String get signatureSourceIdDuplicate => 'That reference name is already taken';
+
+	/// en: 'An endpoint URL is required'
+	String get signatureSourceUrlRequired => 'An endpoint URL is required';
 
 	/// en: 'Export App Configuration'
 	String get exportConfig => 'Export App Configuration';
@@ -1996,8 +2983,14 @@ class TranslationsSettingsEn {
 	/// en: 'Screen Size'
 	String get screenFit => 'Screen Size';
 
-	/// en: 'Only applies to the current player and won't be saved as the default.'
-	String get screenFitDesc => 'Only applies to the current player and won\'t be saved as the default.';
+	/// en: 'Choose how the video fills the player area.'
+	String get screenFitDesc => 'Choose how the video fills the player area.';
+
+	/// en: 'Remember Screen Size'
+	String get rememberScreenFit => 'Remember Screen Size';
+
+	/// en: 'Apply the selected size to videos opened later.'
+	String get rememberScreenFitDesc => 'Apply the selected size to videos opened later.';
 
 	/// en: 'Fit'
 	String get screenFitFit => 'Fit';
@@ -2026,10 +3019,19 @@ class TranslationsSettingsEn {
 	/// en: 'Language'
 	String get language => 'Language';
 
+	/// en: 'English'
+	String get languageNativeName => 'English';
+
+	/// en: 'Follow System'
+	String get followSystemLanguage => 'Follow System';
+
+	/// en: 'Language changed successfully, some features require restarting the app to take effect.'
+	String get languageChangedMessage => 'Language changed successfully, some features require restarting the app to take effect.';
+
 	/// en: 'Language setting has been changed, please restart the app to take effect.'
 	String get languageChanged => 'Language setting has been changed, please restart the app to take effect.';
 
-	late final TranslationsSettingsKeybindingEn keybinding = TranslationsSettingsKeybindingEn._(_root);
+	late final TranslationsSettingsKeybindingEn keybinding = TranslationsSettingsKeybindingEn.internal(_root);
 
 	/// en: 'Gesture Control'
 	String get gestureControl => 'Gesture Control';
@@ -2079,8 +3081,8 @@ class TranslationsSettingsEn {
 	/// en: 'Expand Buffer'
 	String get expandBuffer => 'Expand Buffer';
 
-	/// en: 'When enabled, the buffer size increases, loading time becomes longer but playback is smoother'
-	String get expandBufferInfo => 'When enabled, the buffer size increases, loading time becomes longer but playback is smoother';
+	/// en: 'When enabled, more video is buffered ahead, so playback stalls less on unstable networks, but it uses more memory'
+	String get expandBufferInfo => 'When enabled, more video is buffered ahead, so playback stalls less on unstable networks, but it uses more memory';
 
 	/// en: 'Video Sync Mode'
 	String get videoSyncMode => 'Video Sync Mode';
@@ -2099,12 +3101,6 @@ class TranslationsSettingsEn {
 
 	/// en: 'Enabling hardware acceleration can improve decoding performance, but some devices may not be compatible'
 	String get enableHardwareAccelerationInfo => 'Enabling hardware acceleration can improve decoding performance, but some devices may not be compatible';
-
-	/// en: 'Use OpenSLES Audio Output'
-	String get useOpenSLESAudioOutput => 'Use OpenSLES Audio Output';
-
-	/// en: 'Use low-latency audio output, may improve audio performance'
-	String get useOpenSLESAudioOutputInfo => 'Use low-latency audio output, may improve audio performance';
 
 	/// en: 'Audio Sync'
 	String get videoSyncAudio => 'Audio Sync';
@@ -2133,10 +3129,10 @@ class TranslationsSettingsEn {
 	/// en: 'Desync'
 	String get videoSyncDesync => 'Desync';
 
-	late final TranslationsSettingsForumSettingsEn forumSettings = TranslationsSettingsForumSettingsEn._(_root);
-	late final TranslationsSettingsGallerySettingsEn gallerySettings = TranslationsSettingsGallerySettingsEn._(_root);
-	late final TranslationsSettingsBlockSettingsEn blockSettings = TranslationsSettingsBlockSettingsEn._(_root);
-	late final TranslationsSettingsChatSettingsEn chatSettings = TranslationsSettingsChatSettingsEn._(_root);
+	late final TranslationsSettingsForumSettingsEn forumSettings = TranslationsSettingsForumSettingsEn.internal(_root);
+	late final TranslationsSettingsGallerySettingsEn gallerySettings = TranslationsSettingsGallerySettingsEn.internal(_root);
+	late final TranslationsSettingsBlockSettingsEn blockSettings = TranslationsSettingsBlockSettingsEn.internal(_root);
+	late final TranslationsSettingsChatSettingsEn chatSettings = TranslationsSettingsChatSettingsEn.internal(_root);
 
 	/// en: 'Auto'
 	String get hardwareDecodingAuto => 'Auto';
@@ -2204,12 +3200,12 @@ class TranslationsSettingsEn {
 	/// en: 'Not Tested'
 	String get cdnNotTestedStatus => 'Not Tested';
 
-	late final TranslationsSettingsDownloadSettingsEn downloadSettings = TranslationsSettingsDownloadSettingsEn._(_root);
+	late final TranslationsSettingsDownloadSettingsEn downloadSettings = TranslationsSettingsDownloadSettingsEn.internal(_root);
 }
 
 // Path: favoriteTags
 class TranslationsFavoriteTagsEn {
-	TranslationsFavoriteTagsEn._(this._root);
+	TranslationsFavoriteTagsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -2236,8 +3232,11 @@ class TranslationsFavoriteTagsEn {
 	/// en: 'Search by name or original'
 	String get searchHint => 'Search by name or original';
 
-	/// en: '${count} works'
-	String worksCount({required Object count}) => '${count} works';
+	/// en: '(one) {${n} work} (other) {${n} works}'
+	String worksCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} work',
+		other: '${n} works',
+	);
 
 	/// en: 'Browse origin / character / tag'
 	String get browseEntry => 'Browse origin / character / tag';
@@ -2263,7 +3262,7 @@ class TranslationsFavoriteTagsEn {
 
 // Path: oreno3d
 class TranslationsOreno3dEn {
-	TranslationsOreno3dEn._(this._root);
+	TranslationsOreno3dEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -2284,15 +3283,15 @@ class TranslationsOreno3dEn {
 	/// en: 'The **tags**, **characters**, and **origin** information displayed here are provided by the third-party site **Oreno3D** for reference only. Since this information source is only available in Japanese, it currently lacks internationalization adaptation. If you are interested in contributing to internationalization efforts, please visit the repository to help improve it!'
 	String get thirdPartyTagsExplanation => 'The **tags**, **characters**, and **origin** information displayed here are provided by the third-party site **Oreno3D** for reference only.\n\nSince this information source is only available in Japanese, it currently lacks internationalization adaptation.\n\nIf you are interested in contributing to internationalization efforts, please visit the repository to help improve it!';
 
-	late final TranslationsOreno3dSortTypesEn sortTypes = TranslationsOreno3dSortTypesEn._(_root);
-	late final TranslationsOreno3dErrorsEn errors = TranslationsOreno3dErrorsEn._(_root);
-	late final TranslationsOreno3dLoadingEn loading = TranslationsOreno3dLoadingEn._(_root);
-	late final TranslationsOreno3dMessagesEn messages = TranslationsOreno3dMessagesEn._(_root);
+	late final TranslationsOreno3dSortTypesEn sortTypes = TranslationsOreno3dSortTypesEn.internal(_root);
+	late final TranslationsOreno3dErrorsEn errors = TranslationsOreno3dErrorsEn.internal(_root);
+	late final TranslationsOreno3dLoadingEn loading = TranslationsOreno3dLoadingEn.internal(_root);
+	late final TranslationsOreno3dMessagesEn messages = TranslationsOreno3dMessagesEn.internal(_root);
 }
 
 // Path: signIn
 class TranslationsSignInEn {
-	TranslationsSignInEn._(this._root);
+	TranslationsSignInEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -2361,7 +3360,7 @@ class TranslationsSignInEn {
 
 // Path: subscriptions
 class TranslationsSubscriptionsEn {
-	TranslationsSubscriptionsEn._(this._root);
+	TranslationsSubscriptionsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -2382,7 +3381,7 @@ class TranslationsSubscriptionsEn {
 
 // Path: videoDetail
 class TranslationsVideoDetailEn {
-	TranslationsVideoDetailEn._(this._root);
+	TranslationsVideoDetailEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -2391,10 +3390,28 @@ class TranslationsVideoDetailEn {
 	/// en: 'PiP Mode'
 	String get pipMode => 'PiP Mode';
 
+	/// en: 'Picture-in-picture is not supported on this device'
+	String get pipUnsupported => 'Picture-in-picture is not supported on this device';
+
+	/// en: 'Failed to enter picture-in-picture'
+	String get pipEnterFailed => 'Failed to enter picture-in-picture';
+
+	/// en: 'The system blocked picture-in-picture for now. Go to the home screen and it will open automatically'
+	String get pipEnterOnLeaveHint => 'The system blocked picture-in-picture for now. Go to the home screen and it will open automatically';
+
 	/// en: 'Resume from last position: ${position}'
 	String resumeFromLastPosition({required Object position}) => 'Resume from last position: ${position}';
 
-	late final TranslationsVideoDetailLocalInfoEn localInfo = TranslationsVideoDetailLocalInfoEn._(_root);
+	/// en: 'Resumed from ${position}'
+	String resumedFromHistoryTip({required Object position}) => 'Resumed from ${position}';
+
+	/// en: 'Start over'
+	String get restartFromBeginning => 'Start over';
+
+	/// en: 'Dismiss'
+	String get dismissResumeTip => 'Dismiss';
+
+	late final TranslationsVideoDetailLocalInfoEn localInfo = TranslationsVideoDetailLocalInfoEn.internal(_root);
 
 	/// en: 'Video ID is empty'
 	String get videoIdIsEmpty => 'Video ID is empty';
@@ -2410,6 +3427,15 @@ class TranslationsVideoDetailEn {
 
 	/// en: 'No video source found'
 	String get noVideoSourceFound => 'No video source found';
+
+	/// en: 'The video file is missing on the Iwara server (HTTP 404), so it will not play on the website either. The server may be having problems; try again later.'
+	String get sourceFileMissingOnServer => 'The video file is missing on the Iwara server (HTTP 404), so it will not play on the website either. The server may be having problems; try again later.';
+
+	/// en: 'The “${quality}” file is missing on the server (HTTP 404). Pick another quality from the quality menu.'
+	String qualityFileMissingOnServer({required Object quality}) => 'The “${quality}” file is missing on the server (HTTP 404). Pick another quality from the quality menu.';
+
+	/// en: 'The video failed to open several times in a row, so automatic retries have stopped. Tap retry to try again later.'
+	String get playbackRetryExhausted => 'The video failed to open several times in a row, so automatic retries have stopped. Tap retry to try again later.';
 
 	/// en: 'Tag "${tagId}" copied to clipboard'
 	String tagCopiedToClipboard({required Object tagId}) => 'Tag "${tagId}" copied to clipboard';
@@ -2468,7 +3494,7 @@ class TranslationsVideoDetailEn {
 	/// en: 'Restore'
 	String get restoreDefaultZoom => 'Restore';
 
-	late final TranslationsVideoDetailGestureGuideEn gestureGuide = TranslationsVideoDetailGestureGuideEn._(_root);
+	late final TranslationsVideoDetailGestureGuideEn gestureGuide = TranslationsVideoDetailGestureGuideEn.internal(_root);
 
 	/// en: 'Home'
 	String get home => 'Home';
@@ -2566,15 +3592,15 @@ class TranslationsVideoDetailEn {
 	/// en: 'No related videos'
 	String get noRelatedVideos => 'No related videos';
 
-	late final TranslationsVideoDetailPlayerEn player = TranslationsVideoDetailPlayerEn._(_root);
-	late final TranslationsVideoDetailSkeletonEn skeleton = TranslationsVideoDetailSkeletonEn._(_root);
-	late final TranslationsVideoDetailCastEn cast = TranslationsVideoDetailCastEn._(_root);
-	late final TranslationsVideoDetailLikeAvatarsEn likeAvatars = TranslationsVideoDetailLikeAvatarsEn._(_root);
+	late final TranslationsVideoDetailPlayerEn player = TranslationsVideoDetailPlayerEn.internal(_root);
+	late final TranslationsVideoDetailSkeletonEn skeleton = TranslationsVideoDetailSkeletonEn.internal(_root);
+	late final TranslationsVideoDetailCastEn cast = TranslationsVideoDetailCastEn.internal(_root);
+	late final TranslationsVideoDetailLikeAvatarsEn likeAvatars = TranslationsVideoDetailLikeAvatarsEn.internal(_root);
 }
 
 // Path: share
 class TranslationsShareEn {
-	TranslationsShareEn._(this._root);
+	TranslationsShareEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -2664,7 +3690,7 @@ class TranslationsShareEn {
 
 // Path: markdown
 class TranslationsMarkdownEn {
-	TranslationsMarkdownEn._(this._root);
+	TranslationsMarkdownEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -2681,9 +3707,6 @@ class TranslationsMarkdownEn {
 
 	/// en: 'Support auto convert link below:'
 	String get supportAutoConvertLinkBelow => 'Support auto convert link below:';
-
-	/// en: '🎬 Video Link\n🖼️ Image Link\n👤 User Link\n📌 Forum Link\n🎵 Playlist Link\n💬 Thread Link'
-	String get convertLinkExample => '🎬 Video Link\n🖼️ Image Link\n👤 User Link\n📌 Forum Link\n🎵 Playlist Link\n💬 Thread Link';
 
 	/// en: 'Mention User'
 	String get mentionUser => 'Mention User';
@@ -2763,11 +3786,20 @@ class TranslationsMarkdownEn {
 
 // Path: forum
 class TranslationsForumEn {
-	TranslationsForumEn._(this._root);
+	TranslationsForumEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
+
+	/// en: 'Attach quote'
+	String get attachQuote => 'Attach quote';
+
+	/// en: 'Reply #${floor} @${username}'
+	String replyToFloor({required Object floor, required Object username}) => 'Reply #${floor} @${username}';
+
+	/// en: 'Remove quote'
+	String get removeQuote => 'Remove quote';
 
 	/// en: 'Recent'
 	String get recent => 'Recent';
@@ -2778,8 +3810,8 @@ class TranslationsForumEn {
 	/// en: 'Last Reply'
 	String get lastReply => 'Last Reply';
 
-	late final TranslationsForumSitewideEn sitewide = TranslationsForumSitewideEn._(_root);
-	late final TranslationsForumErrorsEn errors = TranslationsForumErrorsEn._(_root);
+	late final TranslationsForumSitewideEn sitewide = TranslationsForumSitewideEn.internal(_root);
+	late final TranslationsForumErrorsEn errors = TranslationsForumErrorsEn.internal(_root);
 
 	/// en: 'Create Post'
 	String get createPost => 'Create Post';
@@ -2817,15 +3849,21 @@ class TranslationsForumEn {
 	/// en: 'Cooldown remaining ${minutes} minutes ${seconds} seconds'
 	String cooldownRemaining({required Object minutes, required Object seconds}) => 'Cooldown remaining ${minutes} minutes ${seconds} seconds';
 
-	late final TranslationsForumGroupsEn groups = TranslationsForumGroupsEn._(_root);
-	late final TranslationsForumLeafNamesEn leafNames = TranslationsForumLeafNamesEn._(_root);
-	late final TranslationsForumLeafDescriptionsEn leafDescriptions = TranslationsForumLeafDescriptionsEn._(_root);
+	late final TranslationsForumGroupsEn groups = TranslationsForumGroupsEn.internal(_root);
+	late final TranslationsForumLeafNamesEn leafNames = TranslationsForumLeafNamesEn.internal(_root);
+	late final TranslationsForumLeafDescriptionsEn leafDescriptions = TranslationsForumLeafDescriptionsEn.internal(_root);
 
 	/// en: 'Reply'
 	String get reply => 'Reply';
 
 	/// en: 'Pending Review'
 	String get pendingReview => 'Pending Review';
+
+	/// en: 'That post no longer exists'
+	String get floorNotFound => 'That post no longer exists';
+
+	/// en: 'That post is further up — load more replies to jump to it'
+	String get floorNotLoadedYet => 'That post is further up — load more replies to jump to it';
 
 	/// en: 'Edited At'
 	String get editedAt => 'Edited At';
@@ -2848,12 +3886,12 @@ class TranslationsForumEn {
 
 // Path: notifications
 class TranslationsNotificationsEn {
-	TranslationsNotificationsEn._(this._root);
+	TranslationsNotificationsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
-	late final TranslationsNotificationsErrorsEn errors = TranslationsNotificationsErrorsEn._(_root);
+	late final TranslationsNotificationsErrorsEn errors = TranslationsNotificationsErrorsEn.internal(_root);
 
 	/// en: 'Notifications'
 	String get notifications => 'Notifications';
@@ -2978,18 +4016,24 @@ class TranslationsNotificationsEn {
 	/// en: 'Content review rejected'
 	String get kRejectedContent => 'Content review rejected';
 
+	/// en: 'Warning from the site'
+	String get kWarning => 'Warning from the site';
+
+	/// en: 'The moderators issued a warning on your account. Please follow the community rules. See the website for details.'
+	String get kWarningHint => 'The moderators issued a warning on your account. Please follow the community rules. See the website for details.';
+
 	/// en: 'Unknown notification type'
 	String get kUnknownType => 'Unknown notification type';
 }
 
 // Path: conversation
 class TranslationsConversationEn {
-	TranslationsConversationEn._(this._root);
+	TranslationsConversationEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
-	late final TranslationsConversationErrorsEn errors = TranslationsConversationErrorsEn._(_root);
+	late final TranslationsConversationErrorsEn errors = TranslationsConversationErrorsEn.internal(_root);
 
 	/// en: 'Conversation'
 	String get conversation => 'Conversation';
@@ -3027,18 +4071,21 @@ class TranslationsConversationEn {
 	/// en: 'Write message here...'
 	String get writeMessageHere => 'Write message here...';
 
+	/// en: 'You: '
+	String get lastMessageFromMe => 'You: ';
+
 	/// en: 'Send message'
 	String get sendMessage => 'Send message';
 }
 
 // Path: splash
 class TranslationsSplashEn {
-	TranslationsSplashEn._(this._root);
+	TranslationsSplashEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
-	late final TranslationsSplashErrorsEn errors = TranslationsSplashErrorsEn._(_root);
+	late final TranslationsSplashErrorsEn errors = TranslationsSplashErrorsEn.internal(_root);
 
 	/// en: 'Preparing...'
 	String get preparing => 'Preparing...';
@@ -3058,12 +4105,12 @@ class TranslationsSplashEn {
 
 // Path: download
 class TranslationsDownloadEn {
-	TranslationsDownloadEn._(this._root);
+	TranslationsDownloadEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
-	late final TranslationsDownloadErrorsEn errors = TranslationsDownloadErrorsEn._(_root);
+	late final TranslationsDownloadErrorsEn errors = TranslationsDownloadErrorsEn.internal(_root);
 
 	/// en: 'Download List'
 	String get downloadList => 'Download List';
@@ -3073,6 +4120,30 @@ class TranslationsDownloadEn {
 
 	/// en: 'Download'
 	String get download => 'Download';
+
+	/// en: 'Select Download'
+	String get selectDownloadTitle => 'Select Download';
+
+	/// en: 'Quality'
+	String get qualitySectionLabel => 'Quality';
+
+	/// en: 'Category'
+	String get categorySectionLabel => 'Category';
+
+	/// en: 'Will save to'
+	String get saveToPreviewLabel => 'Will save to';
+
+	/// en: 'Suggested file name: ${name} (editable in the system dialog)'
+	String saveToPreviewSuggested({required Object name}) => 'Suggested file name: ${name} (editable in the system dialog)';
+
+	/// en: 'Change…'
+	String get saveToPreviewChange => 'Change…';
+
+	/// en: 'Last used'
+	String get lastUsedBadge => 'Last used';
+
+	/// en: 'Selected'
+	String get pickedBadge => 'Selected';
 
 	/// en: 'Start Downloading'
 	String get startDownloading => 'Start Downloading';
@@ -3233,6 +4304,9 @@ class TranslationsDownloadEn {
 	/// en: 'All Types'
 	String get allTypes => 'All Types';
 
+	/// en: 'Type'
+	String get taskType => 'Type';
+
 	/// en: 'Video'
 	String get video => 'Video';
 
@@ -3251,14 +4325,32 @@ class TranslationsDownloadEn {
 	/// en: 'Start all'
 	String get resumeAll => 'Start all';
 
+	/// en: '${time} left'
+	String remainingTime({required Object time}) => '${time} left';
+
+	late final TranslationsDownloadTimelineEn timeline = TranslationsDownloadTimelineEn.internal(_root);
+	late final TranslationsDownloadErrorTypesEn errorTypes = TranslationsDownloadErrorTypesEn.internal(_root);
+
+	/// en: 'Error details copied'
+	String get errorDetailCopied => 'Error details copied';
+
+	/// en: 'Long press to copy error details'
+	String get errorDetailCopyHint => 'Long press to copy error details';
+
+	late final TranslationsDownloadRestoredPausedEn restoredPaused = TranslationsDownloadRestoredPausedEn.internal(_root);
+	late final TranslationsDownloadActionsEn actions = TranslationsDownloadActionsEn.internal(_root);
+	late final TranslationsDownloadNoticeEn notice = TranslationsDownloadNoticeEn.internal(_root);
+
 	/// en: 'No download tasks yet'
 	String get emptyTaskList => 'No download tasks yet';
 
 	/// en: 'No matching tasks'
 	String get noMatchingTasks => 'No matching tasks';
 
-	late final TranslationsDownloadDeleteByDateEn deleteByDate = TranslationsDownloadDeleteByDateEn._(_root);
-	late final TranslationsDownloadCategoryEn category = TranslationsDownloadCategoryEn._(_root);
+	late final TranslationsDownloadDeleteByDateEn deleteByDate = TranslationsDownloadDeleteByDateEn.internal(_root);
+	late final TranslationsDownloadRelocationEn relocation = TranslationsDownloadRelocationEn.internal(_root);
+	late final TranslationsDownloadCategoryEn category = TranslationsDownloadCategoryEn.internal(_root);
+	late final TranslationsDownloadLocationEn location = TranslationsDownloadLocationEn.internal(_root);
 
 	/// en: 'Max concurrent downloads'
 	String get maxConcurrentDownloads => 'Max concurrent downloads';
@@ -3281,12 +4373,12 @@ class TranslationsDownloadEn {
 	/// en: 'Other qualities'
 	String get otherQualities => 'Other qualities';
 
-	late final TranslationsDownloadBatchDownloadEn batchDownload = TranslationsDownloadBatchDownloadEn._(_root);
+	late final TranslationsDownloadBatchDownloadEn batchDownload = TranslationsDownloadBatchDownloadEn.internal(_root);
 }
 
 // Path: downloadNotifications
 class TranslationsDownloadNotificationsEn {
-	TranslationsDownloadNotificationsEn._(this._root);
+	TranslationsDownloadNotificationsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -3310,21 +4402,48 @@ class TranslationsDownloadNotificationsEn {
 	/// en: '${name} download failed'
 	String failedToast({required Object name}) => '${name} download failed';
 
+	/// en: 'Saved to ${dir}'
+	String savedToFolder({required Object dir}) => 'Saved to ${dir}';
+
+	/// en: 'Saved as ${name} — a file with the same name already exists'
+	String savedAsRenamed({required Object name}) => 'Saved as ${name} — a file with the same name already exists';
+
+	/// en: 'Saved to the app folder — could not write ${target} (${reason})'
+	String savedToAppFolder({required Object target, required Object reason}) => 'Saved to the app folder — could not write ${target} (${reason})';
+
+	/// en: 'View folder'
+	String get viewFolder => 'View folder';
+
+	/// en: 'Fix in Settings'
+	String get fixInSettings => 'Fix in Settings';
+
 	/// en: 'Download status'
 	String get channelName => 'Download status';
 
 	/// en: 'Notifications for completed and failed downloads'
 	String get channelDescription => 'Notifications for completed and failed downloads';
+
+	/// en: 'Download progress'
+	String get progressChannelName => 'Download progress';
+
+	/// en: 'Shown while downloads are running so they keep going with the screen off or in another app'
+	String get progressChannelDescription => 'Shown while downloads are running so they keep going with the screen off or in another app';
+
+	/// en: 'Downloading ${count}'
+	String ongoingTitle({required Object count}) => 'Downloading ${count}';
+
+	/// en: '${count} queued'
+	String ongoingQueued({required Object count}) => '${count} queued';
 }
 
 // Path: favorite
 class TranslationsFavoriteEn {
-	TranslationsFavoriteEn._(this._root);
+	TranslationsFavoriteEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
-	late final TranslationsFavoriteErrorsEn errors = TranslationsFavoriteErrorsEn._(_root);
+	late final TranslationsFavoriteErrorsEn errors = TranslationsFavoriteErrorsEn.internal(_root);
 
 	/// en: 'Add'
 	String get add => 'Add';
@@ -3421,11 +4540,26 @@ class TranslationsFavoriteEn {
 
 	/// en: 'Search tags'
 	String get searchTags => 'Search tags';
+
+	/// en: 'No tags on the items in this folder yet'
+	String get noTagsInFolder => 'No tags on the items in this folder yet';
+
+	/// en: 'Shows only items carrying every selected tag'
+	String get tagFilterMatchAll => 'Shows only items carrying every selected tag';
+
+	/// en: 'Clear selected tags'
+	String get clearSelectedTags => 'Clear selected tags';
+
+	/// en: '${count} selected'
+	String selectedTagCount({required Object count}) => '${count} selected';
+
+	/// en: 'No matching tags'
+	String get noMatchingTags => 'No matching tags';
 }
 
 // Path: translation
 class TranslationsTranslationEn {
-	TranslationsTranslationEn._(this._root);
+	TranslationsTranslationEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -3905,7 +5039,7 @@ class TranslationsTranslationEn {
 	/// en: 'Preset applied: ${name}'
 	String presetApplied({required Object name}) => 'Preset applied: ${name}';
 
-	late final TranslationsTranslationPresetNamesEn presetNames = TranslationsTranslationPresetNamesEn._(_root);
+	late final TranslationsTranslationPresetNamesEn presetNames = TranslationsTranslationPresetNamesEn.internal(_root);
 
 	/// en: 'Fetch model list'
 	String get fetchModelList => 'Fetch model list';
@@ -3923,9 +5057,33 @@ class TranslationsTranslationEn {
 	String get noModelsFound => 'No models found';
 }
 
+// Path: bottomNav
+class TranslationsBottomNavEn {
+	TranslationsBottomNavEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Video'
+	String get video => 'Video';
+
+	/// en: 'Gallery'
+	String get gallery => 'Gallery';
+
+	/// en: 'Feed'
+	String get subscription => 'Feed';
+
+	/// en: 'Forum'
+	String get community => 'Forum';
+
+	/// en: 'Local'
+	String get localMedia => 'Local';
+}
+
 // Path: navigationOrderSettings
 class TranslationsNavigationOrderSettingsEn {
-	TranslationsNavigationOrderSettingsEn._(this._root);
+	TranslationsNavigationOrderSettingsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -3982,8 +5140,8 @@ class TranslationsNavigationOrderSettingsEn {
 	/// en: 'Hidden'
 	String get hidden => 'Hidden';
 
-	/// en: 'Tap the eye icon to show or hide Forum and News'
-	String get hideHint => 'Tap the eye icon to show or hide Forum and News';
+	/// en: 'Tap the eye icon to show or hide Community and local files'
+	String get hideHint => 'Tap the eye icon to show or hide Community and local files';
 
 	/// en: 'Browse popular video content'
 	String get videoDescription => 'Browse popular video content';
@@ -3999,11 +5157,17 @@ class TranslationsNavigationOrderSettingsEn {
 
 	/// en: 'Browse official news, articles, and broadcasts'
 	String get newsDescription => 'Browse official news, articles, and broadcasts';
+
+	/// en: 'Forum discussions plus official news, articles and broadcasts'
+	String get communityDescription => 'Forum discussions plus official news, articles and broadcasts';
+
+	/// en: 'Browse videos and images stored on this device'
+	String get localMediaDescription => 'Browse videos and images stored on this device';
 }
 
 // Path: news
 class TranslationsNewsEn {
-	TranslationsNewsEn._(this._root);
+	TranslationsNewsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -4027,7 +5191,7 @@ class TranslationsNewsEn {
 
 // Path: displaySettings
 class TranslationsDisplaySettingsEn {
-	TranslationsDisplaySettingsEn._(this._root);
+	TranslationsDisplaySettingsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -4053,11 +5217,20 @@ class TranslationsDisplaySettingsEn {
 
 	/// en: 'Adjust the display order of pages in the bottom navigation bar and sidebar'
 	String get customNavigationOrderDesc => 'Adjust the display order of pages in the bottom navigation bar and sidebar';
+
+	/// en: 'Media cards'
+	String get mediaCardSettings => 'Media cards';
+
+	/// en: 'Mark followed creators'
+	String get followingMarkTitle => 'Mark followed creators';
+
+	/// en: 'People you follow get a check on their avatar, special follows a star. The subscriptions page shows only stars, and a creator's own page leaves the creator unmarked'
+	String get followingMarkDesc => 'People you follow get a check on their avatar, special follows a star. The subscriptions page shows only stars, and a creator\'s own page leaves the creator unmarked';
 }
 
 // Path: layoutSettings
 class TranslationsLayoutSettingsEn {
-	TranslationsLayoutSettingsEn._(this._root);
+	TranslationsLayoutSettingsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -4207,7 +5380,7 @@ class TranslationsLayoutSettingsEn {
 
 // Path: mediaPlayer
 class TranslationsMediaPlayerEn {
-	TranslationsMediaPlayerEn._(this._root);
+	TranslationsMediaPlayerEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -4260,6 +5433,24 @@ class TranslationsMediaPlayerEn {
 
 	/// en: 'Please try using other video players'
 	String get tryOtherVideoPlayer => 'Please try using other video players';
+
+	/// en: 'Unrecognized video file'
+	String get unrecognizedVideoFormat => 'Unrecognized video file';
+
+	/// en: 'The link may have expired, or the response was not a video. Try again, or open it with another app.'
+	String get unrecognizedVideoFormatSuggestion => 'The link may have expired, or the response was not a video. Try again, or open it with another app.';
+
+	/// en: 'The server refused this request (403)'
+	String get accessDenied => 'The server refused this request (403)';
+
+	/// en: 'The playback link has most likely expired. Tap Retry to fetch it again, or open it with another app.'
+	String get accessDeniedSuggestion => 'The playback link has most likely expired. Tap Retry to fetch it again, or open it with another app.';
+
+	/// en: 'Mute'
+	String get mute => 'Mute';
+
+	/// en: 'Unmute'
+	String get unmute => 'Unmute';
 
 	/// en: 'VIDEO'
 	String get video => 'VIDEO';
@@ -4333,6 +5524,9 @@ class TranslationsMediaPlayerEn {
 	/// en: 'Unable to play local video: ${error}'
 	String unableToPlayLocalVideo({required Object error}) => 'Unable to play local video: ${error}';
 
+	/// en: 'Unable to play the NAS video: ${error}'
+	String unableToPlayNasVideo({required Object error}) => 'Unable to play the NAS video: ${error}';
+
 	/// en: 'Drop video file here to play'
 	String get dropVideoFileHere => 'Drop video file here to play';
 
@@ -4357,6 +5551,8 @@ class TranslationsMediaPlayerEn {
 	/// en: 'View'
 	String get openSettingsAction => 'View';
 
+	late final TranslationsMediaPlayerNoticeEn notice = TranslationsMediaPlayerNoticeEn.internal(_root);
+
 	/// en: 'Image Load Failed'
 	String get imageLoadFailed => 'Image Load Failed';
 
@@ -4369,7 +5565,7 @@ class TranslationsMediaPlayerEn {
 
 // Path: diagnostics
 class TranslationsDiagnosticsEn {
-	TranslationsDiagnosticsEn._(this._root);
+	TranslationsDiagnosticsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -4399,8 +5595,23 @@ class TranslationsDiagnosticsEn {
 	/// en: 'Unavailable (login saved with fallback encryption)'
 	String get secureStorageUnavailable => 'Unavailable (login saved with fallback encryption)';
 
+	/// en: 'Local encryption by platform policy (system keychain not used on macOS)'
+	String get secureStoragePlatformOptOut => 'Local encryption by platform policy (system keychain not used on macOS)';
+
 	/// en: ' (dual-write protection on)'
 	String get secureStorageDualWrite => ' (dual-write protection on)';
+
+	/// en: 'Database schema'
+	String get schemaHealthLabel => 'Database schema';
+
+	/// en: 'OK'
+	String get schemaHealthOk => 'OK';
+
+	/// en: 'Repaired by the safety net on this launch (migration did not take effect)'
+	String get schemaHealthRepairedNow => 'Repaired by the safety net on this launch (migration did not take effect)';
+
+	/// en: 'Was repaired by the safety net before'
+	String get schemaHealthRepairedBefore => 'Was repaired by the safety net before';
 
 	/// en: 'Log Policy'
 	String get logPolicySectionTitle => 'Log Policy';
@@ -4492,8 +5703,8 @@ class TranslationsDiagnosticsEn {
 	/// en: 'No risk indicators detected'
 	String get healthNoRiskIndicators => 'No risk indicators detected';
 
-	late final TranslationsDiagnosticsHealthAlertEn healthAlert = TranslationsDiagnosticsHealthAlertEn._(_root);
-	late final TranslationsDiagnosticsToastEn toast = TranslationsDiagnosticsToastEn._(_root);
+	late final TranslationsDiagnosticsHealthAlertEn healthAlert = TranslationsDiagnosticsHealthAlertEn.internal(_root);
+	late final TranslationsDiagnosticsToastEn toast = TranslationsDiagnosticsToastEn.internal(_root);
 
 	/// en: 'LoveIwara diagnostics logs (contains sensitive data, share carefully)'
 	String get shareSubject => 'LoveIwara diagnostics logs (contains sensitive data, share carefully)';
@@ -4501,7 +5712,7 @@ class TranslationsDiagnosticsEn {
 
 // Path: logViewer
 class TranslationsLogViewerEn {
-	TranslationsLogViewerEn._(this._root);
+	TranslationsLogViewerEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -4522,7 +5733,7 @@ class TranslationsLogViewerEn {
 
 // Path: crashRecoveryDialog
 class TranslationsCrashRecoveryDialogEn {
-	TranslationsCrashRecoveryDialogEn._(this._root);
+	TranslationsCrashRecoveryDialogEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -4567,7 +5778,7 @@ class TranslationsCrashRecoveryDialogEn {
 
 // Path: linkInputDialog
 class TranslationsLinkInputDialogEn {
-	TranslationsLinkInputDialogEn._(this._root);
+	TranslationsLinkInputDialogEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -4630,7 +5841,7 @@ class TranslationsLinkInputDialogEn {
 
 // Path: log
 class TranslationsLogEn {
-	TranslationsLogEn._(this._root);
+	TranslationsLogEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -4801,11 +6012,17 @@ class TranslationsLogEn {
 
 // Path: emoji
 class TranslationsEmojiEn {
-	TranslationsEmojiEn._(this._root);
+	TranslationsEmojiEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
+
+	/// en: 'Recent'
+	String get recentlyUsed => 'Recent';
+
+	/// en: '${count} inserted'
+	String insertedCount({required Object count}) => '${count} inserted';
 
 	/// en: 'Emoji'
 	String get name => 'Emoji';
@@ -4984,7 +6201,7 @@ class TranslationsEmojiEn {
 
 // Path: searchFilter
 class TranslationsSearchFilterEn {
-	TranslationsSearchFilterEn._(this._root);
+	TranslationsSearchFilterEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -5200,28 +6417,32 @@ class TranslationsSearchFilterEn {
 	/// en: 'Playlists'
 	String get playlists => 'Playlists';
 
-	late final TranslationsSearchFilterSortTypesEn sortTypes = TranslationsSearchFilterSortTypesEn._(_root);
+	late final TranslationsSearchFilterSortTypesEn sortTypes = TranslationsSearchFilterSortTypesEn.internal(_root);
+
+	/// en: 'Changes apply instantly'
+	String get drawerSubtitle => 'Changes apply instantly';
 }
 
 // Path: firstTimeSetup
 class TranslationsFirstTimeSetupEn {
-	TranslationsFirstTimeSetupEn._(this._root);
+	TranslationsFirstTimeSetupEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
-	late final TranslationsFirstTimeSetupWelcomeEn welcome = TranslationsFirstTimeSetupWelcomeEn._(_root);
-	late final TranslationsFirstTimeSetupBasicEn basic = TranslationsFirstTimeSetupBasicEn._(_root);
-	late final TranslationsFirstTimeSetupNetworkEn network = TranslationsFirstTimeSetupNetworkEn._(_root);
-	late final TranslationsFirstTimeSetupThemeEn theme = TranslationsFirstTimeSetupThemeEn._(_root);
-	late final TranslationsFirstTimeSetupPlayerEn player = TranslationsFirstTimeSetupPlayerEn._(_root);
-	late final TranslationsFirstTimeSetupCompletionEn completion = TranslationsFirstTimeSetupCompletionEn._(_root);
-	late final TranslationsFirstTimeSetupCommonEn common = TranslationsFirstTimeSetupCommonEn._(_root);
+	late final TranslationsFirstTimeSetupWelcomeEn welcome = TranslationsFirstTimeSetupWelcomeEn.internal(_root);
+	late final TranslationsFirstTimeSetupBasicEn basic = TranslationsFirstTimeSetupBasicEn.internal(_root);
+	late final TranslationsFirstTimeSetupNetworkEn network = TranslationsFirstTimeSetupNetworkEn.internal(_root);
+	late final TranslationsFirstTimeSetupThemeEn theme = TranslationsFirstTimeSetupThemeEn.internal(_root);
+	late final TranslationsFirstTimeSetupPlayerEn player = TranslationsFirstTimeSetupPlayerEn.internal(_root);
+	late final TranslationsFirstTimeSetupSpatialEn spatial = TranslationsFirstTimeSetupSpatialEn.internal(_root);
+	late final TranslationsFirstTimeSetupCompletionEn completion = TranslationsFirstTimeSetupCompletionEn.internal(_root);
+	late final TranslationsFirstTimeSetupCommonEn common = TranslationsFirstTimeSetupCommonEn.internal(_root);
 }
 
 // Path: proxyHelper
 class TranslationsProxyHelperEn {
-	TranslationsProxyHelperEn._(this._root);
+	TranslationsProxyHelperEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -5239,7 +6460,7 @@ class TranslationsProxyHelperEn {
 
 // Path: tagSelector
 class TranslationsTagSelectorEn {
-	TranslationsTagSelectorEn._(this._root);
+	TranslationsTagSelectorEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -5287,7 +6508,7 @@ class TranslationsTagSelectorEn {
 
 // Path: anime4k
 class TranslationsAnime4kEn {
-	TranslationsAnime4kEn._(this._root);
+	TranslationsAnime4kEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -5323,17 +6544,23 @@ class TranslationsAnime4kEn {
 	/// en: 'Custom Presets'
 	String get customPresets => 'Custom Presets';
 
-	late final TranslationsAnime4kPresetGroupsEn presetGroups = TranslationsAnime4kPresetGroupsEn._(_root);
-	late final TranslationsAnime4kPresetDescriptionsEn presetDescriptions = TranslationsAnime4kPresetDescriptionsEn._(_root);
-	late final TranslationsAnime4kPresetNamesEn presetNames = TranslationsAnime4kPresetNamesEn._(_root);
+	late final TranslationsAnime4kPresetGroupsEn presetGroups = TranslationsAnime4kPresetGroupsEn.internal(_root);
+	late final TranslationsAnime4kPresetDescriptionsEn presetDescriptions = TranslationsAnime4kPresetDescriptionsEn.internal(_root);
+	late final TranslationsAnime4kPresetNamesEn presetNames = TranslationsAnime4kPresetNamesEn.internal(_root);
 
 	/// en: '💡 Tip: Choose appropriate presets based on device performance. Low-end devices are recommended to use lightweight presets.'
 	String get performanceTip => '💡 Tip: Choose appropriate presets based on device performance. Low-end devices are recommended to use lightweight presets.';
+
+	/// en: '⚠️ Some mobile GPUs (e.g. Kirin 980 / Mali-G76) cannot render any custom shader. If the picture turns black while audio keeps playing, turn Anime4K off here.'
+	String get compatibilityTip => '⚠️ Some mobile GPUs (e.g. Kirin 980 / Mali-G76) cannot render any custom shader. If the picture turns black while audio keeps playing, turn Anime4K off here.';
+
+	/// en: 'Your device's GPU failed to render the Anime4K shader, so it has been turned off automatically.'
+	String get autoDisabledOnRenderFailure => 'Your device\'s GPU failed to render the Anime4K shader, so it has been turned off automatically.';
 }
 
 // Path: siteMode
 class TranslationsSiteModeEn {
-	TranslationsSiteModeEn._(this._root);
+	TranslationsSiteModeEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -5381,7 +6608,7 @@ class TranslationsSiteModeEn {
 
 // Path: savedSearchConfig
 class TranslationsSavedSearchConfigEn {
-	TranslationsSavedSearchConfigEn._(this._root);
+	TranslationsSavedSearchConfigEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -5432,7 +6659,7 @@ class TranslationsSavedSearchConfigEn {
 
 // Path: savedSearch
 class TranslationsSavedSearchEn {
-	TranslationsSavedSearchEn._(this._root);
+	TranslationsSavedSearchEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -5480,7 +6707,7 @@ class TranslationsSavedSearchEn {
 
 // Path: defaultBlacklistReminder
 class TranslationsDefaultBlacklistReminderEn {
-	TranslationsDefaultBlacklistReminderEn._(this._root);
+	TranslationsDefaultBlacklistReminderEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -5499,9 +6726,51 @@ class TranslationsDefaultBlacklistReminderEn {
 	String get dismiss => 'Not now';
 }
 
+// Path: hideSensitiveReminder
+class TranslationsHideSensitiveReminderEn {
+	TranslationsHideSensitiveReminderEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Content filtering'
+	String get contentFilter => 'Content filtering';
+
+	/// en: 'When on, every video and image with a sensitive tag is hidden from search and lists. This is separate from your tag blacklist: even if those tags are not blacklisted, the content stays hidden. Synced with your iwara account settings.'
+	String get desc => 'When on, every video and image with a sensitive tag is hidden from search and lists. This is separate from your tag blacklist: even if those tags are not blacklisted, the content stays hidden. Synced with your iwara account settings.';
+
+	/// en: 'Hides only the tags you added yourself'
+	String get blacklistHint => 'Hides only the tags you added yourself';
+
+	/// en: '“Hide Sensitive Content” is off. Refresh a list to see the change.'
+	String get turnedOff => '“Hide Sensitive Content” is off. Refresh a list to see the change.';
+
+	/// en: '“Hide Sensitive Content” is on'
+	String get turnedOn => '“Hide Sensitive Content” is on';
+
+	/// en: 'Failed to update “Hide Sensitive Content”: ${error}'
+	String updateFailed({required Object error}) => 'Failed to update “Hide Sensitive Content”: ${error}';
+
+	/// en: '“Hide Sensitive Content” is on'
+	String get reminderTitle => '“Hide Sensitive Content” is on';
+
+	/// en: 'Your iwara account has “Hide Sensitive Content” turned on. It hides every video and image with a sensitive tag from search and lists. This is separate from the tag blacklist: even if those tags are not on your blacklist, the content stays hidden while it is on. We will only remind you once. You can change it any time on the Tag Blacklist page or your profile page.'
+	String get reminderContent => 'Your iwara account has “Hide Sensitive Content” turned on. It hides every video and image with a sensitive tag from search and lists. This is separate from the tag blacklist: even if those tags are not on your blacklist, the content stays hidden while it is on.\n\nWe will only remind you once. You can change it any time on the Tag Blacklist page or your profile page.';
+
+	/// en: 'Keep it on'
+	String get keepOn => 'Keep it on';
+
+	/// en: 'Settings'
+	String get goSettings => 'Settings';
+
+	/// en: 'Turn off'
+	String get turnOff => 'Turn off';
+}
+
 // Path: colorVisionAssist
 class TranslationsColorVisionAssistEn {
-	TranslationsColorVisionAssistEn._(this._root);
+	TranslationsColorVisionAssistEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -5515,6 +6784,9 @@ class TranslationsColorVisionAssistEn {
 
 	/// en: 'Corrects gallery image colors for color-vision-deficient viewers (independent of the player switch)'
 	String get galleryDescription => 'Corrects gallery image colors for color-vision-deficient viewers (independent of the player switch)';
+
+	/// en: 'Corrects gallery image colors for color-vision-deficient viewers. Applies only to the 2D viewer inside this panel — images on the spatial screen are rendered natively and do not pass through this filter'
+	String get galleryDescriptionSpatial => 'Corrects gallery image colors for color-vision-deficient viewers. Applies only to the 2D viewer inside this panel — images on the spatial screen are rendered natively and do not pass through this filter';
 
 	/// en: 'Off'
 	String get disable => 'Off';
@@ -5547,9 +6819,1962 @@ class TranslationsColorVisionAssistEn {
 	String get disabledToast => 'Color vision assist disabled';
 }
 
+// Path: externalPlayer
+class TranslationsExternalPlayerEn {
+	TranslationsExternalPlayerEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Open with another app'
+	String get title => 'Open with another app';
+
+	/// en: 'Hand the current video to another player on this device, such as Skybox or Pigasus on a VR headset, or MX Player and VLC on a phone'
+	String get description => 'Hand the current video to another player on this device, such as Skybox or Pigasus on a VR headset, or MX Player and VLC on a phone';
+
+	/// en: 'Choose another app'
+	String get openWithOtherApp => 'Choose another app';
+
+	/// en: 'Show the system chooser and pick a player to take over'
+	String get openWithOtherAppDescription => 'Show the system chooser and pick a player to take over';
+
+	/// en: 'Open in default player'
+	String get openWithSystemPlayer => 'Open in default player';
+
+	/// en: 'Hand it to the system's default video app'
+	String get openWithSystemPlayerDescription => 'Hand it to the system\'s default video app';
+
+	/// en: 'Copy video link'
+	String get copyLink => 'Copy video link';
+
+	/// en: 'For players that can only paste a URL, such as Skybox or DeoVR'
+	String get copyLinkDescription => 'For players that can only paste a URL, such as Skybox or DeoVR';
+
+	/// en: 'Video link copied'
+	String get linkCopied => 'Video link copied';
+
+	/// en: 'Local file'
+	String get sourceLocal => 'Local file';
+
+	/// en: 'Direct link'
+	String get sourceOnline => 'Direct link';
+
+	/// en: 'Direct link · ${quality}'
+	String sourceOnlineWithQuality({required Object quality}) => 'Direct link · ${quality}';
+
+	/// en: 'Direct links expire, so an external player may stop partway through. Downloading first is the reliable route.'
+	String get onlineLinkExpiryHint => 'Direct links expire, so an external player may stop partway through. Downloading first is the reliable route.';
+
+	/// en: 'If your VR player is missing from the chooser, use Copy video link and paste it inside that player.'
+	String get vrPlayerHint => 'If your VR player is missing from the chooser, use Copy video link and paste it inside that player.';
+
+	/// en: 'No app on this device can open the video'
+	String get noHandler => 'No app on this device can open the video';
+
+	/// en: 'Handoff failed: ${message}'
+	String handoffFailed({required Object message}) => 'Handoff failed: ${message}';
+
+	/// en: 'Handoff failed'
+	String get handoffFailedUnknown => 'Handoff failed';
+
+	/// en: 'Could not get the current video address, please try again'
+	String get sourceUnavailable => 'Could not get the current video address, please try again';
+
+	/// en: 'The local file no longer exists'
+	String get localFileMissing => 'The local file no longer exists';
+
+	/// en: 'Handed off to the external player'
+	String get handedOff => 'Handed off to the external player';
+
+	/// en: 'External players'
+	String get desktopSectionTitle => 'External players';
+
+	/// en: 'Manage external players'
+	String get managePlayers => 'Manage external players';
+
+	/// en: 'PCVR players like HereSphere, DeoVR and Whirligig are not the system default app. Point this at their .exe and you can hand the current video over straight from the player.'
+	String get managePlayersDescWindows => 'PCVR players like HereSphere, DeoVR and Whirligig are not the system default app. Point this at their .exe and you can hand the current video over straight from the player.';
+
+	/// en: 'Point this at players such as IINA, VLC or mpv and you can hand the current video over straight from the player.'
+	String get managePlayersDescMac => 'Point this at players such as IINA, VLC or mpv and you can hand the current video over straight from the player.';
+
+	/// en: 'Point this at players such as mpv, VLC or Celluloid and you can hand the current video over straight from the player.'
+	String get managePlayersDescLinux => 'Point this at players such as mpv, VLC or Celluloid and you can hand the current video over straight from the player.';
+
+	/// en: 'Pick the main .exe inside the player's install folder, e.g. HereSphere.exe or vlc.exe. Desktop shortcuts (.lnk) will not work.'
+	String get pickExecutableHintWindows => 'Pick the main .exe inside the player\'s install folder, e.g. HereSphere.exe or vlc.exe. Desktop shortcuts (.lnk) will not work.';
+
+	/// en: 'Pick the player's .app in Applications, e.g. IINA.app — the real executable inside is located for you.'
+	String get pickExecutableHintMac => 'Pick the player\'s .app in Applications, e.g. IINA.app — the real executable inside is located for you.';
+
+	/// en: 'Pick the player's executable, e.g. /usr/bin/mpv. Running which mpv will tell you where it lives.'
+	String get pickExecutableHintLinux => 'Pick the player\'s executable, e.g. /usr/bin/mpv. Running which mpv will tell you where it lives.';
+
+	/// en: 'Once configured it shows up as its own entry under Open with another app on the player page. Common ones: ${examples}'
+	String emptyStateGuide({required Object examples}) => 'Once configured it shows up as its own entry under Open with another app on the player page. Common ones: ${examples}';
+
+	/// en: 'No installed players found. Custom install folders and portable builds cannot be detected — use Add player to point at one yourself.'
+	String get detectNothingFoundGuide => 'No installed players found. Custom install folders and portable builds cannot be detected — use Add player to point at one yourself.';
+
+	/// en: 'No new players found; everything installed is already in the list'
+	String get detectNothingNew => 'No new players found; everything installed is already in the list';
+
+	/// en: 'Detection failed — use Add player to point at one yourself'
+	String get detectFailed => 'Detection failed — use Add player to point at one yourself';
+
+	/// en: 'Advanced'
+	String get advancedOptions => 'Advanced';
+
+	/// en: 'Leave empty to use the file name'
+	String get playerNameHint => 'Leave empty to use the file name';
+
+	/// en: 'Choose the player's executable first'
+	String get executablePathRequired => 'Choose the player\'s executable first';
+
+	/// en: '${count} configured'
+	String playerCount({required Object count}) => '${count} configured';
+
+	/// en: 'No external player configured yet'
+	String get noPlayerConfigured => 'No external player configured yet';
+
+	/// en: 'Auto-detect'
+	String get autoDetect => 'Auto-detect';
+
+	/// en: 'Detecting…'
+	String get detecting => 'Detecting…';
+
+	/// en: 'Found ${count} player(s)'
+	String detectFound({required Object count}) => 'Found ${count} player(s)';
+
+	/// en: 'No new players found, add one manually'
+	String get detectNothingFound => 'No new players found, add one manually';
+
+	/// en: 'detected'
+	String get autoDetectedTag => 'detected';
+
+	/// en: 'Add player'
+	String get addPlayer => 'Add player';
+
+	/// en: 'Edit player'
+	String get editPlayer => 'Edit player';
+
+	/// en: 'Name'
+	String get playerName => 'Name';
+
+	/// en: 'Executable'
+	String get executablePath => 'Executable';
+
+	/// en: 'Browse'
+	String get browse => 'Browse';
+
+	/// en: 'Launch arguments'
+	String get argumentTemplate => 'Launch arguments';
+
+	/// en: 'Use {input} for the video path or URL. Leave empty to pass it as the only argument.'
+	String get argumentTemplateHint => 'Use {input} for the video path or URL. Leave empty to pass it as the only argument.';
+
+	/// en: 'Name and executable are both required'
+	String get nameAndPathRequired => 'Name and executable are both required';
+
+	/// en: 'Test launch'
+	String get testLaunch => 'Test launch';
+
+	/// en: 'Player launched'
+	String get testLaunched => 'Player launched';
+
+	/// en: 'Launch failed, check the executable path'
+	String get testFailed => 'Launch failed, check the executable path';
+
+	/// en: 'Executable not found'
+	String get executableMissing => 'Executable not found';
+
+	/// en: 'Open in ${name}'
+	String openWithNamed({required Object name}) => 'Open in ${name}';
+
+	/// en: 'Manage external players…'
+	String get managePlayersEntry => 'Manage external players…';
+}
+
+// Path: watchLater
+class TranslationsWatchLaterEn {
+	TranslationsWatchLaterEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Watch Later'
+	String get title => 'Watch Later';
+
+	/// en: 'Watch later'
+	String get addToWatchLater => 'Watch later';
+
+	/// en: 'Remove from Watch Later'
+	String get removeFromWatchLater => 'Remove from Watch Later';
+
+	/// en: 'Added to Watch Later'
+	String get addedToWatchLater => 'Added to Watch Later';
+
+	/// en: 'Already in Watch Later'
+	String get alreadyInWatchLater => 'Already in Watch Later';
+
+	/// en: 'Removed from Watch Later'
+	String get removedFromWatchLater => 'Removed from Watch Later';
+
+	/// en: 'Removed ${count} items'
+	String removedCount({required Object count}) => 'Removed ${count} items';
+
+	/// en: 'View list'
+	String get viewWatchLaterList => 'View list';
+
+	/// en: 'Failed to add to Watch Later'
+	String get addFailed => 'Failed to add to Watch Later';
+
+	/// en: 'Unavailable'
+	String get invalidItem => 'Unavailable';
+
+	/// en: 'Clear watched'
+	String get clearWatched => 'Clear watched';
+
+	/// en: 'Cleared ${count} watched items'
+	String watchedCleared({required Object count}) => 'Cleared ${count} watched items';
+
+	/// en: 'Nothing watched to clear'
+	String get noWatchedToClear => 'Nothing watched to clear';
+
+	/// en: 'No videos in Watch Later yet'
+	String get emptyVideo => 'No videos in Watch Later yet';
+
+	/// en: 'No galleries in Watch Later yet'
+	String get emptyGallery => 'No galleries in Watch Later yet';
+
+	/// en: 'All'
+	String get filterAll => 'All';
+
+	/// en: 'Unwatched'
+	String get filterUnwatched => 'Unwatched';
+
+	/// en: 'Recently added'
+	String get sortRecentlyAdded => 'Recently added';
+
+	/// en: 'Earliest added'
+	String get sortEarliestAdded => 'Earliest added';
+
+	/// en: 'Watched'
+	String get watched => 'Watched';
+
+	/// en: 'Failed to load playlists'
+	String get playlistLoadFailed => 'Failed to load playlists';
+
+	/// en: 'No playlists yet'
+	String get noPlaylists => 'No playlists yet';
+
+	/// en: 'Undo'
+	String get undo => 'Undo';
+
+	/// en: 'Clear everything you have already watched in this tab? This cannot be undone.'
+	String get clearWatchedConfirm => 'Clear everything you have already watched in this tab? This cannot be undone.';
+
+	/// en: 'Nothing left to watch here'
+	String get emptyUnwatchedVideo => 'Nothing left to watch here';
+
+	/// en: 'Nothing left to view here'
+	String get emptyUnwatchedGallery => 'Nothing left to view here';
+
+	/// en: 'Failed to load, tap to retry'
+	String get queueLoadFailed => 'Failed to load, tap to retry';
+}
+
+// Path: mediaMenu
+class TranslationsMediaMenuEn {
+	TranslationsMediaMenuEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Like'
+	String get like => 'Like';
+
+	/// en: 'Unlike'
+	String get unlike => 'Unlike';
+
+	/// en: 'View author'
+	String get viewAuthor => 'View author';
+
+	/// en: '${count} folders'
+	String inFolders({required Object count}) => '${count} folders';
+
+	/// en: '${count} playlists'
+	String inPlaylists({required Object count}) => '${count} playlists';
+
+	/// en: 'Downloaded'
+	String get downloaded => 'Downloaded';
+}
+
+// Path: mediaPreview
+class TranslationsMediaPreviewEn {
+	TranslationsMediaPreviewEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Preview'
+	String get preview => 'Preview';
+
+	/// en: 'Open'
+	String get openDetail => 'Open';
+
+	/// en: 'More actions'
+	String get moreActions => 'More actions';
+
+	/// en: 'Previous image'
+	String get previousImage => 'Previous image';
+
+	/// en: 'Next image'
+	String get nextImage => 'Next image';
+}
+
+// Path: playbackQueue
+class TranslationsPlaybackQueueEn {
+	TranslationsPlaybackQueueEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: '${count} images'
+	String galleryImageCount({required Object count}) => '${count} images';
+
+	/// en: 'Up next'
+	String get upNext => 'Up next';
+
+	/// en: 'Source'
+	String get sourceTab => 'Source';
+
+	/// en: 'Nothing playable in this queue'
+	String get emptyQueue => 'Nothing playable in this queue';
+
+	/// en: 'No galleries in this queue'
+	String get emptyGalleryQueue => 'No galleries in this queue';
+
+	/// en: 'Now playing'
+	String get nowPlaying => 'Now playing';
+
+	/// en: 'My playlists'
+	String get myPlaylists => 'My playlists';
+
+	/// en: 'Author's playlists'
+	String get authorPlaylists => 'Author\'s playlists';
+
+	/// en: 'Up next'
+	String get openQueue => 'Up next';
+
+	/// en: 'Keep playing from the current queue'
+	String get continueInQueue => 'Keep playing from the current queue';
+
+	/// en: 'Plays the next item automatically; disables "repeat when finished"'
+	String get continueInQueueSubtitle => 'Plays the next item automatically; disables "repeat when finished"';
+
+	/// en: 'Disabled while "keep playing from the current queue" is on'
+	String get repeatDisabledByQueue => 'Disabled while "keep playing from the current queue" is on';
+
+	/// en: 'Play next'
+	String get playNext => 'Play next';
+
+	/// en: 'This is the last item in the queue'
+	String get queueEnded => 'This is the last item in the queue';
+
+	/// en: 'Tap to play the next item, long-press to open Up next'
+	String get playNextHint => 'Tap to play the next item, long-press to open Up next';
+
+	/// en: 'Author's videos'
+	String get authorVideos => 'Author\'s videos';
+
+	/// en: 'Author's galleries'
+	String get authorGalleries => 'Author\'s galleries';
+
+	/// en: 'Favorite folders'
+	String get favoriteFolders => 'Favorite folders';
+
+	/// en: 'On this device'
+	String get localFiles => 'On this device';
+
+	/// en: 'This file's folder'
+	String get currentFolder => 'This file\'s folder';
+
+	/// en: 'View this folder’s video queue'
+	String get playThisFolder => 'View this folder’s video queue';
+
+	/// en: 'View this folder’s gallery queue'
+	String get browseThisFolder => 'View this folder’s gallery queue';
+
+	/// en: 'Downloaded'
+	String get downloads => 'Downloaded';
+
+	/// en: 'Other user's playlists'
+	String get otherPlaylists => 'Other user\'s playlists';
+
+	/// en: 'Nothing here'
+	String get nothingHere => 'Nothing here';
+}
+
+// Path: vrFormat
+class TranslationsVrFormatEn {
+	TranslationsVrFormatEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Play in the spatial player'
+	String get playInSpace => 'Play in the spatial player';
+
+	/// en: 'Handing off to space…'
+	String get handingOff => 'Handing off to space…';
+
+	/// en: 'Playback mode'
+	String get title => 'Playback mode';
+
+	/// en: 'Spatial playback'
+	String get spatialSectionTitle => 'Spatial playback';
+
+	/// en: 'On the headset a video is not drawn inside this panel — the spatial player puts it on a screen in the room.'
+	String get spatialSectionDesc => 'On the headset a video is not drawn inside this panel — the spatial player puts it on a screen in the room.';
+
+	/// en: 'Spatial control panel'
+	String get spatialPanelEntry => 'Spatial control panel';
+
+	/// en: 'Screen distance, size and curvature, the background environment, plus speed, repeat and auto-hide all live in the spatial control panel.'
+	String get spatialPanelEntryDesc => 'Screen distance, size and curvature, the background environment, plus speed, repeat and auto-hide all live in the spatial control panel.';
+
+	/// en: 'Headset controls guide'
+	String get spatialGuideEntry => 'Headset controls guide';
+
+	/// en: 'Controller buttons, grabbing the screen, stick seek and page turns'
+	String get spatialGuideEntryDesc => 'Controller buttons, grabbing the screen, stick seek and page turns';
+
+	/// en: 'Touch gestures, image enhancement and the audio/video parameters only apply to the 2D player; the spatial player runs on a different engine, so they are not listed here.'
+	String get spatialFlatOmitted => 'Touch gestures, image enhancement and the audio/video parameters only apply to the 2D player; the spatial player runs on a different engine, so they are not listed here.';
+
+	/// en: 'Spatial gallery'
+	String get spatialGallerySectionTitle => 'Spatial gallery';
+
+	/// en: 'Slideshow interval, single-clip repeat and screen curvature are all adjusted in the spatial control panel.'
+	String get spatialGalleryPanelDesc => 'Slideshow interval, single-clip repeat and screen curvature are all adjusted in the spatial control panel.';
+
+	/// en: 'Open gallery images in the spatial gallery'
+	String get autoEnterGallery => 'Open gallery images in the spatial gallery';
+
+	/// en: 'On Quest, tapping an image opens the whole gallery on the floating screen with a filmstrip, slideshow and controller paging instead of the viewer inside this panel.'
+	String get autoEnterGalleryDesc => 'On Quest, tapping an image opens the whole gallery on the floating screen with a filmstrip, slideshow and controller paging instead of the viewer inside this panel.';
+
+	/// en: 'Panel & background'
+	String get panelSettings => 'Panel & background';
+
+	/// en: 'How far this app panel sits, and how much of your room shows behind it'
+	String get panelSettingsDesc => 'How far this app panel sits, and how much of your room shows behind it';
+
+	/// en: 'Panel distance'
+	String get panelDistance => 'Panel distance';
+
+	/// en: '${meters} m'
+	String panelDistanceValue({required Object meters}) => '${meters} m';
+
+	/// en: 'Reset placement'
+	String get panelResetPlacement => 'Reset placement';
+
+	/// en: 'Reset to default'
+	String get panelResetBackground => 'Reset to default';
+
+	/// en: 'Background transparency'
+	String get panelBackground => 'Background transparency';
+
+	/// en: '0%: black surroundings · 100%: your real room, ambient-lit'
+	String get panelBackgroundHint => '0%: black surroundings · 100%: your real room, ambient-lit';
+
+	/// en: 'The panel is not in place right now — try again in a moment'
+	String get panelUnavailable => 'The panel is not in place right now — try again in a moment';
+
+	/// en: 'Choose the geometry this video should be played with. The site does not provide this information, so auto-detection only picks a starting point — your choice wins.'
+	String get desc => 'Choose the geometry this video should be played with. The site does not provide this information, so auto-detection only picks a starting point — your choice wins.';
+
+	/// en: 'Flat'
+	String get sectionFlat => 'Flat';
+
+	/// en: 'Flat 3D'
+	String get sectionStereo => 'Flat 3D';
+
+	/// en: 'VR panorama'
+	String get sectionPanorama => 'VR panorama';
+
+	/// en: 'Normal video'
+	String get flat => 'Normal video';
+
+	/// en: 'Play as-is, no remapping'
+	String get flatDesc => 'Play as-is, no remapping';
+
+	/// en: 'Side-by-side 3D'
+	String get flatSideBySide => 'Side-by-side 3D';
+
+	/// en: 'One eye per half, left and right; shows the left eye and restores its aspect ratio'
+	String get flatSideBySideDesc => 'One eye per half, left and right; shows the left eye and restores its aspect ratio';
+
+	/// en: 'Over-under 3D'
+	String get flatTopBottom => 'Over-under 3D';
+
+	/// en: 'One eye per half, top and bottom; shows the top half and restores its aspect ratio'
+	String get flatTopBottomDesc => 'One eye per half, top and bottom; shows the top half and restores its aspect ratio';
+
+	/// en: 'VR180 side-by-side'
+	String get vr180SideBySide => 'VR180 side-by-side';
+
+	/// en: 'Hemispherical panorama with both eyes — the most common VR source'
+	String get vr180SideBySideDesc => 'Hemispherical panorama with both eyes — the most common VR source';
+
+	/// en: 'VR180 mono'
+	String get vr180Mono => 'VR180 mono';
+
+	/// en: 'Hemispherical panorama, a single eye per frame'
+	String get vr180MonoDesc => 'Hemispherical panorama, a single eye per frame';
+
+	/// en: 'VR360 mono'
+	String get vr360Mono => 'VR360 mono';
+
+	/// en: 'Full surround panorama, a single eye per frame'
+	String get vr360MonoDesc => 'Full surround panorama, a single eye per frame';
+
+	/// en: 'VR360 over-under'
+	String get vr360TopBottom => 'VR360 over-under';
+
+	/// en: 'Full surround panorama with both eyes stacked'
+	String get vr360TopBottomDesc => 'Full surround panorama with both eyes stacked';
+
+	/// en: 'Reset view'
+	String get resetView => 'Reset view';
+
+	/// en: 'Return the look direction and field of view to the front'
+	String get resetViewDesc => 'Return the look direction and field of view to the front';
+
+	/// en: 'Back to auto-detect'
+	String get resetToAuto => 'Back to auto-detect';
+
+	/// en: 'Forget the manual choice for this video and let detection decide again'
+	String get resetToAutoDesc => 'Forget the manual choice for this video and let detection decide again';
+
+	/// en: 'Set manually'
+	String get manualBadge => 'Set manually';
+
+	/// en: 'Drag the picture to look around, pinch to change the field of view'
+	String get panoramaHint => 'Drag the picture to look around, pinch to change the field of view';
+
+	/// en: 'Motion control'
+	String get gyroControl => 'Motion control';
+
+	/// en: 'In VR panorama mode, turn your phone to look around; dragging still fine-tunes the view'
+	String get gyroControlDesc => 'In VR panorama mode, turn your phone to look around; dragging still fine-tunes the view';
+
+	/// en: 'Turn on motion control?'
+	String get gyroPromptTitle => 'Turn on motion control?';
+
+	/// en: 'Turn on motion sensing for a better VR experience? You can turn this off in Settings.'
+	String get gyroPromptBody => 'Turn on motion sensing for a better VR experience? You can turn this off in Settings.';
+
+	/// en: 'Turn on'
+	String get gyroPromptEnable => 'Turn on';
+
+	/// en: 'Not now'
+	String get gyroPromptDecline => 'Not now';
+
+	/// en: 'While looking around, dragging turns the view — use the progress bar to seek'
+	String get panoramaGestureNotice => 'While looking around, dragging turns the view — use the progress bar to seek';
+
+	/// en: 'This device cannot render live panorama; showing a single eye instead'
+	String get shaderUnsupported => 'This device cannot render live panorama; showing a single eye instead';
+
+	/// en: 'Play another way'
+	String get handoffTooltip => 'Play another way';
+
+	/// en: 'Suggested'
+	String get suggestedBadge => 'Suggested';
+
+	/// en: 'Looks like ${format} — tap to switch'
+	String suggestedEntryDesc({required Object format}) => 'Looks like ${format} — tap to switch';
+
+	/// en: 'This may be a VR video (${format})'
+	String suggestionTitle({required Object format}) => 'This may be a VR video (${format})';
+
+	/// en: 'This may be a VR video'
+	String get suggestionTitleShort => 'This may be a VR video';
+
+	/// en: 'Play as VR'
+	String get suggestionAction => 'Play as VR';
+
+	/// en: 'Dismiss'
+	String get suggestionDismiss => 'Dismiss';
+}
+
+// Path: localMedia
+class TranslationsLocalMediaEn {
+	TranslationsLocalMediaEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final TranslationsLocalMediaBrowseEn browse = TranslationsLocalMediaBrowseEn.internal(_root);
+
+	/// en: 'Folders'
+	String get tabFolders => 'Folders';
+
+	/// en: 'Favorites'
+	String get tabFavoriteVideos => 'Favorites';
+
+	/// en: 'All videos'
+	String get tabAllVideos => 'All videos';
+
+	/// en: 'All images'
+	String get tabAllImages => 'All images';
+
+	/// en: 'Downloaded videos'
+	String get tabDownloadedVideos => 'Downloaded videos';
+
+	/// en: 'Downloaded galleries'
+	String get tabDownloadedGalleries => 'Downloaded galleries';
+
+	/// en: 'On this device'
+	String get title => 'On this device';
+
+	/// en: 'Iwara online'
+	String get sourceOnline => 'Iwara online';
+
+	/// en: 'Manage sources'
+	String get manageSources => 'Manage sources';
+
+	/// en: 'Move to category'
+	String get moveToCategory => 'Move to category';
+
+	/// en: 'Manage categories'
+	String get manageCategories => 'Manage categories';
+
+	/// en: 'Folders with videos'
+	String get suggestedFolders => 'Folders with videos';
+
+	/// en: 'Recently added'
+	String get sortRecentlyAdded => 'Recently added';
+
+	/// en: 'Recently played'
+	String get sortRecentlyPlayed => 'Recently played';
+
+	/// en: 'Name'
+	String get sortName => 'Name';
+
+	/// en: 'Duration'
+	String get sortDuration => 'Duration';
+
+	/// en: 'Size'
+	String get sortSize => 'Size';
+
+	/// en: 'Folder'
+	String get sortFolder => 'Folder';
+
+	/// en: 'Recently modified'
+	String get sortRecentlyModified => 'Recently modified';
+
+	/// en: 'Count'
+	String get sortCount => 'Count';
+
+	/// en: '${count} images'
+	String folderCardItemCount({required Object count}) => '${count} images';
+
+	/// en: 'Downloaded'
+	String get downloadsSource => 'Downloaded';
+
+	/// en: 'Downloaded is managed automatically'
+	String get builtInSourceHint => 'Downloaded is managed automatically';
+
+	/// en: 'Filter by category'
+	String get filterByCategory => 'Filter by category';
+
+	/// en: 'Long-press to move to a category'
+	String get longPressToCategorize => 'Long-press to move to a category';
+
+	/// en: 'Uncategorized'
+	String get uncategorized => 'Uncategorized';
+
+	/// en: 'Could not set category'
+	String get setCategoryFailed => 'Could not set category';
+
+	/// en: 'Category updated'
+	String get categoryUpdated => 'Category updated';
+
+	/// en: 'Add folder'
+	String get addFolder => 'Add folder';
+
+	/// en: 'Scan device videos'
+	String get addDeviceVideos => 'Scan device videos';
+
+	/// en: 'Device videos'
+	String get mediaStoreSourceName => 'Device videos';
+
+	/// en: 'Waiting to scan'
+	String get scanQueued => 'Waiting to scan';
+
+	/// en: 'File info'
+	String get itemInfo => 'File info';
+
+	/// en: 'Show in folder'
+	String get revealInFolder => 'Show in folder';
+
+	/// en: 'Rescan all'
+	String get rescanAll => 'Rescan all';
+
+	/// en: 'Rescanning ${count} sources'
+	String rescanAllStarted({required Object count}) => 'Rescanning ${count} sources';
+
+	/// en: 'Search'
+	String get searchLibrary => 'Search';
+
+	/// en: 'Include subfolders'
+	String get searchIncludeSubfolders => 'Include subfolders';
+
+	/// en: 'This folder only'
+	String get searchThisFolderOnly => 'This folder only';
+
+	/// en: 'Found ${count}'
+	String searchResultCount({required Object count}) => 'Found ${count}';
+
+	/// en: 'Saved NAS'
+	String get savedServers => 'Saved NAS';
+
+	/// en: 'Connect a new NAS'
+	String get newServer => 'Connect a new NAS';
+
+	late final TranslationsLocalMediaItemInfoLabelsEn itemInfoLabels = TranslationsLocalMediaItemInfoLabelsEn.internal(_root);
+
+	/// en: 'Add source'
+	String get addSource => 'Add source';
+
+	/// en: 'Folder · NAS'
+	String get addSourceKinds => 'Folder · NAS';
+
+	/// en: 'Open settings'
+	String get openSettings => 'Open settings';
+
+	/// en: 'This also clears the following, and re-adding won't bring it back: ${items}'
+	String removeSourceLoses({required Object items}) => 'This also clears the following, and re-adding won\'t bring it back: ${items}';
+
+	/// en: '${count} watch progress'
+	String loseProgress({required Object count}) => '${count} watch progress';
+
+	/// en: '${count} featured'
+	String loseFavorites({required Object count}) => '${count} featured';
+
+	/// en: '${count} pinned folders'
+	String losePinned({required Object count}) => '${count} pinned folders';
+
+	/// en: '${count} hidden folders'
+	String loseHidden({required Object count}) => '${count} hidden folders';
+
+	/// en: '${count} custom covers'
+	String loseCovers({required Object count}) => '${count} custom covers';
+
+	/// en: 'Rename'
+	String get renameSource => 'Rename';
+
+	/// en: 'Rename source'
+	String get renameSourceTitle => 'Rename source';
+
+	/// en: 'Name'
+	String get renameSourceLabel => 'Name';
+
+	/// en: 'Renamed'
+	String get renamed => 'Renamed';
+
+	/// en: 'NAS content only includes folders you have opened. Videos and images in folders you haven't opened won't show up here.'
+	String get nasAggregateHint => 'NAS content only includes folders you have opened. Videos and images in folders you haven\'t opened won\'t show up here.';
+
+	/// en: '"${name}" updated'
+	String rescanDone({required Object name}) => '"${name}" updated';
+
+	/// en: 'This source needs a newer version of the app'
+	String get unknownSourceHint => 'This source needs a newer version of the app';
+
+	late final TranslationsLocalMediaMissingEn missing = TranslationsLocalMediaMissingEn.internal(_root);
+	late final TranslationsLocalMediaWebdavEn webdav = TranslationsLocalMediaWebdavEn.internal(_root);
+
+	/// en: 'The device media index is only available on Android'
+	String get mediaStoreUnavailable => 'The device media index is only available on Android';
+
+	/// en: 'Video access was not granted'
+	String get mediaStorePermissionDenied => 'Video access was not granted';
+
+	/// en: 'Permission needed to read device videos'
+	String get mediaStorePermissionNeeded => 'Permission needed to read device videos';
+
+	/// en: 'Grant access'
+	String get mediaStoreGrantAction => 'Grant access';
+
+	/// en: 'Rescan'
+	String get rescan => 'Rescan';
+
+	/// en: 'Scanning… ${count} found'
+	String scanning({required Object count}) => 'Scanning… ${count} found';
+
+	/// en: 'Scan failed: ${reason}'
+	String scanFailed({required Object reason}) => 'Scan failed: ${reason}';
+
+	/// en: 'That folder is very large — only the first ${count} files were added.'
+	String scanTruncated({required Object count}) => 'That folder is very large — only the first ${count} files were added.';
+
+	/// en: 'Already covered by the folder "${name}"'
+	String sourceOverlaps({required Object name}) => 'Already covered by the folder "${name}"';
+
+	/// en: '"${name}" is inside "${source}", so it was added to pinned folders'
+	String addedAsPinnedFolder({required Object name, required Object source}) => '"${name}" is inside "${source}", so it was added to pinned folders';
+
+	/// en: '"${name}" is already in pinned folders'
+	String alreadyPinnedFolder({required Object name}) => '"${name}" is already in pinned folders';
+
+	/// en: '"${name}" has already been added'
+	String sourceAlreadyAdded({required Object name}) => '"${name}" has already been added';
+
+	/// en: 'It already contains the added folder "${name}"; adding its parent folder isn't supported yet'
+	String sourceContainsExisting({required Object name}) => 'It already contains the added folder "${name}"; adding its parent folder isn\'t supported yet';
+
+	/// en: 'Could not add that folder'
+	String get addSourceFailed => 'Could not add that folder';
+
+	/// en: 'That file is no longer on disk'
+	String get fileMissing => 'That file is no longer on disk';
+
+	/// en: 'File access not granted. Allow it before adding a folder.'
+	String get permissionDenied => 'File access not granted. Allow it before adding a folder.';
+
+	/// en: 'No videos in this folder'
+	String get noVideosFound => 'No videos in this folder';
+
+	/// en: 'Add a folder or connect a NAS to watch the videos you already have'
+	String get emptyTitle => 'Add a folder or connect a NAS to watch the videos you already have';
+
+	/// en: 'Files are read on this device only. Nothing is uploaded.'
+	String get emptyPrivacyNote => 'Files are read on this device only. Nothing is uploaded.';
+
+	/// en: 'Remove "${name}"?'
+	String removeSourceTitle({required Object name}) => 'Remove "${name}"?';
+
+	/// en: 'The files themselves are not touched. Only this library entry is removed.'
+	String get removeSourceBody => 'The files themselves are not touched. Only this library entry is removed.';
+
+	/// en: 'Remove'
+	String get remove => 'Remove';
+
+	/// en: 'Remove source'
+	String get removeFolder => 'Remove source';
+
+	/// en: 'Select a source to remove'
+	String get removeFolderSelectTitle => 'Select a source to remove';
+
+	/// en: 'Long-press to remove this folder'
+	String get longPressToRemove => 'Long-press to remove this folder';
+
+	/// en: 'Clear local watch history'
+	String get clearProgress => 'Clear local watch history';
+
+	/// en: '${count} entries'
+	String clearProgressCount({required Object count}) => '${count} entries';
+
+	/// en: 'No local watch history yet'
+	String get clearProgressEmpty => 'No local watch history yet';
+
+	/// en: 'Clear local watch history?'
+	String get clearProgressTitle => 'Clear local watch history?';
+
+	/// en: 'Only playback positions and watched marks are deleted. Your files and folders stay exactly as they are.'
+	String get clearProgressBody => 'Only playback positions and watched marks are deleted. Your files and folders stay exactly as they are.';
+
+	/// en: 'Cleared ${count} local watch history entries'
+	String clearProgressDone({required Object count}) => 'Cleared ${count} local watch history entries';
+
+	/// en: 'Clear'
+	String get clearAction => 'Clear';
+
+	/// en: 'iOS does not automatically detect new files. You will need to manually rescan after adding or deleting files.'
+	String get iosManualRescanNotice => 'iOS does not automatically detect new files. You will need to manually rescan after adding or deleting files.';
+}
+
+// Path: historyPage
+class TranslationsHistoryPageEn {
+	TranslationsHistoryPageEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Remove from history'
+	String get removeFromHistory => 'Remove from history';
+
+	/// en: 'Removed from history'
+	String get removed => 'Removed from history';
+
+	/// en: 'Watched to ${time}'
+	String watchedTo({required Object time}) => 'Watched to ${time}';
+
+	/// en: 'Watched'
+	String get finished => 'Watched';
+
+	/// en: 'Clear "${tab}"'
+	String clearTabTitle({required Object tab}) => 'Clear "${tab}"';
+
+	/// en: 'All history in "${tab}" will be deleted, along with the watch progress of those videos. This cannot be undone.'
+	String clearTabConfirm({required Object tab}) => 'All history in "${tab}" will be deleted, along with the watch progress of those videos. This cannot be undone.';
+
+	/// en: 'Filtered by last viewed time'
+	String get rangeByLastViewed => 'Filtered by last viewed time';
+}
+
+// Path: ai
+class TranslationsAiEn {
+	TranslationsAiEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'AI'
+	String get title => 'AI';
+
+	/// en: 'Providers'
+	String get providers => 'Providers';
+
+	/// en: 'Add one or more AI providers, then pick which one each feature uses.'
+	String get providersHint => 'Add one or more AI providers, then pick which one each feature uses.';
+
+	/// en: 'Add provider'
+	String get addProvider => 'Add provider';
+
+	/// en: 'No providers yet. Add one to enable AI translation, search and signature.'
+	String get noProviders => 'No providers yet. Add one to enable AI translation, search and signature.';
+
+	/// en: 'Pick a provider'
+	String get pickPreset => 'Pick a provider';
+
+	/// en: 'Name'
+	String get providerNameLabel => 'Name';
+
+	/// en: 'API key'
+	String get apiKey => 'API key';
+
+	/// en: 'Endpoint'
+	String get baseUrl => 'Endpoint';
+
+	/// en: 'Model'
+	String get model => 'Model';
+
+	/// en: 'Pick a model'
+	String get modelPick => 'Pick a model';
+
+	/// en: 'Could not load the model list — typing a model name works too.'
+	String get modelEmpty => 'Could not load the model list — typing a model name works too.';
+
+	/// en: 'Advanced'
+	String get advanced => 'Advanced';
+
+	/// en: 'Reasoning model'
+	String get reasoning => 'Reasoning model';
+
+	/// en: 'Stream output'
+	String get streaming => 'Stream output';
+
+	/// en: 'Structured output'
+	String get structuredOutput => 'Structured output';
+
+	/// en: 'Needed for AI search. Many relay endpoints ignore it — turn it off if search keeps failing.'
+	String get structuredOutputHint => 'Needed for AI search. Many relay endpoints ignore it — turn it off if search keeps failing.';
+
+	/// en: 'Temperature'
+	String get temperature => 'Temperature';
+
+	/// en: 'Max tokens'
+	String get maxTokens => 'Max tokens';
+
+	/// en: 'Auto (model limit)'
+	String get maxTokensAuto => 'Auto (model limit)';
+
+	/// en: 'Test'
+	String get test => 'Test';
+
+	/// en: 'Connection works'
+	String get testOk => 'Connection works';
+
+	/// en: 'Delete provider'
+	String get deleteProvider => 'Delete provider';
+
+	/// en: 'Used by'
+	String get usedBy => 'Used by';
+
+	/// en: 'Feature assignment'
+	String get taskBindings => 'Feature assignment';
+
+	/// en: 'Each feature can use a different provider.'
+	String get taskBindingsHint => 'Each feature can use a different provider.';
+
+	/// en: 'Translation'
+	String get taskTranslate => 'Translation';
+
+	/// en: 'AI search'
+	String get taskSearch => 'AI search';
+
+	/// en: 'Signature'
+	String get taskSignature => 'Signature';
+
+	/// en: 'Automatic'
+	String get taskAuto => 'Automatic';
+
+	/// en: 'Usage'
+	String get usage => 'Usage';
+
+	/// en: 'Calls'
+	String get usageCalls => 'Calls';
+
+	/// en: 'Tokens'
+	String get usageTokens => 'Tokens';
+
+	/// en: 'Failures'
+	String get usageFailures => 'Failures';
+
+	/// en: 'Clear stats'
+	String get usageReset => 'Clear stats';
+
+	/// en: 'No calls yet'
+	String get usageEmpty => 'No calls yet';
+
+	/// en: 'Open AI settings'
+	String get openSettings => 'Open AI settings';
+
+	/// en: 'Not configured'
+	String get notConfigured => 'Not configured';
+
+	/// en: 'AI search'
+	String get searchTitle => 'AI search';
+
+	/// en: 'Describe what you are looking for; AI fills in the search terms and filters.'
+	String get searchHint => 'Describe what you are looking for; AI fills in the search terms and filters.';
+
+	/// en: 'e.g. recent MMD with over 10k views'
+	String get searchPlaceholder => 'e.g. recent MMD with over 10k views';
+
+	/// en: 'Search with these'
+	String get searchApply => 'Search with these';
+
+	/// en: 'Could not turn that into search terms. Try describing it differently.'
+	String get searchEmpty => 'Could not turn that into search terms. Try describing it differently.';
+
+	/// en: 'Filters'
+	String get searchFilters => 'Filters';
+
+	/// en: 'Switch to ${segment}'
+	String searchSwitchSegment({required Object segment}) => 'Switch to ${segment}';
+
+	/// en: 'Thinking…'
+	String get searchGenerating => 'Thinking…';
+
+	/// en: 'Last attempt failed, retrying…'
+	String get searchRetrying => 'Last attempt failed, retrying…';
+
+	/// en: 'Reason: ${reason}'
+	String searchRetryReason({required Object reason}) => 'Reason: ${reason}';
+
+	/// en: 'Sent — waiting for a reply…'
+	String get searchStageWaiting => 'Sent — waiting for a reply…';
+
+	/// en: 'Thinking about what comes next…'
+	String get searchStageThinkingNext => 'Thinking about what comes next…';
+
+	/// en: 'Reasoning…'
+	String get searchStageReasoning => 'Reasoning…';
+
+	/// en: 'Test-searching…'
+	String get searchStageTool => 'Test-searching…';
+
+	/// en: 'Writing the answer · ${chars} chars'
+	String searchStageDrafting({required Object chars}) => 'Writing the answer · ${chars} chars';
+
+	/// en: 'Sorting out the result…'
+	String get searchStageParsing => 'Sorting out the result…';
+
+	/// en: 'Reasoning'
+	String get searchThinking => 'Reasoning';
+
+	/// en: 'This keyword is not quoted, so Iwara matches it loosely — under this sort the first page will be mostly unrelated. Put it in "quotes", or sort by relevance.'
+	String get searchKeywordNeedsQuotes => 'This keyword is not quoted, so Iwara matches it loosely — under this sort the first page will be mostly unrelated. Put it in "quotes", or sort by relevance.';
+
+	/// en: 'Trying ${query}'
+	String searchToolProbing({required Object query}) => 'Trying ${query}';
+
+	/// en: '~${count} results · ${titles}'
+	String searchToolFound({required Object count, required Object titles}) => '~${count} results · ${titles}';
+
+	/// en: 'Couldn't run it: ${reason}'
+	String searchToolFailed({required Object reason}) => 'Couldn\'t run it: ${reason}';
+
+	/// en: '${count} filters'
+	String searchToolFilterCount({required Object count}) => '${count} filters';
+
+	/// en: 'expanded ${tags}'
+	String searchToolExpanded({required Object tags}) => 'expanded ${tags}';
+
+	/// en: 'Looking up tags ${terms}'
+	String searchToolLookupTags({required Object terms}) => 'Looking up tags ${terms}';
+
+	/// en: 'not a tag'
+	String get searchToolTagMissing => 'not a tag';
+
+	/// en: 'Looking up author ${name}'
+	String searchToolFindUser({required Object name}) => 'Looking up author ${name}';
+
+	/// en: '${count} users · ${users}'
+	String searchToolUsersFound({required Object count, required Object users}) => '${count} users · ${users}';
+
+	/// en: 'Search plan'
+	String get searchPlanTitle => 'Search plan';
+
+	/// en: 'About ${count} results'
+	String searchPlanEstimate({required Object count}) => 'About ${count} results';
+
+	/// en: '${count} lookups'
+	String searchToolCount({required Object count}) => '${count} lookups';
+
+	/// en: 'Also searches these tags'
+	String get searchWillExpandTags => 'Also searches these tags';
+
+	/// en: 'Reasoning'
+	String get searchTraceReasoning => 'Reasoning';
+
+	/// en: 'Removed ${count} filter(s) this section does not have.'
+	String searchFiltersDropped({required Object count}) => 'Removed ${count} filter(s) this section does not have.';
+
+	/// en: 'Show'
+	String get revealKey => 'Show';
+
+	/// en: 'Hide'
+	String get hideKey => 'Hide';
+
+	/// en: 'Connection'
+	String get connection => 'Connection';
+
+	/// en: 'Enabled'
+	String get providerEnabled => 'Enabled';
+
+	/// en: 'Turn off to keep the settings but stop using this provider.'
+	String get providerEnabledHint => 'Turn off to keep the settings but stop using this provider.';
+
+	/// en: '${count} model(s)'
+	String providerModelCount({required Object count}) => '${count} model(s)';
+
+	/// en: 'No models'
+	String get noModels => 'No models';
+
+	/// en: 'No models yet. Pull the list from the server, or type a model name.'
+	String get noModelsHint => 'No models yet. Pull the list from the server, or type a model name.';
+
+	/// en: 'API key missing'
+	String get missingApiKey => 'API key missing';
+
+	/// en: 'This provider no longer exists.'
+	String get providerGone => 'This provider no longer exists.';
+
+	/// en: 'Delete this provider? Its models and feature assignments go with it.'
+	String get deleteProviderConfirm => 'Delete this provider? Its models and feature assignments go with it.';
+
+	/// en: 'Get an API key'
+	String get getApiKey => 'Get an API key';
+
+	/// en: 'Documentation'
+	String get providerDocs => 'Documentation';
+
+	/// en: 'Models'
+	String get models => 'Models';
+
+	/// en: 'Pull from server'
+	String get fetchModels => 'Pull from server';
+
+	/// en: 'Pick from what this endpoint actually serves, instead of guessing a name.'
+	String get fetchModelsHint => 'Pick from what this endpoint actually serves, instead of guessing a name.';
+
+	/// en: 'Add a model by name'
+	String get addModel => 'Add a model by name';
+
+	/// en: 'Remove model'
+	String get deleteModel => 'Remove model';
+
+	/// en: 'Not in the catalog — capabilities unknown'
+	String get modelUnknown => 'Not in the catalog — capabilities unknown';
+
+	/// en: 'Server default model'
+	String get serverDefaultModel => 'Server default model';
+
+	/// en: 'Reset to default'
+	String get resetToDefault => 'Reset to default';
+
+	/// en: 'Context ${tokens}'
+	String contextWindow({required Object tokens}) => 'Context ${tokens}';
+
+	/// en: 'Tools'
+	String get capFunctionCall => 'Tools';
+
+	/// en: 'Reasoning'
+	String get capReasoning => 'Reasoning';
+
+	/// en: 'JSON output'
+	String get capStructuredOutput => 'JSON output';
+
+	/// en: 'Vision'
+	String get capVision => 'Vision';
+
+	/// en: 'Files'
+	String get capFileInput => 'Files';
+
+	/// en: 'On'
+	String get triOn => 'On';
+
+	/// en: 'Off'
+	String get triOff => 'Off';
+
+	/// en: 'Auto (on)'
+	String get triAutoOn => 'Auto (on)';
+
+	/// en: 'Auto (off)'
+	String get triAutoOff => 'Auto (off)';
+
+	/// en: 'Auto (unknown)'
+	String get triAutoUnknown => 'Auto (unknown)';
+
+	/// en: 'Requests go to ${url}'
+	String endpointPreview({required Object url}) => 'Requests go to ${url}';
+
+	/// en: 'The trailing slash produces a doubled // in the path.'
+	String get endpointTrailingSlash => 'The trailing slash produces a doubled // in the path.';
+
+	/// en: 'No version segment — most OpenAI-compatible endpoints need /v1.'
+	String get endpointMissingVersion => 'No version segment — most OpenAI-compatible endpoints need /v1.';
+
+	/// en: 'Everything here is optional. Leave a field alone and it follows the model's own capabilities and the built-in catalog.'
+	String get modelOverrideHint => 'Everything here is optional. Leave a field alone and it follows the model\'s own capabilities and the built-in catalog.';
+
+	/// en: 'Following the catalog: ${value}'
+	String followCatalog({required Object value}) => 'Following the catalog: ${value}';
+
+	/// en: 'Overridden by you'
+	String get userOverride => 'Overridden by you';
+
+	/// en: 'Send temperature'
+	String get sendTemperature => 'Send temperature';
+
+	/// en: 'Some endpoints reject a request that carries this parameter.'
+	String get sendTemperatureHint => 'Some endpoints reject a request that carries this parameter.';
+
+	/// en: 'Catalog says ${tokens}'
+	String maxTokensFromCatalog({required Object tokens}) => 'Catalog says ${tokens}';
+
+	/// en: 'Context length'
+	String get contextWindowLabel => 'Context length';
+
+	/// en: 'Not in the catalog; check the model's docs'
+	String get contextWindowUnknown => 'Not in the catalog; check the model\'s docs';
+
+	/// en: 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model's own limit.'
+	String get maxTokensHint => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.';
+
+	/// en: 'Provider catalog ${version}'
+	String catalogVersion({required Object version}) => 'Provider catalog ${version}';
+
+	/// en: 'Provider catalog unavailable.'
+	String get catalogMissing => 'Provider catalog unavailable.';
+
+	/// en: 'Search models'
+	String get searchModel => 'Search models';
+
+	/// en: 'Search providers'
+	String get searchProvider => 'Search providers';
+
+	/// en: 'Custom (OpenAI-compatible endpoint)'
+	String get customProvider => 'Custom (OpenAI-compatible endpoint)';
+
+	/// en: 'For a relay or self-hosted gateway not in the list.'
+	String get customProviderHint => 'For a relay or self-hosted gateway not in the list.';
+
+	/// en: 'Next'
+	String get wizardNext => 'Next';
+
+	/// en: 'API key'
+	String get wizardApiKeyTitle => 'API key';
+
+	/// en: 'Pick models'
+	String get wizardModelsTitle => 'Pick models';
+
+	/// en: 'Verify'
+	String get wizardVerifyTitle => 'Verify';
+
+	/// en: 'These come from the endpoint itself. Pick the ones you want to use.'
+	String get wizardModelsHint => 'These come from the endpoint itself. Pick the ones you want to use.';
+
+	/// en: 'Could not pull the list; these are common models for this provider.'
+	String get wizardModelsFallbackHint => 'Could not pull the list; these are common models for this provider.';
+
+	/// en: 'No list available. Skip this step and add a model by name later — an empty model name also works, the server picks its default.'
+	String get wizardNoModels => 'No list available. Skip this step and add a model by name later — an empty model name also works, the server picks its default.';
+
+	/// en: 'One real round-trip. A model can be listed and still fail, and only an actual request shows whether this endpoint honours JSON schema.'
+	String get wizardVerifyHint => 'One real round-trip. A model can be listed and still fail, and only an actual request shows whether this endpoint honours JSON schema.';
+
+	/// en: 'Send a test message'
+	String get wizardCheckChat => 'Send a test message';
+
+	/// en: 'Check JSON output support'
+	String get wizardCheckSchema => 'Check JSON output support';
+
+	/// en: 'This endpoint ignores JSON schema. AI search still works through the prompt-contract path, just a little slower.'
+	String get wizardCheckSchemaWarn => 'This endpoint ignores JSON schema. AI search still works through the prompt-contract path, just a little slower.';
+
+	/// en: 'Unsaved changes'
+	String get unsavedBadge => 'Unsaved changes';
+
+	/// en: 'Unsaved changes'
+	String get unsavedTitle => 'Unsaved changes';
+
+	/// en: 'This page has changes you haven't saved yet. Leaving now discards them.'
+	String get unsavedBody => 'This page has changes you haven\'t saved yet. Leaving now discards them.';
+
+	/// en: 'Save and leave'
+	String get saveAndLeave => 'Save and leave';
+
+	/// en: 'Discard'
+	String get discardChanges => 'Discard';
+
+	/// en: 'Saved'
+	String get savedToast => 'Saved';
+}
+
+// Path: followSearch
+class TranslationsFollowSearchEn {
+	TranslationsFollowSearchEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Loaded'
+	String get scopeLoaded => 'Loaded';
+
+	/// en: 'Whole list'
+	String get scopeAll => 'Whole list';
+
+	/// en: 'Search name or @username'
+	String get hint => 'Search name or @username';
+
+	/// en: 'Loaded data'
+	String get loaded => 'Loaded data';
+
+	/// en: 'Full list'
+	String get all => 'Full list';
+
+	/// en: 'Loaded ${count} / ${total}'
+	String loadedCount({required Object count, required Object total}) => 'Loaded ${count} / ${total}';
+
+	/// en: 'No matches in loaded data. Try full-list search.'
+	String get noLoadedMatches => 'No matches in loaded data. Try full-list search.';
+
+	/// en: 'No matches in the full list.'
+	String get noAllMatches => 'No matches in the full list.';
+
+	/// en: 'No matching special follows.'
+	String get noLocalMatches => 'No matching special follows.';
+
+	/// en: 'Checking the largest supported page size…'
+	String get probing => 'Checking the largest supported page size…';
+
+	/// en: 'Full list ready: ${count} users · ${size} per page · ${rounds} requests'
+	String complete({required Object count, required Object size, required Object rounds}) => 'Full list ready: ${count} users · ${size} per page · ${rounds} requests';
+
+	/// en: 'Full list is incomplete. Loaded results remain searchable.'
+	String get incomplete => 'Full list is incomplete. Loaded results remain searchable.';
+
+	/// en: '${current} / ${total} users · ${size} per page · ${done} / ~${rounds} requests · about ${time} left'
+	String progress({required Object current, required Object total, required Object size, required Object done, required Object rounds, required Object time}) => '${current} / ${total} users · ${size} per page · ${done} / ~${rounds} requests · about ${time} left';
+
+	/// en: 'A large list can take a long time. The estimate includes extra waiting time and updates with request speed.'
+	String get longWait => 'A large list can take a long time. The estimate includes extra waiting time and updates with request speed.';
+
+	/// en: 'Could not finish loading. You can search loaded results or retry.'
+	String get failed => 'Could not finish loading. You can search loaded results or retry.';
+
+	/// en: 'Loading cancelled. Loaded results are kept.'
+	String get cancelled => 'Loading cancelled. Loaded results are kept.';
+
+	/// en: '${value} sec'
+	String seconds({required Object value}) => '${value} sec';
+
+	/// en: '${value} min'
+	String minutes({required Object value}) => '${value} min';
+
+	/// en: 'Continue loading'
+	String get continueSearch => 'Continue loading';
+}
+
+// Path: pagedSearch
+class TranslationsPagedSearchEn {
+	TranslationsPagedSearchEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Search title or author'
+	String get mediaHint => 'Search title or author';
+
+	/// en: 'Search this author's works'
+	String get authorWorksHint => 'Search this author\'s works';
+
+	/// en: 'Search by name'
+	String get nameHint => 'Search by name';
+
+	/// en: 'No matching results.'
+	String get noMatches => 'No matching results.';
+
+	/// en: 'Loaded'
+	String get scopeLoaded => 'Loaded';
+
+	/// en: 'Whole list'
+	String get scopeAll => 'Whole list';
+
+	/// en: 'Full list'
+	String get all => 'Full list';
+
+	/// en: 'Loaded ${count} / ${total}'
+	String loadedCount({required Object count, required Object total}) => 'Loaded ${count} / ${total}';
+
+	/// en: 'No matches in loaded data. Try full-list search.'
+	String get noLoadedMatches => 'No matches in loaded data. Try full-list search.';
+
+	/// en: 'No matches in the full list.'
+	String get noAllMatches => 'No matches in the full list.';
+
+	/// en: 'Checking the largest supported page size…'
+	String get probing => 'Checking the largest supported page size…';
+
+	/// en: 'Full list ready: ${count} items · ${size} per page · ${rounds} requests'
+	String complete({required Object count, required Object size, required Object rounds}) => 'Full list ready: ${count} items · ${size} per page · ${rounds} requests';
+
+	/// en: 'Full list is incomplete. Loaded results remain searchable.'
+	String get incomplete => 'Full list is incomplete. Loaded results remain searchable.';
+
+	/// en: '${current} / ${total} items · ${size} per page · ${done} / ~${rounds} requests · about ${time} left'
+	String progress({required Object current, required Object total, required Object size, required Object done, required Object rounds, required Object time}) => '${current} / ${total} items · ${size} per page · ${done} / ~${rounds} requests · about ${time} left';
+
+	/// en: 'A large list can take a long time. The estimate includes extra waiting time and updates with request speed.'
+	String get longWait => 'A large list can take a long time. The estimate includes extra waiting time and updates with request speed.';
+
+	/// en: 'Could not finish loading. You can search loaded results or retry.'
+	String get failed => 'Could not finish loading. You can search loaded results or retry.';
+
+	/// en: 'Loading cancelled. Loaded results are kept.'
+	String get cancelled => 'Loading cancelled. Loaded results are kept.';
+
+	/// en: '${value} sec'
+	String seconds({required Object value}) => '${value} sec';
+
+	/// en: '${value} min'
+	String minutes({required Object value}) => '${value} min';
+
+	/// en: 'Continue loading'
+	String get continueSearch => 'Continue loading';
+}
+
+// Path: poll
+class TranslationsPollEn {
+	TranslationsPollEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Poll'
+	String get title => 'Poll';
+
+	/// en: 'Choose an option, then tap Vote'
+	String get chooseThenVote => 'Choose an option, then tap Vote';
+
+	/// en: 'Vote'
+	String get vote => 'Vote';
+
+	/// en: 'Votes can't be changed once cast'
+	String get voteIrreversible => 'Votes can\'t be changed once cast';
+
+	/// en: 'You voted'
+	String get youVoted => 'You voted';
+
+	/// en: 'Total votes: ${count}'
+	String totalVotes({required Object count}) => 'Total votes: ${count}';
+
+	/// en: 'Log in to vote'
+	String get loginToVote => 'Log in to vote';
+
+	/// en: 'This poll has been deleted'
+	String get notFound => 'This poll has been deleted';
+
+	/// en: 'Couldn't load this poll'
+	String get loadFailed => 'Couldn\'t load this poll';
+
+	/// en: 'You've already voted in this poll'
+	String get alreadyVoted => 'You\'ve already voted in this poll';
+
+	/// en: 'Couldn't submit your vote'
+	String get voteFailed => 'Couldn\'t submit your vote';
+
+	/// en: 'Copy poll link'
+	String get copyLink => 'Copy poll link';
+
+	/// en: 'Couldn't translate this poll'
+	String get translateFailed => 'Couldn\'t translate this poll';
+}
+
+// Path: frameInterp
+class TranslationsFrameInterpEn {
+	TranslationsFrameInterpEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Frame interpolation'
+	String get title => 'Frame interpolation';
+
+	/// en: 'Interpolate to 2× frame rate'
+	String get action => 'Interpolate to 2× frame rate';
+
+	/// en: 'Play interpolated version'
+	String get playInterpolated => 'Play interpolated version';
+
+	/// en: 'Play original'
+	String get playOriginal => 'Play original';
+
+	/// en: 'Also delete the interpolated version'
+	String get deleteInterpolated => 'Also delete the interpolated version';
+
+	/// en: 'Deletes the interpolated video file and its task record'
+	String get deleteInterpolatedDesc => 'Deletes the interpolated video file and its task record';
+
+	/// en: 'Delete interpolated version'
+	String get deleteInterpolatedOnly => 'Delete interpolated version';
+
+	/// en: 'Delete interpolated version?'
+	String get deleteInterpolatedOnlyTitle => 'Delete interpolated version?';
+
+	/// en: 'Only the interpolated video file and its task record are deleted. The original video is kept, and you can interpolate it again later.'
+	String get deleteInterpolatedOnlyBody => 'Only the interpolated video file and its task record are deleted. The original video is kept, and you can interpolate it again later.';
+
+	/// en: 'Interpolated version deleted'
+	String get interpolatedDeleted => 'Interpolated version deleted';
+
+	/// en: 'Couldn't delete the interpolated version. The file may be in use or access was denied'
+	String get deleteInterpolatedFailed => 'Couldn\'t delete the interpolated version. The file may be in use or access was denied';
+
+	/// en: 'View interpolation tasks'
+	String get viewTasks => 'View interpolation tasks';
+
+	/// en: '2× FPS'
+	String get badge => '2× FPS';
+
+	/// en: '${fps} FPS'
+	String fpsBadge({required Object fps}) => '${fps} FPS';
+
+	/// en: '${width}×${height} · ${from} → ${to} fps'
+	String specLine({required Object width, required Object height, required Object from, required Object to}) => '${width}×${height} · ${from} → ${to} fps';
+
+	/// en: '${percent}% · ${speed} fps'
+	String runningDetail({required Object percent, required Object speed}) => '${percent}% · ${speed} fps';
+
+	/// en: 'Preparing…'
+	String get preparing => 'Preparing…';
+
+	/// en: 'The interpolated file no longer exists'
+	String get outputMissing => 'The interpolated file no longer exists';
+
+	/// en: 'No interpolation tasks yet'
+	String get empty => 'No interpolation tasks yet';
+
+	/// en: 'Pick “Interpolate to 2× frame rate” on a video in Local files or Downloads.'
+	String get emptyHint => 'Pick “Interpolate to 2× frame rate” on a video in Local files or Downloads.';
+
+	/// en: 'Clear finished records'
+	String get clearFinished => 'Clear finished records';
+
+	late final TranslationsFrameInterpStatusEn status = TranslationsFrameInterpStatusEn.internal(_root);
+	late final TranslationsFrameInterpActionsEn actions = TranslationsFrameInterpActionsEn.internal(_root);
+	late final TranslationsFrameInterpConfirmEn confirm = TranslationsFrameInterpConfirmEn.internal(_root);
+	late final TranslationsFrameInterpToastEn toast = TranslationsFrameInterpToastEn.internal(_root);
+	late final TranslationsFrameInterpRejectEn reject = TranslationsFrameInterpRejectEn.internal(_root);
+	late final TranslationsFrameInterpErrorEn error = TranslationsFrameInterpErrorEn.internal(_root);
+	late final TranslationsFrameInterpNotificationEn notification = TranslationsFrameInterpNotificationEn.internal(_root);
+	late final TranslationsFrameInterpComponentEn component = TranslationsFrameInterpComponentEn.internal(_root);
+	late final TranslationsFrameInterpRemoteEn remote = TranslationsFrameInterpRemoteEn.internal(_root);
+}
+
+// Path: tagsPromo
+class TranslationsTagsPromoEn {
+	TranslationsTagsPromoEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Too few tags? Tag management a hassle? Suggest our web plugin to the creator'
+	String get line => 'Too few tags? Tag management a hassle? Suggest our web plugin to the creator';
+
+	/// en: 'Easier tagging for creators'
+	String get title => 'Easier tagging for creators';
+
+	/// en: 'Iwara website enhancements for creators · desktop browser'
+	String get tagline => 'Iwara website enhancements for creators · desktop browser';
+
+	/// en: 'Recommend it to the creator — picking and tidying tags gets much easier.'
+	String get intro => 'Recommend it to the creator — picking and tidying tags gets much easier.';
+
+	/// en: 'Multilingual tag picker'
+	String get fTags => 'Multilingual tag picker';
+
+	/// en: 'Step-by-step publishing'
+	String get fPublish => 'Step-by-step publishing';
+
+	/// en: 'Drafts & templates'
+	String get fDrafts => 'Drafts & templates';
+
+	/// en: 'Works management wall'
+	String get fWall => 'Works management wall';
+
+	/// en: 'View the plugin'
+	String get open => 'View the plugin';
+}
+
+// Path: userRole
+class TranslationsUserRoleEn {
+	TranslationsUserRoleEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'User'
+	String get user => 'User';
+
+	/// en: 'Current'
+	String get current => 'Current';
+
+	/// en: 'Can comment, post and reply in the forum, and upload works'
+	String get limitedCan => 'Can comment, post and reply in the forum, and upload works';
+
+	/// en: 'What you post waits for moderator review: minutes to days'
+	String get limitedReview => 'What you post waits for moderator review: minutes to days';
+
+	/// en: 'Promotion comes from comments and forum replies: once enough are approved you become a User automatically. Uploading videos or images isn't how you get there'
+	String get limitedPromote => 'Promotion comes from comments and forum replies: once enough are approved you become a User automatically. Uploading videos or images isn\'t how you get there';
+
+	/// en: 'Previously banned accounts land here and aren't promoted automatically'
+	String get limitedBanned => 'Previously banned accounts land here and aren\'t promoted automatically';
+
+	/// en: 'Only the most basic site features'
+	String get restrictedBasic => 'Only the most basic site features';
+
+	/// en: 'No interaction with other users at all'
+	String get restrictedNoInteract => 'No interaction with other users at all';
+
+	/// en: 'For banned accounts or special cases'
+	String get restrictedWho => 'For banned accounts or special cases';
+
+	/// en: 'Admin'
+	String get admin => 'Admin';
+
+	/// en: 'Can use every feature of the site.'
+	String get adminDesc => 'Can use every feature of the site.';
+
+	/// en: 'Officer'
+	String get officer => 'Officer';
+
+	/// en: 'Manages site pages, rules and other admin functions, with the strongest moderation powers.'
+	String get officerDesc => 'Manages site pages, rules and other admin functions, with the strongest moderation powers.';
+
+	/// en: 'Moderator'
+	String get moderator => 'Moderator';
+
+	/// en: 'Handles basic moderation: banning users and editing or removing what they post.'
+	String get moderatorDesc => 'Handles basic moderation: banning users and editing or removing what they post.';
+
+	/// en: 'Community Assistant'
+	String get janitor => 'Community Assistant';
+
+	/// en: 'Can see pages others can't (such as private videos and the admin panel) and give warnings. Also gets everything a Premium account has.'
+	String get janitorDesc => 'Can see pages others can\'t (such as private videos and the admin panel) and give warnings. Also gets everything a Premium account has.';
+
+	/// en: 'Limited'
+	String get limited => 'Limited';
+
+	/// en: 'Restricted'
+	String get restricted => 'Restricted';
+}
+
+// Path: donate
+class TranslationsDonateEn {
+	TranslationsDonateEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Tip'
+	String get button => 'Tip';
+
+	/// en: 'Support ${name}'
+	String title({required Object name}) => 'Support ${name}';
+
+	/// en: 'Tips on Iwara are paid in Wura, the site's own currency, and are sent on the website.'
+	String get lead => 'Tips on Iwara are paid in Wura, the site\'s own currency, and are sent on the website.';
+
+	/// en: 'Get Wura'
+	String get step1Title => 'Get Wura';
+
+	/// en: 'Buy a Wura voucher from the Iwara shop. The code is sent to your email.'
+	String get step1 => 'Buy a Wura voucher from the Iwara shop. The code is sent to your email.';
+
+	/// en: 'Redeem it'
+	String get step2Title => 'Redeem it';
+
+	/// en: 'Redeem the code on the website and the balance shows up in your wallet.'
+	String get step2 => 'Redeem the code on the website and the balance shows up in your wallet.';
+
+	/// en: 'Tip on their profile'
+	String get step3Title => 'Tip on their profile';
+
+	/// en: 'Open ${name}'s profile, tap Donate, and enter an amount and a message.'
+	String step3({required Object name}) => 'Open ${name}\'s profile, tap Donate, and enter an amount and a message.';
+
+	/// en: 'What is Wura?'
+	String get whatIsWura => 'What is Wura?';
+
+	/// en: 'Couldn't load the explanation. You can read it on the website.'
+	String get loadFailed => 'Couldn\'t load the explanation. You can read it on the website.';
+
+	/// en: 'Tip on the website'
+	String get openWeb => 'Tip on the website';
+
+	/// en: 'Why do only some creators have this button? Tips can only go to creators who joined Iwara's ${program}, so the button only appears on their videos, galleries and profiles.'
+	String whyOnlySome({required Object program}) => 'Why do only some creators have this button? Tips can only go to creators who joined Iwara\'s ${program}, so the button only appears on their videos, galleries and profiles.';
+
+	/// en: 'Creator Program'
+	String get programName => 'Creator Program';
+}
+
+// Path: tagPicker
+class TranslationsTagPickerEn {
+	TranslationsTagPickerEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Tags'
+	String get title => 'Tags';
+
+	/// en: 'Search tags'
+	String get searchHint => 'Search tags';
+
+	/// en: 'Clear search'
+	String get clearSearch => 'Clear search';
+
+	/// en: 'Tr'
+	String get translatedShort => 'Tr';
+
+	/// en: 'ID'
+	String get originalShort => 'ID';
+
+	/// en: 'Show translated names'
+	String get showTranslated => 'Show translated names';
+
+	/// en: 'Show original names'
+	String get showOriginal => 'Show original names';
+
+	/// en: 'Browse all tags'
+	String get browseAll => 'Browse all tags';
+
+	/// en: 'Browse by group'
+	String get browseByGroup => 'Browse by group';
+
+	/// en: 'Back'
+	String get back => 'Back';
+
+	/// en: 'Close'
+	String get close => 'Close';
+
+	/// en: 'For you'
+	String get recommended => 'For you';
+
+	/// en: 'All groups'
+	String get allGroups => 'All groups';
+
+	/// en: 'Search'
+	String get searchTitle => 'Search';
+
+	/// en: 'No matching tags'
+	String get noMatch => 'No matching tags';
+
+	/// en: 'Not in dictionary'
+	String get unknownTag => 'Not in dictionary';
+
+	/// en: 'Exclude'
+	String get exclude => 'Exclude';
+
+	/// en: 'Switch to include'
+	String get toInclude => 'Switch to include';
+
+	/// en: 'Switch to exclude'
+	String get toExclude => 'Switch to exclude';
+
+	/// en: 'Select'
+	String get select => 'Select';
+
+	/// en: 'Deselect'
+	String get deselect => 'Deselect';
+
+	/// en: 'Remove ${name}'
+	String removeTag({required Object name}) => 'Remove ${name}';
+
+	/// en: 'All'
+	String get modeAll => 'All';
+
+	/// en: 'Any'
+	String get modeAny => 'Any';
+
+	/// en: 'How multiple tags match'
+	String get modeLabel => 'How multiple tags match';
+
+	/// en: 'Clear'
+	String get clear => 'Clear';
+
+	/// en: 'Cancel'
+	String get cancel => 'Cancel';
+
+	/// en: 'Apply'
+	String get apply => 'Apply';
+
+	/// en: 'Done'
+	String get done => 'Done';
+
+	/// en: '${n} selected'
+	String selectedCount({required Object n}) => '${n} selected';
+
+	/// en: '${used} of ${limit} used'
+	String limitUsed({required Object used, required Object limit}) => '${used} of ${limit} used';
+
+	/// en: 'Up to ${limit}'
+	String limitReached({required Object limit}) => 'Up to ${limit}';
+
+	/// en: 'Already on the list'
+	String get alreadyListed => 'Already on the list';
+
+	/// en: 'same as ${name}'
+	String sameAs({required Object name}) => 'same as ${name}';
+
+	/// en: 'Other'
+	String get otherBlock => 'Other';
+
+	/// en: '${n} tags under ${name}'
+	String drillInto({required Object n, required Object name}) => '${n} tags under ${name}';
+
+	/// en: 'On this page'
+	String get toc => 'On this page';
+
+	/// en: 'Pick a category'
+	String get needCategory => 'Pick a category';
+
+	late final TranslationsTagPickerHomeEn home = TranslationsTagPickerHomeEn.internal(_root);
+	late final TranslationsTagPickerWorkEn work = TranslationsTagPickerWorkEn.internal(_root);
+	late final TranslationsTagPickerDisplayEn display = TranslationsTagPickerDisplayEn.internal(_root);
+	late final TranslationsTagPickerManageEn manage = TranslationsTagPickerManageEn.internal(_root);
+	Map<String, String> get groups => {
+		'work': 'Works',
+		'character': 'Characters',
+		'music': 'Music',
+		'genre': 'Genres',
+		'appearance': 'Appearance',
+		'outfit': 'Outfits',
+		'adult': 'Adult',
+		'creator': 'Creators',
+		'format': 'Format',
+		'category': 'Categories',
+		'other': 'Other',
+	};
+	Map<String, String> get subs => {
+		'work_game': 'Games',
+		'work_anime_manga': 'Anime · Manga',
+		'work_vtuber': 'VTubers',
+		'work_vocal_synth': 'Virtual singers',
+		'work_film_tv': 'Film · TV',
+		'work_other': 'Other',
+		'character_game': 'Games',
+		'character_anime_manga': 'Anime · Manga',
+		'character_vtuber': 'VTubers',
+		'character_vocal_synth': 'Virtual singers',
+		'character_film_tv': 'Film · TV',
+		'character_original': 'Original',
+		'character_other': 'Other',
+		'music_song': 'Songs',
+		'music_artist': 'Artists · Groups',
+		'appearance_hair_eyes': 'Hair · Eyes',
+		'appearance_body': 'Body',
+		'appearance_species': 'Species · Kemonomimi',
+		'appearance_other': 'Other',
+		'outfit_swimwear': 'Swimwear',
+		'outfit_underwear': 'Underwear',
+		'outfit_uniform': 'Uniforms',
+		'outfit_traditional': 'Traditional',
+		'outfit_costume': 'Costumes',
+		'outfit_accessory': 'Accessories',
+		'outfit_exposure': 'State of dress',
+		'outfit_other': 'Other',
+		'act_sex': 'Sex',
+		'act_oral': 'Oral',
+		'act_anal': 'Anal',
+		'act_masturbation': 'Masturbation',
+		'act_toy': 'Toys',
+		'act_group': 'Group',
+		'act_position': 'Positions',
+		'act_other': 'Other acts',
+		'fetish_relationship': 'Relationships',
+		'fetish_domination': 'Domination',
+		'fetish_body': 'Body',
+		'fetish_fluid': 'Fluids',
+		'fetish_monster': 'Monsters',
+		'fetish_other': 'Other fetishes',
+		'genre_dance': 'Dance',
+		'genre_story': 'Story',
+		'genre_music_video': 'MV · Covers',
+		'genre_animation': 'Art style · Animation',
+		'genre_parody': 'Parody',
+		'genre_setting': 'Settings · Holidays',
+		'genre_other': 'Other',
+		'format_quality': 'Quality',
+		'format_orientation': 'Aspect',
+		'format_camera': 'Camera · View',
+		'format_vr': 'VR',
+		'format_tool': 'Tools',
+		'format_other': 'Other',
+	};
+}
+
 // Path: common.pagination
 class TranslationsCommonPaginationEn {
-	TranslationsCommonPaginationEn._(this._root);
+	TranslationsCommonPaginationEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -5585,7 +8810,7 @@ class TranslationsCommonPaginationEn {
 
 // Path: errors.network
 class TranslationsErrorsNetworkEn {
-	TranslationsErrorsNetworkEn._(this._root);
+	TranslationsErrorsNetworkEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -5655,9 +8880,66 @@ class TranslationsErrorsNetworkEn {
 	String get sslConnectionFailed => 'SSL connection failed, please check your network settings';
 }
 
+// Path: settings.proxyEditor
+class TranslationsSettingsProxyEditorEn {
+	TranslationsSettingsProxyEditorEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Enter the server address and port from your HTTP proxy app or server.'
+	String get description => 'Enter the server address and port from your HTTP proxy app or server.';
+
+	/// en: 'Server address'
+	String get hostLabel => 'Server address';
+
+	/// en: 'Port'
+	String get portLabel => 'Port';
+
+	/// en: 'Use an IP address or domain name and the HTTP or mixed port from your proxy app. Pasted URLs are split automatically. Subscription links are not supported.'
+	String get fieldsHelp => 'Use an IP address or domain name and the HTTP or mixed port from your proxy app. Pasted URLs are split automatically. Subscription links are not supported.';
+
+	/// en: 'Enter a server address.'
+	String get hostRequired => 'Enter a server address.';
+
+	/// en: 'Enter an IP address or domain name, such as 127.0.0.1 or proxy.example.com.'
+	String get invalidHost => 'Enter an IP address or domain name, such as 127.0.0.1 or proxy.example.com.';
+
+	/// en: 'Enter a port.'
+	String get portRequired => 'Enter a port.';
+
+	/// en: 'Enter a port from 1 to 65535.'
+	String get invalidPort => 'Enter a port from 1 to 65535.';
+
+	/// en: 'Use ${address}'
+	String useSystemProxy({required Object address}) => 'Use ${address}';
+
+	/// en: 'Saved'
+	String get saved => 'Saved';
+
+	/// en: 'Test connection'
+	String get testConnection => 'Test connection';
+
+	/// en: 'Testing…'
+	String get testing => 'Testing…';
+
+	/// en: 'This proxy can reach Google. Testing does not enable the proxy.'
+	String get testSuccess => 'This proxy can reach Google. Testing does not enable the proxy.';
+
+	/// en: 'Could not reach Google through this proxy. Check that your proxy app is running and the address and HTTP port are correct.'
+	String get testFailure => 'Could not reach Google through this proxy. Check that your proxy app is running and the address and HTTP port are correct.';
+
+	/// en: 'Use the saved proxy after restarting.'
+	String get enabled => 'Use the saved proxy after restarting.';
+
+	/// en: 'Use the current network connection.'
+	String get disabled => 'Use the current network connection.';
+}
+
 // Path: settings.keybinding
 class TranslationsSettingsKeybindingEn {
-	TranslationsSettingsKeybindingEn._(this._root);
+	TranslationsSettingsKeybindingEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -5705,8 +8987,32 @@ class TranslationsSettingsKeybindingEn {
 	/// en: 'You can also bind mouse side buttons (back / forward) or the middle button'
 	String get mouseHint => 'You can also bind mouse side buttons (back / forward) or the middle button';
 
+	/// en: 'This area does not handle mouse buttons; use the keyboard instead'
+	String get mouseNotSupportedInScope => 'This area does not handle mouse buttons; use the keyboard instead';
+
+	/// en: 'This area accepts keyboard keys only'
+	String get capabilityKeyboardOnly => 'This area accepts keyboard keys only';
+
+	/// en: 'This area accepts keyboard keys, plus the mouse middle and side buttons'
+	String get capabilityKeyboardAndMouse => 'This area accepts keyboard keys, plus the mouse middle and side buttons';
+
+	/// en: 'This area accepts keyboard keys, plus the mouse middle and forward buttons (the back button is taken by the system)'
+	String get capabilityKeyboardAndMouseMobile => 'This area accepts keyboard keys, plus the mouse middle and forward buttons (the back button is taken by the system)';
+
+	/// en: 'Press one mouse button at a time'
+	String get rejectMultipleButtons => 'Press one mouse button at a time';
+
+	/// en: 'The system already uses this for Back; binding it would go back twice'
+	String get rejectPlatformBack => 'The system already uses this for Back; binding it would go back twice';
+
+	/// en: 'Detected'
+	String get detectedLabel => 'Detected';
+
 	/// en: 'This key is reserved by the system and cannot be bound'
 	String get reservedKey => 'This key is reserved by the system and cannot be bound';
+
+	/// en: 'This key is bound to "${action}"; it stays reserved here so you can still leave this screen'
+	String reservedForGlobalBack({required Object action}) => 'This key is bound to "${action}"; it stays reserved here so you can still leave this screen';
 
 	/// en: 'Shortcut Conflict'
 	String get conflictTitle => 'Shortcut Conflict';
@@ -5775,6 +9081,18 @@ class TranslationsSettingsKeybindingEn {
 	String get actionGalleryResetZoom => 'Reset Zoom';
 
 	/// en: 'Play / Pause'
+	String get actionGalleryPlayPause => 'Play / Pause';
+
+	/// en: 'Rewind'
+	String get actionGallerySeekBackward => 'Rewind';
+
+	/// en: 'Fast Forward'
+	String get actionGallerySeekForward => 'Fast Forward';
+
+	/// en: 'Toggle Mute'
+	String get actionGalleryToggleMute => 'Toggle Mute';
+
+	/// en: 'Play / Pause'
 	String get actionPlayPause => 'Play / Pause';
 
 	/// en: 'Increase Speed'
@@ -5831,7 +9149,7 @@ class TranslationsSettingsKeybindingEn {
 
 // Path: settings.forumSettings
 class TranslationsSettingsForumSettingsEn {
-	TranslationsSettingsForumSettingsEn._(this._root);
+	TranslationsSettingsForumSettingsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -5846,7 +9164,7 @@ class TranslationsSettingsForumSettingsEn {
 
 // Path: settings.gallerySettings
 class TranslationsSettingsGallerySettingsEn {
-	TranslationsSettingsGallerySettingsEn._(this._root);
+	TranslationsSettingsGallerySettingsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -5867,7 +9185,7 @@ class TranslationsSettingsGallerySettingsEn {
 
 // Path: settings.blockSettings
 class TranslationsSettingsBlockSettingsEn {
-	TranslationsSettingsBlockSettingsEn._(this._root);
+	TranslationsSettingsBlockSettingsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -5876,8 +9194,8 @@ class TranslationsSettingsBlockSettingsEn {
 	/// en: 'Content Block'
 	String get title => 'Content Block';
 
-	/// en: 'Automatically hide videos and galleries whose title matches a keyword or pattern, or that come from a blocked user. All matching happens on your device — nothing is uploaded.'
-	String get subtitle => 'Automatically hide videos and galleries whose title matches a keyword or pattern, or that come from a blocked user. All matching happens on your device — nothing is uploaded.';
+	/// en: 'Automatically hide videos and galleries whose title matches a keyword or pattern, that carry a blocked tag, or that come from a blocked user. All matching happens on your device — nothing is uploaded.'
+	String get subtitle => 'Automatically hide videos and galleries whose title matches a keyword or pattern, that carry a blocked tag, or that come from a blocked user. All matching happens on your device — nothing is uploaded.';
 
 	/// en: 'Blocked'
 	String get blocked => 'Blocked';
@@ -5903,6 +9221,9 @@ class TranslationsSettingsBlockSettingsEn {
 	/// en: 'From a blocked user'
 	String get reasonUser => 'From a blocked user';
 
+	/// en: 'Tagged "${value}"'
+	String reasonTag({required Object value}) => 'Tagged "${value}"';
+
 	/// en: 'Add rule'
 	String get addRule => 'Add rule';
 
@@ -5923,6 +9244,9 @@ class TranslationsSettingsBlockSettingsEn {
 
 	/// en: 'User'
 	String get userId => 'User';
+
+	/// en: 'Tag'
+	String get tag => 'Tag';
 
 	/// en: 'Text to match'
 	String get value => 'Text to match';
@@ -5956,6 +9280,24 @@ class TranslationsSettingsBlockSettingsEn {
 
 	/// en: 'User unblocked'
 	String get userUnblocked => 'User unblocked';
+
+	/// en: 'Select tags'
+	String get selectTags => 'Select tags';
+
+	/// en: 'Select at least one tag'
+	String get tagRequired => 'Select at least one tag';
+
+	/// en: 'Block this tag locally'
+	String get blockTag => 'Block this tag locally';
+
+	/// en: 'Unblock this tag'
+	String get unblockTag => 'Unblock this tag';
+
+	/// en: 'Tag blocked'
+	String get tagBlocked => 'Tag blocked';
+
+	/// en: 'Tag unblocked'
+	String get tagUnblocked => 'Tag unblocked';
 
 	/// en: 'Export'
 	String get exportRules => 'Export';
@@ -5996,8 +9338,8 @@ class TranslationsSettingsBlockSettingsEn {
 	/// en: 'Match any one of these words ("|" means "or")'
 	String get regexEx1Desc => 'Match any one of these words ("|" means "or")';
 
-	/// en: '^\[.*\]'
-	String get regexEx2Pattern => '^\[.*\]';
+	/// en: '^\\[.*\\]'
+	String get regexEx2Pattern => '^\\[.*\\]';
 
 	/// en: 'Titles that start with [brackets]'
 	String get regexEx2Desc => 'Titles that start with [brackets]';
@@ -6008,17 +9350,17 @@ class TranslationsSettingsBlockSettingsEn {
 	/// en: 'Titles that end with "Collection"'
 	String get regexEx3Desc => 'Titles that end with "Collection"';
 
-	/// en: 'Ep\.\d+'
-	String get regexEx4Pattern => 'Ep\.\d+';
+	/// en: 'Ep\\.\\d+'
+	String get regexEx4Pattern => 'Ep\\.\\d+';
 
-	/// en: '\d+ is one or more digits — matches "Ep.12"'
-	String get regexEx4Desc => '\d+ is one or more digits — matches "Ep.12"';
+	/// en: '\\d+ is one or more digits — matches "Ep.12"'
+	String get regexEx4Desc => '\\d+ is one or more digits — matches "Ep.12"';
 
-	/// en: '\d{4}'
-	String get regexEx5Pattern => '\d{4}';
+	/// en: '\\d{4}'
+	String get regexEx5Pattern => '\\d{4}';
 
-	/// en: '\d is a digit and {4} means four in a row (e.g. a year)'
-	String get regexEx5Desc => '\d is a digit and {4} means four in a row (e.g. a year)';
+	/// en: '\\d is a digit and {4} means four in a row (e.g. a year)'
+	String get regexEx5Desc => '\\d is a digit and {4} means four in a row (e.g. a year)';
 
 	/// en: 'New Game Teaser Out Now'
 	String get regexEx1Sample => 'New Game Teaser Out Now';
@@ -6092,7 +9434,7 @@ class TranslationsSettingsBlockSettingsEn {
 
 // Path: settings.chatSettings
 class TranslationsSettingsChatSettingsEn {
-	TranslationsSettingsChatSettingsEn._(this._root);
+	TranslationsSettingsChatSettingsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -6107,7 +9449,7 @@ class TranslationsSettingsChatSettingsEn {
 
 // Path: settings.downloadSettings
 class TranslationsSettingsDownloadSettingsEn {
-	TranslationsSettingsDownloadSettingsEn._(this._root);
+	TranslationsSettingsDownloadSettingsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -6145,6 +9487,12 @@ class TranslationsSettingsDownloadSettingsEn {
 
 	/// en: 'Storage Permission Grant Failed But Some Features May Be Limited'
 	String get storagePermissionGrantFailedButSomeFeaturesMayBeLimited => 'Storage Permission Grant Failed But Some Features May Be Limited';
+
+	/// en: 'To save downloads to the folder you pick, the app needs storage access. On Android 11 and later this means the "All files access" permission; without it, files are saved to the app-private folder instead.'
+	String get storagePermissionRationale => 'To save downloads to the folder you pick, the app needs storage access.\n\nOn Android 11 and later this means the "All files access" permission; without it, files are saved to the app-private folder instead.';
+
+	/// en: 'To save downloads to the folder you pick, the app needs storage access. Without it, files are saved to the app-private folder instead.'
+	String get storagePermissionRationaleLegacy => 'To save downloads to the folder you pick, the app needs storage access.\n\nWithout it, files are saved to the app-private folder instead.';
 
 	/// en: 'Grant Storage Permission'
 	String get grantStoragePermission => 'Grant Storage Permission';
@@ -6239,6 +9587,12 @@ class TranslationsSettingsDownloadSettingsEn {
 	/// en: 'Failed to select path'
 	String get selectPathFailed => 'Failed to select path';
 
+	/// en: 'The folder picker is already open'
+	String get pickerAlreadyActive => 'The folder picker is already open';
+
+	/// en: 'Unsupported storage location. Pick a folder on device storage or the SD card.'
+	String get unsupportedStorageVolume => 'Unsupported storage location. Pick a folder on device storage or the SD card.';
+
 	/// en: 'Set to recommended path'
 	String get recommendedPathSet => 'Set to recommended path';
 
@@ -6265,6 +9619,12 @@ class TranslationsSettingsDownloadSettingsEn {
 
 	/// en: 'Test completed'
 	String get testCompleted => 'Test completed';
+
+	/// en: 'Value domain (multi-segment / overflow / escape shapes)'
+	String get testMultisegmentDomain => 'Value domain (multi-segment / overflow / escape shapes)';
+
+	/// en: 'Multi-segment structure rendering (issue'
+	String get testMultisegmentPaths => 'Multi-segment structure rendering (issue';
 
 	/// en: 'items passed'
 	String get testPassed => 'items passed';
@@ -6482,6 +9842,12 @@ class TranslationsSettingsDownloadSettingsEn {
 	/// en: 'Title'
 	String get variableTitle => 'Title';
 
+	/// en: 'Plain-text title (no symbols; for external storage)'
+	String get variableTitletext => 'Plain-text title (no symbols; for external storage)';
+
+	/// en: 'Author first-seen name (stable across renames)'
+	String get variableAuthorcache => 'Author first-seen name (stable across renames)';
+
 	/// en: 'Author name'
 	String get variableAuthor => 'Author name';
 
@@ -6523,11 +9889,64 @@ class TranslationsSettingsDownloadSettingsEn {
 
 	/// en: 'For example: %title_%filename'
 	String get suchAsTitleFilename => 'For example: %title_%filename';
+
+	/// en: 'Save structure & naming'
+	String get structureSection => 'Save structure & naming';
+
+	/// en: 'Downloads are organized into subfolders by the scheme below. Only affects future downloads; existing files stay put.'
+	String get structureSectionDescription => 'Downloads are organized into subfolders by the scheme below. Only affects future downloads; existing files stay put.';
+
+	/// en: 'New — organize downloads by author automatically'
+	String get structureNoticeTitle => 'New — organize downloads by author automatically';
+
+	/// en: 'Pick a scheme below · only affects future downloads, existing files stay put.'
+	String get structureNoticeBody => 'Pick a scheme below · only affects future downloads, existing files stay put.';
+
+	/// en: 'Flat'
+	String get presetFlat => 'Flat';
+
+	/// en: 'All files sit directly in the download root'
+	String get presetFlatDesc => 'All files sit directly in the download root';
+
+	/// en: 'By author'
+	String get presetAuthor => 'By author';
+
+	/// en: 'Recommended'
+	String get presetAuthorBadge => 'Recommended';
+
+	/// en: 'One folder per author — renames don't split it'
+	String get presetAuthorDesc => 'One folder per author — renames don\'t split it';
+
+	/// en: 'By date'
+	String get presetDate => 'By date';
+
+	/// en: 'Grouped by download date'
+	String get presetDateDesc => 'Grouped by download date';
+
+	/// en: 'In use'
+	String get presetCustomActive => 'In use';
+
+	/// en: 'Preview'
+	String get structurePreviewLabel => 'Preview';
+
+	/// en: 'Colored segments are the organization levels — they follow the selected scheme.'
+	String get structurePreviewNote => 'Colored segments are the organization levels — they follow the selected scheme.';
+
+	/// en: 'Relative path exceeds 200 characters — saving may fail on some devices'
+	String get pathTooLongWarning => 'Relative path exceeds 200 characters — saving may fail on some devices';
+
+	/// en: 'Custom path template'
+	String get pathTemplateEditorEntry => 'Custom path template';
+
+	/// en: 'Decide folder levels and file naming yourself'
+	String get pathTemplateEditorEntryDesc => 'Decide folder levels and file naming yourself';
+
+	late final TranslationsSettingsDownloadSettingsPathTemplateEditorEn pathTemplateEditor = TranslationsSettingsDownloadSettingsPathTemplateEditorEn.internal(_root);
 }
 
 // Path: oreno3d.sortTypes
 class TranslationsOreno3dSortTypesEn {
-	TranslationsOreno3dSortTypesEn._(this._root);
+	TranslationsOreno3dSortTypesEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -6548,7 +9967,7 @@ class TranslationsOreno3dSortTypesEn {
 
 // Path: oreno3d.errors
 class TranslationsOreno3dErrorsEn {
-	TranslationsOreno3dErrorsEn._(this._root);
+	TranslationsOreno3dErrorsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -6608,7 +10027,7 @@ class TranslationsOreno3dErrorsEn {
 
 // Path: oreno3d.loading
 class TranslationsOreno3dLoadingEn {
-	TranslationsOreno3dLoadingEn._(this._root);
+	TranslationsOreno3dLoadingEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -6623,7 +10042,7 @@ class TranslationsOreno3dLoadingEn {
 
 // Path: oreno3d.messages
 class TranslationsOreno3dMessagesEn {
-	TranslationsOreno3dMessagesEn._(this._root);
+	TranslationsOreno3dMessagesEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -6641,7 +10060,7 @@ class TranslationsOreno3dMessagesEn {
 
 // Path: videoDetail.localInfo
 class TranslationsVideoDetailLocalInfoEn {
-	TranslationsVideoDetailLocalInfoEn._(this._root);
+	TranslationsVideoDetailLocalInfoEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -6658,6 +10077,18 @@ class TranslationsVideoDetailLocalInfoEn {
 
 	/// en: 'Resolution'
 	String get resolution => 'Resolution';
+
+	/// en: 'Frame rate'
+	String get frameRate => 'Frame rate';
+
+	/// en: '${fps} fps'
+	String frameRateValue({required Object fps}) => '${fps} fps';
+
+	/// en: '${fps} fps (interpolated, original ${from} fps)'
+	String frameRateInterpolated({required Object fps, required Object from}) => '${fps} fps (interpolated, original ${from} fps)';
+
+	/// en: '${fps} fps (original, ${to} fps version available)'
+	String frameRateHasInterpolated({required Object fps, required Object to}) => '${fps} fps (original, ${to} fps version available)';
 
 	/// en: 'File Info'
 	String get fileInfo => 'File Info';
@@ -6686,11 +10117,14 @@ class TranslationsVideoDetailLocalInfoEn {
 
 // Path: videoDetail.gestureGuide
 class TranslationsVideoDetailGestureGuideEn {
-	TranslationsVideoDetailGestureGuideEn._(this._root);
+	TranslationsVideoDetailGestureGuideEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
+
+	/// en: 'Sample video'
+	String get sampleVideo => 'Sample video';
 
 	/// en: 'Gestures & Interaction Guide'
 	String get title => 'Gestures & Interaction Guide';
@@ -6754,11 +10188,13 @@ class TranslationsVideoDetailGestureGuideEn {
 
 	/// en: 'Shift + wheel: rotate around the cursor'
 	String get dShiftWheel => 'Shift + wheel: rotate around the cursor';
+
+	late final TranslationsVideoDetailGestureGuideQuestEn quest = TranslationsVideoDetailGestureGuideQuestEn.internal(_root);
 }
 
 // Path: videoDetail.player
 class TranslationsVideoDetailPlayerEn {
-	TranslationsVideoDetailPlayerEn._(this._root);
+	TranslationsVideoDetailPlayerEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -6776,7 +10212,7 @@ class TranslationsVideoDetailPlayerEn {
 
 // Path: videoDetail.skeleton
 class TranslationsVideoDetailSkeletonEn {
-	TranslationsVideoDetailSkeletonEn._(this._root);
+	TranslationsVideoDetailSkeletonEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -6794,8 +10230,8 @@ class TranslationsVideoDetailSkeletonEn {
 	/// en: 'Applying solution...'
 	String get applyingSolution => 'Applying solution...';
 
-	/// en: 'Adding listeners...'
-	String get addingListeners => 'Adding listeners...';
+	/// en: 'Connecting to video server...'
+	String get addingListeners => 'Connecting to video server...';
 
 	/// en: 'Successfully fetched video duration, starting to load video...'
 	String get successFecthVideoDurationInfo => 'Successfully fetched video duration, starting to load video...';
@@ -6806,7 +10242,7 @@ class TranslationsVideoDetailSkeletonEn {
 
 // Path: videoDetail.cast
 class TranslationsVideoDetailCastEn {
-	TranslationsVideoDetailCastEn._(this._root);
+	TranslationsVideoDetailCastEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -6827,7 +10263,7 @@ class TranslationsVideoDetailCastEn {
 	/// en: 'Cast stopped'
 	String get castStopped => 'Cast stopped';
 
-	late final TranslationsVideoDetailCastDeviceTypesEn deviceTypes = TranslationsVideoDetailCastDeviceTypesEn._(_root);
+	late final TranslationsVideoDetailCastDeviceTypesEn deviceTypes = TranslationsVideoDetailCastDeviceTypesEn.internal(_root);
 
 	/// en: 'Current platform does not support casting'
 	String get currentPlatformNotSupported => 'Current platform does not support casting';
@@ -6838,12 +10274,12 @@ class TranslationsVideoDetailCastEn {
 	/// en: 'Stop casting'
 	String get stopCasting => 'Stop casting';
 
-	late final TranslationsVideoDetailCastDlnaCastSheetEn dlnaCastSheet = TranslationsVideoDetailCastDlnaCastSheetEn._(_root);
+	late final TranslationsVideoDetailCastDlnaCastSheetEn dlnaCastSheet = TranslationsVideoDetailCastDlnaCastSheetEn.internal(_root);
 }
 
 // Path: videoDetail.likeAvatars
 class TranslationsVideoDetailLikeAvatarsEn {
-	TranslationsVideoDetailLikeAvatarsEn._(this._root);
+	TranslationsVideoDetailLikeAvatarsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -6876,7 +10312,7 @@ class TranslationsVideoDetailLikeAvatarsEn {
 
 // Path: forum.sitewide
 class TranslationsForumSitewideEn {
-	TranslationsForumSitewideEn._(this._root);
+	TranslationsForumSitewideEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -6894,7 +10330,7 @@ class TranslationsForumSitewideEn {
 
 // Path: forum.errors
 class TranslationsForumErrorsEn {
-	TranslationsForumErrorsEn._(this._root);
+	TranslationsForumErrorsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -6909,7 +10345,7 @@ class TranslationsForumErrorsEn {
 
 // Path: forum.groups
 class TranslationsForumGroupsEn {
-	TranslationsForumGroupsEn._(this._root);
+	TranslationsForumGroupsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -6936,7 +10372,7 @@ class TranslationsForumGroupsEn {
 
 // Path: forum.leafNames
 class TranslationsForumLeafNamesEn {
-	TranslationsForumLeafNamesEn._(this._root);
+	TranslationsForumLeafNamesEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -6999,7 +10435,7 @@ class TranslationsForumLeafNamesEn {
 
 // Path: forum.leafDescriptions
 class TranslationsForumLeafDescriptionsEn {
-	TranslationsForumLeafDescriptionsEn._(this._root);
+	TranslationsForumLeafDescriptionsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7062,7 +10498,7 @@ class TranslationsForumLeafDescriptionsEn {
 
 // Path: notifications.errors
 class TranslationsNotificationsErrorsEn {
-	TranslationsNotificationsErrorsEn._(this._root);
+	TranslationsNotificationsErrorsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7083,7 +10519,7 @@ class TranslationsNotificationsErrorsEn {
 
 // Path: conversation.errors
 class TranslationsConversationErrorsEn {
-	TranslationsConversationErrorsEn._(this._root);
+	TranslationsConversationErrorsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7113,7 +10549,7 @@ class TranslationsConversationErrorsEn {
 
 // Path: splash.errors
 class TranslationsSplashErrorsEn {
-	TranslationsSplashErrorsEn._(this._root);
+	TranslationsSplashErrorsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7125,7 +10561,7 @@ class TranslationsSplashErrorsEn {
 
 // Path: download.errors
 class TranslationsDownloadErrorsEn {
-	TranslationsDownloadErrorsEn._(this._root);
+	TranslationsDownloadErrorsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7272,6 +10708,18 @@ class TranslationsDownloadErrorsEn {
 	/// en: 'Failed to refresh video task'
 	String get canNotRefreshVideoTask => 'Failed to refresh video task';
 
+	/// en: 'This video was deleted or no longer exists, so the download link cannot be refreshed'
+	String get videoRemovedCanNotRefresh => 'This video was deleted or no longer exists, so the download link cannot be refreshed';
+
+	/// en: 'This video is not accessible, it may be private or you may need to sign in again'
+	String get videoInaccessibleCanNotRefresh => 'This video is not accessible, it may be private or you may need to sign in again';
+
+	/// en: 'This quality is no longer offered, please add the download again'
+	String get videoQualityGone => 'This quality is no longer offered, please add the download again';
+
+	/// en: 'Network error, the download link cannot be refreshed right now, please try again later'
+	String get refreshLinkNetworkFailed => 'Network error, the download link cannot be refreshed right now, please try again later';
+
 	/// en: 'Task already processing'
 	String get taskAlreadyProcessing => 'Task already processing';
 
@@ -7294,9 +10742,213 @@ class TranslationsDownloadErrorsEn {
 	String get pleaseTryOtherViewer => 'Please try using other viewers to open';
 }
 
+// Path: download.timeline
+class TranslationsDownloadTimelineEn {
+	TranslationsDownloadTimelineEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Today'
+	String get today => 'Today';
+
+	/// en: 'Yesterday'
+	String get yesterday => 'Yesterday';
+
+	/// en: 'This week'
+	String get thisWeek => 'This week';
+
+	/// en: 'This month'
+	String get thisMonth => 'This month';
+}
+
+// Path: download.errorTypes
+class TranslationsDownloadErrorTypesEn {
+	TranslationsDownloadErrorTypesEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Network problem, retry may help'
+	String get network => 'Network problem, retry may help';
+
+	/// en: 'Rejected by server, you may need to sign in again'
+	String get serverRejected => 'Rejected by server, you may need to sign in again';
+
+	/// en: 'Resource is gone or was deleted'
+	String get notFound => 'Resource is gone or was deleted';
+
+	/// en: 'Not enough storage space'
+	String get diskFull => 'Not enough storage space';
+
+	/// en: 'File is in use by another program'
+	String get fileInUse => 'File is in use by another program';
+
+	/// en: 'No write permission'
+	String get permission => 'No write permission';
+
+	/// en: 'Cancelled'
+	String get cancelled => 'Cancelled';
+
+	/// en: 'Unknown error'
+	String get unknown => 'Unknown error';
+}
+
+// Path: download.restoredPaused
+class TranslationsDownloadRestoredPausedEn {
+	TranslationsDownloadRestoredPausedEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: '${num} unfinished tasks from last session were paused'
+	String banner({required Object num}) => '${num} unfinished tasks from last session were paused';
+
+	/// en: 'Resume all'
+	String get resume => 'Resume all';
+
+	/// en: 'Dismiss'
+	String get dismiss => 'Dismiss';
+}
+
+// Path: download.actions
+class TranslationsDownloadActionsEn {
+	TranslationsDownloadActionsEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Open'
+	String get open => 'Open';
+
+	/// en: 'Play'
+	String get play => 'Play';
+
+	/// en: 'Open with another app'
+	String get openWith => 'Open with another app';
+
+	/// en: 'Download again'
+	String get redownload => 'Download again';
+
+	/// en: 'Move files to…'
+	String get relocate => 'Move files to…';
+
+	/// en: 'Categorize…'
+	String get categorize => 'Categorize…';
+
+	/// en: 'View online page'
+	String get viewOnline => 'View online page';
+
+	/// en: 'Delete…'
+	String get delete => 'Delete…';
+
+	/// en: 'Started downloading ${count} items again'
+	String redownloadStarted({required Object count}) => 'Started downloading ${count} items again';
+
+	/// en: 'Nothing to download again'
+	String get redownloadNone => 'Nothing to download again';
+
+	/// en: 'Delete ${count} downloads?'
+	String deleteTitle({required Object count}) => 'Delete ${count} downloads?';
+
+	/// en: '${count} items · ${size}'
+	String deleteSummary({required Object count, required Object size}) => '${count} items · ${size}';
+
+	/// en: '${count} items'
+	String deleteSummaryNoSize({required Object count}) => '${count} items';
+
+	/// en: 'Size of ${count} galleries not included'
+	String deleteGalleryNote({required Object count}) => 'Size of ${count} galleries not included';
+
+	/// en: 'Also delete files from disk'
+	String get deleteFiles => 'Also delete files from disk';
+
+	/// en: 'When off, only the list entries are removed and the files stay where they are'
+	String get deleteFilesDesc => 'When off, only the list entries are removed and the files stay where they are';
+
+	/// en: 'The files are already gone; only the entries will be removed'
+	String get deleteFilesAllMissing => 'The files are already gone; only the entries will be removed';
+
+	/// en: 'Deleted ${count} items'
+	String deleteDone({required Object count}) => 'Deleted ${count} items';
+
+	/// en: 'Could not delete the files of ${failed} items (they may be in use); their entries were kept'
+	String deletePartial({required Object failed}) => 'Could not delete the files of ${failed} items (they may be in use); their entries were kept';
+
+	/// en: 'Remove entries anyway'
+	String get removeRecordAnyway => 'Remove entries anyway';
+
+	/// en: 'File is missing'
+	String get fileMissing => 'File is missing';
+
+	/// en: 'File not found right now, it may still be recoverable'
+	String get filePending => 'File not found right now, it may still be recoverable';
+
+	/// en: 'In progress'
+	String get statusActive => 'In progress';
+
+	/// en: 'Completed'
+	String get statusCompleted => 'Completed';
+
+	/// en: 'Needs attention'
+	String get needsAttention => 'Needs attention';
+
+	/// en: 'Needs attention · ${count}'
+	String needsAttentionCount({required Object count}) => 'Needs attention · ${count}';
+
+	/// en: 'Organize'
+	String get organize => 'Organize';
+
+	/// en: 'Check file integrity…'
+	String get checkIntegrity => 'Check file integrity…';
+
+	/// en: 'Move to current download folder…'
+	String get migrateToCurrent => 'Move to current download folder…';
+
+	/// en: 'Everything is already in the current download folder'
+	String get migrateNone => 'Everything is already in the current download folder';
+}
+
+// Path: download.notice
+class TranslationsDownloadNoticeEn {
+	TranslationsDownloadNoticeEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: '${count} downloads failed'
+	String failed({required Object count}) => '${count} downloads failed';
+
+	/// en: 'Retry all'
+	String get retryAll => 'Retry all';
+
+	/// en: 'View'
+	String get view => 'View';
+
+	/// en: 'Files of ${count} downloaded items are missing'
+	String missing({required Object count}) => 'Files of ${count} downloaded items are missing';
+
+	/// en: 'Handle…'
+	String get handle => 'Handle…';
+
+	/// en: '${count} items are still in the old download folder'
+	String outside({required Object count}) => '${count} items are still in the old download folder';
+
+	/// en: 'Move'
+	String get migrate => 'Move';
+
+	/// en: 'Dismiss'
+	String get dismiss => 'Dismiss';
+}
+
 // Path: download.deleteByDate
 class TranslationsDownloadDeleteByDateEn {
-	TranslationsDownloadDeleteByDateEn._(this._root);
+	TranslationsDownloadDeleteByDateEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7354,9 +11006,420 @@ class TranslationsDownloadDeleteByDateEn {
 	String resultPartial({required Object deleted, required Object skipped}) => 'Deleted ${deleted} task(s); ${skipped} skipped (in use)';
 }
 
+// Path: download.relocation
+class TranslationsDownloadRelocationEn {
+	TranslationsDownloadRelocationEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Move files'
+	String get moveFiles => 'Move files';
+
+	/// en: 'Move files…'
+	String get moveFilesEllipsis => 'Move files…';
+
+	/// en: 'Move files to'
+	String get chooseDestination => 'Move files to';
+
+	/// en: 'Current download folder'
+	String get currentDownloadDir => 'Current download folder';
+
+	/// en: 'Choose another folder…'
+	String get otherFolder => 'Choose another folder…';
+
+	/// en: 'Folders can't be picked on this device. Downloads stay in the app's own folder.'
+	String get pickerUnsupported => 'Folders can\'t be picked on this device. Downloads stay in the app\'s own folder.';
+
+	/// en: 'Checking files…'
+	String get planning => 'Checking files…';
+
+	/// en: 'Move files?'
+	String get confirmTitle => 'Move files?';
+
+	/// en: 'Files are moved on disk. Watch progress, VR settings and favorites move with them.'
+	String get confirmNote => 'Files are moved on disk. Watch progress, VR settings and favorites move with them.';
+
+	/// en: 'Nothing in the selection can be moved. See the reason for each item below.'
+	String get nothingToMove => 'Nothing in the selection can be moved. See the reason for each item below.';
+
+	/// en: 'Move'
+	String get move => 'Move';
+
+	/// en: 'Moving ${done}/${total}'
+	String moving({required Object done, required Object total}) => 'Moving ${done}/${total}';
+
+	/// en: 'Stop'
+	String get stop => 'Stop';
+
+	/// en: 'Stopping after the current item…'
+	String get stopping => 'Stopping after the current item…';
+
+	/// en: 'Move finished'
+	String get resultTitle => 'Move finished';
+
+	/// en: '${count} item(s) moved'
+	String resultMoved({required Object count}) => '${count} item(s) moved';
+
+	/// en: 'Stopped. Items already moved are complete.'
+	String get cancelled => 'Stopped. Items already moved are complete.';
+
+	/// en: 'Another move is already in progress'
+	String get alreadyRunning => 'Another move is already in progress';
+
+	/// en: 'Destination'
+	String get destination => 'Destination';
+
+	/// en: 'To move'
+	String get statMove => 'To move';
+
+	/// en: 'Skipped'
+	String get statSkip => 'Skipped';
+
+	/// en: 'Renamed'
+	String get statRenamed => 'Renamed';
+
+	/// en: 'Moved'
+	String get statMoved => 'Moved';
+
+	/// en: 'Not moved'
+	String get statFailed => 'Not moved';
+
+	/// en: 'Left behind'
+	String get statLeftover => 'Left behind';
+
+	/// en: 'Will be moved'
+	String get sectionMove => 'Will be moved';
+
+	/// en: 'Will be skipped'
+	String get sectionSkip => 'Will be skipped';
+
+	/// en: 'Moved'
+	String get sectionMoved => 'Moved';
+
+	/// en: 'Not moved (left where it was)'
+	String get sectionFailed => 'Not moved (left where it was)';
+
+	/// en: 'Old folders not fully removed'
+	String get sectionLeftover => 'Old folders not fully removed';
+
+	/// en: 'The copy at the new location is complete. These leftovers can be deleted.'
+	String get leftoverHint => 'The copy at the new location is complete. These leftovers can be deleted.';
+
+	/// en: 'From'
+	String get from => 'From';
+
+	/// en: 'To'
+	String get to => 'To';
+
+	/// en: 'Name taken, will be saved as "${name}"'
+	String renamedBadge({required Object name}) => 'Name taken, will be saved as "${name}"';
+
+	/// en: 'Show paths'
+	String get showPaths => 'Show paths';
+
+	/// en: 'Hide paths'
+	String get hidePaths => 'Hide paths';
+
+	/// en: 'Show in folder'
+	String get revealInFolder => 'Show in folder';
+
+	/// en: 'Copy path'
+	String get copyPath => 'Copy path';
+
+	/// en: 'Path copied'
+	String get pathCopied => 'Path copied';
+
+	/// en: 'downloading, ${percent}%'
+	String stateDownloading({required Object percent}) => 'downloading, ${percent}%';
+
+	/// en: 'waiting to download'
+	String get statePending => 'waiting to download';
+
+	/// en: 'paused at ${percent}%'
+	String statePaused({required Object percent}) => 'paused at ${percent}%';
+
+	/// en: 'download failed'
+	String get stateFailed => 'download failed';
+
+	/// en: 'Already in this folder'
+	String get skipAlreadyThere => 'Already in this folder';
+
+	/// en: 'The destination is inside this gallery's own folder'
+	String get skipInsideSource => 'The destination is inside this gallery\'s own folder';
+
+	/// en: 'Busy with another operation (deleting or moving)'
+	String get reasonBusy => 'Busy with another operation (deleting or moving)';
+
+	/// en: 'The file is in use (for example, playing), so it couldn't be removed from the old location. Nothing was changed.'
+	String get reasonSourceLocked => 'The file is in use (for example, playing), so it couldn\'t be removed from the old location. Nothing was changed.';
+
+	/// en: 'The destination ran out of space. The rest of the batch was stopped.'
+	String get reasonNoSpace => 'The destination ran out of space. The rest of the batch was stopped.';
+
+	/// en: 'The copy didn't match the original's size. The copy was discarded.'
+	String get reasonVerifyFailed => 'The copy didn\'t match the original\'s size. The copy was discarded.';
+
+	/// en: 'Couldn't read or write the file. Nothing was changed.'
+	String get reasonIoError => 'Couldn\'t read or write the file. Nothing was changed.';
+
+	/// en: 'System message: ${message}'
+	String systemMessage({required Object message}) => 'System message: ${message}';
+
+	/// en: '${count} downloaded item(s) are outside this folder'
+	String outsideTitle({required Object count}) => '${count} downloaded item(s) are outside this folder';
+
+	/// en: 'They still play where they are. Move them here to keep everything together.'
+	String get outsideSubtitle => 'They still play where they are. Move them here to keep everything together.';
+
+	/// en: 'Move here'
+	String get moveHere => 'Move here';
+
+	/// en: 'Files not found'
+	String get missingTitle => 'Files not found';
+
+	/// en: 'Recorded location'
+	String get recordedLocation => 'Recorded location';
+
+	/// en: 'still exists'
+	String get legendExists => 'still exists';
+
+	/// en: 'missing'
+	String get legendMissing => 'missing';
+
+	/// en: 'Storage "${volume}" is not available. The SD card or external drive may not be connected.'
+	String diagVolume({required Object volume}) => 'Storage "${volume}" is not available. The SD card or external drive may not be connected.';
+
+	/// en: 'storage "${volume}" not connected'
+	String diagVolumeShort({required Object volume}) => 'storage "${volume}" not connected';
+
+	/// en: 'After an app update, the system moved the app's storage. The file is still here:'
+	String get diagContainer => 'After an app update, the system moved the app\'s storage. The file is still here:';
+
+	/// en: 'app storage moved after update'
+	String get diagContainerShort => 'app storage moved after update';
+
+	/// en: 'The app doesn't have permission to read this location. Grant "All files access" and check again.'
+	String get diagNoAccess => 'The app doesn\'t have permission to read this location. Grant "All files access" and check again.';
+
+	/// en: 'no permission to read this location'
+	String get diagNoAccessShort => 'no permission to read this location';
+
+	/// en: 'The folder "${folder}" no longer exists.'
+	String diagFolder({required Object folder}) => 'The folder "${folder}" no longer exists.';
+
+	/// en: 'folder "${folder}" no longer exists'
+	String diagFolderShort({required Object folder}) => 'folder "${folder}" no longer exists';
+
+	/// en: 'The folder is still there, but "${name}" isn't in it.'
+	String diagFile({required Object name}) => 'The folder is still there, but "${name}" isn\'t in it.';
+
+	/// en: 'not found in its folder'
+	String get diagFileShort => 'not found in its folder';
+
+	/// en: 'Found something in that folder that looks like it (maybe renamed):'
+	String get diagCandidates => 'Found something in that folder that looks like it (maybe renamed):';
+
+	/// en: 'Nothing with the same size was found in that folder.'
+	String get diagNoCandidates => 'Nothing with the same size was found in that folder.';
+
+	/// en: 'Use this'
+	String get useThis => 'Use this';
+
+	/// en: 'Fix path'
+	String get fixPath => 'Fix path';
+
+	/// en: 'Check again'
+	String get checkAgain => 'Check again';
+
+	/// en: 'Grant permission'
+	String get grantPermission => 'Grant permission';
+
+	/// en: 'Find in another folder…'
+	String get locate => 'Find in another folder…';
+
+	/// en: 'Delete record'
+	String get deleteRecord => 'Delete record';
+
+	/// en: 'This download's files aren't in that folder'
+	String get locateNotFound => 'This download\'s files aren\'t in that folder';
+
+	/// en: 'Found. The record now points to the new location.'
+	String get located => 'Found. The record now points to the new location.';
+
+	/// en: 'Still not found'
+	String get stillMissing => 'Still not found';
+
+	/// en: 'Downloaded ${date}'
+	String downloadedOn({required Object date}) => 'Downloaded ${date}';
+
+	/// en: '${count} images'
+	String galleryImages({required Object count}) => '${count} images';
+
+	/// en: 'Downloading ${percent}%: paused first, the downloaded part moves too, then continues'
+	String unfinishedDownloading({required Object percent}) => 'Downloading ${percent}%: paused first, the downloaded part moves too, then continues';
+
+	/// en: 'Waiting to download: re-queued after the move'
+	String get unfinishedPending => 'Waiting to download: re-queued after the move';
+
+	/// en: 'Paused at ${percent}%: the downloaded part moves too, stays paused'
+	String unfinishedPaused({required Object percent}) => 'Paused at ${percent}%: the downloaded part moves too, stays paused';
+
+	/// en: 'Download failed: the downloaded part moves too'
+	String get unfinishedFailed => 'Download failed: the downloaded part moves too';
+
+	/// en: 'Nothing downloaded yet, only the save location changes'
+	String get noDataYet => 'Nothing downloaded yet, only the save location changes';
+
+	/// en: '${count} item(s) with missing files'
+	String missingGroup({required Object count}) => '${count} item(s) with missing files';
+
+	/// en: 'Leave as is'
+	String get missingSkip => 'Leave as is';
+
+	/// en: 'Re-download to the destination'
+	String get missingRedownload => 'Re-download to the destination';
+
+	/// en: 'Remove records'
+	String get missingRemove => 'Remove records';
+
+	/// en: '${count} of them are on storage that isnt connected and wont be removed'
+	String missingRemoveVolumeNote({required Object count}) => '${count} of them are on storage that isnt connected and wont be removed';
+
+	/// en: '${count} failed download(s)'
+	String failedGroup({required Object count}) => '${count} failed download(s)';
+
+	/// en: 'Just move'
+	String get failedMoveOnly => 'Just move';
+
+	/// en: 'Move, then re-download'
+	String get failedMoveAndRetry => 'Move, then re-download';
+
+	/// en: 'Remove tasks'
+	String get failedRemove => 'Remove tasks';
+
+	/// en: 'Their partially downloaded files are deleted too'
+	String get failedRemoveNote => 'Their partially downloaded files are deleted too';
+
+	/// en: 'Apply'
+	String get execute => 'Apply';
+
+	/// en: 'Will be re-downloaded to the destination'
+	String get actionWillRedownload => 'Will be re-downloaded to the destination';
+
+	/// en: 'This record will be removed'
+	String get actionWillRemove => 'This record will be removed';
+
+	/// en: 'Storage not connected, will be kept'
+	String get actionWillKeep => 'Storage not connected, will be kept';
+
+	/// en: 'Re-downloaded after the move'
+	String get actionWillRetry => 'Re-downloaded after the move';
+
+	/// en: 'This task will be removed'
+	String get actionWillRemoveTask => 'This task will be removed';
+
+	/// en: 'Re-download'
+	String get statRedownload => 'Re-download';
+
+	/// en: 'Removed'
+	String get statRemoved => 'Removed';
+
+	/// en: 'Re-download started'
+	String get sectionRedownloaded => 'Re-download started';
+
+	/// en: 'Couldnt start re-download'
+	String get sectionRedownloadFailed => 'Couldnt start re-download';
+
+	/// en: 'Usually the download link is no longer valid (the work was deleted or made private). You can retry later from the download list.'
+	String get redownloadFailedHint => 'Usually the download link is no longer valid (the work was deleted or made private). You can retry later from the download list.';
+
+	/// en: 'Removed'
+	String get sectionRemoved => 'Removed';
+
+	/// en: 'Kept (storage not connected)'
+	String get sectionKept => 'Kept (storage not connected)';
+
+	/// en: 'Re-download'
+	String get redownload => 'Re-download';
+
+	/// en: 'Re-download started'
+	String get redownloadStarted => 'Re-download started';
+
+	/// en: 'Couldnt start re-download'
+	String get redownloadNotStarted => 'Couldnt start re-download';
+
+	/// en: 'a file with the same size is in its folder, maybe renamed'
+	String get diagFileShortWithCandidates => 'a file with the same size is in its folder, maybe renamed';
+
+	/// en: 'Clean up broken records…'
+	String get cleanupMenu => 'Clean up broken records…';
+
+	/// en: 'Checking ${done}/${total}'
+	String cleanupScanning({required Object done, required Object total}) => 'Checking ${done}/${total}';
+
+	/// en: 'Clean up broken records'
+	String get cleanupTitle => 'Clean up broken records';
+
+	/// en: 'Checked ${count} completed download(s). All files are there.'
+	String cleanupNone({required Object count}) => 'Checked ${count} completed download(s). All files are there.';
+
+	/// en: 'Checked'
+	String get statChecked => 'Checked';
+
+	/// en: 'Missing'
+	String get statMissing => 'Missing';
+
+	/// en: 'Keep'
+	String get statKeep => 'Keep';
+
+	/// en: 'Files are gone'
+	String get cleanupGroupGone => 'Files are gone';
+
+	/// en: 'May still be recoverable'
+	String get cleanupGroupRecoverable => 'May still be recoverable';
+
+	/// en: 'Storage not connected, no permission, or maybe renamed. Not selected by default. Open an item to see details and recover it.'
+	String get cleanupRecoverableHint => 'Storage not connected, no permission, or maybe renamed. Not selected by default. Open an item to see details and recover it.';
+
+	/// en: 'Select all'
+	String get selectAll => 'Select all';
+
+	/// en: 'Select none'
+	String get selectNone => 'Select none';
+
+	/// en: 'Remove selected (${count})'
+	String removeSelected({required Object count}) => 'Remove selected (${count})';
+
+	/// en: 'Re-download selected (${count})'
+	String redownloadSelected({required Object count}) => 'Re-download selected (${count})';
+
+	/// en: 'Processing ${done}/${total}'
+	String processing({required Object done, required Object total}) => 'Processing ${done}/${total}';
+
+	/// en: '${count} record(s) removed'
+	String cleanupRemoved({required Object count}) => '${count} record(s) removed';
+
+	/// en: 'Re-download started for ${count} item(s)'
+	String cleanupRedownloaded({required Object count}) => 'Re-download started for ${count} item(s)';
+
+	/// en: 'Details'
+	String get tapForDetail => 'Details';
+
+	/// en: 'Couldnt delete the record. Try again later.'
+	String get deleteRecordFailed => 'Couldnt delete the record. Try again later.';
+
+	/// en: 'Not processed (stopped, left as is)'
+	String get sectionNotAttempted => 'Not processed (stopped, left as is)';
+
+	/// en: 'Stopped because of an error: ${message}. Items already moved are complete.'
+	String unexpectedError({required Object message}) => 'Stopped because of an error: ${message}. Items already moved are complete.';
+}
+
 // Path: download.category
 class TranslationsDownloadCategoryEn {
-	TranslationsDownloadCategoryEn._(this._root);
+	TranslationsDownloadCategoryEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7373,6 +11436,9 @@ class TranslationsDownloadCategoryEn {
 
 	/// en: 'Manage'
 	String get manage => 'Manage';
+
+	/// en: 'New'
+	String get createShortcut => 'New';
 
 	/// en: 'New category name'
 	String get newCategoryHint => 'New category name';
@@ -7419,8 +11485,8 @@ class TranslationsDownloadCategoryEn {
 	/// en: 'Delete category'
 	String get deleteTitle => 'Delete category';
 
-	/// en: 'Delete category "${title}"? Its ${count} download(s) will be moved to Uncategorized; the files will not be deleted.'
-	String deleteConfirm({required Object title, required Object count}) => 'Delete category "${title}"? Its ${count} download(s) will be moved to Uncategorized; the files will not be deleted.';
+	/// en: 'Delete the category "${title}"? The ${count} items in it move to Uncategorized. No files are deleted.'
+	String deleteConfirm({required Object title, required Object count}) => 'Delete the category "${title}"? The ${count} items in it move to Uncategorized. No files are deleted.';
 
 	/// en: 'Category deleted'
 	String get deleteSuccess => 'Category deleted';
@@ -7429,9 +11495,240 @@ class TranslationsDownloadCategoryEn {
 	String get deleteFailed => 'Failed to delete category';
 }
 
+// Path: download.location
+class TranslationsDownloadLocationEn {
+	TranslationsDownloadLocationEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Save location'
+	String get sectionTitle => 'Save location';
+
+	/// en: 'Download behavior'
+	String get behaviorSection => 'Download behavior';
+
+	/// en: 'File naming'
+	String get namingSection => 'File naming';
+
+	/// en: 'Advanced'
+	String get advancedSection => 'Advanced';
+
+	/// en: 'Write diagnostics and other tools'
+	String get advancedSubtitle => 'Write diagnostics and other tools';
+
+	/// en: 'Internal storage'
+	String get volumeInternal => 'Internal storage';
+
+	/// en: 'SD card'
+	String get volumeSdCard => 'SD card';
+
+	/// en: 'External drive'
+	String get volumeExternalDrive => 'External drive';
+
+	/// en: 'App-only storage'
+	String get appSpace => 'App-only storage';
+
+	/// en: 'Downloads'
+	String get downloadsFolder => 'Downloads';
+
+	/// en: 'Ask every time'
+	String get askEveryTime => 'Ask every time';
+
+	/// en: 'Choose where to save for each download. Batch downloads go to ${location}'
+	String askEveryTimeDesc({required Object location}) => 'Choose where to save for each download. Batch downloads go to ${location}';
+
+	/// en: 'Download started. Files are saved to "${location}". You can change this in download settings'
+	String firstDownloadNotice({required Object location}) => 'Download started. Files are saved to "${location}". You can change this in download settings';
+
+	/// en: '${size} free'
+	String freeSpace({required Object size}) => '${size} free';
+
+	/// en: 'Writable'
+	String get statusWritable => 'Writable';
+
+	/// en: 'Needs permission'
+	String get statusNeedsPermission => 'Needs permission';
+
+	/// en: 'Temporarily redirected'
+	String get statusFallback => 'Temporarily redirected';
+
+	/// en: 'Low space'
+	String get statusLowSpace => 'Low space';
+
+	/// en: 'Checking'
+	String get statusChecking => 'Checking';
+
+	/// en: 'Grant'
+	String get grant => 'Grant';
+
+	/// en: 'Fix'
+	String get fix => 'Fix';
+
+	/// en: 'Change location'
+	String get changeLocation => 'Change location';
+
+	/// en: 'Open in file manager'
+	String get openInFileManager => 'Open in file manager';
+
+	/// en: 'More'
+	String get moreActions => 'More';
+
+	/// en: 'Copy path'
+	String get copyPath => 'Copy path';
+
+	/// en: 'Path copied'
+	String get pathCopied => 'Path copied';
+
+	/// en: 'Enter path manually (advanced)'
+	String get manualInput => 'Enter path manually (advanced)';
+
+	/// en: 'Restore default'
+	String get restoreDefault => 'Restore default';
+
+	/// en: 'Run diagnostics'
+	String get runDiagnostics => 'Run diagnostics';
+
+	/// en: 'Restored the default location'
+	String get restoredDefault => 'Restored the default location';
+
+	/// en: 'Choose download location'
+	String get sheetTitle => 'Choose download location';
+
+	/// en: 'Choose another folder…'
+	String get chooseOtherFolder => 'Choose another folder…';
+
+	/// en: 'Pick one with the system file picker'
+	String get chooseOtherFolderDesc => 'Pick one with the system file picker';
+
+	/// en: 'Recommended · no permission needed'
+	String get optionRecommendedDesc => 'Recommended · no permission needed';
+
+	/// en: 'Recommended · needs storage permission'
+	String get optionRecommendedLegacyDesc => 'Recommended · needs storage permission';
+
+	/// en: 'Deleted on uninstall · hidden from the gallery'
+	String get optionAppPrivateDesc => 'Deleted on uninstall · hidden from the gallery';
+
+	/// en: 'Needs "All files access"'
+	String get optionRemovableDesc => 'Needs "All files access"';
+
+	/// en: 'Recommended · your Downloads folder'
+	String get optionDesktopDownloadsDesc => 'Recommended · your Downloads folder';
+
+	/// en: 'Pick a folder for each download'
+	String get optionAskEveryTimeDesc => 'Pick a folder for each download';
+
+	/// en: 'Current'
+	String get current => 'Current';
+
+	/// en: 'Your last download was temporarily saved to app storage because the chosen folder could not be used.'
+	String get fallbackBanner => 'Your last download was temporarily saved to app storage because the chosen folder could not be used.';
+
+	/// en: 'storage permission is missing'
+	String get fallbackReasonPermission => 'storage permission is missing';
+
+	/// en: 'the storage device is not connected'
+	String get fallbackReasonVolumeMissing => 'the storage device is not connected';
+
+	/// en: 'the folder could not be created'
+	String get fallbackReasonCannotCreate => 'the folder could not be created';
+
+	/// en: 'the folder cannot be written to'
+	String get fallbackReasonNotWritable => 'the folder cannot be written to';
+
+	/// en: 'Temporarily redirected: ${reason}'
+	String fallbackDetail({required Object reason}) => 'Temporarily redirected: ${reason}';
+
+	/// en: 'This location belongs to a cloud drive or another app and cannot be written to directly. Choose a folder on your device storage or SD card.'
+	String get errorUnresolvable => 'This location belongs to a cloud drive or another app and cannot be written to directly. Choose a folder on your device storage or SD card.';
+
+	/// en: 'This folder cannot be written to (read-only, protected by the system, or disconnected). The location was not changed.'
+	String get errorNotWritable => 'This folder cannot be written to (read-only, protected by the system, or disconnected). The location was not changed.';
+
+	/// en: 'This storage device cannot be found (removed or not connected). The location was not changed.'
+	String get errorVolumeMissing => 'This storage device cannot be found (removed or not connected). The location was not changed.';
+
+	/// en: 'Permission needed'
+	String get permissionTitle => 'Permission needed';
+
+	/// en: 'Writing to this folder needs "All files access". If you'd rather not allow that, use "Downloads › LoveIwara" instead.'
+	String get permissionAllFiles => 'Writing to this folder needs "All files access". If you\'d rather not allow that, use "Downloads › LoveIwara" instead.';
+
+	/// en: 'Writing to this folder needs the storage permission. If you'd rather not allow that, use app-only storage instead.'
+	String get permissionLegacy => 'Writing to this folder needs the storage permission. If you\'d rather not allow that, use app-only storage instead.';
+
+	/// en: 'Use Downloads › LoveIwara'
+	String get useDownloadsInstead => 'Use Downloads › LoveIwara';
+
+	/// en: 'Use app-only storage'
+	String get useAppSpaceInstead => 'Use app-only storage';
+
+	/// en: 'Grant'
+	String get goToSettings => 'Grant';
+
+	/// en: 'Permission was not granted. The location was not changed.'
+	String get permissionDenied => 'Permission was not granted. The location was not changed.';
+
+	/// en: 'Checking this location…'
+	String get checking => 'Checking this location…';
+
+	/// en: 'Use this location?'
+	String get confirmTitle => 'Use this location?';
+
+	/// en: '${size} free'
+	String confirmFree({required Object size}) => '${size} free';
+
+	/// en: '${count} downloaded item(s) stay in the old location'
+	String confirmOutside({required Object count}) => '${count} downloaded item(s) stay in the old location';
+
+	/// en: 'New downloads will be saved here. What about the ones you already have?'
+	String get confirmOutsideDesc => 'New downloads will be saved here. What about the ones you already have?';
+
+	/// en: 'Move them here'
+	String get moveThem => 'Move them here';
+
+	/// en: 'Keep them where they are'
+	String get keepThem => 'Keep them where they are';
+
+	/// en: 'Decide later'
+	String get decideLater => 'Decide later';
+
+	/// en: 'Use this location'
+	String get useThisLocation => 'Use this location';
+
+	/// en: 'Download location changed'
+	String get locationChanged => 'Download location changed';
+
+	/// en: 'Enter path manually'
+	String get manualTitle => 'Enter path manually';
+
+	/// en: 'Folder path'
+	String get manualLabel => 'Folder path';
+
+	/// en: 'e.g. /storage/emulated/0/Download/LoveIwara'
+	String get manualHint => 'e.g. /storage/emulated/0/Download/LoveIwara';
+
+	/// en: 'Check and use'
+	String get manualSubmit => 'Check and use';
+
+	/// en: 'Enter a path'
+	String get manualEmpty => 'Enter a path';
+
+	/// en: 'Enter a full absolute path'
+	String get manualNotAbsolute => 'Enter a full absolute path';
+
+	/// en: 'This location still cannot be used. Choose another one.'
+	String get fixStillFailing => 'This location still cannot be used. Choose another one.';
+
+	/// en: 'The location works again'
+	String get fixed => 'The location works again';
+}
+
 // Path: download.batchDownload
 class TranslationsDownloadBatchDownloadEn {
-	TranslationsDownloadBatchDownloadEn._(this._root);
+	TranslationsDownloadBatchDownloadEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7521,7 +11818,7 @@ class TranslationsDownloadBatchDownloadEn {
 
 // Path: favorite.errors
 class TranslationsFavoriteErrorsEn {
-	TranslationsFavoriteErrorsEn._(this._root);
+	TranslationsFavoriteErrorsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7545,7 +11842,7 @@ class TranslationsFavoriteErrorsEn {
 
 // Path: translation.presetNames
 class TranslationsTranslationPresetNamesEn {
-	TranslationsTranslationPresetNamesEn._(this._root);
+	TranslationsTranslationPresetNamesEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7582,9 +11879,51 @@ class TranslationsTranslationPresetNamesEn {
 	String get zhipu => 'Zhipu GLM';
 }
 
+// Path: mediaPlayer.notice
+class TranslationsMediaPlayerNoticeEn {
+	TranslationsMediaPlayerNoticeEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Playback notice: ${message}'
+	String semanticsPrefix({required Object message}) => 'Playback notice: ${message}';
+
+	/// en: 'Check your network; playback may stutter'
+	String get networkUnstable => 'Check your network; playback may stutter';
+
+	/// en: 'No sound available; the video keeps playing'
+	String get audioTrackUnavailable => 'No sound available; the video keeps playing';
+
+	/// en: 'Switched to software decoding; may use more power'
+	String get hardwareDecodeFellBack => 'Switched to software decoding; may use more power';
+
+	/// en: 'Try another quality; the picture may glitch'
+	String get videoDecodeProblem => 'Try another quality; the picture may glitch';
+
+	/// en: 'Export logs to report repeated playback issues'
+	String get repeatedPlaybackProblems => 'Export logs to report repeated playback issues';
+
+	/// en: 'Playback issues'
+	String get issuesSheetTitle => 'Playback issues';
+
+	/// en: 'Occurred ${count} times'
+	String issueOccurrences({required Object count}) => 'Occurred ${count} times';
+
+	/// en: 'At ${position}'
+	String issueAtPosition({required Object position}) => 'At ${position}';
+
+	/// en: 'No issues recorded'
+	String get noIssuesRecorded => 'No issues recorded';
+
+	/// en: 'Export logs'
+	String get exportLogsAction => 'Export logs';
+}
+
 // Path: diagnostics.healthAlert
 class TranslationsDiagnosticsHealthAlertEn {
-	TranslationsDiagnosticsHealthAlertEn._(this._root);
+	TranslationsDiagnosticsHealthAlertEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7629,7 +11968,7 @@ class TranslationsDiagnosticsHealthAlertEn {
 
 // Path: diagnostics.toast
 class TranslationsDiagnosticsToastEn {
-	TranslationsDiagnosticsToastEn._(this._root);
+	TranslationsDiagnosticsToastEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7650,7 +11989,7 @@ class TranslationsDiagnosticsToastEn {
 
 // Path: searchFilter.sortTypes
 class TranslationsSearchFilterSortTypesEn {
-	TranslationsSearchFilterSortTypesEn._(this._root);
+	TranslationsSearchFilterSortTypesEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7671,7 +12010,7 @@ class TranslationsSearchFilterSortTypesEn {
 
 // Path: firstTimeSetup.welcome
 class TranslationsFirstTimeSetupWelcomeEn {
-	TranslationsFirstTimeSetupWelcomeEn._(this._root);
+	TranslationsFirstTimeSetupWelcomeEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7689,7 +12028,7 @@ class TranslationsFirstTimeSetupWelcomeEn {
 
 // Path: firstTimeSetup.basic
 class TranslationsFirstTimeSetupBasicEn {
-	TranslationsFirstTimeSetupBasicEn._(this._root);
+	TranslationsFirstTimeSetupBasicEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7707,7 +12046,7 @@ class TranslationsFirstTimeSetupBasicEn {
 
 // Path: firstTimeSetup.network
 class TranslationsFirstTimeSetupNetworkEn {
-	TranslationsFirstTimeSetupNetworkEn._(this._root);
+	TranslationsFirstTimeSetupNetworkEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7728,7 +12067,7 @@ class TranslationsFirstTimeSetupNetworkEn {
 
 // Path: firstTimeSetup.theme
 class TranslationsFirstTimeSetupThemeEn {
-	TranslationsFirstTimeSetupThemeEn._(this._root);
+	TranslationsFirstTimeSetupThemeEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7746,7 +12085,7 @@ class TranslationsFirstTimeSetupThemeEn {
 
 // Path: firstTimeSetup.player
 class TranslationsFirstTimeSetupPlayerEn {
-	TranslationsFirstTimeSetupPlayerEn._(this._root);
+	TranslationsFirstTimeSetupPlayerEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7762,9 +12101,27 @@ class TranslationsFirstTimeSetupPlayerEn {
 	String get description => 'Quickly set commonly used playback preferences';
 }
 
+// Path: firstTimeSetup.spatial
+class TranslationsFirstTimeSetupSpatialEn {
+	TranslationsFirstTimeSetupSpatialEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Spatial Playback'
+	String get title => 'Spatial Playback';
+
+	/// en: 'Watching and browsing on the headset'
+	String get subtitle => 'Watching and browsing on the headset';
+
+	/// en: 'On the headset, videos and galleries appear in the space around you instead of inside this floating panel'
+	String get description => 'On the headset, videos and galleries appear in the space around you instead of inside this floating panel';
+}
+
 // Path: firstTimeSetup.completion
 class TranslationsFirstTimeSetupCompletionEn {
-	TranslationsFirstTimeSetupCompletionEn._(this._root);
+	TranslationsFirstTimeSetupCompletionEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7794,7 +12151,7 @@ class TranslationsFirstTimeSetupCompletionEn {
 
 // Path: firstTimeSetup.common
 class TranslationsFirstTimeSetupCommonEn {
-	TranslationsFirstTimeSetupCommonEn._(this._root);
+	TranslationsFirstTimeSetupCommonEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7803,13 +12160,22 @@ class TranslationsFirstTimeSetupCommonEn {
 	/// en: 'These settings can be changed anytime in Settings'
 	String get settingsChangeableTip => 'These settings can be changed anytime in Settings';
 
+	/// en: 'Previous step'
+	String get previousStep => 'Previous step';
+
+	/// en: 'Next step'
+	String get nextStep => 'Next step';
+
+	/// en: 'Finish setup'
+	String get finishSetup => 'Finish setup';
+
 	/// en: 'Please agree to the user agreement and community rules first'
 	String get agreeAgreementSnackbar => 'Please agree to the user agreement and community rules first';
 }
 
 // Path: anime4k.presetGroups
 class TranslationsAnime4kPresetGroupsEn {
-	TranslationsAnime4kPresetGroupsEn._(this._root);
+	TranslationsAnime4kPresetGroupsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7833,7 +12199,7 @@ class TranslationsAnime4kPresetGroupsEn {
 
 // Path: anime4k.presetDescriptions
 class TranslationsAnime4kPresetDescriptionsEn {
-	TranslationsAnime4kPresetDescriptionsEn._(this._root);
+	TranslationsAnime4kPresetDescriptionsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7899,7 +12265,7 @@ class TranslationsAnime4kPresetDescriptionsEn {
 
 // Path: anime4k.presetNames
 class TranslationsAnime4kPresetNamesEn {
-	TranslationsAnime4kPresetNamesEn._(this._root);
+	TranslationsAnime4kPresetNamesEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -7963,9 +12329,1380 @@ class TranslationsAnime4kPresetNamesEn {
 	String get mode_a_hq_thin => 'Mode A (HQ) + Line Thinning';
 }
 
+// Path: localMedia.browse
+class TranslationsLocalMediaBrowseEn {
+	TranslationsLocalMediaBrowseEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Quick access'
+	String get pinnedSection => 'Quick access';
+
+	/// en: 'Folders'
+	String get sourcesSection => 'Folders';
+
+	/// en: 'Add to quick access'
+	String get pin => 'Add to quick access';
+
+	/// en: 'Remove from quick access'
+	String get unpin => 'Remove from quick access';
+
+	/// en: 'Added to quick access'
+	String get pinned => 'Added to quick access';
+
+	/// en: 'Removed from quick access'
+	String get unpinned => 'Removed from quick access';
+
+	/// en: '${count} folders'
+	String folderCount({required Object count}) => '${count} folders';
+
+	/// en: '${count} videos'
+	String videoCount({required Object count}) => '${count} videos';
+
+	/// en: '${count} images'
+	String imageCount({required Object count}) => '${count} images';
+
+	/// en: 'This folder is empty'
+	String get emptyFolder => 'This folder is empty';
+
+	/// en: 'Videos'
+	String get videosSection => 'Videos';
+
+	/// en: 'Images'
+	String get imagesSection => 'Images';
+
+	/// en: 'Galleries'
+	String get galleriesSection => 'Galleries';
+
+	/// en: 'All'
+	String get filterAll => 'All';
+
+	/// en: 'Search in this folder'
+	String get searchInFolder => 'Search in this folder';
+
+	/// en: 'Search by name'
+	String get searchHint => 'Search by name';
+
+	/// en: 'Clear search'
+	String get clearSearch => 'Clear search';
+
+	/// en: 'Nothing matches "${query}"'
+	String searchNoResult({required Object query}) => 'Nothing matches "${query}"';
+
+	/// en: 'View all ${count} folders'
+	String viewAllFolders({required Object count}) => 'View all ${count} folders';
+
+	/// en: 'View all ${count} videos'
+	String viewAllVideos({required Object count}) => 'View all ${count} videos';
+
+	/// en: 'View all ${count} images'
+	String viewAllImages({required Object count}) => 'View all ${count} images';
+
+	/// en: 'View all ${count} galleries'
+	String viewAllGalleries({required Object count}) => 'View all ${count} galleries';
+
+	/// en: 'Location'
+	String get location => 'Location';
+
+	/// en: 'This source is gone'
+	String get sourceMissing => 'This source is gone';
+
+	/// en: 'This folder has not been scanned yet'
+	String get notScannedYet => 'This folder has not been scanned yet';
+
+	/// en: 'Reading this folder…'
+	String get scanning => 'Reading this folder…';
+
+	/// en: 'Delete this file?'
+	String get deleteFileTitle => 'Delete this file?';
+
+	/// en: '"${name}" will be permanently removed from this device. This cannot be undone.'
+	String deleteFileBody({required Object name}) => '"${name}" will be permanently removed from this device. This cannot be undone.';
+
+	/// en: 'Hide this folder'
+	String get hideFolder => 'Hide this folder';
+
+	/// en: 'Unhide'
+	String get unhideFolder => 'Unhide';
+
+	/// en: 'Show hidden folders'
+	String get showHiddenFolders => 'Show hidden folders';
+
+	/// en: 'Scan folders starting with .'
+	String get includeDotFolders => 'Scan folders starting with .';
+
+	/// en: 'Now scanning folders starting with .'
+	String get dotFoldersIncluded => 'Now scanning folders starting with .';
+
+	/// en: 'No longer scanning folders starting with .'
+	String get dotFoldersExcluded => 'No longer scanning folders starting with .';
+
+	/// en: 'Show folders starting with .'
+	String get showDotFolders => 'Show folders starting with .';
+
+	/// en: '${count} folders starting with . here are not scanned'
+	String dotFoldersSkipped({required Object count}) => '${count} folders starting with . here are not scanned';
+
+	/// en: 'Enable for this source'
+	String get scanDotFoldersAction => 'Enable for this source';
+
+	/// en: 'Since Android 11, no app can read other apps' files in Android/data or Android/obb, and this app can't work around it. Download or export the videos to a public folder such as Download in the original app, then add that folder here. Streaming caches are usually split into chunks and can't be played even if read.'
+	String get otherAppsPrivateNotice => 'Since Android 11, no app can read other apps\' files in Android/data or Android/obb, and this app can\'t work around it. Download or export the videos to a public folder such as Download in the original app, then add that folder here. Streaming caches are usually split into chunks and can\'t be played even if read.';
+
+	/// en: 'Hidden — scanning will skip it too'
+	String get folderHidden => 'Hidden — scanning will skip it too';
+
+	/// en: 'No longer hidden'
+	String get folderUnhidden => 'No longer hidden';
+
+	/// en: 'Hidden'
+	String get hiddenFolderBadge => 'Hidden';
+
+	/// en: 'Delete folder'
+	String get deleteFolder => 'Delete folder';
+
+	/// en: 'Delete this folder?'
+	String get deleteFolderTitle => 'Delete this folder?';
+
+	/// en: '"${name}" and everything inside it will be permanently deleted from this device. This cannot be undone.'
+	String deleteFolderBody({required Object name}) => '"${name}" and everything inside it will be permanently deleted from this device. This cannot be undone.';
+
+	/// en: 'Other files inside will be deleted too'
+	String get deleteFolderIncludesOthers => 'Other files inside will be deleted too';
+
+	/// en: 'Folder deleted'
+	String get folderDeleted => 'Folder deleted';
+
+	/// en: 'Delete failed — permission denied, or a file inside is in use'
+	String get deleteFolderFailed => 'Delete failed — permission denied, or a file inside is in use';
+
+	/// en: 'Delete this gallery?'
+	String get deleteGalleryTitle => 'Delete this gallery?';
+
+	/// en: 'The download record and local image files of "${name}" will be deleted. This cannot be undone.'
+	String deleteGalleryBody({required Object name}) => 'The download record and local image files of "${name}" will be deleted. This cannot be undone.';
+
+	/// en: 'Local files no longer exist. Record cleaned up.'
+	String get galleryResourceMissing => 'Local files no longer exist. Record cleaned up.';
+
+	/// en: 'View download details'
+	String get viewDownloadDetail => 'View download details';
+
+	/// en: 'View on website'
+	String get viewOnlineGallery => 'View on website';
+
+	/// en: 'Choose a folder'
+	String get pickFolderTitle => 'Choose a folder';
+
+	/// en: 'Use this folder'
+	String get useThisFolder => 'Use this folder';
+
+	/// en: 'No subfolders here'
+	String get noSubfolders => 'No subfolders here';
+
+	/// en: 'Device storage'
+	String get storageRoot => 'Device storage';
+
+	/// en: 'Home'
+	String get homeFolder => 'Home';
+
+	/// en: 'Filesystem root'
+	String get filesystemRoot => 'Filesystem root';
+
+	/// en: 'This folder cannot be read'
+	String get folderUnreadable => 'This folder cannot be read';
+
+	/// en: 'Set cover'
+	String get setCover => 'Set cover';
+
+	/// en: 'Use as folder cover'
+	String get setAsFolderCover => 'Use as folder cover';
+
+	/// en: 'Folder cover updated'
+	String get folderCoverSet => 'Folder cover updated';
+
+	/// en: 'Set cover…'
+	String get setFolderCoverPick => 'Set cover…';
+
+	/// en: 'Restore automatic cover'
+	String get restoreAutoCover => 'Restore automatic cover';
+
+	/// en: 'Automatic cover restored'
+	String get autoCoverRestored => 'Automatic cover restored';
+
+	/// en: 'Rescan this folder'
+	String get rescanFolder => 'Rescan this folder';
+
+	/// en: 'Pick a frame'
+	String get coverPickerTitle => 'Pick a frame';
+
+	/// en: 'Choose cover'
+	String get folderCoverPickerTitle => 'Choose cover';
+
+	/// en: 'No images available in this folder yet. Video thumbnails may still be generating in the background.'
+	String get coverPickerEmpty => 'No images available in this folder yet. Video thumbnails may still be generating in the background.';
+
+	/// en: 'Cover updated'
+	String get coverSaved => 'Cover updated';
+
+	/// en: 'Could not save the cover'
+	String get coverSaveFailed => 'Could not save the cover';
+
+	/// en: 'No video frame could be read from this file'
+	String get coverUnavailable => 'No video frame could be read from this file';
+
+	/// en: 'Deleted'
+	String get deleted => 'Deleted';
+
+	/// en: 'Could not delete — the file may be in use or not writable'
+	String get deleteFailed => 'Could not delete — the file may be in use or not writable';
+
+	/// en: 'Open'
+	String get openFolder => 'Open';
+
+	/// en: 'Add to favorites'
+	String get favorite => 'Add to favorites';
+
+	/// en: 'Remove from favorites'
+	String get unfavorite => 'Remove from favorites';
+
+	/// en: 'Added to favorites'
+	String get favorited => 'Added to favorites';
+
+	/// en: 'Removed from favorites'
+	String get unfavorited => 'Removed from favorites';
+
+	/// en: 'Sort by'
+	String get sortBy => 'Sort by';
+
+	/// en: 'Ascending'
+	String get sortAscending => 'Ascending';
+
+	/// en: 'Descending'
+	String get sortDescending => 'Descending';
+
+	/// en: 'Name'
+	String get sortFieldName => 'Name';
+
+	/// en: 'Date modified'
+	String get sortFieldModified => 'Date modified';
+
+	/// en: 'Duration'
+	String get sortFieldDuration => 'Duration';
+
+	/// en: 'Size'
+	String get sortFieldSize => 'Size';
+
+	/// en: 'Resolution'
+	String get sortFieldResolution => 'Resolution';
+
+	/// en: 'File type'
+	String get sortFieldFileType => 'File type';
+
+	/// en: 'Frame rate'
+	String get sortFieldFps => 'Frame rate';
+
+	/// en: 'Date favorited'
+	String get sortFieldFavorited => 'Date favorited';
+
+	/// en: 'No videos found yet. Add a folder under Folders to get started.'
+	String get emptyAllVideos => 'No videos found yet. Add a folder under Folders to get started.';
+
+	/// en: 'No images found yet. Add a folder under Folders to get started.'
+	String get emptyAllImages => 'No images found yet. Add a folder under Folders to get started.';
+
+	/// en: 'No favorites yet. Add one from a video's ⋮ menu.'
+	String get emptyFavorites => 'No favorites yet. Add one from a video\'s ⋮ menu.';
+
+	/// en: 'No pinned folders yet. Long-press a folder under Folders and choose Pin.'
+	String get emptyPinned => 'No pinned folders yet. Long-press a folder under Folders and choose Pin.';
+
+	/// en: 'No finished video downloads yet.'
+	String get emptyDownloadedVideos => 'No finished video downloads yet.';
+
+	/// en: 'No finished gallery downloads yet.'
+	String get emptyDownloadedGalleries => 'No finished gallery downloads yet.';
+
+	/// en: 'Folder info'
+	String get folderInfo => 'Folder info';
+
+	/// en: 'Name'
+	String get folderInfoName => 'Name';
+
+	/// en: 'Path'
+	String get folderInfoPath => 'Path';
+
+	/// en: 'Source'
+	String get folderInfoSource => 'Source';
+
+	/// en: 'Contents'
+	String get folderInfoContents => 'Contents';
+
+	/// en: 'Size on disk'
+	String get folderInfoSize => 'Size on disk';
+
+	/// en: 'Last scanned'
+	String get folderInfoScannedAt => 'Last scanned';
+
+	/// en: 'Not scanned yet'
+	String get folderInfoNeverScanned => 'Not scanned yet';
+
+	/// en: 'This source has no folder to open'
+	String get folderInfoNoPath => 'This source has no folder to open';
+
+	/// en: 'Copy path'
+	String get copyPath => 'Copy path';
+
+	/// en: 'Path copied'
+	String get pathCopied => 'Path copied';
+}
+
+// Path: localMedia.itemInfoLabels
+class TranslationsLocalMediaItemInfoLabelsEn {
+	TranslationsLocalMediaItemInfoLabelsEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Size'
+	String get size => 'Size';
+
+	/// en: 'Resolution'
+	String get resolution => 'Resolution';
+
+	/// en: 'Duration'
+	String get duration => 'Duration';
+
+	/// en: 'Modified'
+	String get modified => 'Modified';
+
+	/// en: 'Last played'
+	String get lastPlayed => 'Last played';
+
+	/// en: 'Not watched yet'
+	String get neverPlayed => 'Not watched yet';
+
+	/// en: 'Finished'
+	String get completed => 'Finished';
+}
+
+// Path: localMedia.missing
+class TranslationsLocalMediaMissingEn {
+	TranslationsLocalMediaMissingEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Can't find this file'
+	String get title => 'Can\'t find this file';
+
+	/// en: 'Rescan folder'
+	String get rescanFolder => 'Rescan folder';
+
+	/// en: 'Refresh this folder'
+	String get relistNas => 'Refresh this folder';
+
+	/// en: 'Remove from list'
+	String get removeFromList => 'Remove from list';
+
+	/// en: 'Removed from the list. The file on disk was not touched'
+	String get removed => 'Removed from the list. The file on disk was not touched';
+
+	/// en: 'Found it'
+	String get found => 'Found it';
+
+	/// en: '"${name}" is no longer on the NAS: it may have been deleted, moved or renamed. Refresh this folder to see what it contains now.'
+	String nasGone({required Object name}) => '"${name}" is no longer on the NAS: it may have been deleted, moved or renamed. Refresh this folder to see what it contains now.';
+}
+
+// Path: localMedia.webdav
+class TranslationsLocalMediaWebdavEn {
+	TranslationsLocalMediaWebdavEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Connect NAS (WebDAV)'
+	String get addNas => 'Connect NAS (WebDAV)';
+
+	/// en: 'Connect NAS'
+	String get connectTitle => 'Connect NAS';
+
+	/// en: 'Sign in to NAS again'
+	String get editTitle => 'Sign in to NAS again';
+
+	/// en: 'Turn on the WebDAV service in your NAS settings, then enter its address and account.'
+	String get hint => 'Turn on the WebDAV service in your NAS settings, then enter its address and account.';
+
+	/// en: 'Address'
+	String get address => 'Address';
+
+	/// en: 'e.g. 192.168.1.10:5005'
+	String get addressHint => 'e.g. 192.168.1.10:5005';
+
+	/// en: 'Username'
+	String get username => 'Username';
+
+	/// en: 'Password'
+	String get password => 'Password';
+
+	/// en: 'Name (optional)'
+	String get displayName => 'Name (optional)';
+
+	/// en: 'Connect'
+	String get connect => 'Connect';
+
+	/// en: 'Invalid address'
+	String get invalidAddress => 'Invalid address';
+
+	/// en: 'Wrong username or password'
+	String get errorAuth => 'Wrong username or password';
+
+	/// en: 'Can't reach the server. Check the address and port, and that this device is on the same network as the NAS'
+	String get errorUnreachable => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS';
+
+	/// en: 'This address is not a WebDAV service'
+	String get errorNotWebdav => 'This address is not a WebDAV service';
+
+	/// en: 'Connection failed (${code})'
+	String errorGeneric({required Object code}) => 'Connection failed (${code})';
+
+	/// en: 'Couldn't read the saved password. Try again later'
+	String get errorCredUnreadable => 'Couldn\'t read the saved password. Try again later';
+
+	/// en: 'Trust this server?'
+	String get certTitle => 'Trust this server?';
+
+	/// en: 'The server's certificate isn't trusted by the system (common with self-signed NAS certificates). Make sure this fingerprint matches the one shown in your NAS settings:'
+	String get certBody => 'The server\'s certificate isn\'t trusted by the system (common with self-signed NAS certificates). Make sure this fingerprint matches the one shown in your NAS settings:';
+
+	/// en: 'This server's certificate is different from the one you trusted before. If you didn't replace your NAS certificate, someone may be impersonating it. Don't continue.'
+	String get certChangedBody => 'This server\'s certificate is different from the one you trusted before. If you didn\'t replace your NAS certificate, someone may be impersonating it. Don\'t continue.';
+
+	/// en: 'Trust'
+	String get trust => 'Trust';
+
+	/// en: 'Choose a folder to add'
+	String get pickRootTitle => 'Choose a folder to add';
+
+	/// en: 'Root'
+	String get serverRoot => 'Root';
+
+	/// en: 'This NAS folder has already been added'
+	String get alreadyAdded => 'This NAS folder has already been added';
+
+	/// en: 'Sign in again'
+	String get relogin => 'Sign in again';
+
+	/// en: 'Sign-in required'
+	String get stateAuthFailed => 'Sign-in required';
+
+	/// en: 'Server certificate changed'
+	String get stateCertUntrusted => 'Server certificate changed';
+
+	/// en: 'Can't reach NAS'
+	String get stateUnreachable => 'Can\'t reach NAS';
+
+	/// en: 'Couldn't read password'
+	String get stateCredUnreadable => 'Couldn\'t read password';
+
+	/// en: 'Connected'
+	String get connected => 'Connected';
+
+	/// en: 'This account has no WebDAV access. Grant it WebDAV permission in the NAS settings.'
+	String get errorForbidden => 'This account has no WebDAV access. Grant it WebDAV permission in the NAS settings.';
+
+	/// en: 'Secure connection failed. Check that http:// or https:// matches the NAS settings.'
+	String get errorTls => 'Secure connection failed. Check that http:// or https:// matches the NAS settings.';
+
+	/// en: 'If the NAS only serves HTTPS, add https:// in front of the address.'
+	String get errorTryHttps => 'If the NAS only serves HTTPS, add https:// in front of the address.';
+
+	/// en: 'Back'
+	String get previousStep => 'Back';
+
+	/// en: 'Can't reach the NAS. Showing what was seen last time.'
+	String get bannerUnreachable => 'Can\'t reach the NAS. Showing what was seen last time.';
+
+	/// en: 'Login expired. Sign in again to see the latest content.'
+	String get bannerAuthFailed => 'Login expired. Sign in again to see the latest content.';
+
+	/// en: 'The NAS certificate changed. Confirm it to continue.'
+	String get bannerCertUntrusted => 'The NAS certificate changed. Confirm it to continue.';
+
+	/// en: 'Couldn't read the saved password. Sign in again.'
+	String get bannerCredUnreadable => 'Couldn\'t read the saved password. Sign in again.';
+}
+
+// Path: frameInterp.status
+class TranslationsFrameInterpStatusEn {
+	TranslationsFrameInterpStatusEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Queued'
+	String get pending => 'Queued';
+
+	/// en: 'Processing'
+	String get running => 'Processing';
+
+	/// en: 'Done'
+	String get completed => 'Done';
+
+	/// en: 'Failed'
+	String get failed => 'Failed';
+
+	/// en: 'Cancelled'
+	String get cancelled => 'Cancelled';
+}
+
+// Path: frameInterp.actions
+class TranslationsFrameInterpActionsEn {
+	TranslationsFrameInterpActionsEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Play'
+	String get play => 'Play';
+
+	/// en: 'Cancel'
+	String get cancel => 'Cancel';
+
+	/// en: 'Retry'
+	String get retry => 'Retry';
+
+	/// en: 'Delete record'
+	String get delete => 'Delete record';
+
+	/// en: 'Show in folder'
+	String get revealInFolder => 'Show in folder';
+}
+
+// Path: frameInterp.confirm
+class TranslationsFrameInterpConfirmEn {
+	TranslationsFrameInterpConfirmEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Cancel this task?'
+	String get cancelTitle => 'Cancel this task?';
+
+	/// en: 'Progress so far will be lost. You can retry it later from the beginning.'
+	String get cancelContent => 'Progress so far will be lost. You can retry it later from the beginning.';
+
+	/// en: 'Delete this record?'
+	String get deleteTitle => 'Delete this record?';
+
+	/// en: 'The original video is not affected.'
+	String get deleteContent => 'The original video is not affected.';
+
+	/// en: 'Also delete the interpolated file'
+	String get deleteOutput => 'Also delete the interpolated file';
+
+	/// en: 'Clear finished records?'
+	String get clearTitle => 'Clear finished records?';
+
+	/// en: 'Interpolated files stay on disk; only the records are removed.'
+	String get clearContent => 'Interpolated files stay on disk; only the records are removed.';
+
+	/// en: 'Interpolate this video?'
+	String get enqueueTitle => 'Interpolate this video?';
+
+	/// en: 'Start'
+	String get enqueueAction => 'Start';
+
+	/// en: 'fps'
+	String get fpsUnit => 'fps';
+
+	/// en: 'Saved as a new file; the original stays untouched'
+	String get saveNote => 'Saved as a new file; the original stays untouched';
+
+	/// en: 'Progress can't be resumed. It starts over if you:'
+	String get resetTitle => 'Progress can\'t be resumed. It starts over if you:';
+
+	/// en: 'Switch to another app or lock the screen'
+	String get resetBackground => 'Switch to another app or lock the screen';
+
+	/// en: 'Close the app, or the system closes it'
+	String get resetClosed => 'Close the app, or the system closes it';
+}
+
+// Path: frameInterp.toast
+class TranslationsFrameInterpToastEn {
+	TranslationsFrameInterpToastEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Added to the interpolation queue'
+	String get queued => 'Added to the interpolation queue';
+
+	/// en: 'Interpolation finished: ${title}'
+	String completed({required Object title}) => 'Interpolation finished: ${title}';
+
+	/// en: 'Interpolation failed: ${title}'
+	String failed({required Object title}) => 'Interpolation failed: ${title}';
+}
+
+// Path: frameInterp.reject
+class TranslationsFrameInterpRejectEn {
+	TranslationsFrameInterpRejectEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The video file no longer exists'
+	String get sourceMissing => 'The video file no longer exists';
+
+	/// en: 'This video is already an interpolated one'
+	String get alreadyInterpolated => 'This video is already an interpolated one';
+
+	/// en: 'This video is already in the queue'
+	String get alreadyQueued => 'This video is already in the queue';
+
+	/// en: 'This video already has an interpolated version'
+	String get alreadyDone => 'This video already has an interpolated version';
+
+	/// en: 'HDR videos are not supported yet'
+	String get hdr => 'HDR videos are not supported yet';
+
+	/// en: 'The resolution is too high to interpolate'
+	String get resolutionTooLarge => 'The resolution is too high to interpolate';
+
+	/// en: 'Couldn't read this video'
+	String get unreadable => 'Couldn\'t read this video';
+
+	/// en: 'No usable graphics card found (Vulkan support is required)'
+	String get noGpu => 'No usable graphics card found (Vulkan support is required)';
+}
+
+// Path: frameInterp.error
+class TranslationsFrameInterpErrorEn {
+	TranslationsFrameInterpErrorEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Something went wrong'
+	String get unknown => 'Something went wrong';
+
+	/// en: 'Couldn't open the video'
+	String get openInput => 'Couldn\'t open the video';
+
+	/// en: 'The file has no video track'
+	String get noVideo => 'The file has no video track';
+
+	/// en: 'Couldn't decode the video'
+	String get decoder => 'Couldn\'t decode the video';
+
+	/// en: 'HDR videos are not supported yet'
+	String get hdrUnsupported => 'HDR videos are not supported yet';
+
+	/// en: 'No usable graphics card found'
+	String get noGpu => 'No usable graphics card found';
+
+	/// en: 'The interpolation model failed to load. Try reinstalling the component'
+	String get model => 'The interpolation model failed to load. Try reinstalling the component';
+
+	/// en: 'No usable video encoder'
+	String get encoder => 'No usable video encoder';
+
+	/// en: 'Couldn't create the output file'
+	String get openOutput => 'Couldn\'t create the output file';
+
+	/// en: 'Writing failed. The disk may be full'
+	String get write => 'Writing failed. The disk may be full';
+
+	/// en: 'Processing failed. The graphics card may be out of memory'
+	String get interpolate => 'Processing failed. The graphics card may be out of memory';
+
+	/// en: 'The interpolation component is not available'
+	String get componentUnavailable => 'The interpolation component is not available';
+
+	/// en: 'Interrupted because the app was closed'
+	String get interrupted => 'Interrupted because the app was closed';
+
+	/// en: 'Couldn't save the finished file'
+	String get finalizeFailed => 'Couldn\'t save the finished file';
+
+	/// en: 'The video file no longer exists'
+	String get sourceMissing => 'The video file no longer exists';
+
+	/// en: 'Stopped because the app went to the background; restarts when you come back'
+	String get backgrounded => 'Stopped because the app went to the background; restarts when you come back';
+
+	/// en: 'Can't reach the computer doing the interpolation'
+	String get remoteUnreachable => 'Can\'t reach the computer doing the interpolation';
+
+	/// en: 'The computer revoked the pairing. Pair again.'
+	String get remoteUnauthorized => 'The computer revoked the pairing. Pair again.';
+
+	/// en: 'The computer couldn't process this video'
+	String get remoteRejected => 'The computer couldn\'t process this video';
+
+	/// en: 'Cancelled on the computer'
+	String get remoteCancelled => 'Cancelled on the computer';
+}
+
+// Path: frameInterp.notification
+class TranslationsFrameInterpNotificationEn {
+	TranslationsFrameInterpNotificationEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Interpolating frames'
+	String get title => 'Interpolating frames';
+
+	/// en: 'Interpolating frames · ${count} queued'
+	String titleWithQueue({required Object count}) => 'Interpolating frames · ${count} queued';
+
+	/// en: 'Waiting to start'
+	String get waiting => 'Waiting to start';
+}
+
+// Path: frameInterp.component
+class TranslationsFrameInterpComponentEn {
+	TranslationsFrameInterpComponentEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Frame interpolation is not available on this device'
+	String get unsupported => 'Frame interpolation is not available on this device';
+}
+
+// Path: frameInterp.remote
+class TranslationsFrameInterpRemoteEn {
+	TranslationsFrameInterpRemoteEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Interpolate on a computer'
+	String get entry => 'Interpolate on a computer';
+
+	/// en: 'LAN frame interpolation'
+	String get title => 'LAN frame interpolation';
+
+	/// en: 'Use the computer'
+	String get preferRemote => 'Use the computer';
+
+	/// en: 'Unpair'
+	String get unpair => 'Unpair';
+
+	/// en: 'Unpair from "${name}"? Interpolation will run on this device.'
+	String unpairConfirm({required Object name}) => 'Unpair from "${name}"? Interpolation will run on this device.';
+
+	/// en: 'My computer'
+	String get myComputer => 'My computer';
+
+	/// en: 'Address'
+	String get address => 'Address';
+
+	/// en: 'Computers nearby'
+	String get nearby => 'Computers nearby';
+
+	/// en: 'Enter address'
+	String get manualAdd => 'Enter address';
+
+	/// en: 'e.g. 192.168.1.5:47821'
+	String get addressHint => 'e.g. 192.168.1.5:47821';
+
+	/// en: 'Invalid address'
+	String get addressInvalid => 'Invalid address';
+
+	/// en: 'No interpolation service found at this address'
+	String get probeFailed => 'No interpolation service found at this address';
+
+	/// en: 'Too many attempts. Wait a moment and use the new code shown on the computer.'
+	String get pairTooMany => 'Too many attempts. Wait a moment and use the new code shown on the computer.';
+
+	/// en: 'Can't reach this computer'
+	String get pairUnreachable => 'Can\'t reach this computer';
+
+	/// en: 'Pairing failed'
+	String get pairError => 'Pairing failed';
+
+	/// en: 'LAN frame interpolation service'
+	String get hostTitle => 'LAN frame interpolation service';
+
+	/// en: 'The service couldn't start: ${error}'
+	String hostStartFailed({required Object error}) => 'The service couldn\'t start: ${error}';
+
+	/// en: 'Pairing code'
+	String get pairingCode => 'Pairing code';
+
+	/// en: 'If phones can't find this computer, check that the system firewall allows this app, or enter one of the addresses above on the phone.'
+	String get firewallHint => 'If phones can\'t find this computer, check that the system firewall allows this app, or enter one of the addresses above on the phone.';
+
+	/// en: 'Paired phones'
+	String get pairedDevices => 'Paired phones';
+
+	/// en: 'Revoke'
+	String get revoke => 'Revoke';
+
+	/// en: '"${name}" will no longer be able to send interpolation tasks to this computer until it pairs again.'
+	String revokeConfirm({required Object name}) => '"${name}" will no longer be able to send interpolation tasks to this computer until it pairs again.';
+
+	/// en: 'This device'
+	String get thisDevice => 'This device';
+
+	/// en: 'Online'
+	String get online => 'Online';
+
+	/// en: 'Unreachable'
+	String get offline => 'Unreachable';
+
+	/// en: 'Can't find your computer?'
+	String get troubleshoot => 'Can\'t find your computer?';
+
+	/// en: 'Phone and computer on the same Wi-Fi'
+	String get checkSameWifi => 'Phone and computer on the same Wi-Fi';
+
+	/// en: 'VPN or proxy off on the phone'
+	String get checkVpn => 'VPN or proxy off on the phone';
+
+	/// en: 'Computer firewall allows this app'
+	String get checkFirewall => 'Computer firewall allows this app';
+
+	/// en: 'Router: no AP isolation, not a guest network'
+	String get checkRouter => 'Router: no AP isolation, not a guest network';
+
+	/// en: 'Paired ${time}'
+	String pairedAt({required Object time}) => 'Paired ${time}';
+
+	/// en: 'Copy address'
+	String get copyAddress => 'Copy address';
+
+	/// en: 'Let phones use this computer for interpolation?'
+	String get firstUseHostTitle => 'Let phones use this computer for interpolation?';
+
+	/// en: 'With LAN frame interpolation service on, phones on the same Wi-Fi can hand interpolation to this computer, which is much faster than doing it on the phone. You can turn it off anytime in Settings › LAN frame interpolation.'
+	String get firstUseHostBody => 'With LAN frame interpolation service on, phones on the same Wi-Fi can hand interpolation to this computer, which is much faster than doing it on the phone. You can turn it off anytime in Settings › LAN frame interpolation.';
+
+	/// en: 'Turn on'
+	String get firstUseHostAction => 'Turn on';
+
+	/// en: 'Not now'
+	String get firstUseNotNow => 'Not now';
+
+	/// en: 'Use a computer for interpolation?'
+	String get firstUseClientTitle => 'Use a computer for interpolation?';
+
+	/// en: 'Interpolating on a phone is slow, and one video can take a long time. If a computer on the same Wi-Fi has this app, it can do the work instead.'
+	String get firstUseClientBody => 'Interpolating on a phone is slow, and one video can take a long time. If a computer on the same Wi-Fi has this app, it can do the work instead.';
+
+	/// en: 'Use this phone'
+	String get firstUseClientLocal => 'Use this phone';
+
+	/// en: 'Connect a computer'
+	String get firstUseClientConnect => 'Connect a computer';
+
+	/// en: 'On the computer, open this app, go to Settings › LAN frame interpolation and turn on LAN frame interpolation service'
+	String get checkDesktopService => 'On the computer, open this app, go to Settings › LAN frame interpolation and turn on LAN frame interpolation service';
+
+	/// en: 'What is this page?'
+	String get hostHelpTitle => 'What is this page?';
+
+	/// en: 'Lets phones on the same Wi-Fi send frame interpolation to this computer. It runs much faster here, and the phone stays cool.'
+	String get hostHelpWhat => 'Lets phones on the same Wi-Fi send frame interpolation to this computer. It runs much faster here, and the phone stays cool.';
+
+	/// en: 'Turn on "LAN frame interpolation service" here'
+	String get hostHelpStep1 => 'Turn on "LAN frame interpolation service" here';
+
+	/// en: 'On the phone, go to Settings › LAN frame interpolation, tap this computer, and enter the pairing code shown here'
+	String get hostHelpStep2 => 'On the phone, go to Settings › LAN frame interpolation, tap this computer, and enter the pairing code shown here';
+
+	/// en: 'From then on, interpolation started on the phone runs on this computer, and the phone fetches the result when it's done'
+	String get hostHelpStep3 => 'From then on, interpolation started on the phone runs on this computer, and the phone fetches the result when it\'s done';
+
+	/// en: 'Keep this app running while it works. The phone and computer must be on the same Wi-Fi.'
+	String get hostHelpKeepOpen => 'Keep this app running while it works. The phone and computer must be on the same Wi-Fi.';
+
+	/// en: 'From ${name}'
+	String fromDevice({required Object name}) => 'From ${name}';
+
+	/// en: 'Sending to computer · ${percent}%'
+	String uploading({required Object percent}) => 'Sending to computer · ${percent}%';
+
+	/// en: 'Queued on computer · ${count} ahead'
+	String queued({required Object count}) => 'Queued on computer · ${count} ahead';
+
+	/// en: 'Computer is getting ready…'
+	String get remotePreparing => 'Computer is getting ready…';
+
+	/// en: 'Processing on computer · ${percent}% · ${speed} fps'
+	String processing({required Object percent, required Object speed}) => 'Processing on computer · ${percent}% · ${speed} fps';
+
+	/// en: 'Fetching result · ${percent}%'
+	String downloading({required Object percent}) => 'Fetching result · ${percent}%';
+}
+
+// Path: tagPicker.home
+class TranslationsTagPickerHomeEn {
+	TranslationsTagPickerHomeEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Favorites'
+	String get pool => 'Favorites';
+
+	/// en: 'Recent'
+	String get recent => 'Recent';
+
+	/// en: 'Used before'
+	String get used => 'Used before';
+
+	/// en: 'Sensitive'
+	String get sens => 'Sensitive';
+
+	/// en: 'Tags in this folder'
+	String get folderTop => 'Tags in this folder';
+
+	/// en: 'Popular'
+	String get hot => 'Popular';
+
+	/// en: 'My favorites'
+	String get mine => 'My favorites';
+}
+
+// Path: tagPicker.work
+class TranslationsTagPickerWorkEn {
+	TranslationsTagPickerWorkEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Characters'
+	String get characters => 'Characters';
+
+	/// en: 'Parts · Sequels'
+	String get sequels => 'Parts · Sequels';
+
+	/// en: 'Other'
+	String get others => 'Other';
+}
+
+// Path: tagPicker.display
+class TranslationsTagPickerDisplayEn {
+	TranslationsTagPickerDisplayEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Tag actions'
+	String get actions => 'Tag actions';
+
+	/// en: 'Watch'
+	String get watch => 'Watch';
+
+	/// en: 'Favorite'
+	String get favorite => 'Favorite';
+
+	/// en: 'Block'
+	String get block => 'Block';
+
+	/// en: 'Copy'
+	String get copy => 'Copy';
+
+	/// en: 'Watch videos tagged ${name}'
+	String watchTag({required Object name}) => 'Watch videos tagged ${name}';
+
+	/// en: 'Add to favorites'
+	String get addFavorite => 'Add to favorites';
+
+	/// en: 'Remove from favorites'
+	String get removeFavorite => 'Remove from favorites';
+
+	/// en: 'Block this tag'
+	String get blockTag => 'Block this tag';
+
+	/// en: 'Copy original name'
+	String get copyId => 'Copy original name';
+
+	/// en: 'Copied ${id}'
+	String copied({required Object id}) => 'Copied ${id}';
+}
+
+// Path: tagPicker.manage
+class TranslationsTagPickerManageEn {
+	TranslationsTagPickerManageEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Block tags'
+	String get blockTitle => 'Block tags';
+
+	/// en: 'Add'
+	String get add => 'Add';
+
+	/// en: 'Replace tag'
+	String get replaceTitle => 'Replace tag';
+
+	/// en: 'Replace'
+	String get replace => 'Replace';
+
+	/// en: 'Details'
+	String get details => 'Details';
+
+	/// en: 'Unblock this tag'
+	String get unblockTag => 'Unblock this tag';
+}
+
+// Path: settings.downloadSettings.pathTemplateEditor
+class TranslationsSettingsDownloadSettingsPathTemplateEditorEn {
+	TranslationsSettingsDownloadSettingsPathTemplateEditorEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Path template'
+	String get title => 'Path template';
+
+	/// en: 'Auto-organize downloads into subfolders'
+	String get subtitle => 'Auto-organize downloads into subfolders';
+
+	/// en: 'Video'
+	String get tabVideo => 'Video';
+
+	/// en: 'Gallery'
+	String get tabGallery => 'Gallery';
+
+	/// en: 'Single image'
+	String get tabImage => 'Single image';
+
+	/// en: 'Preview — the actual save result after cleaning'
+	String get previewLabel => 'Preview — the actual save result after cleaning';
+
+	/// en: 'Preview — gallery template names the folder (inner images use the image ID)'
+	String get galleryPreviewLabel => 'Preview — gallery template names the folder (inner images use the image ID)';
+
+	/// en: 'Add a folder level'
+	String get addFolder => 'Add a folder level';
+
+	/// en: 'Folder level limit reached'
+	String get folderCapReached => 'Folder level limit reached';
+
+	/// en: '%authorcache, a variable or plain text'
+	String get folderSegmentHint => '%authorcache, a variable or plain text';
+
+	/// en: 'e.g. %title_%quality'
+	String get fileSegmentHint => 'e.g. %title_%quality';
+
+	/// en: 'The .mp4 extension is added automatically · typing / inside a segment splits it into two levels · up to ${max} folder levels'
+	String videoCapNote({required Object max}) => 'The .mp4 extension is added automatically · typing / inside a segment splits it into two levels · up to ${max} folder levels';
+
+	/// en: 'The original extension is added automatically · typing / inside a segment splits it into two levels · up to ${max} folder levels'
+	String imageCapNote({required Object max}) => 'The original extension is added automatically · typing / inside a segment splits it into two levels · up to ${max} folder levels';
+
+	/// en: 'Gallery template is all folder segments, up to ${max} levels · inner images keep the image ID naming'
+	String galleryCapNote({required Object max}) => 'Gallery template is all folder segments, up to ${max} levels · inner images keep the image ID naming';
+
+	/// en: 'Tap to insert at the cursor · long-press for details'
+	String get trayHint => 'Tap to insert at the cursor · long-press for details';
+
+	/// en: 'Empty segment'
+	String get emptySegment => 'Empty segment';
+
+	/// en: 'Cannot save — fill in or remove the empty segment(s)'
+	String get emptySegmentSaveBlocked => 'Cannot save — fill in or remove the empty segment(s)';
+
+	/// en: 'Cannot save — too many path segments (max 4). Merge or remove some'
+	String get tooManySegmentsSaveBlocked => 'Cannot save — too many path segments (max 4). Merge or remove some';
+
+	/// en: 'Cannot save — the template contains invalid characters'
+	String get templateInvalidSaveBlocked => 'Cannot save — the template contains invalid characters';
+
+	/// en: 'Variable inserted'
+	String get variableInserted => 'Variable inserted';
+
+	/// en: 'Saved — only affects future downloads'
+	String get savedToast => 'Saved — only affects future downloads';
+
+	/// en: 'Content'
+	String get trayCategoryContent => 'Content';
+
+	/// en: 'Author'
+	String get trayCategoryAuthor => 'Author';
+
+	/// en: 'Time'
+	String get trayCategoryTime => 'Time';
+
+	/// en: 'Plain-text title'
+	String get chipTitletext => 'Plain-text title';
+
+	/// en: 'Author · fixed'
+	String get chipAuthorcache => 'Author · fixed';
+
+	/// en: 'Date'
+	String get chipDate => 'Date';
+
+	/// en: 'Time'
+	String get chipTime => 'Time';
+
+	/// en: 'Date & time'
+	String get chipDatetime => 'Date & time';
+
+	/// en: 'Index'
+	String get chipCount => 'Index';
+}
+
+// Path: videoDetail.gestureGuide.quest
+class TranslationsVideoDetailGestureGuideQuestEn {
+	TranslationsVideoDetailGestureGuideQuestEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Get comfortable in Quest'
+	String get title => 'Get comfortable in Quest';
+
+	/// en: 'See which control does what, then try it in your space.'
+	String get intro => 'See which control does what, then try it in your space.';
+
+	/// en: 'Spatial video'
+	String get videoTab => 'Spatial video';
+
+	/// en: 'Spatial gallery'
+	String get galleryTab => 'Spatial gallery';
+
+	/// en: 'For screens and windows in your Quest space. Reopen anytime from player settings.'
+	String get scopeNote => 'For screens and windows in your Quest space. Reopen anytime from player settings.';
+
+	/// en: 'Explore the controls'
+	String get catalog => 'Explore the controls';
+
+	/// en: '${current} of ${total}'
+	String lessonCount({required Object current, required Object total}) => '${current} of ${total}';
+
+	/// en: 'Previous'
+	String get previous => 'Previous';
+
+	/// en: 'Next control'
+	String get next => 'Next control';
+
+	/// en: 'Replay demo'
+	String get replay => 'Replay demo';
+
+	/// en: 'Pause demo'
+	String get pauseDemo => 'Pause demo';
+
+	/// en: 'Resume demo'
+	String get resumeDemo => 'Resume demo';
+
+	/// en: 'Control demo'
+	String get looping => 'Control demo';
+
+	/// en: 'Still illustration'
+	String get still => 'Still illustration';
+
+	/// en: 'Got it, continue'
+	String get done => 'Got it, continue';
+
+	/// en: 'Left hand'
+	String get leftController => 'Left hand';
+
+	/// en: 'Right hand'
+	String get rightController => 'Right hand';
+
+	/// en: 'Index trigger'
+	String get trigger => 'Index trigger';
+
+	/// en: 'Grip button'
+	String get grip => 'Grip button';
+
+	/// en: 'Both grip buttons'
+	String get bothGrips => 'Both grip buttons';
+
+	/// en: 'Thumbstick'
+	String get stick => 'Thumbstick';
+
+	/// en: 'Hand tracking'
+	String get handTracking => 'Hand tracking';
+
+	/// en: 'Ready'
+	String get ready => 'Ready';
+
+	/// en: 'Press'
+	String get press => 'Press';
+
+	/// en: 'Hold'
+	String get hold => 'Hold';
+
+	/// en: 'Release'
+	String get release => 'Release';
+
+	/// en: 'See the result'
+	String get result => 'See the result';
+
+	/// en: 'Pinch'
+	String get pinch => 'Pinch';
+
+	/// en: 'Point and select'
+	String get selectTitle => 'Point and select';
+
+	/// en: 'Aim the ray at a button, then press and release the index trigger. Use it for play, settings and sliders on the control panel.'
+	String get selectBody => 'Aim the ray at a button, then press and release the index trigger. Use it for play, settings and sliders on the control panel.';
+
+	/// en: 'The index trigger is behind the button face. The grip button on the inner handle grabs windows.'
+	String get selectHint => 'The index trigger is behind the button face. The grip button on the inner handle grabs windows.';
+
+	/// en: 'Show or hide the panel'
+	String get panelTitle => 'Show or hide the panel';
+
+	/// en: 'Point outside the control panel, then tap the index trigger to show or hide it. With hand tracking, a quick pinch outside the panel does the same.'
+	String get panelBody => 'Point outside the control panel, then tap the index trigger to show or hide it. With hand tracking, a quick pinch outside the panel does the same.';
+
+	/// en: 'Use a short tap without dragging. Holding and moving is a drag, not a panel toggle.'
+	String get panelHint => 'Use a short tap without dragging. Holding and moving is a drag, not a panel toggle.';
+
+	/// en: 'Play and pause'
+	String get playTitle => 'Play and pause';
+
+	/// en: 'Point away from the control panel and press A on the right or X on the left to play or pause. You can also select the panel’s play button.'
+	String get playBody => 'Point away from the control panel and press A on the right or X on the left to play or pause. You can also select the panel’s play button.';
+
+	/// en: 'This default shortcut can be disabled in spatial player settings. When pointing at the panel, input goes to the panel.'
+	String get playHint => 'This default shortcut can be disabled in spatial player settings. When pointing at the panel, input goes to the panel.';
+
+	/// en: 'Scrub with the stick'
+	String get seekTitle => 'Scrub with the stick';
+
+	/// en: 'Nudge either stick left or right for a 5-second step. Hold it to scrub faster while previewing the target time. Release to commit the seek.'
+	String get seekBody => 'Nudge either stick left or right for a 5-second step. Hold it to scrub faster while previewing the target time. Release to commit the seek.';
+
+	/// en: 'Keep that controller’s ray off the control panel. A stick pointing at the panel scrolls the panel instead.'
+	String get seekHint => 'Keep that controller’s ray off the control panel. A stick pointing at the panel scrolls the panel instead.';
+
+	/// en: 'Browse with the stick'
+	String get browseTitle => 'Browse with the stick';
+
+	/// en: 'Move either stick left or right for the previous or next item; hold to keep browsing. You can also select a thumbnail in the filmstrip.'
+	String get browseBody => 'Move either stick left or right for the previous or next item; hold to keep browsing. You can also select a thumbnail in the filmstrip.';
+
+	/// en: 'Videos in a gallery are items too. Pointing at the control panel makes the stick scroll the panel.'
+	String get browseHint => 'Videos in a gallery are items too. Pointing at the control panel makes the stick scroll the panel.';
+
+	/// en: 'Drag across to turn a page'
+	String get swipeTitle => 'Drag across to turn a page';
+
+	/// en: 'Aim at the image, hold the index trigger and drag left. Release after the page-turn cue to advance; drag right to go back. A pinch-and-drag works too.'
+	String get swipeBody => 'Aim at the image, hold the index trigger and drag left. Release after the page-turn cue to advance; drag right to go back. A pinch-and-drag works too.';
+
+	/// en: 'Images must be at 1× to turn pages by dragging. Gallery videos support it too. The stage stays still until you release.'
+	String get swipeHint => 'Images must be at 1× to turn pages by dragging. Gallery videos support it too. The stage stays still until you release.';
+
+	/// en: 'Zoom into the image'
+	String get zoomTitle => 'Zoom into the image';
+
+	/// en: 'Aim at a detail in the image, hold the index trigger, then push the stick up to zoom in or down to zoom out. Zoom is anchored where you pressed.'
+	String get zoomBody => 'Aim at a detail in the image, hold the index trigger, then push the stick up to zoom in or down to zoom out. Zoom is anchored where you pressed.';
+
+	/// en: 'This enlarges the image inside its window. Without holding the image, up/down adjusts viewing distance.'
+	String get zoomHint => 'This enlarges the image inside its window. Without holding the image, up/down adjusts viewing distance.';
+
+	/// en: 'Pan and restore the image'
+	String get panTitle => 'Pan and restore the image';
+
+	/// en: 'Once zoomed in, hold the index trigger and drag to look around. Double-tap the image to zoom to 2.5× or restore it. With hands, pinch twice quickly.'
+	String get panBody => 'Once zoomed in, hold the index trigger and drag to look around. Double-tap the image to zoom to 2.5× or restore it. With hands, pinch twice quickly.';
+
+	/// en: 'Dragging pans a zoomed image. Restore to 1× before dragging to turn pages.'
+	String get panHint => 'Dragging pans a zoomed image. Restore to 1× before dragging to turn pages.';
+
+	/// en: 'Start a slideshow'
+	String get slideshowTitle => 'Start a slideshow';
+
+	/// en: 'On an image, A / X starts or pauses the slideshow. The panel offers 3, 5, 10 or 20-second intervals and standard or original image quality.'
+	String get slideshowBody => 'On an image, A / X starts or pauses the slideshow. The panel offers 3, 5, 10 or 20-second intervals and standard or original image quality.';
+
+	/// en: 'On a gallery video, A / X controls that video’s playback. The controller shortcut must be enabled in settings.'
+	String get slideshowHint => 'On a gallery video, A / X controls that video’s playback. The controller shortcut must be enabled in settings.';
+
+	/// en: 'Grab and move the screen'
+	String get moveTitle => 'Grab and move the screen';
+
+	/// en: 'Hold the grip button on the inner handle, move the controller to position the screen, then release. While watching, you can grab the screen without aiming at it.'
+	String get moveBody => 'Hold the grip button on the inner handle, move the controller to position the screen, then release. While watching, you can grab the screen without aiming at it.';
+
+	/// en: 'Aiming at the app window or control panel grabs that window first. In panoramic video, gripping adjusts orientation.'
+	String get moveHint => 'Aiming at the app window or control panel grabs that window first. In panoramic video, gripping adjusts orientation.';
+
+	/// en: 'Resize with both hands'
+	String get scaleTitle => 'Resize with both hands';
+
+	/// en: 'Hold both grip buttons. Spread your hands to enlarge the screen, or bring them together to shrink it. With hand tracking, hold a pinch in both hands.'
+	String get scaleBody => 'Hold both grip buttons. Spread your hands to enlarge the screen, or bring them together to shrink it. With hand tracking, hold a pinch in both hands.';
+
+	/// en: 'For flat or curved screens, including the gallery stage. Keep rays off the control panel. This resizes the whole screen.'
+	String get scaleHint => 'For flat or curved screens, including the gallery stage. Keep rays off the control panel. This resizes the whole screen.';
+
+	/// en: 'Adjust viewing distance'
+	String get distanceTitle => 'Adjust viewing distance';
+
+	/// en: 'Push the stick up to move the screen away, or down to bring it closer. While grabbing a window, up/down moves that window. Adjust volume on the panel.'
+	String get distanceBody => 'Push the stick up to move the screen away, or down to bring it closer. While grabbing a window, up/down moves that window. Adjust volume on the panel.';
+
+	/// en: 'Point away from the control panel. Holding an image changes up/down to image zoom; panoramic videos adjust the view instead.'
+	String get distanceHint => 'Point away from the control panel. Holding an image changes up/down to image zoom; panoramic videos adjust the view instead.';
+
+	/// en: 'Use the edges and corners'
+	String get resizeTitle => 'Use the edges and corners';
+
+	/// en: 'The frame lights up as your ray approaches an edge. Hold the trigger or pinch on an edge to move the window; drag a corner to resize it.'
+	String get resizeBody => 'The frame lights up as your ray approaches an edge. Hold the trigger or pinch on an edge to move the window; drag a corner to resize it.';
+
+	/// en: 'Works on the app window, control panel and screen. The app window changes width and height; screens keep their aspect ratio.'
+	String get resizeHint => 'Works on the app window, control panel and screen. The app window changes width and height; screens keep their aspect ratio.';
+
+	/// en: 'Go back and open settings'
+	String get navigationTitle => 'Go back and open settings';
+
+	/// en: 'B / Y goes back one level: close a popup or return to the panel home, hide the panel, then return to the app. The left Menu button opens spatial settings.'
+	String get navigationBody => 'B / Y goes back one level: close a popup or return to the panel home, hide the panel, then return to the app. The left Menu button opens spatial settings.';
+
+	/// en: 'The right Meta button belongs to the system. System recenter brings the view back in front while preserving screen size and distance.'
+	String get navigationHint => 'The right Meta button belongs to the system. System recenter brings the view back in front while preserving screen size and distance.';
+
+	/// en: 'Use your hands'
+	String get handsTitle => 'Use your hands';
+
+	/// en: 'With hand tracking enabled, aim the system ray at a button, pinch your thumb and index finger, then release. Use the panel for playback, seeking and gallery navigation.'
+	String get handsBody => 'With hand tracking enabled, aim the system ray at a button, pinch your thumb and index finger, then release. Use the panel for playback, seeking and gallery navigation.';
+
+	/// en: 'Pinch outside to toggle the panel. Pinch an edge to move, a corner to resize, or pinch with both hands and spread to enlarge the screen.'
+	String get handsHint => 'Pinch outside to toggle the panel. Pinch an edge to move, a corner to resize, or pinch with both hands and spread to enlarge the screen.';
+}
+
 // Path: videoDetail.cast.deviceTypes
 class TranslationsVideoDetailCastDeviceTypesEn {
-	TranslationsVideoDetailCastDeviceTypesEn._(this._root);
+	TranslationsVideoDetailCastDeviceTypesEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -8007,7 +13744,7 @@ class TranslationsVideoDetailCastDeviceTypesEn {
 
 // Path: videoDetail.cast.dlnaCastSheet
 class TranslationsVideoDetailCastDlnaCastSheetEn {
-	TranslationsVideoDetailCastDlnaCastSheetEn._(this._root);
+	TranslationsVideoDetailCastDlnaCastSheetEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -8048,6 +13785,65 @@ class TranslationsVideoDetailCastDlnaCastSheetEn {
 
 	/// en: 'Stop Casting'
 	String get stopCasting => 'Stop Casting';
+
+	/// en: 'Search finished, ${count} device(s) found'
+	String searchFinished({required Object count}) => 'Search finished, ${count} device(s) found';
+
+	/// en: 'DLNA'
+	String get protocolDlna => 'DLNA';
+
+	/// en: 'Google Cast'
+	String get protocolGoogleCast => 'Google Cast';
+
+	/// en: 'Add manually'
+	String get addByIp => 'Add manually';
+
+	/// en: 'Add device manually'
+	String get addByIpTitle => 'Add device manually';
+
+	/// en: 'Enter the IP address of your TV or streaming box. You can usually find it under Settings → Network → Network status on the TV.'
+	String get addByIpDesc => 'Enter the IP address of your TV or streaming box. You can usually find it under Settings → Network → Network status on the TV.';
+
+	/// en: 'e.g. 192.168.1.20'
+	String get addByIpHint => 'e.g. 192.168.1.20';
+
+	/// en: 'Find'
+	String get addByIpAction => 'Find';
+
+	/// en: 'Invalid address. Enter an IPv4 address like 192.168.1.20'
+	String get addByIpInvalid => 'Invalid address. Enter an IPv4 address like 192.168.1.20';
+
+	/// en: 'No cast device found at ${host}'
+	String addByIpNotFound({required Object host}) => 'No cast device found at ${host}';
+
+	/// en: 'Can't find your device?'
+	String get troubleshootTitle => 'Can\'t find your device?';
+
+	/// en: '• Your phone/computer and the TV must be on the same Wi-Fi. Guest networks and routers with AP isolation block discovery\n• A VPN or proxy app may block discovery; turn it off and try again\n• DLNA and Google Cast (Chromecast) are supported. Apple TV (AirPlay) and some vendors' proprietary casting protocols are not; make sure DLNA / screen sharing is enabled on the TV\n• Still nothing? Tap "Add manually" and enter the TV's IP address'
+	String get troubleshoot => '• Your phone/computer and the TV must be on the same Wi-Fi. Guest networks and routers with AP isolation block discovery\n• A VPN or proxy app may block discovery; turn it off and try again\n• DLNA and Google Cast (Chromecast) are supported. Apple TV (AirPlay) and some vendors\' proprietary casting protocols are not; make sure DLNA / screen sharing is enabled on the TV\n• Still nothing? Tap "Add manually" and enter the TV\'s IP address';
+
+	late final TranslationsVideoDetailCastDlnaCastSheetFailureEn failure = TranslationsVideoDetailCastDlnaCastSheetFailureEn.internal(_root);
+}
+
+// Path: videoDetail.cast.dlnaCastSheet.failure
+class TranslationsVideoDetailCastDlnaCastSheetFailureEn {
+	TranslationsVideoDetailCastDlnaCastSheetFailureEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Can't reach the device. Make sure it is on the same Wi-Fi and try turning off your VPN'
+	String get unreachable => 'Can\'t reach the device. Make sure it is on the same Wi-Fi and try turning off your VPN';
+
+	/// en: 'The device did not respond'
+	String get timeout => 'The device did not respond';
+
+	/// en: 'The device can't play this video (unsupported format or the link can't be opened)'
+	String get mediaRejected => 'The device can\'t play this video (unsupported format or the link can\'t be opened)';
+
+	/// en: 'The device rejected the cast request'
+	String get deviceRejected => 'The device rejected the cast request';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -8101,20 +13897,16 @@ extension on Translations {
 			'personalProfile.updateBackgroundFailed' => ({required Object error}) => 'Failed to update background: ${error}',
 			'personalProfile.editPersonalIntroduction' => 'Edit Personal Introduction',
 			'personalProfile.enterPersonalIntroduction' => 'Please enter personal introduction',
-			'tutorial.specialFollowFeature' => 'Special Follow Feature',
-			'tutorial.specialFollowDescription' => 'This shows authors you follow specially. Go to video, gallery, or author detail pages, click the follow button, then select "Add as Special Follow".',
-			'tutorial.exampleAuthorInfoRow' => 'Example: Author Info Row',
-			'tutorial.authorName' => 'Author Name',
-			'tutorial.followed' => 'Followed',
-			'tutorial.specialFollowInstruction' => 'Click "Followed" button → Select "Add as Special Follow"',
-			'tutorial.followButtonLocations' => 'Follow Button Locations:',
-			'tutorial.videoDetailPage' => 'Video Detail Page',
-			'tutorial.galleryDetailPage' => 'Gallery Detail Page',
-			'tutorial.authorDetailPage' => 'Author Detail Page',
-			'tutorial.afterSpecialFollow' => 'After Special Follow, you can quickly view the latest content of the author!',
-			'tutorial.specialFollowManagementTip' => 'Special Follow list can be managed in Sidebar - Following List - Special Follow List page',
-			'tutorial.skip' => 'Skip',
+			'tutorial.specialFollowFeature' => 'Special Follow',
+			'tutorial.specialFollowDescription' => 'Mark the authors you watch most as special follows, then jump straight to their latest uploads from here.',
+			'tutorial.stepsTitle' => 'Three steps',
+			'tutorial.stepFollowAuthor' => 'Tap Follow on the author\'s video, gallery, or profile page.',
+			'tutorial.stepPickSpecial' => 'Tap Followed again, then pick Special Follow from the menu.',
+			'tutorial.stepSwitchHere' => 'Come back here and switch to that author with the avatar picker above.',
+			'tutorial.specialFollowManagementTip' => 'Manage the special follow list under Sidebar - Following List - Special Follows.',
+			'tutorial.gotIt' => 'Got it',
 			'common.sort' => 'Sort',
+			'common.filter' => 'Filter',
 			'common.appName' => 'Love Iwara',
 			'common.ok' => 'OK',
 			'common.cancel' => 'Cancel',
@@ -8124,7 +13916,7 @@ extension on Translations {
 			'common.visit' => 'Visit',
 			'common.loading' => 'Loading...',
 			'common.scrollToTop' => 'Scroll to Top',
-			'common.privacyHint' => 'Privacy content, not displayed',
+			'common.privacyHint' => 'Privacy mode is on, content is hidden',
 			'common.latest' => 'Latest',
 			'common.likesCount' => 'Likes',
 			'common.viewsCount' => 'Views',
@@ -8157,7 +13949,7 @@ extension on Translations {
 			'common.success' => 'Success',
 			'common.commentDeletedSuccessfully' => 'Comment Deleted Successfully',
 			'common.commentUpdatedSuccessfully' => 'Comment Updated Successfully',
-			'common.totalComments' => ({required Object count}) => '${count} Comments',
+			'common.totalComments' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} Comment', other: '${n} Comments', ), 
 			'common.writeYourCommentHere' => 'Write your comment here...',
 			'common.tmpNoReplies' => 'No replies yet',
 			'common.loadMore' => 'Load More',
@@ -8168,9 +13960,9 @@ extension on Translations {
 			'common.translateFailedPleaseTryAgainLater' => 'Translate failed, please try again later',
 			'common.translationResult' => 'Translation Result',
 			'common.justNow' => 'Just Now',
-			'common.minutesAgo' => ({required Object num}) => '${num} minutes ago',
-			'common.hoursAgo' => ({required Object num}) => '${num} hours ago',
-			'common.daysAgo' => ({required Object num}) => '${num} days ago',
+			'common.minutesAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} minute ago', other: '${n} minutes ago', ), 
+			'common.hoursAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} hour ago', other: '${n} hours ago', ), 
+			'common.daysAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day ago', other: '${n} days ago', ), 
 			'common.editedAt' => ({required Object num}) => '${num} edited',
 			'common.editComment' => 'Edit Comment',
 			'common.commentUpdated' => 'Comment Updated',
@@ -8204,12 +13996,13 @@ extension on Translations {
 			'common.selectedRecords' => ({required Object num}) => 'Selected ${num} records',
 			'common.cancelSelectAll' => 'Cancel Select All',
 			'common.selectAll' => 'Select All',
+			'common.invertSelection' => 'Invert Selection',
 			'common.exitEditMode' => 'Exit Edit Mode',
 			'common.areYouSureYouWantToDeleteSelectedItems' => ({required Object num}) => 'Are you sure you want to delete selected ${num} items?',
 			'common.searchHistoryRecords' => 'Search History Records...',
 			'common.settings' => 'Settings',
 			'common.subscriptions' => 'Subscriptions',
-			'common.videoCount' => ({required Object num}) => '${num} videos',
+			'common.videoCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} video', other: '${n} videos', ), 
 			'common.share' => 'Share',
 			'common.areYouSureYouWantToShareThisPlaylist' => 'Are you sure you want to share this playlist?',
 			'common.editTitle' => 'Edit Title',
@@ -8232,6 +14025,8 @@ extension on Translations {
 			'common.paused' => 'Paused',
 			'common.clear' => 'Clear',
 			'common.clearSelection' => 'Clear Selection',
+			'common.selectItemsToContinue' => 'Select items to continue',
+			'common.andMoreItems' => ({required Object num}) => 'and ${num} more',
 			'common.batchDelete' => 'Batch Delete',
 			'common.user' => 'User',
 			'common.post' => 'Post',
@@ -8262,6 +14057,10 @@ extension on Translations {
 			'common.publishedAt' => 'Published At',
 			'common.externalVideo' => 'External Video',
 			'common.originalText' => 'Original Text',
+			'common.translatedTag' => 'Translated',
+			'common.translationText' => 'Translation',
+			'common.alreadyInTargetLanguage' => 'Already in the target language',
+			'common.translatingShort' => 'Translating',
 			'common.showOriginalText' => 'Show Original Text',
 			'common.showProcessedText' => 'Show Processed Text',
 			'common.preview' => 'Preview',
@@ -8269,6 +14068,9 @@ extension on Translations {
 			'common.agree' => 'Agree',
 			'common.disagree' => 'Disagree',
 			'common.agreeToRules' => 'Agree to Rules',
+			'common.tapToReread' => 'Tap to read again',
+			'common.rulesRequiredHint' => 'Read and agree to the community rules before posting',
+			'common.readAndAgree' => 'Read & agree',
 			'common.markdownSyntaxHelp' => 'Markdown Syntax Help',
 			'common.previewContent' => 'Preview Content',
 			'common.characterCount' => ({required Object current, required Object max}) => '${current}/${max}',
@@ -8292,6 +14094,7 @@ extension on Translations {
 			'common.lastSeenAt' => ({required Object str}) => 'Last seen ${str}',
 			'common.download' => 'Download',
 			'common.selectQuality' => 'Select Quality',
+			'common.videoQualitySource' => 'Source',
 			'common.selectImageQuality' => 'Select image quality',
 			'common.imageQualityStandard' => 'Standard',
 			'common.imageQualityOriginal' => 'Original',
@@ -8302,13 +14105,17 @@ extension on Translations {
 			'common.deleteRecordsInDateRangeConfirm' => ({required Object num}) => 'Are you sure you want to delete ${num} history records in this date range? This cannot be undone.',
 			'common.noHistoryRecordsInRange' => 'No history records in this date range',
 			'common.followSuccessClickAgainToSpecialFollow' => 'Followed successfully, click again to special follow',
+			'common.specialFollowTip' => 'Added to special follows — pick them from the selector at the top-right of the Subscriptions page for quick access',
 			'common.exitConfirmTip' => 'Are you sure you want to exit?',
 			'common.error' => 'Error',
 			'common.taskRunning' => 'A task is already running, please wait.',
 			'common.operationCancelled' => 'Operation cancelled.',
 			'common.unsavedChanges' => 'You have unsaved changes',
-			'common.specialFollowsManagementTip' => 'Drag to reorder • Swipe left to remove',
+			'common.specialFollowsManagementTip' => 'Drag the handle to reorder • Tap the button to remove',
 			'common.specialFollowsManagement' => 'Special Follows Management',
+			'common.removeSpecialFollow' => 'Remove special follow',
+			'common.removeSpecialFollowConfirm' => ({required Object name}) => 'Remove ${name} from special follows?',
+			'common.noSpecialFollows' => 'No special follows yet',
 			'common.createTimeDesc' => 'Create Time Desc',
 			'common.createTimeAsc' => 'Create Time Asc',
 			'common.pagination.totalItems' => ({required Object num}) => 'Total ${num} items',
@@ -8328,6 +14135,7 @@ extension on Translations {
 			'common.tagOriginalKey' => 'Original Tag',
 			'common.tagTranslation' => 'Translation',
 			'common.copy' => 'Copy',
+			'common.selectCopy' => 'Select & Copy',
 			'common.copiedToClipboard' => 'Copied to clipboard',
 			'common.showOriginalTag' => 'Show Original Tag',
 			'common.showTranslatedTag' => 'Show Translation',
@@ -8335,6 +14143,7 @@ extension on Translations {
 			'common.tagLocalizationGuideTitle' => 'About Tag Localization',
 			'common.tagLocalizationGuideContent' => 'The app shows Iwara\'s raw tags (e.g. mother) using the name in your current language.\n\n• When searching tags, both the translation and the original tag match.\n• Long-press / right-click a tag to view and copy its original key and translation.\n• Translations are community-maintained and best-effort — they may contain mistakes.',
 			'common.likeThisVideo' => 'Like This Video',
+			'common.likeThisGallery' => 'Like This Gallery',
 			'common.operation' => 'Operation',
 			'common.replies' => 'Replies',
 			'common.externalLinkWarning' => 'External Link Warning',
@@ -8459,8 +14268,14 @@ extension on Translations {
 			'authorProfile.userProfile' => 'User Profile',
 			'favorites.clickToRestoreFavorite' => 'Click to restore favorite',
 			'favorites.myFavorites' => 'My Favorites',
+			'favorites.batchCancelFavorite' => 'Remove selected favorites',
+			'favorites.batchCancelFavoriteConfirm' => ({required Object count}) => 'Remove the ${count} selected item(s) from favorites? You can restore them by tapping the cards afterwards.',
+			'favorites.batchCancelFavoriteSuccess' => ({required Object count}) => 'Removed ${count} item(s) from favorites',
+			'favorites.batchCancelFavoriteResult' => ({required Object success, required Object failed}) => 'Removed ${success} item(s), ${failed} failed',
+			'galleryDetail.browseInSpace' => 'Browse in space',
 			'galleryDetail.galleryDetail' => 'Gallery Detail',
 			'galleryDetail.viewGalleryDetail' => 'View Gallery Detail',
+			'galleryDetail.zoomReset' => 'Reset zoom',
 			'galleryDetail.copyLink' => 'Copy Link',
 			'galleryDetail.copyImage' => 'Copy Image',
 			'galleryDetail.saveAs' => 'Save As',
@@ -8479,7 +14294,11 @@ extension on Translations {
 			'galleryDetail.relatedGalleries' => 'Related Galleries',
 			'galleryDetail.authorNoOtherGalleries' => 'No other galleries from this author',
 			'galleryDetail.noRelatedGalleries' => 'No related galleries',
+			'galleryDetail.scrollLeft' => 'Scroll left',
+			'galleryDetail.scrollRight' => 'Scroll right',
 			'galleryDetail.clickLeftAndRightEdgeToSwitchImage' => 'Click Left and Right Edge to Switch Image',
+			'galleryDetail.rotateToLandscape' => 'Landscape Fullscreen',
+			'galleryDetail.backToPortrait' => 'Back to Portrait',
 			'playList.myPlayList' => 'My Play List',
 			'playList.friendlyTips' => 'Friendly Tips',
 			'playList.dearUser' => 'Dear User',
@@ -8501,6 +14320,12 @@ extension on Translations {
 			'search.contentRating' => 'Content Rating',
 			'search.removeTag' => 'Remove Tag',
 			'search.pleaseEnterSearchContent' => 'Please enter search content',
+			'search.exactMatch' => 'Exact',
+			'search.exactMatchOnHint' => 'Matching the phrase exactly, and searching Chinese and Japanese titles too. Tap for a looser search.',
+			'search.exactMatchOffHint' => 'Loose matching — Iwara splits the words up. Tap to match the exact phrase.',
+			'search.tagExpansion' => 'Also search the tag',
+			'search.tagExpansionOnHint' => ({required Object tags}) => 'Also searching the tag “${tags}” and its Japanese/English names — many uploads never put your word in the title.',
+			'search.tagExpansionOffHint' => ({required Object tags}) => 'Searching only your exact words. Turn on to also search the tag “${tags}” and its names in other languages.',
 			'search.searchHistory' => 'Search History',
 			'search.searchSuggestion' => 'Search Suggestion',
 			'search.usedTimes' => 'Used Times',
@@ -8530,11 +14355,19 @@ extension on Translations {
 			'settings.useTraditionalPaginationModeDesc' => 'Enable traditional pagination mode, disable waterfall mode. Takes effect after re-rendering the page or restarting the app',
 			'settings.showVideoProgressBottomBarWhenToolbarHidden' => 'Show Video Progress Bottom Bar When Toolbar Hidden',
 			'settings.showVideoProgressBottomBarWhenToolbarHiddenDesc' => 'This configuration determines whether the video progress bottom bar will be shown when the toolbar is hidden.',
-			'settings.showFullscreenUpNextHint' => 'Show Up Next Edge Hint',
-			'settings.showFullscreenUpNextHintDesc' => 'Show a small edge tab in fullscreen so you can quickly open the Up Next drawer.',
+			'settings.seekPreviewSize' => 'Seek Preview Size',
+			'settings.seekPreviewSizeDesc' => 'How large the preview window above the progress bar is. It already follows the player size and the video\'s aspect ratio; this only nudges it.',
+			'settings.seekPreviewSizeSmall' => 'Small',
+			'settings.seekPreviewSizeStandard' => 'Standard',
+			'settings.seekPreviewSizeLarge' => 'Large',
+			'settings.seekPreviewSizeStandardDesc' => 'The size derived from the player and the video',
+			'settings.showFullscreenUpNextHint' => 'Show the "Up next" handle',
+			'settings.showFullscreenUpNextHintDesc' => 'Shows a small handle on the right edge of the player that opens the queue drawer (source / playlist / watch later). There is no other way in once it is off.',
 			'settings.basicSettings' => 'Basic Settings',
 			'settings.personalizedSettings' => 'Personalized Settings',
 			'settings.otherSettings' => 'Other Settings',
+			_ => null,
+		} ?? switch (path) {
 			'settings.searchConfig' => 'Search Config',
 			'settings.thisConfigurationDeterminesWhetherThePreviousConfigurationWillBeUsedWhenPlayingVideosAgain' => 'This configuration determines whether the previous configuration will be used when playing videos again.',
 			'settings.playControl' => 'Play Control',
@@ -8566,12 +14399,26 @@ extension on Translations {
 			'settings.testProxyFailedWithStatusCode' => ({required Object code}) => 'Test proxy failed, status code: ${code}',
 			'settings.testProxyFailedWithException' => ({required Object exception}) => 'Test proxy failed, exception: ${exception}',
 			'settings.proxyConfig' => 'Proxy Config',
+			'settings.proxyEditor.description' => 'Enter the server address and port from your HTTP proxy app or server.',
+			'settings.proxyEditor.hostLabel' => 'Server address',
+			'settings.proxyEditor.portLabel' => 'Port',
+			'settings.proxyEditor.fieldsHelp' => 'Use an IP address or domain name and the HTTP or mixed port from your proxy app. Pasted URLs are split automatically. Subscription links are not supported.',
+			'settings.proxyEditor.hostRequired' => 'Enter a server address.',
+			'settings.proxyEditor.invalidHost' => 'Enter an IP address or domain name, such as 127.0.0.1 or proxy.example.com.',
+			'settings.proxyEditor.portRequired' => 'Enter a port.',
+			'settings.proxyEditor.invalidPort' => 'Enter a port from 1 to 65535.',
+			'settings.proxyEditor.useSystemProxy' => ({required Object address}) => 'Use ${address}',
+			'settings.proxyEditor.saved' => 'Saved',
+			'settings.proxyEditor.testConnection' => 'Test connection',
+			'settings.proxyEditor.testing' => 'Testing…',
+			'settings.proxyEditor.testSuccess' => 'This proxy can reach Google. Testing does not enable the proxy.',
+			'settings.proxyEditor.testFailure' => 'Could not reach Google through this proxy. Check that your proxy app is running and the address and HTTP port are correct.',
+			'settings.proxyEditor.enabled' => 'Use the saved proxy after restarting.',
+			'settings.proxyEditor.disabled' => 'Use the current network connection.',
 			'settings.thisIsHttpProxyAddress' => 'This is http proxy address',
 			'settings.checkProxy' => 'Check Proxy',
 			'settings.proxyAddress' => 'Proxy Address',
 			'settings.pleaseEnterTheUrlOfTheProxyServerForExample1270018080' => 'Please enter the URL of the proxy server, for example 127.0.0.1:8080',
-			_ => null,
-		} ?? switch (path) {
 			'settings.enableProxy' => 'Enable Proxy',
 			'settings.left' => 'Left',
 			'settings.middle' => 'Middle',
@@ -8606,7 +14453,6 @@ extension on Translations {
 			'settings.updateContent' => 'Update Content',
 			'settings.releaseDate' => 'Release Date',
 			'settings.ignoreThisVersion' => 'Ignore This Version',
-			'settings.minVersionUpdateRequired' => 'Current version is too low, please update as soon as possible',
 			'settings.forceUpdateTip' => 'This is a mandatory update. Please update to the latest version as soon as possible',
 			'settings.viewChangelog' => 'View Changelog',
 			'settings.alreadyLatestVersion' => 'Already the latest version',
@@ -8624,25 +14470,100 @@ extension on Translations {
 			'settings.showUnprocessedMarkdownTextDesc' => 'Show the original text of the markdown',
 			'settings.markdown' => 'Markdown',
 			'settings.activeBackgroundPrivacyMode' => 'Privacy Mode',
-			'settings.activeBackgroundPrivacyModeDesc' => 'Prevent screenshots, hide screen when running in the background...',
+			'settings.activeBackgroundPrivacyModeDesc' => 'Block screenshots and screen recording, and hide the screen in the background',
+			'settings.activeBackgroundPrivacyModeDescNonAndroid' => 'Hide the screen when the app goes to the background (this platform cannot block screenshots)',
+			'settings.activeBackgroundPrivacyModeDescScreenshotOnly' => 'Block screenshots and screen recording',
 			'settings.privacy' => 'Privacy',
+			'settings.appLock' => 'App Lock',
+			'settings.appLockEnabled' => 'Enable app lock',
+			'settings.appLockEnabledDesc' => 'Require a PIN or biometrics to open the app; the background preview is hidden automatically',
+			'settings.appLockEnabledSummary' => 'On · PIN protected',
+			'settings.appLockDisabledSummary' => 'Off',
+			'settings.appLockTimeout' => 'Lock after leaving app',
+			'settings.appLockTimeoutDesc' => 'Time allowed in the background before authentication is required',
+			'settings.appLockAfterScreenOff' => 'Lock after screen lock',
+			'settings.appLockAfterScreenOffDesc' => 'Require authentication after the device screen is locked',
+			'settings.appLockTimeoutDisabled' => 'Disabled',
+			'settings.appLockImmediately' => 'Immediately',
+			'settings.appLockSeconds' => ({required Object seconds}) => '${seconds} seconds',
+			'settings.appLockMinutes' => ({required Object minutes}) => '${minutes} minutes',
+			'settings.appLockUseBiometrics' => 'Use biometrics',
+			'settings.appLockUseBiometricsDesc' => 'Unlock with fingerprint or face recognition',
+			'settings.appLockBiometricsUnavailable' => 'No enrolled biometrics are available on this device',
+			'settings.appLockSetPin' => 'Set PIN',
+			'settings.appLockEnterPin' => 'Enter PIN',
+			'settings.appLockConfirmPin' => 'Confirm PIN',
+			'settings.appLockCurrentPin' => 'Enter current PIN',
+			'settings.appLockNewPin' => 'Enter new PIN',
+			'settings.appLockPinRequirements' => 'PIN must contain 4–8 digits',
+			'settings.appLockPinsDoNotMatch' => 'PINs do not match',
+			'settings.appLockInvalidPin' => 'Incorrect PIN',
+			'settings.appLockSetupFailed' => 'Could not securely save the PIN',
+			'settings.appLockDisable' => 'Enter PIN to disable app lock',
+			'settings.appLockChangePin' => 'Change PIN',
+			'settings.appLockNow' => 'Lock now',
+			'settings.appLockUnlock' => 'Unlock',
+			'settings.appLockLockedTitle' => 'Locked',
+			'settings.appLockLockedDesc' => 'Authenticate to continue',
+			'settings.appLockAuthenticateReason' => 'Authenticate to unlock',
+			'settings.appLockEnableBiometricsReason' => 'Authenticate to enable biometric unlock',
+			'settings.appLockBiometricFailed' => 'Biometric authentication was not completed',
+			'settings.appLockTooManyAttempts' => ({required Object seconds}) => 'Too many attempts. Try again in ${seconds}s',
+			'settings.appLockCredentialUnavailableTitle' => 'Can\'t read the app lock credential',
+			'settings.appLockCredentialUnavailableDesc' => 'The system secure storage is temporarily unavailable, or the credential is corrupted. The app stays locked. Try again first; if it keeps failing you can reset the app lock, which turns it off and clears the saved PIN.',
+			'settings.appLockRetry' => 'Retry',
+			'settings.appLockReset' => 'Reset app lock',
+			'settings.appLockResetAction' => 'Reset',
+			'settings.appLockResetConfirmTitle' => 'Reset app lock?',
+			'settings.appLockResetConfirmDesc' => 'This turns off the app lock and clears the saved PIN and biometric setting. You can set it up again afterwards.',
+			'settings.appLockRetrySucceeded' => 'Credential read succeeded. Enter your PIN.',
+			'settings.appLockRetryFailed' => 'Still unable to read the credential',
 			'settings.forum' => 'Forum',
 			'settings.news' => 'News',
+			'settings.community' => 'Community',
 			'settings.disableForumReplyQuote' => 'Disable Forum Reply Quote',
 			'settings.disableForumReplyQuoteDesc' => 'Disable carrying replied floor information when replying in forum',
 			'settings.theaterMode' => 'Theater Mode',
-			'settings.theaterModeDesc' => 'After opening, the player background will be set to the blurred version of the video cover',
+			'settings.theaterModeDesc' => 'The black bars around the video glow with soft light from the current frame, following the video',
 			'settings.appLinks' => 'App Links',
 			'settings.defaultBrowser' => 'Default Browse',
 			'settings.defaultBrowserDesc' => 'Please open the default link configuration item in the system settings and add the iwara.tv website link',
 			'settings.themeMode' => 'Theme Mode',
 			'settings.themeModeDesc' => 'This configuration determines the theme mode of the app',
+			'settings.glassQuality' => 'Rendering quality',
+			'settings.glassQualityAuto' => 'Automatic',
+			'settings.glassQualityAutoDesc' => 'Adapts to frame time; refraction can change as quality adjusts',
+			'settings.glassQualityStandard' => 'Smooth',
+			'settings.glassQualityPremium' => 'Full refraction',
+			'settings.glassPreview' => 'Preview',
+			'settings.glassOpacity' => 'Opacity',
+			'settings.glassBlur' => 'Background blur (sigma)',
+			'settings.glassTargetNav' => 'Navigation',
+			'settings.glassTargetMenu' => 'Menu',
+			'settings.glassThickness' => 'Lens thickness',
+			'settings.glassRefractiveIndex' => 'Refractive index',
+			'settings.glassLightIntensity' => 'Highlight intensity',
+			'settings.glassSaturation' => 'Background saturation',
+			'settings.glassChromaticAberration' => 'Chromatic aberration',
+			'settings.glassShadows' => 'Shadows',
+			'settings.glassResetParameters' => 'Restore glass defaults',
+			'settings.glassEffect' => 'Interface Material',
+			'settings.glassEffectDesc' => 'Chooses the material used across the app — header capsules, menus, dialog buttons and the bottom navigation bar',
+			'settings.liquidGlassEffect' => 'Liquid Glass',
+			'settings.liquidGlassEffectDesc' => 'Configurable glass tint, refraction and blur, with liquid interactions',
+			'settings.plainGlassEffect' => 'Material',
+			'settings.plainGlassEffectDesc' => 'Standard Material 3 surfaces — opaque, no blur, no shadows. Best performance and battery life',
+			'settings.glassEffectIntroTitle' => 'Pick your interface material',
+			'settings.glassEffectIntroContent' => 'Headers, the tab bar and menus use liquid glass — real blur and refraction. If it feels slow on your device, or you prefer something plainer, switch to Material now (opaque surfaces, no blur, no shadows).',
+			'settings.glassEffectIntroHint' => 'You can change this any time in Settings → Theme → Interface Material.',
+			'settings.glassEffectIntroDone' => 'Keep it',
 			'settings.dynamicColor' => 'Dynamic Color',
 			'settings.dynamicColorDesc' => 'This configuration determines whether the app uses dynamic color',
 			'settings.useDynamicColor' => 'Use Dynamic Color',
 			'settings.useDynamicColorDesc' => 'This configuration determines whether the app uses dynamic color',
 			'settings.presetColors' => 'Preset Colors',
 			'settings.customColors' => 'Custom Colors',
+			'settings.customColorsDisabledByDynamicColor' => 'Dynamic color is on, so preset/custom colors are unavailable. Turn off dynamic color first.',
 			'settings.pickColor' => 'Pick Color',
 			'settings.cancel' => 'Cancel',
 			'settings.confirm' => 'Confirm',
@@ -8650,12 +14571,220 @@ extension on Translations {
 			'settings.recordAndRestorePlaybackProgress' => 'Record and Restore Playback Progress',
 			'settings.autoPlayVideoOnFirstEnter' => 'Auto Play Video on First Enter',
 			'settings.autoPlayVideoOnFirstEnterDesc' => 'This setting determines whether the video starts playing automatically when first entering the video page.',
+			'settings.autoEnterFullscreen' => 'Enter Fullscreen Automatically',
+			'settings.autoEnterFullscreenDesc' => 'When the player should go fullscreen on its own. Private, deleted and external videos are always left alone, as is picture-in-picture.',
+			'settings.autoEnterFullscreenOff' => 'Off',
+			'settings.autoEnterFullscreenOffDesc' => 'Never enter fullscreen on its own',
+			'settings.autoEnterFullscreenOnPlaybackStart' => 'When Playback Starts',
+			'settings.autoEnterFullscreenOnPlaybackStartDesc' => 'Go fullscreen the moment playback actually starts',
+			'settings.autoEnterFullscreenOnDetailPageEnter' => 'On Opening The Video',
+			'settings.autoEnterFullscreenOnDetailPageEnterDesc' => 'Go fullscreen as soon as the video page opens, without waiting for playback',
+			'settings.autoEnterFullscreenKind' => 'Fullscreen Type',
+			'settings.autoEnterFullscreenKindDesc' => 'Which kind of fullscreen to enter automatically. Desktop only.',
+			'settings.autoEnterFullscreenKindSystem' => 'System Fullscreen',
+			'settings.autoEnterFullscreenKindSystemDesc' => 'Let the window manager take the window fullscreen',
+			'settings.autoEnterFullscreenKindApp' => 'App Fullscreen',
+			'settings.autoEnterFullscreenKindAppDesc' => 'Keep the window as it is and turn the whole app into the player',
+			'settings.autoEnterPipOnLeave' => 'Picture-in-picture when leaving',
+			'settings.autoEnterPipOnLeaveDesc' => 'While a video is playing on its detail page or in fullscreen, going home or switching apps shrinks it into picture-in-picture. Not when paused, or while app lock or background privacy mode is on',
 			'settings.signature' => 'Signature',
 			'settings.enableSignature' => 'Enable Signature',
 			'settings.enableSignatureDesc' => 'This configuration determines whether the app will add signature when replying',
 			'settings.enterSignature' => 'Enter Signature',
 			'settings.editSignature' => 'Edit Signature',
 			'settings.signatureContent' => 'Signature Content',
+			'settings.signaturePreview' => 'Preview',
+			'settings.signatureSampleBody' => 'Your message goes here',
+			'settings.signatureRegenerate' => 'Regenerate',
+			'settings.signatureNotSet' => 'Not set',
+			'settings.signatureRuleHint' => 'Your signature is appended after the body, separated by a horizontal rule. The app adds the rule for you — just write the line below.',
+			'settings.signatureInsertVariable' => 'Insert a variable',
+			'settings.varDate' => 'Date',
+			'settings.varTime' => 'Time',
+			'settings.varDatetime' => 'Date & time',
+			'settings.varWeekday' => 'Weekday',
+			'settings.varPlatform' => 'Platform',
+			'settings.varPick' => 'Random pick',
+			'settings.varTitle' => 'Title',
+			'settings.varAuthor' => 'Author',
+			'settings.varTags' => 'Tags',
+			'settings.varSection' => 'Section',
+			'settings.varReplyTo' => 'Replying to',
+			'settings.varPlaytime' => 'Playback position',
+			'settings.signatureContextGroup' => 'Context variables',
+			'settings.signatureContextHint' => 'Filled in from wherever you post: a video page knows the title, author, tags and playback position; the forum knows the section and the floor. The column on the right shows sample values — anything that cannot be filled simply disappears when you send.',
+			'settings.signatureContextValue' => 'Depends on the page',
+			'settings.varFloor' => 'Floor',
+			'settings.varDuration' => 'Video length',
+			'settings.signatureRecipesHint' => 'Not sure what to write? Tap one to use it, then edit it. What you see below is how it will actually look.',
+			'settings.recipeWatchingName' => 'What I am watching',
+			'settings.recipeWatchingTemplate' => 'Watching %title% · %date%',
+			'settings.recipeTimestampName' => 'Where I got to',
+			'settings.recipeTimestampTemplate' => 'At %playtime% of %duration%',
+			'settings.recipeHitokotoName' => 'Quote of the day',
+			'settings.recipeHitokotoTemplate' => 'Quote of the day: %hitokoto%',
+			'settings.recipeAiName' => 'Let the AI write it',
+			'settings.recipeAiTemplate' => '%ai_hitokoto%',
+			'settings.recipeReplyName' => 'Say hi when replying',
+			'settings.recipeReplyTemplate' => 'Re: %reply_to% · sent from %platform%',
+			'settings.recipeMoodName' => 'Rotating mood',
+			'settings.recipeMoodTemplate' => 'Mood today: %pick:great|so-so|do not ask%',
+			'settings.signatureRecipesTitle' => 'Examples',
+			'settings.signatureRecipesMore' => 'More examples',
+			'settings.signatureSceneVideo' => 'On a video',
+			'settings.signatureSceneForum' => 'In the forum',
+			'settings.signatureSceneAuthor' => 'On a profile',
+			'settings.signatureSceneNone' => 'No context',
+			'settings.signatureSceneFromHistory' => 'The sample content comes from what you watched most recently. When you actually post, it uses the page you are on.',
+			'settings.signatureSceneFromDemo' => 'No history yet, so a stand-in example is used. When you actually post, it uses the page you are on.',
+			'settings.signatureDemoVideoTitle' => 'Dancing in the Moonlight',
+			'settings.signatureDemoAuthor' => 'Hoshino',
+			'settings.signatureDemoTags' => 'mmd 4k 60fps',
+			'settings.signatureDemoThreadTitle' => 'Any advice on quality settings?',
+			'settings.signatureDemoSection' => 'General',
+			'settings.signatureDemoQuote' => 'Slow is smooth, smooth is fast.',
+			'settings.signatureDemoAiQuote' => 'That turn around the three-minute mark was worth the whole thing.',
+			'settings.signatureRecipeGroupWatching' => 'While watching',
+			'settings.signatureRecipeGroupReplying' => 'When replying',
+			'settings.signatureRecipeGroupForum' => 'In the forum',
+			'settings.signatureRecipeGroupDaily' => 'A new line every day',
+			'settings.signatureRecipeGroupAi' => 'Let the AI write it',
+			'settings.recipeAuthorTagsName' => 'Author and tags',
+			'settings.recipeAuthorTagsTemplate' => '%author% · %tags%',
+			'settings.recipeFloorName' => 'Replying to a floor',
+			'settings.recipeFloorTemplate' => 'From floor %floor% · re %reply_to%',
+			'settings.recipeSectionName' => 'Name the board',
+			'settings.recipeSectionTemplate' => 'From the %section% board',
+			'settings.recipeDailyName' => 'Date plus a quote',
+			'settings.recipeDailyTemplate' => '%date% %weekday% · %hitokoto%',
+			'settings.signatureSources' => 'Data sources',
+			'settings.signatureAutoTranslate' => 'Translate into my language',
+			'settings.signatureAutoTranslateDesc' => 'Quote sources like Hitokoto only serve Chinese. The line is translated right before it goes out.',
+			'settings.signatureWizardTitle' => 'Add a data source',
+			'settings.signatureWizardUrlTitle' => 'Endpoint address',
+			'settings.signatureWizardUrlHint' => 'Enter a URL that returns a line of text. The button below actually calls it, so you can see what comes back.',
+			'settings.signatureWizardFetch' => 'Fetch it',
+			'settings.signatureWizardSkipTest' => 'Skip and just rename',
+			'settings.signatureWizardPickTitle' => 'Pick the part you want',
+			'settings.signatureWizardPickHint' => 'This is what that endpoint returned. Tap the line you want your signature to show.',
+			'settings.signatureWizardPickPlainHint' => 'This endpoint returned plain text, so the whole thing is what gets shown.',
+			'settings.signatureWizardWholeBody' => 'The whole response',
+			'settings.signatureWizardNameTitle' => 'Give it a name',
+			'settings.signatureWizardNameHint' => 'The name is just for you. The reference name below is what your signature uses to point at it.',
+			'settings.signatureWizardNext' => 'Next',
+			'settings.signatureWizardDone' => 'Done',
+			'settings.signatureWizardStripHtml' => 'Remove HTML tags',
+			'settings.signatureWizardAdvanced' => 'Advanced: extract with a pattern',
+			'settings.signatureWizardExtractHint' => 'Regular expression; the first capture group wins',
+			'settings.signatureWizardExtractMissed' => 'That pattern did not match, so the text is left as is',
+			'settings.signatureWizardChooseTitle' => 'Pick a source',
+			'settings.signatureWizardChooseHint' => 'Tap a ready-made one and you are done. Or point at any endpoint of your own.',
+			'settings.signatureWizardCustomSource' => 'Use my own endpoint',
+			'settings.signatureWizardWithOrigin' => 'Show where it came from',
+			'settings.signatureWizardRandomItem' => 'Pick a different one every time',
+			'settings.signatureWizardSuffixTitle' => 'Append another field',
+			'settings.signatureWizardSuffixNone' => 'Nothing',
+			'settings.signatureOptFlavor' => 'Content',
+			'settings.signatureOptFlavorAny' => 'Anything',
+			'settings.signatureOptFlavorOtaku' => 'Anime, manga & games',
+			'settings.signatureOptFlavorLiterary' => 'Literature & poetry',
+			'settings.signatureOptFlavorMeme' => 'Internet culture',
+			'settings.signatureOptLength' => 'Length',
+			'settings.signatureOptLengthAny' => 'Any length',
+			'settings.signatureOptLengthShort' => 'Short lines only',
+			'settings.signatureRestoreDefault' => 'Restore default',
+			'settings.signatureSourceHitokoto' => 'Hitokoto (random quote)',
+			'settings.signatureAiSourceName' => 'AI-written line',
+			'settings.signatureEditTextHint' => 'This is the signature already written into this comment — the quote line and the AI line are plain text now, edit them however you like. Clear it to drop the signature.',
+			'settings.signatureResolving' => ({required Object name}) => 'Generating ${name}…',
+			'settings.signaturePendingValue' => '(generated when you send)',
+			'settings.signatureAiHint' => 'A line the AI writes on the spot, new for every comment, using the AI provider you set up. Open it to see what it can see and tell it what to write.',
+			'settings.signatureAiUnavailable' => 'No AI provider configured yet, so this source stays hidden in the variable panel.',
+			'settings.signaturePromptReset' => 'Restore default',
+			'settings.signaturePromptTry' => 'Try it',
+			'settings.signaturePromptEdited' => 'edited',
+			'settings.signatureAiSheetTitle' => 'How the AI line is written',
+			'settings.signatureAiSeeTitle' => 'What the AI can see',
+			'settings.signatureAiFactUnavailable' => 'not available here',
+			'settings.signatureAiFactTapHint' => 'Tap one to insert it into your instruction below.',
+			'settings.signatureAiReadReply' => 'Let it read what they said',
+			'settings.signatureAiReadReplyDesc' => 'When you reply to someone, also show it the text of their comment. Off by default: those are someone else\'s words.',
+			'settings.signatureAiCannotSee' => ({required Object items}) => 'Can\'t see: ${items}',
+			'settings.signatureAiCannotSeeDraft' => 'the comment you\'re writing',
+			'settings.signatureAiCannotSeeReply' => 'what they said',
+			'settings.signatureAiCannotSeeAccount' => 'your account',
+			'settings.signatureAiPrivacy' => 'What it can see is sent only to the provider you set up in AI settings.',
+			'settings.signatureAiWhatTitle' => 'What should it write',
+			'settings.signatureAiWhatHint' => 'A sentence or two in your own language is enough. Tap a chip above to insert it; anything this page can\'t provide simply disappears.',
+			'settings.signatureAiWhatPreview' => ({required Object scene}) => 'Filled in for "${scene}"',
+			'settings.signatureAiDefaultInstruction' => 'Riff on what I\'m looking at in one offhand line. Don\'t repeat the title.',
+			'settings.signatureAiFormatTitle' => 'Format',
+			'settings.signatureAiFormatFixed' => 'One line · no quotes · no attribution',
+			'settings.signatureAiLength' => 'Length',
+			'settings.signatureAiLengthShort' => 'Short · ~40 chars',
+			'settings.signatureAiLengthMedium' => 'Medium · ~70 chars',
+			'settings.signatureAiLengthLong' => 'Long · ~95 chars',
+			'settings.signatureAiLanguage' => 'Language',
+			'settings.signatureAiLanguageUi' => 'App language',
+			'settings.signatureAiLanguageDraft' => 'Match my comment',
+			'settings.signatureAiLanguageDraftHint' => 'Uses whatever script your comment is written in. The comment itself is never sent to the AI; if it can\'t tell, it uses the app language.',
+			'settings.signatureAiAllowEmoji' => 'Allow emoji',
+			'settings.signatureAiRecipesTitle' => 'Ideas',
+			'settings.signatureAiRecipesHint' => 'Tap one to use its instruction, then tweak it. The line underneath is a written example; tap Try it to see a real one.',
+			'settings.signatureAiExample' => 'Example',
+			'settings.signatureAiRecipeNeedsReply' => 'Turn on "Let it read what they said" above first',
+			'settings.signatureAiTryTitle' => 'Try it',
+			'settings.signatureAiTryEmpty' => ({required Object scene}) => 'Not tried yet. It will write one using the "${scene}" context.',
+			'settings.signatureAiTryNeedsProvider' => 'Set up an AI provider first to try it.',
+			'settings.signatureAiWireTitle' => 'What the AI actually receives',
+			'settings.signatureAiWireSystem' => 'System prompt (built from the format above)',
+			'settings.signatureAiWireUser' => 'User message (what it can see + your instruction)',
+			'settings.signatureDemoReplyText' => 'The camera work is so much smoother than last time. New lighting too?',
+			'settings.aiRecipeFeelName' => 'A quick reaction',
+			'settings.aiRecipeFeelInstruction' => 'Write the kind of line that slips out right after watching "%title%". Don\'t repeat the title.',
+			'settings.aiRecipeFeelExample' => 'Didn\'t know summer could look this quiet.',
+			'settings.aiRecipeRoastName' => 'Roast the title',
+			'settings.aiRecipeRoastInstruction' => 'Roast the title "%title%" a little. Cheeky, not mean.',
+			'settings.aiRecipeRoastExample' => 'The title is braver than the video.',
+			'settings.aiRecipePraiseName' => 'Hype the creator',
+			'settings.aiRecipePraiseInstruction' => 'Hype up %author% in one line. Be specific, and don\'t just shout their name.',
+			'settings.aiRecipePraiseExample' => 'That timing and taste can\'t be from this planet.',
+			'settings.aiRecipeHaikuName' => '5-7-5 haiku',
+			'settings.aiRecipeHaikuInstruction' => 'Write a 5-7-5 haiku inspired by "%title%", with " / " between the three parts.',
+			'settings.aiRecipeHaikuExample' => 'fan keeps on turning / screen light pooling on my face / night sinks one more inch',
+			'settings.aiRecipeChuuniName' => 'Anime battle cry',
+			'settings.aiRecipeChuuniInstruction' => 'Write a line an over-the-top anime character would shout, loosely tied to %tags%.',
+			'settings.aiRecipeChuuniExample' => 'I\'ll take every last bit of this heat!',
+			'settings.aiRecipeAcrosticName' => 'Tag acrostic',
+			'settings.aiRecipeAcrosticInstruction' => 'Work the words from %tags% into one sentence, in order, and make it read naturally.',
+			'settings.aiRecipeAcrosticExample' => 'Every frame in 4K and my heart still can\'t keep up.',
+			'settings.aiRecipeGreetName' => 'Time-of-day greeting',
+			'settings.aiRecipeGreetInstruction' => 'It\'s %time% right now. Say hi in a way that fits the hour, then add a passing thought.',
+			'settings.aiRecipeGreetExample' => '2 a.m. and still scrolling, so sleep is off the table again.',
+			'settings.aiRecipeEchoName' => 'Riff on their joke',
+			'settings.aiRecipeEchoInstruction' => 'Pick up what %reply_to% just said and add one line that runs with it.',
+			'settings.aiRecipeEchoExample' => 'You\'re right, and I\'m already on my third loop.',
+			'settings.signatureVariablesGroup' => 'Built-in variables',
+			'settings.signatureNeedsNetwork' => 'Needs network',
+			'settings.signatureBuiltinSource' => 'Built-in',
+			'settings.signatureSourceIdReserved' => 'That name is taken by a built-in variable',
+			'settings.signatureSourcesTitle' => 'Custom data sources',
+			'settings.signatureSourcesHint' => 'Point at any endpoint that returns a line of text and you can pull it into your signature.',
+			'settings.signatureSourcesEmpty' => 'No data sources yet',
+			'settings.signatureAddSource' => 'Add',
+			'settings.signatureEditSource' => 'Edit data source',
+			'settings.signatureSourceName' => 'Name',
+			'settings.signatureSourceId' => 'Reference name',
+			'settings.signatureSourceIdHint' => 'How your signature will refer to this source',
+			'settings.signatureSourceUrl' => 'Endpoint URL',
+			'settings.signatureSourcePath' => 'Value path',
+			'settings.signatureSourcePathHint' => 'Leave empty if the whole response is the text. Use data.text to pick that field out of a JSON response.',
+			'settings.signatureSourceTest' => 'Test',
+			'settings.signatureSourceTestOk' => 'Got it',
+			'settings.signatureSourceTestFailed' => 'Nothing came back',
+			'settings.signatureSourceIdInvalid' => 'Reference names take lowercase letters, digits and underscores only',
+			'settings.signatureSourceIdDuplicate' => 'That reference name is already taken',
+			'settings.signatureSourceUrlRequired' => 'An endpoint URL is required',
 			'settings.exportConfig' => 'Export App Configuration',
 			'settings.exportConfigDesc' => 'Export settings and history (browsing history, playback progress, favorites, etc.) to a file for backup or transfer to another device. Download tasks are not included.',
 			'settings.importConfig' => 'Import App Configuration',
@@ -8685,7 +14814,9 @@ extension on Translations {
 			'settings.fullscreenOrientationLeftLandscape' => 'Left Landscape',
 			'settings.fullscreenOrientationRightLandscape' => 'Right Landscape',
 			'settings.screenFit' => 'Screen Size',
-			'settings.screenFitDesc' => 'Only applies to the current player and won\'t be saved as the default.',
+			'settings.screenFitDesc' => 'Choose how the video fills the player area.',
+			'settings.rememberScreenFit' => 'Remember Screen Size',
+			'settings.rememberScreenFitDesc' => 'Apply the selected size to videos opened later.',
 			'settings.screenFitFit' => 'Fit',
 			'settings.screenFitFitDesc' => 'Show the entire frame while keeping the aspect ratio',
 			'settings.screenFitStretch' => 'Stretch',
@@ -8695,6 +14826,9 @@ extension on Translations {
 			'settings.screenFitRatioDesc' => 'Force this aspect ratio; the image may be distorted',
 			'settings.jumpLink' => 'Jump Link',
 			'settings.language' => 'Language',
+			'settings.languageNativeName' => 'English',
+			'settings.followSystemLanguage' => 'Follow System',
+			'settings.languageChangedMessage' => 'Language changed successfully, some features require restarting the app to take effect.',
 			'settings.languageChanged' => 'Language setting has been changed, please restart the app to take effect.',
 			'settings.keybinding.title' => 'Keyboard Shortcuts',
 			'settings.keybinding.entryLabel' => 'Keyboard Shortcuts',
@@ -8710,7 +14844,15 @@ extension on Translations {
 			'settings.keybinding.pressNewShortcut' => 'Press the new shortcut…',
 			'settings.keybinding.recordingCancelHint' => 'Press Esc to cancel',
 			'settings.keybinding.mouseHint' => 'You can also bind mouse side buttons (back / forward) or the middle button',
+			'settings.keybinding.mouseNotSupportedInScope' => 'This area does not handle mouse buttons; use the keyboard instead',
+			'settings.keybinding.capabilityKeyboardOnly' => 'This area accepts keyboard keys only',
+			'settings.keybinding.capabilityKeyboardAndMouse' => 'This area accepts keyboard keys, plus the mouse middle and side buttons',
+			'settings.keybinding.capabilityKeyboardAndMouseMobile' => 'This area accepts keyboard keys, plus the mouse middle and forward buttons (the back button is taken by the system)',
+			'settings.keybinding.rejectMultipleButtons' => 'Press one mouse button at a time',
+			'settings.keybinding.rejectPlatformBack' => 'The system already uses this for Back; binding it would go back twice',
+			'settings.keybinding.detectedLabel' => 'Detected',
 			'settings.keybinding.reservedKey' => 'This key is reserved by the system and cannot be bound',
+			'settings.keybinding.reservedForGlobalBack' => ({required Object action}) => 'This key is bound to "${action}"; it stays reserved here so you can still leave this screen',
 			'settings.keybinding.conflictTitle' => 'Shortcut Conflict',
 			'settings.keybinding.conflictMessage' => ({required Object action}) => 'This combination is already bound to "${action}". Continuing will remove the existing binding.',
 			'settings.keybinding.conflictContinue' => 'Bind Anyway',
@@ -8733,7 +14875,13 @@ extension on Translations {
 			'settings.keybinding.actionGalleryZoomIn' => 'Zoom In',
 			'settings.keybinding.actionGalleryZoomOut' => 'Zoom Out',
 			'settings.keybinding.actionGalleryResetZoom' => 'Reset Zoom',
+			'settings.keybinding.actionGalleryPlayPause' => 'Play / Pause',
+			'settings.keybinding.actionGallerySeekBackward' => 'Rewind',
+			'settings.keybinding.actionGallerySeekForward' => 'Fast Forward',
+			'settings.keybinding.actionGalleryToggleMute' => 'Toggle Mute',
 			'settings.keybinding.actionPlayPause' => 'Play / Pause',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionSpeedUp' => 'Increase Speed',
 			'settings.keybinding.actionSpeedDown' => 'Decrease Speed',
 			'settings.keybinding.actionSeekForward' => 'Seek Forward',
@@ -8767,15 +14915,13 @@ extension on Translations {
 			'settings.showCenterPlayPauseButtonDesc' => 'Show the large play/pause button in the center of the player.',
 			'settings.audioVideoConfig' => 'Audio Video Configuration',
 			'settings.expandBuffer' => 'Expand Buffer',
-			'settings.expandBufferInfo' => 'When enabled, the buffer size increases, loading time becomes longer but playback is smoother',
+			'settings.expandBufferInfo' => 'When enabled, more video is buffered ahead, so playback stalls less on unstable networks, but it uses more memory',
 			'settings.videoSyncMode' => 'Video Sync Mode',
 			'settings.videoSyncModeSubtitle' => 'Audio-video synchronization strategy',
 			'settings.hardwareDecodingMode' => 'Hardware Decoding Mode',
 			'settings.hardwareDecodingModeSubtitle' => 'Hardware decoding settings',
 			'settings.enableHardwareAcceleration' => 'Enable Hardware Acceleration',
 			'settings.enableHardwareAccelerationInfo' => 'Enabling hardware acceleration can improve decoding performance, but some devices may not be compatible',
-			'settings.useOpenSLESAudioOutput' => 'Use OpenSLES Audio Output',
-			'settings.useOpenSLESAudioOutputInfo' => 'Use low-latency audio output, may improve audio performance',
 			'settings.videoSyncAudio' => 'Audio Sync',
 			'settings.videoSyncDisplayResample' => 'Display Resample',
 			'settings.videoSyncDisplayResampleVdrop' => 'Display Resample (Drop Frames)',
@@ -8792,7 +14938,7 @@ extension on Translations {
 			'settings.gallerySettings.defaultViewerQuality' => 'Default viewer quality',
 			'settings.gallerySettings.defaultViewerQualityDesc' => 'Choose which image quality to show by default when opening the gallery viewer.',
 			'settings.blockSettings.title' => 'Content Block',
-			'settings.blockSettings.subtitle' => 'Automatically hide videos and galleries whose title matches a keyword or pattern, or that come from a blocked user. All matching happens on your device — nothing is uploaded.',
+			'settings.blockSettings.subtitle' => 'Automatically hide videos and galleries whose title matches a keyword or pattern, that carry a blocked tag, or that come from a blocked user. All matching happens on your device — nothing is uploaded.',
 			'settings.blockSettings.blocked' => 'Blocked',
 			'settings.blockSettings.reveal' => 'Show',
 			'settings.blockSettings.reblock' => 'Block again',
@@ -8801,6 +14947,7 @@ extension on Translations {
 			'settings.blockSettings.reasonKeyword' => ({required Object value}) => 'Title contains "${value}"',
 			'settings.blockSettings.reasonRegex' => ({required Object value}) => 'Title matches "${value}"',
 			'settings.blockSettings.reasonUser' => 'From a blocked user',
+			'settings.blockSettings.reasonTag' => ({required Object value}) => 'Tagged "${value}"',
 			'settings.blockSettings.addRule' => 'Add rule',
 			'settings.blockSettings.editRule' => 'Edit rule',
 			'settings.blockSettings.deleteRule' => 'Delete rule',
@@ -8808,6 +14955,7 @@ extension on Translations {
 			'settings.blockSettings.keyword' => 'Keyword',
 			'settings.blockSettings.regex' => 'Regex',
 			'settings.blockSettings.userId' => 'User',
+			'settings.blockSettings.tag' => 'Tag',
 			'settings.blockSettings.value' => 'Text to match',
 			'settings.blockSettings.caseSensitive' => 'Case sensitive',
 			'settings.blockSettings.regexHint' => 'e.g. trailer|teaser',
@@ -8819,6 +14967,12 @@ extension on Translations {
 			'settings.blockSettings.blockUserConfirm' => ({required Object name}) => 'Block "${name}"? Their videos and galleries will be hidden from lists and search.',
 			'settings.blockSettings.userBlocked' => 'User blocked',
 			'settings.blockSettings.userUnblocked' => 'User unblocked',
+			'settings.blockSettings.selectTags' => 'Select tags',
+			'settings.blockSettings.tagRequired' => 'Select at least one tag',
+			'settings.blockSettings.blockTag' => 'Block this tag locally',
+			'settings.blockSettings.unblockTag' => 'Unblock this tag',
+			'settings.blockSettings.tagBlocked' => 'Tag blocked',
+			'settings.blockSettings.tagUnblocked' => 'Tag unblocked',
 			'settings.blockSettings.exportRules' => 'Export',
 			'settings.blockSettings.importRules' => 'Import',
 			'settings.blockSettings.importExport' => 'Import / Export',
@@ -8832,14 +14986,14 @@ extension on Translations {
 			'settings.blockSettings.regexHelpTapHint' => 'Tap an example to fill it in.',
 			'settings.blockSettings.regexEx1Pattern' => 'trailer|teaser|bonus',
 			'settings.blockSettings.regexEx1Desc' => 'Match any one of these words ("|" means "or")',
-			'settings.blockSettings.regexEx2Pattern' => '^\[.*\]',
+			'settings.blockSettings.regexEx2Pattern' => '^\\[.*\\]',
 			'settings.blockSettings.regexEx2Desc' => 'Titles that start with [brackets]',
 			'settings.blockSettings.regexEx3Pattern' => 'Collection\$',
 			'settings.blockSettings.regexEx3Desc' => 'Titles that end with "Collection"',
-			'settings.blockSettings.regexEx4Pattern' => 'Ep\.\d+',
-			'settings.blockSettings.regexEx4Desc' => '\d+ is one or more digits — matches "Ep.12"',
-			'settings.blockSettings.regexEx5Pattern' => '\d{4}',
-			'settings.blockSettings.regexEx5Desc' => '\d is a digit and {4} means four in a row (e.g. a year)',
+			'settings.blockSettings.regexEx4Pattern' => 'Ep\\.\\d+',
+			'settings.blockSettings.regexEx4Desc' => '\\d+ is one or more digits — matches "Ep.12"',
+			'settings.blockSettings.regexEx5Pattern' => '\\d{4}',
+			'settings.blockSettings.regexEx5Desc' => '\\d is a digit and {4} means four in a row (e.g. a year)',
 			'settings.blockSettings.regexEx1Sample' => 'New Game Teaser Out Now',
 			'settings.blockSettings.regexEx2Sample' => '[Remux] Full Movie',
 			'settings.blockSettings.regexEx3Sample' => 'Spring Art Collection',
@@ -8898,6 +15052,8 @@ extension on Translations {
 			'settings.downloadSettings.storagePermissionNotGranted' => 'Storage Permission Not Granted',
 			'settings.downloadSettings.storagePermissionGrantSuccess' => 'Storage Permission Grant Success',
 			'settings.downloadSettings.storagePermissionGrantFailedButSomeFeaturesMayBeLimited' => 'Storage Permission Grant Failed But Some Features May Be Limited',
+			'settings.downloadSettings.storagePermissionRationale' => 'To save downloads to the folder you pick, the app needs storage access.\n\nOn Android 11 and later this means the "All files access" permission; without it, files are saved to the app-private folder instead.',
+			'settings.downloadSettings.storagePermissionRationaleLegacy' => 'To save downloads to the folder you pick, the app needs storage access.\n\nWithout it, files are saved to the app-private folder instead.',
 			'settings.downloadSettings.grantStoragePermission' => 'Grant Storage Permission',
 			'settings.downloadSettings.customDownloadPath' => 'Custom Download Path',
 			'settings.downloadSettings.customDownloadPathDescription' => 'When enabled, you can choose a custom save location for downloaded files',
@@ -8929,6 +15085,8 @@ extension on Translations {
 			'settings.downloadSettings.warningPublicDirectory' => 'Warning: Selected public directory may not be accessible. Recommend selecting app-specific directory.',
 			'settings.downloadSettings.downloadPathUpdated' => 'Download path updated',
 			'settings.downloadSettings.selectPathFailed' => 'Failed to select path',
+			'settings.downloadSettings.pickerAlreadyActive' => 'The folder picker is already open',
+			'settings.downloadSettings.unsupportedStorageVolume' => 'Unsupported storage location. Pick a folder on device storage or the SD card.',
 			'settings.downloadSettings.recommendedPathSet' => 'Set to recommended path',
 			'settings.downloadSettings.setRecommendedPathFailed' => 'Failed to set recommended path',
 			'settings.downloadSettings.templateResetToDefault' => 'Reset to default template',
@@ -8938,6 +15096,8 @@ extension on Translations {
 			'settings.downloadSettings.testDownloadPathAndPermissions' => 'Test if download path and permission configuration work properly',
 			'settings.downloadSettings.testResults' => 'Test Results',
 			'settings.downloadSettings.testCompleted' => 'Test completed',
+			'settings.downloadSettings.testMultisegmentDomain' => 'Value domain (multi-segment / overflow / escape shapes)',
+			'settings.downloadSettings.testMultisegmentPaths' => 'Multi-segment structure rendering (issue',
 			'settings.downloadSettings.testPassed' => 'items passed',
 			'settings.downloadSettings.testFailed' => 'Test failed',
 			'settings.downloadSettings.testStoragePermissionCheck' => 'Storage Permission Check',
@@ -9010,6 +15170,8 @@ extension on Translations {
 			'settings.downloadSettings.downloadPathSetTo' => 'Download path set to',
 			'settings.downloadSettings.setPathFailed' => 'Failed to set path',
 			'settings.downloadSettings.variableTitle' => 'Title',
+			'settings.downloadSettings.variableTitletext' => 'Plain-text title (no symbols; for external storage)',
+			'settings.downloadSettings.variableAuthorcache' => 'Author first-seen name (stable across renames)',
 			'settings.downloadSettings.variableAuthor' => 'Author name',
 			'settings.downloadSettings.variableUsername' => 'Author username',
 			'settings.downloadSettings.variableQuality' => 'Video quality',
@@ -9024,6 +15186,53 @@ extension on Translations {
 			'settings.downloadSettings.suchAsTitleQuality' => 'For example: %title_%quality',
 			'settings.downloadSettings.suchAsTitleId' => 'For example: %title_%id',
 			'settings.downloadSettings.suchAsTitleFilename' => 'For example: %title_%filename',
+			'settings.downloadSettings.structureSection' => 'Save structure & naming',
+			'settings.downloadSettings.structureSectionDescription' => 'Downloads are organized into subfolders by the scheme below. Only affects future downloads; existing files stay put.',
+			'settings.downloadSettings.structureNoticeTitle' => 'New — organize downloads by author automatically',
+			'settings.downloadSettings.structureNoticeBody' => 'Pick a scheme below · only affects future downloads, existing files stay put.',
+			'settings.downloadSettings.presetFlat' => 'Flat',
+			'settings.downloadSettings.presetFlatDesc' => 'All files sit directly in the download root',
+			'settings.downloadSettings.presetAuthor' => 'By author',
+			'settings.downloadSettings.presetAuthorBadge' => 'Recommended',
+			'settings.downloadSettings.presetAuthorDesc' => 'One folder per author — renames don\'t split it',
+			'settings.downloadSettings.presetDate' => 'By date',
+			'settings.downloadSettings.presetDateDesc' => 'Grouped by download date',
+			'settings.downloadSettings.presetCustomActive' => 'In use',
+			'settings.downloadSettings.structurePreviewLabel' => 'Preview',
+			'settings.downloadSettings.structurePreviewNote' => 'Colored segments are the organization levels — they follow the selected scheme.',
+			'settings.downloadSettings.pathTooLongWarning' => 'Relative path exceeds 200 characters — saving may fail on some devices',
+			'settings.downloadSettings.pathTemplateEditorEntry' => 'Custom path template',
+			'settings.downloadSettings.pathTemplateEditorEntryDesc' => 'Decide folder levels and file naming yourself',
+			'settings.downloadSettings.pathTemplateEditor.title' => 'Path template',
+			'settings.downloadSettings.pathTemplateEditor.subtitle' => 'Auto-organize downloads into subfolders',
+			'settings.downloadSettings.pathTemplateEditor.tabVideo' => 'Video',
+			'settings.downloadSettings.pathTemplateEditor.tabGallery' => 'Gallery',
+			'settings.downloadSettings.pathTemplateEditor.tabImage' => 'Single image',
+			'settings.downloadSettings.pathTemplateEditor.previewLabel' => 'Preview — the actual save result after cleaning',
+			'settings.downloadSettings.pathTemplateEditor.galleryPreviewLabel' => 'Preview — gallery template names the folder (inner images use the image ID)',
+			'settings.downloadSettings.pathTemplateEditor.addFolder' => 'Add a folder level',
+			'settings.downloadSettings.pathTemplateEditor.folderCapReached' => 'Folder level limit reached',
+			'settings.downloadSettings.pathTemplateEditor.folderSegmentHint' => '%authorcache, a variable or plain text',
+			'settings.downloadSettings.pathTemplateEditor.fileSegmentHint' => 'e.g. %title_%quality',
+			'settings.downloadSettings.pathTemplateEditor.videoCapNote' => ({required Object max}) => 'The .mp4 extension is added automatically · typing / inside a segment splits it into two levels · up to ${max} folder levels',
+			'settings.downloadSettings.pathTemplateEditor.imageCapNote' => ({required Object max}) => 'The original extension is added automatically · typing / inside a segment splits it into two levels · up to ${max} folder levels',
+			'settings.downloadSettings.pathTemplateEditor.galleryCapNote' => ({required Object max}) => 'Gallery template is all folder segments, up to ${max} levels · inner images keep the image ID naming',
+			'settings.downloadSettings.pathTemplateEditor.trayHint' => 'Tap to insert at the cursor · long-press for details',
+			'settings.downloadSettings.pathTemplateEditor.emptySegment' => 'Empty segment',
+			'settings.downloadSettings.pathTemplateEditor.emptySegmentSaveBlocked' => 'Cannot save — fill in or remove the empty segment(s)',
+			'settings.downloadSettings.pathTemplateEditor.tooManySegmentsSaveBlocked' => 'Cannot save — too many path segments (max 4). Merge or remove some',
+			'settings.downloadSettings.pathTemplateEditor.templateInvalidSaveBlocked' => 'Cannot save — the template contains invalid characters',
+			'settings.downloadSettings.pathTemplateEditor.variableInserted' => 'Variable inserted',
+			'settings.downloadSettings.pathTemplateEditor.savedToast' => 'Saved — only affects future downloads',
+			'settings.downloadSettings.pathTemplateEditor.trayCategoryContent' => 'Content',
+			'settings.downloadSettings.pathTemplateEditor.trayCategoryAuthor' => 'Author',
+			'settings.downloadSettings.pathTemplateEditor.trayCategoryTime' => 'Time',
+			'settings.downloadSettings.pathTemplateEditor.chipTitletext' => 'Plain-text title',
+			'settings.downloadSettings.pathTemplateEditor.chipAuthorcache' => 'Author · fixed',
+			'settings.downloadSettings.pathTemplateEditor.chipDate' => 'Date',
+			'settings.downloadSettings.pathTemplateEditor.chipTime' => 'Time',
+			'settings.downloadSettings.pathTemplateEditor.chipDatetime' => 'Date & time',
+			'settings.downloadSettings.pathTemplateEditor.chipCount' => 'Index',
 			'favoriteTags.title' => 'Favorite Tags',
 			'favoriteTags.emptyIwara' => 'No favorite Iwara tags yet',
 			'favoriteTags.emptyOreno3d' => 'No favorites yet',
@@ -9031,7 +15240,7 @@ extension on Translations {
 			'favoriteTags.quickPickHint' => 'Favorited items appear as quick picks in search.',
 			'favoriteTags.pickerTitle' => 'Select Oreno3D',
 			'favoriteTags.searchHint' => 'Search by name or original',
-			'favoriteTags.worksCount' => ({required Object count}) => '${count} works',
+			'favoriteTags.worksCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} work', other: '${n} works', ), 
 			'favoriteTags.browseEntry' => 'Browse origin / character / tag',
 			'favoriteTags.favoritesSection' => 'Favorites',
 			'favoriteTags.addFavorite' => 'Add',
@@ -9084,8 +15293,6 @@ extension on Translations {
 			'signIn.invalidDateRange' => 'Invalid Date Range',
 			'signIn.errorFormatText' => 'Date Format Error',
 			'signIn.errorInvalidText' => 'Invalid Date Range',
-			_ => null,
-		} ?? switch (path) {
 			'signIn.errorInvalidRangeText' => 'Invalid Date Range',
 			'signIn.dateRangeCantBeMoreThanOneYear' => 'Date range cannot be more than one year',
 			'signIn.signIn' => 'Sign In',
@@ -9097,11 +15304,21 @@ extension on Translations {
 			'subscriptions.noSubscribedUsers' => 'No subscribed users',
 			'subscriptions.showAllSubscribedUsersContent' => 'Show all subscribed users content',
 			'videoDetail.pipMode' => 'PiP Mode',
+			'videoDetail.pipUnsupported' => 'Picture-in-picture is not supported on this device',
+			'videoDetail.pipEnterFailed' => 'Failed to enter picture-in-picture',
+			'videoDetail.pipEnterOnLeaveHint' => 'The system blocked picture-in-picture for now. Go to the home screen and it will open automatically',
 			'videoDetail.resumeFromLastPosition' => ({required Object position}) => 'Resume from last position: ${position}',
+			'videoDetail.resumedFromHistoryTip' => ({required Object position}) => 'Resumed from ${position}',
+			'videoDetail.restartFromBeginning' => 'Start over',
+			'videoDetail.dismissResumeTip' => 'Dismiss',
 			'videoDetail.localInfo.videoInfo' => 'Video Info',
 			'videoDetail.localInfo.currentQuality' => 'Current Quality',
 			'videoDetail.localInfo.duration' => 'Duration',
 			'videoDetail.localInfo.resolution' => 'Resolution',
+			'videoDetail.localInfo.frameRate' => 'Frame rate',
+			'videoDetail.localInfo.frameRateValue' => ({required Object fps}) => '${fps} fps',
+			'videoDetail.localInfo.frameRateInterpolated' => ({required Object fps, required Object from}) => '${fps} fps (interpolated, original ${from} fps)',
+			'videoDetail.localInfo.frameRateHasInterpolated' => ({required Object fps, required Object to}) => '${fps} fps (original, ${to} fps version available)',
 			'videoDetail.localInfo.fileInfo' => 'File Info',
 			'videoDetail.localInfo.fileName' => 'File Name',
 			'videoDetail.localInfo.fileSize' => 'File Size',
@@ -9115,6 +15332,9 @@ extension on Translations {
 			'videoDetail.thisIsAPrivateVideo' => 'This is a private video',
 			'videoDetail.getVideoInfoFailed' => 'Get video info failed, please try again later',
 			'videoDetail.noVideoSourceFound' => 'No video source found',
+			'videoDetail.sourceFileMissingOnServer' => 'The video file is missing on the Iwara server (HTTP 404), so it will not play on the website either. The server may be having problems; try again later.',
+			'videoDetail.qualityFileMissingOnServer' => ({required Object quality}) => 'The “${quality}” file is missing on the server (HTTP 404). Pick another quality from the quality menu.',
+			'videoDetail.playbackRetryExhausted' => 'The video failed to open several times in a row, so automatic retries have stopped. Tap retry to try again later.',
 			'videoDetail.tagCopiedToClipboard' => ({required Object tagId}) => 'Tag "${tagId}" copied to clipboard',
 			'videoDetail.errorLoadingVideo' => 'Error loading video',
 			'videoDetail.play' => 'Play',
@@ -9134,6 +15354,7 @@ extension on Translations {
 			'videoDetail.volume' => 'Volume',
 			'videoDetail.volumeMuted' => 'Volume is muted',
 			'videoDetail.restoreDefaultZoom' => 'Restore',
+			'videoDetail.gestureGuide.sampleVideo' => 'Sample video',
 			'videoDetail.gestureGuide.title' => 'Gestures & Interaction Guide',
 			'videoDetail.gestureGuide.viewGuide' => 'Gestures & Interaction Guide',
 			'videoDetail.gestureGuide.firstTimeIntro' => 'Take a few seconds to learn the player gestures. You can reopen this guide anytime from the player settings.',
@@ -9155,6 +15376,81 @@ extension on Translations {
 			'videoDetail.gestureGuide.dTrackpadRotate' => 'Trackpad rotate: rotate the picture',
 			'videoDetail.gestureGuide.dCtrlWheel' => 'Ctrl + wheel: zoom around the cursor',
 			'videoDetail.gestureGuide.dShiftWheel' => 'Shift + wheel: rotate around the cursor',
+			'videoDetail.gestureGuide.quest.title' => 'Get comfortable in Quest',
+			'videoDetail.gestureGuide.quest.intro' => 'See which control does what, then try it in your space.',
+			'videoDetail.gestureGuide.quest.videoTab' => 'Spatial video',
+			'videoDetail.gestureGuide.quest.galleryTab' => 'Spatial gallery',
+			'videoDetail.gestureGuide.quest.scopeNote' => 'For screens and windows in your Quest space. Reopen anytime from player settings.',
+			'videoDetail.gestureGuide.quest.catalog' => 'Explore the controls',
+			'videoDetail.gestureGuide.quest.lessonCount' => ({required Object current, required Object total}) => '${current} of ${total}',
+			'videoDetail.gestureGuide.quest.previous' => 'Previous',
+			'videoDetail.gestureGuide.quest.next' => 'Next control',
+			'videoDetail.gestureGuide.quest.replay' => 'Replay demo',
+			'videoDetail.gestureGuide.quest.pauseDemo' => 'Pause demo',
+			'videoDetail.gestureGuide.quest.resumeDemo' => 'Resume demo',
+			'videoDetail.gestureGuide.quest.looping' => 'Control demo',
+			'videoDetail.gestureGuide.quest.still' => 'Still illustration',
+			'videoDetail.gestureGuide.quest.done' => 'Got it, continue',
+			'videoDetail.gestureGuide.quest.leftController' => 'Left hand',
+			'videoDetail.gestureGuide.quest.rightController' => 'Right hand',
+			'videoDetail.gestureGuide.quest.trigger' => 'Index trigger',
+			_ => null,
+		} ?? switch (path) {
+			'videoDetail.gestureGuide.quest.grip' => 'Grip button',
+			'videoDetail.gestureGuide.quest.bothGrips' => 'Both grip buttons',
+			'videoDetail.gestureGuide.quest.stick' => 'Thumbstick',
+			'videoDetail.gestureGuide.quest.handTracking' => 'Hand tracking',
+			'videoDetail.gestureGuide.quest.ready' => 'Ready',
+			'videoDetail.gestureGuide.quest.press' => 'Press',
+			'videoDetail.gestureGuide.quest.hold' => 'Hold',
+			'videoDetail.gestureGuide.quest.release' => 'Release',
+			'videoDetail.gestureGuide.quest.result' => 'See the result',
+			'videoDetail.gestureGuide.quest.pinch' => 'Pinch',
+			'videoDetail.gestureGuide.quest.selectTitle' => 'Point and select',
+			'videoDetail.gestureGuide.quest.selectBody' => 'Aim the ray at a button, then press and release the index trigger. Use it for play, settings and sliders on the control panel.',
+			'videoDetail.gestureGuide.quest.selectHint' => 'The index trigger is behind the button face. The grip button on the inner handle grabs windows.',
+			'videoDetail.gestureGuide.quest.panelTitle' => 'Show or hide the panel',
+			'videoDetail.gestureGuide.quest.panelBody' => 'Point outside the control panel, then tap the index trigger to show or hide it. With hand tracking, a quick pinch outside the panel does the same.',
+			'videoDetail.gestureGuide.quest.panelHint' => 'Use a short tap without dragging. Holding and moving is a drag, not a panel toggle.',
+			'videoDetail.gestureGuide.quest.playTitle' => 'Play and pause',
+			'videoDetail.gestureGuide.quest.playBody' => 'Point away from the control panel and press A on the right or X on the left to play or pause. You can also select the panel’s play button.',
+			'videoDetail.gestureGuide.quest.playHint' => 'This default shortcut can be disabled in spatial player settings. When pointing at the panel, input goes to the panel.',
+			'videoDetail.gestureGuide.quest.seekTitle' => 'Scrub with the stick',
+			'videoDetail.gestureGuide.quest.seekBody' => 'Nudge either stick left or right for a 5-second step. Hold it to scrub faster while previewing the target time. Release to commit the seek.',
+			'videoDetail.gestureGuide.quest.seekHint' => 'Keep that controller’s ray off the control panel. A stick pointing at the panel scrolls the panel instead.',
+			'videoDetail.gestureGuide.quest.browseTitle' => 'Browse with the stick',
+			'videoDetail.gestureGuide.quest.browseBody' => 'Move either stick left or right for the previous or next item; hold to keep browsing. You can also select a thumbnail in the filmstrip.',
+			'videoDetail.gestureGuide.quest.browseHint' => 'Videos in a gallery are items too. Pointing at the control panel makes the stick scroll the panel.',
+			'videoDetail.gestureGuide.quest.swipeTitle' => 'Drag across to turn a page',
+			'videoDetail.gestureGuide.quest.swipeBody' => 'Aim at the image, hold the index trigger and drag left. Release after the page-turn cue to advance; drag right to go back. A pinch-and-drag works too.',
+			'videoDetail.gestureGuide.quest.swipeHint' => 'Images must be at 1× to turn pages by dragging. Gallery videos support it too. The stage stays still until you release.',
+			'videoDetail.gestureGuide.quest.zoomTitle' => 'Zoom into the image',
+			'videoDetail.gestureGuide.quest.zoomBody' => 'Aim at a detail in the image, hold the index trigger, then push the stick up to zoom in or down to zoom out. Zoom is anchored where you pressed.',
+			'videoDetail.gestureGuide.quest.zoomHint' => 'This enlarges the image inside its window. Without holding the image, up/down adjusts viewing distance.',
+			'videoDetail.gestureGuide.quest.panTitle' => 'Pan and restore the image',
+			'videoDetail.gestureGuide.quest.panBody' => 'Once zoomed in, hold the index trigger and drag to look around. Double-tap the image to zoom to 2.5× or restore it. With hands, pinch twice quickly.',
+			'videoDetail.gestureGuide.quest.panHint' => 'Dragging pans a zoomed image. Restore to 1× before dragging to turn pages.',
+			'videoDetail.gestureGuide.quest.slideshowTitle' => 'Start a slideshow',
+			'videoDetail.gestureGuide.quest.slideshowBody' => 'On an image, A / X starts or pauses the slideshow. The panel offers 3, 5, 10 or 20-second intervals and standard or original image quality.',
+			'videoDetail.gestureGuide.quest.slideshowHint' => 'On a gallery video, A / X controls that video’s playback. The controller shortcut must be enabled in settings.',
+			'videoDetail.gestureGuide.quest.moveTitle' => 'Grab and move the screen',
+			'videoDetail.gestureGuide.quest.moveBody' => 'Hold the grip button on the inner handle, move the controller to position the screen, then release. While watching, you can grab the screen without aiming at it.',
+			'videoDetail.gestureGuide.quest.moveHint' => 'Aiming at the app window or control panel grabs that window first. In panoramic video, gripping adjusts orientation.',
+			'videoDetail.gestureGuide.quest.scaleTitle' => 'Resize with both hands',
+			'videoDetail.gestureGuide.quest.scaleBody' => 'Hold both grip buttons. Spread your hands to enlarge the screen, or bring them together to shrink it. With hand tracking, hold a pinch in both hands.',
+			'videoDetail.gestureGuide.quest.scaleHint' => 'For flat or curved screens, including the gallery stage. Keep rays off the control panel. This resizes the whole screen.',
+			'videoDetail.gestureGuide.quest.distanceTitle' => 'Adjust viewing distance',
+			'videoDetail.gestureGuide.quest.distanceBody' => 'Push the stick up to move the screen away, or down to bring it closer. While grabbing a window, up/down moves that window. Adjust volume on the panel.',
+			'videoDetail.gestureGuide.quest.distanceHint' => 'Point away from the control panel. Holding an image changes up/down to image zoom; panoramic videos adjust the view instead.',
+			'videoDetail.gestureGuide.quest.resizeTitle' => 'Use the edges and corners',
+			'videoDetail.gestureGuide.quest.resizeBody' => 'The frame lights up as your ray approaches an edge. Hold the trigger or pinch on an edge to move the window; drag a corner to resize it.',
+			'videoDetail.gestureGuide.quest.resizeHint' => 'Works on the app window, control panel and screen. The app window changes width and height; screens keep their aspect ratio.',
+			'videoDetail.gestureGuide.quest.navigationTitle' => 'Go back and open settings',
+			'videoDetail.gestureGuide.quest.navigationBody' => 'B / Y goes back one level: close a popup or return to the panel home, hide the panel, then return to the app. The left Menu button opens spatial settings.',
+			'videoDetail.gestureGuide.quest.navigationHint' => 'The right Meta button belongs to the system. System recenter brings the view back in front while preserving screen size and distance.',
+			'videoDetail.gestureGuide.quest.handsTitle' => 'Use your hands',
+			'videoDetail.gestureGuide.quest.handsBody' => 'With hand tracking enabled, aim the system ray at a button, pinch your thumb and index finger, then release. Use the panel for playback, seeking and gallery navigation.',
+			'videoDetail.gestureGuide.quest.handsHint' => 'Pinch outside to toggle the panel. Pinch an edge to move, a corner to resize, or pinch with both hands and spread to enlarge the screen.',
 			'videoDetail.home' => 'Home',
 			'videoDetail.videoPlayer' => 'Video Player',
 			'videoDetail.videoPlayerInfo' => 'Video Player Info',
@@ -9194,7 +15490,7 @@ extension on Translations {
 			'videoDetail.skeleton.fetchingVideoSources' => 'Fetching video sources...',
 			'videoDetail.skeleton.loadingVideo' => 'Loading video...',
 			'videoDetail.skeleton.applyingSolution' => 'Applying solution...',
-			'videoDetail.skeleton.addingListeners' => 'Adding listeners...',
+			'videoDetail.skeleton.addingListeners' => 'Connecting to video server...',
 			'videoDetail.skeleton.successFecthVideoDurationInfo' => 'Successfully fetched video duration, starting to load video...',
 			'videoDetail.skeleton.successFecthVideoHeightInfo' => 'Loading completed',
 			'videoDetail.cast.dlnaCast' => 'Cast',
@@ -9228,6 +15524,22 @@ extension on Translations {
 			'videoDetail.cast.dlnaCastSheet.connectedTo' => ({required Object deviceName}) => 'Connected to: ${deviceName}',
 			'videoDetail.cast.dlnaCastSheet.notConnected' => 'No device connected',
 			'videoDetail.cast.dlnaCastSheet.stopCasting' => 'Stop Casting',
+			'videoDetail.cast.dlnaCastSheet.searchFinished' => ({required Object count}) => 'Search finished, ${count} device(s) found',
+			'videoDetail.cast.dlnaCastSheet.protocolDlna' => 'DLNA',
+			'videoDetail.cast.dlnaCastSheet.protocolGoogleCast' => 'Google Cast',
+			'videoDetail.cast.dlnaCastSheet.addByIp' => 'Add manually',
+			'videoDetail.cast.dlnaCastSheet.addByIpTitle' => 'Add device manually',
+			'videoDetail.cast.dlnaCastSheet.addByIpDesc' => 'Enter the IP address of your TV or streaming box. You can usually find it under Settings → Network → Network status on the TV.',
+			'videoDetail.cast.dlnaCastSheet.addByIpHint' => 'e.g. 192.168.1.20',
+			'videoDetail.cast.dlnaCastSheet.addByIpAction' => 'Find',
+			'videoDetail.cast.dlnaCastSheet.addByIpInvalid' => 'Invalid address. Enter an IPv4 address like 192.168.1.20',
+			'videoDetail.cast.dlnaCastSheet.addByIpNotFound' => ({required Object host}) => 'No cast device found at ${host}',
+			'videoDetail.cast.dlnaCastSheet.troubleshootTitle' => 'Can\'t find your device?',
+			'videoDetail.cast.dlnaCastSheet.troubleshoot' => '• Your phone/computer and the TV must be on the same Wi-Fi. Guest networks and routers with AP isolation block discovery\n• A VPN or proxy app may block discovery; turn it off and try again\n• DLNA and Google Cast (Chromecast) are supported. Apple TV (AirPlay) and some vendors\' proprietary casting protocols are not; make sure DLNA / screen sharing is enabled on the TV\n• Still nothing? Tap "Add manually" and enter the TV\'s IP address',
+			'videoDetail.cast.dlnaCastSheet.failure.unreachable' => 'Can\'t reach the device. Make sure it is on the same Wi-Fi and try turning off your VPN',
+			'videoDetail.cast.dlnaCastSheet.failure.timeout' => 'The device did not respond',
+			'videoDetail.cast.dlnaCastSheet.failure.mediaRejected' => 'The device can\'t play this video (unsupported format or the link can\'t be opened)',
+			'videoDetail.cast.dlnaCastSheet.failure.deviceRejected' => 'The device rejected the cast request',
 			'videoDetail.likeAvatars.dialogTitle' => 'Who\'s secretly liking',
 			'videoDetail.likeAvatars.dialogDescription' => 'Curious who they are? Flip through this "Like Album"~',
 			'videoDetail.likeAvatars.closeTooltip' => 'Close',
@@ -9267,7 +15579,6 @@ extension on Translations {
 			'markdown.iwaraSpecialMarkdownSyntax' => 'Iwara Special Markdown Syntax',
 			'markdown.internalLink' => 'Internal Link',
 			'markdown.supportAutoConvertLinkBelow' => 'Support auto convert link below:',
-			'markdown.convertLinkExample' => '🎬 Video Link\n🖼️ Image Link\n👤 User Link\n📌 Forum Link\n🎵 Playlist Link\n💬 Thread Link',
 			'markdown.mentionUser' => 'Mention User',
 			'markdown.mentionUserDescription' => 'Input @ followed by username, will be automatically converted to user link',
 			'markdown.markdownBasicSyntax' => 'Markdown Basic Syntax',
@@ -9293,6 +15604,9 @@ extension on Translations {
 			'markdown.separatorDescription' => 'Create separator with three or more - symbols',
 			'markdown.separatorSyntax' => '---',
 			'markdown.syntax' => 'Syntax',
+			'forum.attachQuote' => 'Attach quote',
+			'forum.replyToFloor' => ({required Object floor, required Object username}) => 'Reply #${floor} @${username}',
+			'forum.removeQuote' => 'Remove quote',
 			'forum.recent' => 'Recent',
 			'forum.category' => 'Category',
 			'forum.lastReply' => 'Last Reply',
@@ -9357,6 +15671,8 @@ extension on Translations {
 			'forum.leafDescriptions.other' => 'Other unclassified content',
 			'forum.reply' => 'Reply',
 			'forum.pendingReview' => 'Pending Review',
+			'forum.floorNotFound' => 'That post no longer exists',
+			'forum.floorNotLoadedYet' => 'That post is further up — load more replies to jump to it',
 			'forum.editedAt' => 'Edited At',
 			'forum.copySuccess' => 'Copied to clipboard',
 			'forum.copySuccessForMessage' => ({required Object str}) => 'Copied to clipboard: ${str}',
@@ -9408,6 +15724,8 @@ extension on Translations {
 			'notifications.kApprovedPost' => 'Post approved',
 			'notifications.kApprovedForumPost' => 'Forum post approved',
 			'notifications.kRejectedContent' => 'Content review rejected',
+			'notifications.kWarning' => 'Warning from the site',
+			'notifications.kWarningHint' => 'The moderators issued a warning on your account. Please follow the community rules. See the website for details.',
 			'notifications.kUnknownType' => 'Unknown notification type',
 			'conversation.errors.pleaseSelectAUser' => 'Please select a user',
 			'conversation.errors.pleaseEnterATitle' => 'Please enter a title',
@@ -9428,6 +15746,7 @@ extension on Translations {
 			'conversation.deleteThisMessage' => 'Delete this message',
 			'conversation.deleteThisMessageSubtitle' => 'This operation cannot be undone',
 			'conversation.writeMessageHere' => 'Write message here...',
+			'conversation.lastMessageFromMe' => 'You: ',
 			'conversation.sendMessage' => 'Send message',
 			'splash.errors.initializationFailed' => 'Initialization failed, please restart the app',
 			'splash.preparing' => 'Preparing...',
@@ -9482,6 +15801,10 @@ extension on Translations {
 			'download.errors.deleteFileError' => 'Failed to delete file, possibly because the file is being used by another process',
 			'download.errors.deleteTaskError' => 'Failed to delete task',
 			'download.errors.canNotRefreshVideoTask' => 'Failed to refresh video task',
+			'download.errors.videoRemovedCanNotRefresh' => 'This video was deleted or no longer exists, so the download link cannot be refreshed',
+			'download.errors.videoInaccessibleCanNotRefresh' => 'This video is not accessible, it may be private or you may need to sign in again',
+			'download.errors.videoQualityGone' => 'This quality is no longer offered, please add the download again',
+			'download.errors.refreshLinkNetworkFailed' => 'Network error, the download link cannot be refreshed right now, please try again later',
 			'download.errors.taskAlreadyProcessing' => 'Task already processing',
 			'download.errors.taskNotFound' => 'Task not found',
 			'download.errors.failedToLoadTasks' => 'Failed to load tasks',
@@ -9492,6 +15815,14 @@ extension on Translations {
 			'download.downloadList' => 'Download List',
 			'download.viewDownloadList' => 'View Download List',
 			'download.download' => 'Download',
+			'download.selectDownloadTitle' => 'Select Download',
+			'download.qualitySectionLabel' => 'Quality',
+			'download.categorySectionLabel' => 'Category',
+			'download.saveToPreviewLabel' => 'Will save to',
+			'download.saveToPreviewSuggested' => ({required Object name}) => 'Suggested file name: ${name} (editable in the system dialog)',
+			'download.saveToPreviewChange' => 'Change…',
+			'download.lastUsedBadge' => 'Last used',
+			'download.pickedBadge' => 'Selected',
 			'download.startDownloading' => 'Start Downloading',
 			'download.clearAllFailedTasks' => 'Clear All Failed Tasks',
 			'download.clearAllFailedTasksConfirmation' => 'Are you sure you want to clear all failed download tasks? The files of these tasks will also be deleted.',
@@ -9545,12 +15876,71 @@ extension on Translations {
 			'download.allStatus' => 'All Status',
 			'download.typeLabel' => ({required Object label}) => 'Type: ${label}',
 			'download.allTypes' => 'All Types',
+			'download.taskType' => 'Type',
 			'download.video' => 'Video',
 			'download.gallery' => 'Gallery',
 			'download.other' => 'Other',
 			'download.clearFilters' => 'Clear filters',
 			'download.pauseAll' => 'Pause all',
 			'download.resumeAll' => 'Start all',
+			'download.remainingTime' => ({required Object time}) => '${time} left',
+			'download.timeline.today' => 'Today',
+			'download.timeline.yesterday' => 'Yesterday',
+			'download.timeline.thisWeek' => 'This week',
+			'download.timeline.thisMonth' => 'This month',
+			'download.errorTypes.network' => 'Network problem, retry may help',
+			'download.errorTypes.serverRejected' => 'Rejected by server, you may need to sign in again',
+			'download.errorTypes.notFound' => 'Resource is gone or was deleted',
+			'download.errorTypes.diskFull' => 'Not enough storage space',
+			'download.errorTypes.fileInUse' => 'File is in use by another program',
+			'download.errorTypes.permission' => 'No write permission',
+			'download.errorTypes.cancelled' => 'Cancelled',
+			'download.errorTypes.unknown' => 'Unknown error',
+			'download.errorDetailCopied' => 'Error details copied',
+			'download.errorDetailCopyHint' => 'Long press to copy error details',
+			'download.restoredPaused.banner' => ({required Object num}) => '${num} unfinished tasks from last session were paused',
+			'download.restoredPaused.resume' => 'Resume all',
+			'download.restoredPaused.dismiss' => 'Dismiss',
+			'download.actions.open' => 'Open',
+			'download.actions.play' => 'Play',
+			'download.actions.openWith' => 'Open with another app',
+			'download.actions.redownload' => 'Download again',
+			'download.actions.relocate' => 'Move files to…',
+			'download.actions.categorize' => 'Categorize…',
+			'download.actions.viewOnline' => 'View online page',
+			_ => null,
+		} ?? switch (path) {
+			'download.actions.delete' => 'Delete…',
+			'download.actions.redownloadStarted' => ({required Object count}) => 'Started downloading ${count} items again',
+			'download.actions.redownloadNone' => 'Nothing to download again',
+			'download.actions.deleteTitle' => ({required Object count}) => 'Delete ${count} downloads?',
+			'download.actions.deleteSummary' => ({required Object count, required Object size}) => '${count} items · ${size}',
+			'download.actions.deleteSummaryNoSize' => ({required Object count}) => '${count} items',
+			'download.actions.deleteGalleryNote' => ({required Object count}) => 'Size of ${count} galleries not included',
+			'download.actions.deleteFiles' => 'Also delete files from disk',
+			'download.actions.deleteFilesDesc' => 'When off, only the list entries are removed and the files stay where they are',
+			'download.actions.deleteFilesAllMissing' => 'The files are already gone; only the entries will be removed',
+			'download.actions.deleteDone' => ({required Object count}) => 'Deleted ${count} items',
+			'download.actions.deletePartial' => ({required Object failed}) => 'Could not delete the files of ${failed} items (they may be in use); their entries were kept',
+			'download.actions.removeRecordAnyway' => 'Remove entries anyway',
+			'download.actions.fileMissing' => 'File is missing',
+			'download.actions.filePending' => 'File not found right now, it may still be recoverable',
+			'download.actions.statusActive' => 'In progress',
+			'download.actions.statusCompleted' => 'Completed',
+			'download.actions.needsAttention' => 'Needs attention',
+			'download.actions.needsAttentionCount' => ({required Object count}) => 'Needs attention · ${count}',
+			'download.actions.organize' => 'Organize',
+			'download.actions.checkIntegrity' => 'Check file integrity…',
+			'download.actions.migrateToCurrent' => 'Move to current download folder…',
+			'download.actions.migrateNone' => 'Everything is already in the current download folder',
+			'download.notice.failed' => ({required Object count}) => '${count} downloads failed',
+			'download.notice.retryAll' => 'Retry all',
+			'download.notice.view' => 'View',
+			'download.notice.missing' => ({required Object count}) => 'Files of ${count} downloaded items are missing',
+			'download.notice.handle' => 'Handle…',
+			'download.notice.outside' => ({required Object count}) => '${count} items are still in the old download folder',
+			'download.notice.migrate' => 'Move',
+			'download.notice.dismiss' => 'Dismiss',
 			'download.emptyTaskList' => 'No download tasks yet',
 			'download.noMatchingTasks' => 'No matching tasks',
 			'download.deleteByDate.menuTitle' => 'Delete by date',
@@ -9570,10 +15960,145 @@ extension on Translations {
 			'download.deleteByDate.deleting' => ({required Object done, required Object total}) => 'Deleting ${done}/${total}…',
 			'download.deleteByDate.resultSuccess' => ({required Object count}) => 'Deleted ${count} task(s)',
 			'download.deleteByDate.resultPartial' => ({required Object deleted, required Object skipped}) => 'Deleted ${deleted} task(s); ${skipped} skipped (in use)',
+			'download.relocation.moveFiles' => 'Move files',
+			'download.relocation.moveFilesEllipsis' => 'Move files…',
+			'download.relocation.chooseDestination' => 'Move files to',
+			'download.relocation.currentDownloadDir' => 'Current download folder',
+			'download.relocation.otherFolder' => 'Choose another folder…',
+			'download.relocation.pickerUnsupported' => 'Folders can\'t be picked on this device. Downloads stay in the app\'s own folder.',
+			'download.relocation.planning' => 'Checking files…',
+			'download.relocation.confirmTitle' => 'Move files?',
+			'download.relocation.confirmNote' => 'Files are moved on disk. Watch progress, VR settings and favorites move with them.',
+			'download.relocation.nothingToMove' => 'Nothing in the selection can be moved. See the reason for each item below.',
+			'download.relocation.move' => 'Move',
+			'download.relocation.moving' => ({required Object done, required Object total}) => 'Moving ${done}/${total}',
+			'download.relocation.stop' => 'Stop',
+			'download.relocation.stopping' => 'Stopping after the current item…',
+			'download.relocation.resultTitle' => 'Move finished',
+			'download.relocation.resultMoved' => ({required Object count}) => '${count} item(s) moved',
+			'download.relocation.cancelled' => 'Stopped. Items already moved are complete.',
+			'download.relocation.alreadyRunning' => 'Another move is already in progress',
+			'download.relocation.destination' => 'Destination',
+			'download.relocation.statMove' => 'To move',
+			'download.relocation.statSkip' => 'Skipped',
+			'download.relocation.statRenamed' => 'Renamed',
+			'download.relocation.statMoved' => 'Moved',
+			'download.relocation.statFailed' => 'Not moved',
+			'download.relocation.statLeftover' => 'Left behind',
+			'download.relocation.sectionMove' => 'Will be moved',
+			'download.relocation.sectionSkip' => 'Will be skipped',
+			'download.relocation.sectionMoved' => 'Moved',
+			'download.relocation.sectionFailed' => 'Not moved (left where it was)',
+			'download.relocation.sectionLeftover' => 'Old folders not fully removed',
+			'download.relocation.leftoverHint' => 'The copy at the new location is complete. These leftovers can be deleted.',
+			'download.relocation.from' => 'From',
+			'download.relocation.to' => 'To',
+			'download.relocation.renamedBadge' => ({required Object name}) => 'Name taken, will be saved as "${name}"',
+			'download.relocation.showPaths' => 'Show paths',
+			'download.relocation.hidePaths' => 'Hide paths',
+			'download.relocation.revealInFolder' => 'Show in folder',
+			'download.relocation.copyPath' => 'Copy path',
+			'download.relocation.pathCopied' => 'Path copied',
+			'download.relocation.stateDownloading' => ({required Object percent}) => 'downloading, ${percent}%',
+			'download.relocation.statePending' => 'waiting to download',
+			'download.relocation.statePaused' => ({required Object percent}) => 'paused at ${percent}%',
+			'download.relocation.stateFailed' => 'download failed',
+			'download.relocation.skipAlreadyThere' => 'Already in this folder',
+			'download.relocation.skipInsideSource' => 'The destination is inside this gallery\'s own folder',
+			'download.relocation.reasonBusy' => 'Busy with another operation (deleting or moving)',
+			'download.relocation.reasonSourceLocked' => 'The file is in use (for example, playing), so it couldn\'t be removed from the old location. Nothing was changed.',
+			'download.relocation.reasonNoSpace' => 'The destination ran out of space. The rest of the batch was stopped.',
+			'download.relocation.reasonVerifyFailed' => 'The copy didn\'t match the original\'s size. The copy was discarded.',
+			'download.relocation.reasonIoError' => 'Couldn\'t read or write the file. Nothing was changed.',
+			'download.relocation.systemMessage' => ({required Object message}) => 'System message: ${message}',
+			'download.relocation.outsideTitle' => ({required Object count}) => '${count} downloaded item(s) are outside this folder',
+			'download.relocation.outsideSubtitle' => 'They still play where they are. Move them here to keep everything together.',
+			'download.relocation.moveHere' => 'Move here',
+			'download.relocation.missingTitle' => 'Files not found',
+			'download.relocation.recordedLocation' => 'Recorded location',
+			'download.relocation.legendExists' => 'still exists',
+			'download.relocation.legendMissing' => 'missing',
+			'download.relocation.diagVolume' => ({required Object volume}) => 'Storage "${volume}" is not available. The SD card or external drive may not be connected.',
+			'download.relocation.diagVolumeShort' => ({required Object volume}) => 'storage "${volume}" not connected',
+			'download.relocation.diagContainer' => 'After an app update, the system moved the app\'s storage. The file is still here:',
+			'download.relocation.diagContainerShort' => 'app storage moved after update',
+			'download.relocation.diagNoAccess' => 'The app doesn\'t have permission to read this location. Grant "All files access" and check again.',
+			'download.relocation.diagNoAccessShort' => 'no permission to read this location',
+			'download.relocation.diagFolder' => ({required Object folder}) => 'The folder "${folder}" no longer exists.',
+			'download.relocation.diagFolderShort' => ({required Object folder}) => 'folder "${folder}" no longer exists',
+			'download.relocation.diagFile' => ({required Object name}) => 'The folder is still there, but "${name}" isn\'t in it.',
+			'download.relocation.diagFileShort' => 'not found in its folder',
+			'download.relocation.diagCandidates' => 'Found something in that folder that looks like it (maybe renamed):',
+			'download.relocation.diagNoCandidates' => 'Nothing with the same size was found in that folder.',
+			'download.relocation.useThis' => 'Use this',
+			'download.relocation.fixPath' => 'Fix path',
+			'download.relocation.checkAgain' => 'Check again',
+			'download.relocation.grantPermission' => 'Grant permission',
+			'download.relocation.locate' => 'Find in another folder…',
+			'download.relocation.deleteRecord' => 'Delete record',
+			'download.relocation.locateNotFound' => 'This download\'s files aren\'t in that folder',
+			'download.relocation.located' => 'Found. The record now points to the new location.',
+			'download.relocation.stillMissing' => 'Still not found',
+			'download.relocation.downloadedOn' => ({required Object date}) => 'Downloaded ${date}',
+			'download.relocation.galleryImages' => ({required Object count}) => '${count} images',
+			'download.relocation.unfinishedDownloading' => ({required Object percent}) => 'Downloading ${percent}%: paused first, the downloaded part moves too, then continues',
+			'download.relocation.unfinishedPending' => 'Waiting to download: re-queued after the move',
+			'download.relocation.unfinishedPaused' => ({required Object percent}) => 'Paused at ${percent}%: the downloaded part moves too, stays paused',
+			'download.relocation.unfinishedFailed' => 'Download failed: the downloaded part moves too',
+			'download.relocation.noDataYet' => 'Nothing downloaded yet, only the save location changes',
+			'download.relocation.missingGroup' => ({required Object count}) => '${count} item(s) with missing files',
+			'download.relocation.missingSkip' => 'Leave as is',
+			'download.relocation.missingRedownload' => 'Re-download to the destination',
+			'download.relocation.missingRemove' => 'Remove records',
+			'download.relocation.missingRemoveVolumeNote' => ({required Object count}) => '${count} of them are on storage that isnt connected and wont be removed',
+			'download.relocation.failedGroup' => ({required Object count}) => '${count} failed download(s)',
+			'download.relocation.failedMoveOnly' => 'Just move',
+			'download.relocation.failedMoveAndRetry' => 'Move, then re-download',
+			'download.relocation.failedRemove' => 'Remove tasks',
+			'download.relocation.failedRemoveNote' => 'Their partially downloaded files are deleted too',
+			'download.relocation.execute' => 'Apply',
+			'download.relocation.actionWillRedownload' => 'Will be re-downloaded to the destination',
+			'download.relocation.actionWillRemove' => 'This record will be removed',
+			'download.relocation.actionWillKeep' => 'Storage not connected, will be kept',
+			'download.relocation.actionWillRetry' => 'Re-downloaded after the move',
+			'download.relocation.actionWillRemoveTask' => 'This task will be removed',
+			'download.relocation.statRedownload' => 'Re-download',
+			'download.relocation.statRemoved' => 'Removed',
+			'download.relocation.sectionRedownloaded' => 'Re-download started',
+			'download.relocation.sectionRedownloadFailed' => 'Couldnt start re-download',
+			'download.relocation.redownloadFailedHint' => 'Usually the download link is no longer valid (the work was deleted or made private). You can retry later from the download list.',
+			'download.relocation.sectionRemoved' => 'Removed',
+			'download.relocation.sectionKept' => 'Kept (storage not connected)',
+			'download.relocation.redownload' => 'Re-download',
+			'download.relocation.redownloadStarted' => 'Re-download started',
+			'download.relocation.redownloadNotStarted' => 'Couldnt start re-download',
+			'download.relocation.diagFileShortWithCandidates' => 'a file with the same size is in its folder, maybe renamed',
+			'download.relocation.cleanupMenu' => 'Clean up broken records…',
+			'download.relocation.cleanupScanning' => ({required Object done, required Object total}) => 'Checking ${done}/${total}',
+			'download.relocation.cleanupTitle' => 'Clean up broken records',
+			'download.relocation.cleanupNone' => ({required Object count}) => 'Checked ${count} completed download(s). All files are there.',
+			'download.relocation.statChecked' => 'Checked',
+			'download.relocation.statMissing' => 'Missing',
+			'download.relocation.statKeep' => 'Keep',
+			'download.relocation.cleanupGroupGone' => 'Files are gone',
+			'download.relocation.cleanupGroupRecoverable' => 'May still be recoverable',
+			'download.relocation.cleanupRecoverableHint' => 'Storage not connected, no permission, or maybe renamed. Not selected by default. Open an item to see details and recover it.',
+			'download.relocation.selectAll' => 'Select all',
+			'download.relocation.selectNone' => 'Select none',
+			'download.relocation.removeSelected' => ({required Object count}) => 'Remove selected (${count})',
+			'download.relocation.redownloadSelected' => ({required Object count}) => 'Re-download selected (${count})',
+			'download.relocation.processing' => ({required Object done, required Object total}) => 'Processing ${done}/${total}',
+			'download.relocation.cleanupRemoved' => ({required Object count}) => '${count} record(s) removed',
+			'download.relocation.cleanupRedownloaded' => ({required Object count}) => 'Re-download started for ${count} item(s)',
+			'download.relocation.tapForDetail' => 'Details',
+			'download.relocation.deleteRecordFailed' => 'Couldnt delete the record. Try again later.',
+			'download.relocation.sectionNotAttempted' => 'Not processed (stopped, left as is)',
+			'download.relocation.unexpectedError' => ({required Object message}) => 'Stopped because of an error: ${message}. Items already moved are complete.',
 			'download.category.manageTitle' => 'Manage categories',
 			'download.category.label' => 'Categories',
 			'download.category.uncategorized' => 'Uncategorized',
 			'download.category.manage' => 'Manage',
+			'download.category.createShortcut' => 'New',
 			'download.category.newCategoryHint' => 'New category name',
 			'download.category.createSuccess' => 'Category created',
 			'download.category.createFailed' => 'Failed to create category',
@@ -9589,17 +16114,89 @@ extension on Translations {
 			'download.category.renameSuccess' => 'Category renamed',
 			'download.category.renameFailed' => 'Failed to rename category',
 			'download.category.deleteTitle' => 'Delete category',
-			'download.category.deleteConfirm' => ({required Object title, required Object count}) => 'Delete category "${title}"? Its ${count} download(s) will be moved to Uncategorized; the files will not be deleted.',
+			'download.category.deleteConfirm' => ({required Object title, required Object count}) => 'Delete the category "${title}"? The ${count} items in it move to Uncategorized. No files are deleted.',
 			'download.category.deleteSuccess' => 'Category deleted',
 			'download.category.deleteFailed' => 'Failed to delete category',
+			'download.location.sectionTitle' => 'Save location',
+			'download.location.behaviorSection' => 'Download behavior',
+			'download.location.namingSection' => 'File naming',
+			'download.location.advancedSection' => 'Advanced',
+			'download.location.advancedSubtitle' => 'Write diagnostics and other tools',
+			'download.location.volumeInternal' => 'Internal storage',
+			'download.location.volumeSdCard' => 'SD card',
+			'download.location.volumeExternalDrive' => 'External drive',
+			'download.location.appSpace' => 'App-only storage',
+			'download.location.downloadsFolder' => 'Downloads',
+			'download.location.askEveryTime' => 'Ask every time',
+			'download.location.askEveryTimeDesc' => ({required Object location}) => 'Choose where to save for each download. Batch downloads go to ${location}',
+			'download.location.firstDownloadNotice' => ({required Object location}) => 'Download started. Files are saved to "${location}". You can change this in download settings',
+			'download.location.freeSpace' => ({required Object size}) => '${size} free',
+			'download.location.statusWritable' => 'Writable',
+			'download.location.statusNeedsPermission' => 'Needs permission',
+			'download.location.statusFallback' => 'Temporarily redirected',
+			'download.location.statusLowSpace' => 'Low space',
+			'download.location.statusChecking' => 'Checking',
+			'download.location.grant' => 'Grant',
+			'download.location.fix' => 'Fix',
+			'download.location.changeLocation' => 'Change location',
+			'download.location.openInFileManager' => 'Open in file manager',
+			'download.location.moreActions' => 'More',
+			'download.location.copyPath' => 'Copy path',
+			'download.location.pathCopied' => 'Path copied',
+			'download.location.manualInput' => 'Enter path manually (advanced)',
+			'download.location.restoreDefault' => 'Restore default',
+			'download.location.runDiagnostics' => 'Run diagnostics',
+			'download.location.restoredDefault' => 'Restored the default location',
+			'download.location.sheetTitle' => 'Choose download location',
+			'download.location.chooseOtherFolder' => 'Choose another folder…',
+			'download.location.chooseOtherFolderDesc' => 'Pick one with the system file picker',
+			'download.location.optionRecommendedDesc' => 'Recommended · no permission needed',
+			'download.location.optionRecommendedLegacyDesc' => 'Recommended · needs storage permission',
+			'download.location.optionAppPrivateDesc' => 'Deleted on uninstall · hidden from the gallery',
+			'download.location.optionRemovableDesc' => 'Needs "All files access"',
+			'download.location.optionDesktopDownloadsDesc' => 'Recommended · your Downloads folder',
+			'download.location.optionAskEveryTimeDesc' => 'Pick a folder for each download',
+			'download.location.current' => 'Current',
+			'download.location.fallbackBanner' => 'Your last download was temporarily saved to app storage because the chosen folder could not be used.',
+			'download.location.fallbackReasonPermission' => 'storage permission is missing',
+			'download.location.fallbackReasonVolumeMissing' => 'the storage device is not connected',
+			'download.location.fallbackReasonCannotCreate' => 'the folder could not be created',
+			'download.location.fallbackReasonNotWritable' => 'the folder cannot be written to',
+			'download.location.fallbackDetail' => ({required Object reason}) => 'Temporarily redirected: ${reason}',
+			'download.location.errorUnresolvable' => 'This location belongs to a cloud drive or another app and cannot be written to directly. Choose a folder on your device storage or SD card.',
+			'download.location.errorNotWritable' => 'This folder cannot be written to (read-only, protected by the system, or disconnected). The location was not changed.',
+			'download.location.errorVolumeMissing' => 'This storage device cannot be found (removed or not connected). The location was not changed.',
+			'download.location.permissionTitle' => 'Permission needed',
+			'download.location.permissionAllFiles' => 'Writing to this folder needs "All files access". If you\'d rather not allow that, use "Downloads › LoveIwara" instead.',
+			'download.location.permissionLegacy' => 'Writing to this folder needs the storage permission. If you\'d rather not allow that, use app-only storage instead.',
+			'download.location.useDownloadsInstead' => 'Use Downloads › LoveIwara',
+			'download.location.useAppSpaceInstead' => 'Use app-only storage',
+			'download.location.goToSettings' => 'Grant',
+			'download.location.permissionDenied' => 'Permission was not granted. The location was not changed.',
+			'download.location.checking' => 'Checking this location…',
+			'download.location.confirmTitle' => 'Use this location?',
+			'download.location.confirmFree' => ({required Object size}) => '${size} free',
+			'download.location.confirmOutside' => ({required Object count}) => '${count} downloaded item(s) stay in the old location',
+			'download.location.confirmOutsideDesc' => 'New downloads will be saved here. What about the ones you already have?',
+			'download.location.moveThem' => 'Move them here',
+			'download.location.keepThem' => 'Keep them where they are',
+			'download.location.decideLater' => 'Decide later',
+			'download.location.useThisLocation' => 'Use this location',
+			'download.location.locationChanged' => 'Download location changed',
+			'download.location.manualTitle' => 'Enter path manually',
+			'download.location.manualLabel' => 'Folder path',
+			'download.location.manualHint' => 'e.g. /storage/emulated/0/Download/LoveIwara',
+			'download.location.manualSubmit' => 'Check and use',
+			'download.location.manualEmpty' => 'Enter a path',
+			'download.location.manualNotAbsolute' => 'Enter a full absolute path',
+			'download.location.fixStillFailing' => 'This location still cannot be used. Choose another one.',
+			'download.location.fixed' => 'The location works again',
 			'download.maxConcurrentDownloads' => 'Max concurrent downloads',
 			'download.maxConcurrentDownloadsDesc' => 'Number of tasks downloading at the same time (1-5)',
 			'download.stillInDevelopment' => 'Still in development',
 			'download.saveToAppDirectory' => 'Save to app directory',
 			'download.alreadyDownloadedWithQuality' => 'Already downloaded with the same quality, continue downloading?',
 			'download.alreadyDownloadedWithQualities' => ({required Object qualities}) => 'Already downloaded with qualities: ${qualities}, continue downloading?',
-			_ => null,
-		} ?? switch (path) {
 			'download.otherQualities' => 'Other qualities',
 			'download.batchDownload.title' => 'Batch Download',
 			'download.batchDownload.downloadTaskAlreadyRunning' => 'A task is already running, please wait.',
@@ -9634,8 +16231,17 @@ extension on Translations {
 			'downloadNotifications.failedBody' => ({required Object name}) => '${name} failed to download',
 			'downloadNotifications.completedToast' => ({required Object name}) => '${name} downloaded',
 			'downloadNotifications.failedToast' => ({required Object name}) => '${name} download failed',
+			'downloadNotifications.savedToFolder' => ({required Object dir}) => 'Saved to ${dir}',
+			'downloadNotifications.savedAsRenamed' => ({required Object name}) => 'Saved as ${name} — a file with the same name already exists',
+			'downloadNotifications.savedToAppFolder' => ({required Object target, required Object reason}) => 'Saved to the app folder — could not write ${target} (${reason})',
+			'downloadNotifications.viewFolder' => 'View folder',
+			'downloadNotifications.fixInSettings' => 'Fix in Settings',
 			'downloadNotifications.channelName' => 'Download status',
 			'downloadNotifications.channelDescription' => 'Notifications for completed and failed downloads',
+			'downloadNotifications.progressChannelName' => 'Download progress',
+			'downloadNotifications.progressChannelDescription' => 'Shown while downloads are running so they keep going with the screen off or in another app',
+			'downloadNotifications.ongoingTitle' => ({required Object count}) => 'Downloading ${count}',
+			'downloadNotifications.ongoingQueued' => ({required Object count}) => '${count} queued',
 			'favorite.errors.addFailed' => 'Add failed',
 			'favorite.errors.addSuccess' => 'Add success',
 			'favorite.errors.deleteFolderFailed' => 'Delete folder failed',
@@ -9673,6 +16279,11 @@ extension on Translations {
 			'favorite.editFolderSuccess' => 'Folder updated successfully',
 			'favorite.editFolderFailed' => 'Failed to update folder',
 			'favorite.searchTags' => 'Search tags',
+			'favorite.noTagsInFolder' => 'No tags on the items in this folder yet',
+			'favorite.tagFilterMatchAll' => 'Shows only items carrying every selected tag',
+			'favorite.clearSelectedTags' => 'Clear selected tags',
+			'favorite.selectedTagCount' => ({required Object count}) => '${count} selected',
+			'favorite.noMatchingTags' => 'No matching tags',
 			'translation.currentService' => 'Current Service',
 			'translation.testConnection' => 'Test Connection',
 			'translation.testConnectionSuccess' => 'Test connection success',
@@ -9811,6 +16422,8 @@ extension on Translations {
 			'translation.thinking' => 'Thinking...',
 			'translation.thoughtProcess' => 'Thought Process',
 			'translation.modelCompatibility' => 'Model Compatibility',
+			_ => null,
+		} ?? switch (path) {
 			'translation.modelCompatibilityDescription' => 'Adapt request parameters for modern models such as reasoning models (o1/o3, DeepSeek-R1, QwQ)',
 			'translation.reasoningModel' => 'Reasoning Model',
 			'translation.reasoningModelDescription' => 'For o1/o3, DeepSeek-R1, QwQ, etc. Folds the prompt into the user message, omits temperature, and uses max_completion_tokens',
@@ -9846,6 +16459,11 @@ extension on Translations {
 			'translation.selectModel' => 'Select Model',
 			'translation.searchModel' => 'Search model',
 			'translation.noModelsFound' => 'No models found',
+			'bottomNav.video' => 'Video',
+			'bottomNav.gallery' => 'Gallery',
+			'bottomNav.subscription' => 'Feed',
+			'bottomNav.community' => 'Forum',
+			'bottomNav.localMedia' => 'Local',
 			'navigationOrderSettings.title' => 'Navigation Order Settings',
 			'navigationOrderSettings.customNavigationOrder' => 'Custom Navigation Order',
 			'navigationOrderSettings.customNavigationOrderDesc' => 'Drag to adjust the display order of pages in the bottom navigation bar and sidebar',
@@ -9863,12 +16481,14 @@ extension on Translations {
 			'navigationOrderSettings.show' => 'Show',
 			'navigationOrderSettings.hide' => 'Hide',
 			'navigationOrderSettings.hidden' => 'Hidden',
-			'navigationOrderSettings.hideHint' => 'Tap the eye icon to show or hide Forum and News',
+			'navigationOrderSettings.hideHint' => 'Tap the eye icon to show or hide Community and local files',
 			'navigationOrderSettings.videoDescription' => 'Browse popular video content',
 			'navigationOrderSettings.galleryDescription' => 'Browse images and galleries',
 			'navigationOrderSettings.subscriptionDescription' => 'View latest content from followed users',
 			'navigationOrderSettings.forumDescription' => 'Participate in community discussions',
 			'navigationOrderSettings.newsDescription' => 'Browse official news, articles, and broadcasts',
+			'navigationOrderSettings.communityDescription' => 'Forum discussions plus official news, articles and broadcasts',
+			'navigationOrderSettings.localMediaDescription' => 'Browse videos and images stored on this device',
 			'news.title' => 'News',
 			'news.newsUpdates' => 'News Updates',
 			'news.articles' => 'Articles',
@@ -9881,6 +16501,9 @@ extension on Translations {
 			'displaySettings.navigationOrderSettings' => 'Navigation Order Settings',
 			'displaySettings.customNavigationOrder' => 'Custom Navigation Order',
 			'displaySettings.customNavigationOrderDesc' => 'Adjust the display order of pages in the bottom navigation bar and sidebar',
+			'displaySettings.mediaCardSettings' => 'Media cards',
+			'displaySettings.followingMarkTitle' => 'Mark followed creators',
+			'displaySettings.followingMarkDesc' => 'People you follow get a check on their avatar, special follows a star. The subscriptions page shows only stars, and a creator\'s own page leaves the creator unmarked',
 			'layoutSettings.title' => 'Layout Settings',
 			'layoutSettings.descriptionTitle' => 'Layout Configuration Description',
 			'layoutSettings.descriptionContent' => 'The configuration here will determine the number of columns displayed in video and gallery list pages. You can choose auto mode to let the system automatically adjust based on screen width, or choose manual mode to fix the column count.',
@@ -9944,6 +16567,12 @@ extension on Translations {
 			'mediaPlayer.checkNetworkConnection' => 'Please check your network connection and try again',
 			'mediaPlayer.appMayLackMediaPermission' => 'The app may lack necessary media playback permissions',
 			'mediaPlayer.tryOtherVideoPlayer' => 'Please try using other video players',
+			'mediaPlayer.unrecognizedVideoFormat' => 'Unrecognized video file',
+			'mediaPlayer.unrecognizedVideoFormatSuggestion' => 'The link may have expired, or the response was not a video. Try again, or open it with another app.',
+			'mediaPlayer.accessDenied' => 'The server refused this request (403)',
+			'mediaPlayer.accessDeniedSuggestion' => 'The playback link has most likely expired. Tap Retry to fetch it again, or open it with another app.',
+			'mediaPlayer.mute' => 'Mute',
+			'mediaPlayer.unmute' => 'Unmute',
 			'mediaPlayer.video' => 'VIDEO',
 			'mediaPlayer.serverSelector' => 'CDN Server Selection',
 			'mediaPlayer.serverSelectorDescription' => 'Select the server with the lowest latency for the best playback experience',
@@ -9968,6 +16597,7 @@ extension on Translations {
 			'mediaPlayer.localVideoPathEmpty' => 'Local video path is empty',
 			'mediaPlayer.localVideoFileNotExists' => ({required Object path}) => 'Local video file does not exist: ${path}',
 			'mediaPlayer.unableToPlayLocalVideo' => ({required Object error}) => 'Unable to play local video: ${error}',
+			'mediaPlayer.unableToPlayNasVideo' => ({required Object error}) => 'Unable to play the NAS video: ${error}',
 			'mediaPlayer.dropVideoFileHere' => 'Drop video file here to play',
 			'mediaPlayer.supportedFormats' => 'Supported formats: MP4, MKV, AVI, MOV, WEBM, etc.',
 			'mediaPlayer.noSupportedVideoFile' => 'No supported video file found',
@@ -9976,6 +16606,17 @@ extension on Translations {
 			'mediaPlayer.videoLoadErrorWithDetail' => ({required Object event}) => 'Video load error: ${event}',
 			'mediaPlayer.playbackFailureDiagnosticsHint' => 'Repeated playback failures detected. Go to Settings > Diagnostics & Feedback to export logs.',
 			'mediaPlayer.openSettingsAction' => 'View',
+			'mediaPlayer.notice.semanticsPrefix' => ({required Object message}) => 'Playback notice: ${message}',
+			'mediaPlayer.notice.networkUnstable' => 'Check your network; playback may stutter',
+			'mediaPlayer.notice.audioTrackUnavailable' => 'No sound available; the video keeps playing',
+			'mediaPlayer.notice.hardwareDecodeFellBack' => 'Switched to software decoding; may use more power',
+			'mediaPlayer.notice.videoDecodeProblem' => 'Try another quality; the picture may glitch',
+			'mediaPlayer.notice.repeatedPlaybackProblems' => 'Export logs to report repeated playback issues',
+			'mediaPlayer.notice.issuesSheetTitle' => 'Playback issues',
+			'mediaPlayer.notice.issueOccurrences' => ({required Object count}) => 'Occurred ${count} times',
+			'mediaPlayer.notice.issueAtPosition' => ({required Object position}) => 'At ${position}',
+			'mediaPlayer.notice.noIssuesRecorded' => 'No issues recorded',
+			'mediaPlayer.notice.exportLogsAction' => 'Export logs',
 			'mediaPlayer.imageLoadFailed' => 'Image Load Failed',
 			'mediaPlayer.unsupportedImageFormat' => 'Unsupported Image Format',
 			'mediaPlayer.tryOtherViewer' => 'Please try using other viewers',
@@ -9987,7 +16628,12 @@ extension on Translations {
 			'diagnostics.secureStorageHealthy' => 'Available',
 			'diagnostics.secureStorageRecovered' => 'Self-healed by reset (previous data cleared)',
 			'diagnostics.secureStorageUnavailable' => 'Unavailable (login saved with fallback encryption)',
+			'diagnostics.secureStoragePlatformOptOut' => 'Local encryption by platform policy (system keychain not used on macOS)',
 			'diagnostics.secureStorageDualWrite' => ' (dual-write protection on)',
+			'diagnostics.schemaHealthLabel' => 'Database schema',
+			'diagnostics.schemaHealthOk' => 'OK',
+			'diagnostics.schemaHealthRepairedNow' => 'Repaired by the safety net on this launch (migration did not take effect)',
+			'diagnostics.schemaHealthRepairedBefore' => 'Was repaired by the safety net before',
 			'diagnostics.logPolicySectionTitle' => 'Log Policy',
 			'diagnostics.configServiceUnavailable' => 'Config service is not initialized. Log policy cannot be adjusted.',
 			'diagnostics.enableLoggingTitle' => 'Enable logging',
@@ -10112,8 +16758,6 @@ extension on Translations {
 			'log.today' => 'Today',
 			'log.selectMergeRange' => 'Select Merge Range',
 			'log.selectMergeRangeHint' => 'Please select the log time range to merge',
-			_ => null,
-		} ?? switch (path) {
 			'log.selectMergeRangeDays' => ({required Object days}) => 'Recent ${days} days',
 			'log.logStats' => 'Log Stats',
 			'log.todayLogs' => ({required Object count}) => 'Today Logs: ${count} logs',
@@ -10125,6 +16769,8 @@ extension on Translations {
 			'log.newSizeLimit' => ({required Object size}) => 'New size limit: ${size}',
 			'log.confirmToContinue' => 'Confirm to continue',
 			'log.logSizeLimitSetSuccess' => ({required Object size}) => 'Log size limit set to ${size}',
+			'emoji.recentlyUsed' => 'Recent',
+			'emoji.insertedCount' => ({required Object count}) => '${count} inserted',
 			'emoji.name' => 'Emoji',
 			'emoji.size' => 'Size',
 			'emoji.small' => 'Small',
@@ -10257,6 +16903,7 @@ extension on Translations {
 			'searchFilter.sortTypes.latest' => 'Latest',
 			'searchFilter.sortTypes.views' => 'Views',
 			'searchFilter.sortTypes.likes' => 'Likes',
+			'searchFilter.drawerSubtitle' => 'Changes apply instantly',
 			'firstTimeSetup.welcome.title' => 'Welcome',
 			'firstTimeSetup.welcome.subtitle' => 'Let\'s start your personalized setup journey',
 			'firstTimeSetup.welcome.description' => 'Just a few steps to tailor the best experience for you',
@@ -10273,6 +16920,9 @@ extension on Translations {
 			'firstTimeSetup.player.title' => 'Player Settings',
 			'firstTimeSetup.player.subtitle' => 'Configure playback controls',
 			'firstTimeSetup.player.description' => 'Quickly set commonly used playback preferences',
+			'firstTimeSetup.spatial.title' => 'Spatial Playback',
+			'firstTimeSetup.spatial.subtitle' => 'Watching and browsing on the headset',
+			'firstTimeSetup.spatial.description' => 'On the headset, videos and galleries appear in the space around you instead of inside this floating panel',
 			'firstTimeSetup.completion.title' => 'Complete Setup',
 			'firstTimeSetup.completion.subtitle' => 'You\'re ready to start your journey',
 			'firstTimeSetup.completion.description' => 'Please read and agree to the related agreements',
@@ -10281,8 +16931,13 @@ extension on Translations {
 			'firstTimeSetup.completion.checkboxTitle' => 'I have read and agree to the user agreement and community rules',
 			'firstTimeSetup.completion.checkboxSubtitle' => 'You cannot use the app if you disagree',
 			'firstTimeSetup.common.settingsChangeableTip' => 'These settings can be changed anytime in Settings',
+			'firstTimeSetup.common.previousStep' => 'Previous step',
+			'firstTimeSetup.common.nextStep' => 'Next step',
+			'firstTimeSetup.common.finishSetup' => 'Finish setup',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => 'Please agree to the user agreement and community rules first',
 			'proxyHelper.systemProxyDetected' => 'System proxy detected',
+			_ => null,
+		} ?? switch (path) {
 			'proxyHelper.copied' => 'Copied',
 			'proxyHelper.copy' => 'Copy',
 			'tagSelector.selectTags' => 'Select Tags',
@@ -10352,6 +17007,8 @@ extension on Translations {
 			'anime4k.presetNames.mode_a_fast_darken' => 'Mode A (Fast) + Line Darkening',
 			'anime4k.presetNames.mode_a_hq_thin' => 'Mode A (HQ) + Line Thinning',
 			'anime4k.performanceTip' => '💡 Tip: Choose appropriate presets based on device performance. Low-end devices are recommended to use lightweight presets.',
+			'anime4k.compatibilityTip' => '⚠️ Some mobile GPUs (e.g. Kirin 980 / Mali-G76) cannot render any custom shader. If the picture turns black while audio keeps playing, turn Anime4K off here.',
+			'anime4k.autoDisabledOnRenderFailure' => 'Your device\'s GPU failed to render the Anime4K shader, so it has been turned off automatically.',
 			'siteMode.title' => 'Site Mode',
 			'siteMode.mainSite' => 'Main',
 			'siteMode.aiSite' => 'AI',
@@ -10396,9 +17053,21 @@ extension on Translations {
 			'defaultBlacklistReminder.content' => 'Your account is still using the tag blacklist that the website automatically applies to every new account. Would you like to review and manage it?',
 			'defaultBlacklistReminder.goManage' => 'Manage',
 			'defaultBlacklistReminder.dismiss' => 'Not now',
+			'hideSensitiveReminder.contentFilter' => 'Content filtering',
+			'hideSensitiveReminder.desc' => 'When on, every video and image with a sensitive tag is hidden from search and lists. This is separate from your tag blacklist: even if those tags are not blacklisted, the content stays hidden. Synced with your iwara account settings.',
+			'hideSensitiveReminder.blacklistHint' => 'Hides only the tags you added yourself',
+			'hideSensitiveReminder.turnedOff' => '“Hide Sensitive Content” is off. Refresh a list to see the change.',
+			'hideSensitiveReminder.turnedOn' => '“Hide Sensitive Content” is on',
+			'hideSensitiveReminder.updateFailed' => ({required Object error}) => 'Failed to update “Hide Sensitive Content”: ${error}',
+			'hideSensitiveReminder.reminderTitle' => '“Hide Sensitive Content” is on',
+			'hideSensitiveReminder.reminderContent' => 'Your iwara account has “Hide Sensitive Content” turned on. It hides every video and image with a sensitive tag from search and lists. This is separate from the tag blacklist: even if those tags are not on your blacklist, the content stays hidden while it is on.\n\nWe will only remind you once. You can change it any time on the Tag Blacklist page or your profile page.',
+			'hideSensitiveReminder.keepOn' => 'Keep it on',
+			'hideSensitiveReminder.goSettings' => 'Settings',
+			'hideSensitiveReminder.turnOff' => 'Turn off',
 			'colorVisionAssist.title' => 'Color Vision Assist',
 			'colorVisionAssist.description' => 'Corrects video colors for color-vision-deficient viewers, can be used together with Anime4K',
 			'colorVisionAssist.galleryDescription' => 'Corrects gallery image colors for color-vision-deficient viewers (independent of the player switch)',
+			'colorVisionAssist.galleryDescriptionSpatial' => 'Corrects gallery image colors for color-vision-deficient viewers. Applies only to the 2D viewer inside this panel — images on the spatial screen are rendered natively and do not pass through this filter',
 			'colorVisionAssist.disable' => 'Off',
 			'colorVisionAssist.disableDescription' => 'No color correction',
 			'colorVisionAssist.protanopia' => 'Red Assist (Protanopia)',
@@ -10409,6 +17078,942 @@ extension on Translations {
 			'colorVisionAssist.tritanopiaDescription' => 'For tritanopia — difficulty distinguishing blue and yellow',
 			'colorVisionAssist.appliedToast' => ({required Object filterName}) => '${filterName} applied, takes effect immediately',
 			'colorVisionAssist.disabledToast' => 'Color vision assist disabled',
+			'externalPlayer.title' => 'Open with another app',
+			'externalPlayer.description' => 'Hand the current video to another player on this device, such as Skybox or Pigasus on a VR headset, or MX Player and VLC on a phone',
+			'externalPlayer.openWithOtherApp' => 'Choose another app',
+			'externalPlayer.openWithOtherAppDescription' => 'Show the system chooser and pick a player to take over',
+			'externalPlayer.openWithSystemPlayer' => 'Open in default player',
+			'externalPlayer.openWithSystemPlayerDescription' => 'Hand it to the system\'s default video app',
+			'externalPlayer.copyLink' => 'Copy video link',
+			'externalPlayer.copyLinkDescription' => 'For players that can only paste a URL, such as Skybox or DeoVR',
+			'externalPlayer.linkCopied' => 'Video link copied',
+			'externalPlayer.sourceLocal' => 'Local file',
+			'externalPlayer.sourceOnline' => 'Direct link',
+			'externalPlayer.sourceOnlineWithQuality' => ({required Object quality}) => 'Direct link · ${quality}',
+			'externalPlayer.onlineLinkExpiryHint' => 'Direct links expire, so an external player may stop partway through. Downloading first is the reliable route.',
+			'externalPlayer.vrPlayerHint' => 'If your VR player is missing from the chooser, use Copy video link and paste it inside that player.',
+			'externalPlayer.noHandler' => 'No app on this device can open the video',
+			'externalPlayer.handoffFailed' => ({required Object message}) => 'Handoff failed: ${message}',
+			'externalPlayer.handoffFailedUnknown' => 'Handoff failed',
+			'externalPlayer.sourceUnavailable' => 'Could not get the current video address, please try again',
+			'externalPlayer.localFileMissing' => 'The local file no longer exists',
+			'externalPlayer.handedOff' => 'Handed off to the external player',
+			'externalPlayer.desktopSectionTitle' => 'External players',
+			'externalPlayer.managePlayers' => 'Manage external players',
+			'externalPlayer.managePlayersDescWindows' => 'PCVR players like HereSphere, DeoVR and Whirligig are not the system default app. Point this at their .exe and you can hand the current video over straight from the player.',
+			'externalPlayer.managePlayersDescMac' => 'Point this at players such as IINA, VLC or mpv and you can hand the current video over straight from the player.',
+			'externalPlayer.managePlayersDescLinux' => 'Point this at players such as mpv, VLC or Celluloid and you can hand the current video over straight from the player.',
+			'externalPlayer.pickExecutableHintWindows' => 'Pick the main .exe inside the player\'s install folder, e.g. HereSphere.exe or vlc.exe. Desktop shortcuts (.lnk) will not work.',
+			'externalPlayer.pickExecutableHintMac' => 'Pick the player\'s .app in Applications, e.g. IINA.app — the real executable inside is located for you.',
+			'externalPlayer.pickExecutableHintLinux' => 'Pick the player\'s executable, e.g. /usr/bin/mpv. Running which mpv will tell you where it lives.',
+			'externalPlayer.emptyStateGuide' => ({required Object examples}) => 'Once configured it shows up as its own entry under Open with another app on the player page. Common ones: ${examples}',
+			'externalPlayer.detectNothingFoundGuide' => 'No installed players found. Custom install folders and portable builds cannot be detected — use Add player to point at one yourself.',
+			'externalPlayer.detectNothingNew' => 'No new players found; everything installed is already in the list',
+			'externalPlayer.detectFailed' => 'Detection failed — use Add player to point at one yourself',
+			'externalPlayer.advancedOptions' => 'Advanced',
+			'externalPlayer.playerNameHint' => 'Leave empty to use the file name',
+			'externalPlayer.executablePathRequired' => 'Choose the player\'s executable first',
+			'externalPlayer.playerCount' => ({required Object count}) => '${count} configured',
+			'externalPlayer.noPlayerConfigured' => 'No external player configured yet',
+			'externalPlayer.autoDetect' => 'Auto-detect',
+			'externalPlayer.detecting' => 'Detecting…',
+			'externalPlayer.detectFound' => ({required Object count}) => 'Found ${count} player(s)',
+			'externalPlayer.detectNothingFound' => 'No new players found, add one manually',
+			'externalPlayer.autoDetectedTag' => 'detected',
+			'externalPlayer.addPlayer' => 'Add player',
+			'externalPlayer.editPlayer' => 'Edit player',
+			'externalPlayer.playerName' => 'Name',
+			'externalPlayer.executablePath' => 'Executable',
+			'externalPlayer.browse' => 'Browse',
+			'externalPlayer.argumentTemplate' => 'Launch arguments',
+			'externalPlayer.argumentTemplateHint' => 'Use {input} for the video path or URL. Leave empty to pass it as the only argument.',
+			'externalPlayer.nameAndPathRequired' => 'Name and executable are both required',
+			'externalPlayer.testLaunch' => 'Test launch',
+			'externalPlayer.testLaunched' => 'Player launched',
+			'externalPlayer.testFailed' => 'Launch failed, check the executable path',
+			'externalPlayer.executableMissing' => 'Executable not found',
+			'externalPlayer.openWithNamed' => ({required Object name}) => 'Open in ${name}',
+			'externalPlayer.managePlayersEntry' => 'Manage external players…',
+			'watchLater.title' => 'Watch Later',
+			'watchLater.addToWatchLater' => 'Watch later',
+			'watchLater.removeFromWatchLater' => 'Remove from Watch Later',
+			'watchLater.addedToWatchLater' => 'Added to Watch Later',
+			'watchLater.alreadyInWatchLater' => 'Already in Watch Later',
+			'watchLater.removedFromWatchLater' => 'Removed from Watch Later',
+			'watchLater.removedCount' => ({required Object count}) => 'Removed ${count} items',
+			'watchLater.viewWatchLaterList' => 'View list',
+			'watchLater.addFailed' => 'Failed to add to Watch Later',
+			'watchLater.invalidItem' => 'Unavailable',
+			'watchLater.clearWatched' => 'Clear watched',
+			'watchLater.watchedCleared' => ({required Object count}) => 'Cleared ${count} watched items',
+			'watchLater.noWatchedToClear' => 'Nothing watched to clear',
+			'watchLater.emptyVideo' => 'No videos in Watch Later yet',
+			'watchLater.emptyGallery' => 'No galleries in Watch Later yet',
+			'watchLater.filterAll' => 'All',
+			'watchLater.filterUnwatched' => 'Unwatched',
+			'watchLater.sortRecentlyAdded' => 'Recently added',
+			'watchLater.sortEarliestAdded' => 'Earliest added',
+			'watchLater.watched' => 'Watched',
+			'watchLater.playlistLoadFailed' => 'Failed to load playlists',
+			'watchLater.noPlaylists' => 'No playlists yet',
+			'watchLater.undo' => 'Undo',
+			'watchLater.clearWatchedConfirm' => 'Clear everything you have already watched in this tab? This cannot be undone.',
+			'watchLater.emptyUnwatchedVideo' => 'Nothing left to watch here',
+			'watchLater.emptyUnwatchedGallery' => 'Nothing left to view here',
+			'watchLater.queueLoadFailed' => 'Failed to load, tap to retry',
+			'mediaMenu.like' => 'Like',
+			'mediaMenu.unlike' => 'Unlike',
+			'mediaMenu.viewAuthor' => 'View author',
+			'mediaMenu.inFolders' => ({required Object count}) => '${count} folders',
+			'mediaMenu.inPlaylists' => ({required Object count}) => '${count} playlists',
+			'mediaMenu.downloaded' => 'Downloaded',
+			'mediaPreview.preview' => 'Preview',
+			'mediaPreview.openDetail' => 'Open',
+			'mediaPreview.moreActions' => 'More actions',
+			'mediaPreview.previousImage' => 'Previous image',
+			'mediaPreview.nextImage' => 'Next image',
+			'playbackQueue.galleryImageCount' => ({required Object count}) => '${count} images',
+			'playbackQueue.upNext' => 'Up next',
+			'playbackQueue.sourceTab' => 'Source',
+			'playbackQueue.emptyQueue' => 'Nothing playable in this queue',
+			'playbackQueue.emptyGalleryQueue' => 'No galleries in this queue',
+			'playbackQueue.nowPlaying' => 'Now playing',
+			'playbackQueue.myPlaylists' => 'My playlists',
+			'playbackQueue.authorPlaylists' => 'Author\'s playlists',
+			'playbackQueue.openQueue' => 'Up next',
+			'playbackQueue.continueInQueue' => 'Keep playing from the current queue',
+			'playbackQueue.continueInQueueSubtitle' => 'Plays the next item automatically; disables "repeat when finished"',
+			'playbackQueue.repeatDisabledByQueue' => 'Disabled while "keep playing from the current queue" is on',
+			'playbackQueue.playNext' => 'Play next',
+			'playbackQueue.queueEnded' => 'This is the last item in the queue',
+			'playbackQueue.playNextHint' => 'Tap to play the next item, long-press to open Up next',
+			'playbackQueue.authorVideos' => 'Author\'s videos',
+			'playbackQueue.authorGalleries' => 'Author\'s galleries',
+			'playbackQueue.favoriteFolders' => 'Favorite folders',
+			'playbackQueue.localFiles' => 'On this device',
+			'playbackQueue.currentFolder' => 'This file\'s folder',
+			'playbackQueue.playThisFolder' => 'View this folder’s video queue',
+			'playbackQueue.browseThisFolder' => 'View this folder’s gallery queue',
+			'playbackQueue.downloads' => 'Downloaded',
+			'playbackQueue.otherPlaylists' => 'Other user\'s playlists',
+			'playbackQueue.nothingHere' => 'Nothing here',
+			'vrFormat.playInSpace' => 'Play in the spatial player',
+			'vrFormat.handingOff' => 'Handing off to space…',
+			'vrFormat.title' => 'Playback mode',
+			'vrFormat.spatialSectionTitle' => 'Spatial playback',
+			'vrFormat.spatialSectionDesc' => 'On the headset a video is not drawn inside this panel — the spatial player puts it on a screen in the room.',
+			'vrFormat.spatialPanelEntry' => 'Spatial control panel',
+			'vrFormat.spatialPanelEntryDesc' => 'Screen distance, size and curvature, the background environment, plus speed, repeat and auto-hide all live in the spatial control panel.',
+			'vrFormat.spatialGuideEntry' => 'Headset controls guide',
+			'vrFormat.spatialGuideEntryDesc' => 'Controller buttons, grabbing the screen, stick seek and page turns',
+			'vrFormat.spatialFlatOmitted' => 'Touch gestures, image enhancement and the audio/video parameters only apply to the 2D player; the spatial player runs on a different engine, so they are not listed here.',
+			'vrFormat.spatialGallerySectionTitle' => 'Spatial gallery',
+			'vrFormat.spatialGalleryPanelDesc' => 'Slideshow interval, single-clip repeat and screen curvature are all adjusted in the spatial control panel.',
+			'vrFormat.autoEnterGallery' => 'Open gallery images in the spatial gallery',
+			'vrFormat.autoEnterGalleryDesc' => 'On Quest, tapping an image opens the whole gallery on the floating screen with a filmstrip, slideshow and controller paging instead of the viewer inside this panel.',
+			'vrFormat.panelSettings' => 'Panel & background',
+			'vrFormat.panelSettingsDesc' => 'How far this app panel sits, and how much of your room shows behind it',
+			'vrFormat.panelDistance' => 'Panel distance',
+			'vrFormat.panelDistanceValue' => ({required Object meters}) => '${meters} m',
+			'vrFormat.panelResetPlacement' => 'Reset placement',
+			'vrFormat.panelResetBackground' => 'Reset to default',
+			'vrFormat.panelBackground' => 'Background transparency',
+			'vrFormat.panelBackgroundHint' => '0%: black surroundings · 100%: your real room, ambient-lit',
+			'vrFormat.panelUnavailable' => 'The panel is not in place right now — try again in a moment',
+			'vrFormat.desc' => 'Choose the geometry this video should be played with. The site does not provide this information, so auto-detection only picks a starting point — your choice wins.',
+			'vrFormat.sectionFlat' => 'Flat',
+			'vrFormat.sectionStereo' => 'Flat 3D',
+			'vrFormat.sectionPanorama' => 'VR panorama',
+			'vrFormat.flat' => 'Normal video',
+			'vrFormat.flatDesc' => 'Play as-is, no remapping',
+			'vrFormat.flatSideBySide' => 'Side-by-side 3D',
+			'vrFormat.flatSideBySideDesc' => 'One eye per half, left and right; shows the left eye and restores its aspect ratio',
+			'vrFormat.flatTopBottom' => 'Over-under 3D',
+			'vrFormat.flatTopBottomDesc' => 'One eye per half, top and bottom; shows the top half and restores its aspect ratio',
+			'vrFormat.vr180SideBySide' => 'VR180 side-by-side',
+			'vrFormat.vr180SideBySideDesc' => 'Hemispherical panorama with both eyes — the most common VR source',
+			'vrFormat.vr180Mono' => 'VR180 mono',
+			'vrFormat.vr180MonoDesc' => 'Hemispherical panorama, a single eye per frame',
+			'vrFormat.vr360Mono' => 'VR360 mono',
+			'vrFormat.vr360MonoDesc' => 'Full surround panorama, a single eye per frame',
+			'vrFormat.vr360TopBottom' => 'VR360 over-under',
+			'vrFormat.vr360TopBottomDesc' => 'Full surround panorama with both eyes stacked',
+			'vrFormat.resetView' => 'Reset view',
+			'vrFormat.resetViewDesc' => 'Return the look direction and field of view to the front',
+			'vrFormat.resetToAuto' => 'Back to auto-detect',
+			'vrFormat.resetToAutoDesc' => 'Forget the manual choice for this video and let detection decide again',
+			'vrFormat.manualBadge' => 'Set manually',
+			'vrFormat.panoramaHint' => 'Drag the picture to look around, pinch to change the field of view',
+			'vrFormat.gyroControl' => 'Motion control',
+			'vrFormat.gyroControlDesc' => 'In VR panorama mode, turn your phone to look around; dragging still fine-tunes the view',
+			'vrFormat.gyroPromptTitle' => 'Turn on motion control?',
+			'vrFormat.gyroPromptBody' => 'Turn on motion sensing for a better VR experience? You can turn this off in Settings.',
+			'vrFormat.gyroPromptEnable' => 'Turn on',
+			'vrFormat.gyroPromptDecline' => 'Not now',
+			'vrFormat.panoramaGestureNotice' => 'While looking around, dragging turns the view — use the progress bar to seek',
+			'vrFormat.shaderUnsupported' => 'This device cannot render live panorama; showing a single eye instead',
+			'vrFormat.handoffTooltip' => 'Play another way',
+			'vrFormat.suggestedBadge' => 'Suggested',
+			'vrFormat.suggestedEntryDesc' => ({required Object format}) => 'Looks like ${format} — tap to switch',
+			'vrFormat.suggestionTitle' => ({required Object format}) => 'This may be a VR video (${format})',
+			'vrFormat.suggestionTitleShort' => 'This may be a VR video',
+			'vrFormat.suggestionAction' => 'Play as VR',
+			'vrFormat.suggestionDismiss' => 'Dismiss',
+			'localMedia.browse.pinnedSection' => 'Quick access',
+			'localMedia.browse.sourcesSection' => 'Folders',
+			'localMedia.browse.pin' => 'Add to quick access',
+			'localMedia.browse.unpin' => 'Remove from quick access',
+			'localMedia.browse.pinned' => 'Added to quick access',
+			'localMedia.browse.unpinned' => 'Removed from quick access',
+			'localMedia.browse.folderCount' => ({required Object count}) => '${count} folders',
+			'localMedia.browse.videoCount' => ({required Object count}) => '${count} videos',
+			'localMedia.browse.imageCount' => ({required Object count}) => '${count} images',
+			'localMedia.browse.emptyFolder' => 'This folder is empty',
+			'localMedia.browse.videosSection' => 'Videos',
+			'localMedia.browse.imagesSection' => 'Images',
+			'localMedia.browse.galleriesSection' => 'Galleries',
+			'localMedia.browse.filterAll' => 'All',
+			'localMedia.browse.searchInFolder' => 'Search in this folder',
+			'localMedia.browse.searchHint' => 'Search by name',
+			'localMedia.browse.clearSearch' => 'Clear search',
+			'localMedia.browse.searchNoResult' => ({required Object query}) => 'Nothing matches "${query}"',
+			'localMedia.browse.viewAllFolders' => ({required Object count}) => 'View all ${count} folders',
+			'localMedia.browse.viewAllVideos' => ({required Object count}) => 'View all ${count} videos',
+			'localMedia.browse.viewAllImages' => ({required Object count}) => 'View all ${count} images',
+			'localMedia.browse.viewAllGalleries' => ({required Object count}) => 'View all ${count} galleries',
+			'localMedia.browse.location' => 'Location',
+			'localMedia.browse.sourceMissing' => 'This source is gone',
+			'localMedia.browse.notScannedYet' => 'This folder has not been scanned yet',
+			'localMedia.browse.scanning' => 'Reading this folder…',
+			'localMedia.browse.deleteFileTitle' => 'Delete this file?',
+			'localMedia.browse.deleteFileBody' => ({required Object name}) => '"${name}" will be permanently removed from this device. This cannot be undone.',
+			'localMedia.browse.hideFolder' => 'Hide this folder',
+			'localMedia.browse.unhideFolder' => 'Unhide',
+			'localMedia.browse.showHiddenFolders' => 'Show hidden folders',
+			'localMedia.browse.includeDotFolders' => 'Scan folders starting with .',
+			'localMedia.browse.dotFoldersIncluded' => 'Now scanning folders starting with .',
+			'localMedia.browse.dotFoldersExcluded' => 'No longer scanning folders starting with .',
+			'localMedia.browse.showDotFolders' => 'Show folders starting with .',
+			'localMedia.browse.dotFoldersSkipped' => ({required Object count}) => '${count} folders starting with . here are not scanned',
+			'localMedia.browse.scanDotFoldersAction' => 'Enable for this source',
+			'localMedia.browse.otherAppsPrivateNotice' => 'Since Android 11, no app can read other apps\' files in Android/data or Android/obb, and this app can\'t work around it. Download or export the videos to a public folder such as Download in the original app, then add that folder here. Streaming caches are usually split into chunks and can\'t be played even if read.',
+			'localMedia.browse.folderHidden' => 'Hidden — scanning will skip it too',
+			'localMedia.browse.folderUnhidden' => 'No longer hidden',
+			'localMedia.browse.hiddenFolderBadge' => 'Hidden',
+			'localMedia.browse.deleteFolder' => 'Delete folder',
+			'localMedia.browse.deleteFolderTitle' => 'Delete this folder?',
+			'localMedia.browse.deleteFolderBody' => ({required Object name}) => '"${name}" and everything inside it will be permanently deleted from this device. This cannot be undone.',
+			'localMedia.browse.deleteFolderIncludesOthers' => 'Other files inside will be deleted too',
+			'localMedia.browse.folderDeleted' => 'Folder deleted',
+			'localMedia.browse.deleteFolderFailed' => 'Delete failed — permission denied, or a file inside is in use',
+			'localMedia.browse.deleteGalleryTitle' => 'Delete this gallery?',
+			'localMedia.browse.deleteGalleryBody' => ({required Object name}) => 'The download record and local image files of "${name}" will be deleted. This cannot be undone.',
+			'localMedia.browse.galleryResourceMissing' => 'Local files no longer exist. Record cleaned up.',
+			'localMedia.browse.viewDownloadDetail' => 'View download details',
+			'localMedia.browse.viewOnlineGallery' => 'View on website',
+			'localMedia.browse.pickFolderTitle' => 'Choose a folder',
+			'localMedia.browse.useThisFolder' => 'Use this folder',
+			'localMedia.browse.noSubfolders' => 'No subfolders here',
+			'localMedia.browse.storageRoot' => 'Device storage',
+			'localMedia.browse.homeFolder' => 'Home',
+			'localMedia.browse.filesystemRoot' => 'Filesystem root',
+			'localMedia.browse.folderUnreadable' => 'This folder cannot be read',
+			'localMedia.browse.setCover' => 'Set cover',
+			'localMedia.browse.setAsFolderCover' => 'Use as folder cover',
+			'localMedia.browse.folderCoverSet' => 'Folder cover updated',
+			'localMedia.browse.setFolderCoverPick' => 'Set cover…',
+			'localMedia.browse.restoreAutoCover' => 'Restore automatic cover',
+			'localMedia.browse.autoCoverRestored' => 'Automatic cover restored',
+			'localMedia.browse.rescanFolder' => 'Rescan this folder',
+			'localMedia.browse.coverPickerTitle' => 'Pick a frame',
+			'localMedia.browse.folderCoverPickerTitle' => 'Choose cover',
+			'localMedia.browse.coverPickerEmpty' => 'No images available in this folder yet. Video thumbnails may still be generating in the background.',
+			'localMedia.browse.coverSaved' => 'Cover updated',
+			'localMedia.browse.coverSaveFailed' => 'Could not save the cover',
+			'localMedia.browse.coverUnavailable' => 'No video frame could be read from this file',
+			'localMedia.browse.deleted' => 'Deleted',
+			'localMedia.browse.deleteFailed' => 'Could not delete — the file may be in use or not writable',
+			'localMedia.browse.openFolder' => 'Open',
+			'localMedia.browse.favorite' => 'Add to favorites',
+			'localMedia.browse.unfavorite' => 'Remove from favorites',
+			'localMedia.browse.favorited' => 'Added to favorites',
+			'localMedia.browse.unfavorited' => 'Removed from favorites',
+			'localMedia.browse.sortBy' => 'Sort by',
+			'localMedia.browse.sortAscending' => 'Ascending',
+			'localMedia.browse.sortDescending' => 'Descending',
+			'localMedia.browse.sortFieldName' => 'Name',
+			'localMedia.browse.sortFieldModified' => 'Date modified',
+			'localMedia.browse.sortFieldDuration' => 'Duration',
+			'localMedia.browse.sortFieldSize' => 'Size',
+			'localMedia.browse.sortFieldResolution' => 'Resolution',
+			'localMedia.browse.sortFieldFileType' => 'File type',
+			'localMedia.browse.sortFieldFps' => 'Frame rate',
+			'localMedia.browse.sortFieldFavorited' => 'Date favorited',
+			'localMedia.browse.emptyAllVideos' => 'No videos found yet. Add a folder under Folders to get started.',
+			'localMedia.browse.emptyAllImages' => 'No images found yet. Add a folder under Folders to get started.',
+			'localMedia.browse.emptyFavorites' => 'No favorites yet. Add one from a video\'s ⋮ menu.',
+			'localMedia.browse.emptyPinned' => 'No pinned folders yet. Long-press a folder under Folders and choose Pin.',
+			'localMedia.browse.emptyDownloadedVideos' => 'No finished video downloads yet.',
+			'localMedia.browse.emptyDownloadedGalleries' => 'No finished gallery downloads yet.',
+			'localMedia.browse.folderInfo' => 'Folder info',
+			'localMedia.browse.folderInfoName' => 'Name',
+			'localMedia.browse.folderInfoPath' => 'Path',
+			'localMedia.browse.folderInfoSource' => 'Source',
+			'localMedia.browse.folderInfoContents' => 'Contents',
+			'localMedia.browse.folderInfoSize' => 'Size on disk',
+			'localMedia.browse.folderInfoScannedAt' => 'Last scanned',
+			'localMedia.browse.folderInfoNeverScanned' => 'Not scanned yet',
+			'localMedia.browse.folderInfoNoPath' => 'This source has no folder to open',
+			'localMedia.browse.copyPath' => 'Copy path',
+			'localMedia.browse.pathCopied' => 'Path copied',
+			'localMedia.tabFolders' => 'Folders',
+			'localMedia.tabFavoriteVideos' => 'Favorites',
+			'localMedia.tabAllVideos' => 'All videos',
+			'localMedia.tabAllImages' => 'All images',
+			'localMedia.tabDownloadedVideos' => 'Downloaded videos',
+			'localMedia.tabDownloadedGalleries' => 'Downloaded galleries',
+			'localMedia.title' => 'On this device',
+			'localMedia.sourceOnline' => 'Iwara online',
+			'localMedia.manageSources' => 'Manage sources',
+			'localMedia.moveToCategory' => 'Move to category',
+			'localMedia.manageCategories' => 'Manage categories',
+			'localMedia.suggestedFolders' => 'Folders with videos',
+			'localMedia.sortRecentlyAdded' => 'Recently added',
+			'localMedia.sortRecentlyPlayed' => 'Recently played',
+			'localMedia.sortName' => 'Name',
+			'localMedia.sortDuration' => 'Duration',
+			'localMedia.sortSize' => 'Size',
+			'localMedia.sortFolder' => 'Folder',
+			'localMedia.sortRecentlyModified' => 'Recently modified',
+			'localMedia.sortCount' => 'Count',
+			'localMedia.folderCardItemCount' => ({required Object count}) => '${count} images',
+			'localMedia.downloadsSource' => 'Downloaded',
+			'localMedia.builtInSourceHint' => 'Downloaded is managed automatically',
+			'localMedia.filterByCategory' => 'Filter by category',
+			'localMedia.longPressToCategorize' => 'Long-press to move to a category',
+			'localMedia.uncategorized' => 'Uncategorized',
+			'localMedia.setCategoryFailed' => 'Could not set category',
+			'localMedia.categoryUpdated' => 'Category updated',
+			'localMedia.addFolder' => 'Add folder',
+			'localMedia.addDeviceVideos' => 'Scan device videos',
+			'localMedia.mediaStoreSourceName' => 'Device videos',
+			'localMedia.scanQueued' => 'Waiting to scan',
+			'localMedia.itemInfo' => 'File info',
+			'localMedia.revealInFolder' => 'Show in folder',
+			'localMedia.rescanAll' => 'Rescan all',
+			'localMedia.rescanAllStarted' => ({required Object count}) => 'Rescanning ${count} sources',
+			'localMedia.searchLibrary' => 'Search',
+			'localMedia.searchIncludeSubfolders' => 'Include subfolders',
+			'localMedia.searchThisFolderOnly' => 'This folder only',
+			'localMedia.searchResultCount' => ({required Object count}) => 'Found ${count}',
+			'localMedia.savedServers' => 'Saved NAS',
+			'localMedia.newServer' => 'Connect a new NAS',
+			'localMedia.itemInfoLabels.size' => 'Size',
+			'localMedia.itemInfoLabels.resolution' => 'Resolution',
+			'localMedia.itemInfoLabels.duration' => 'Duration',
+			'localMedia.itemInfoLabels.modified' => 'Modified',
+			'localMedia.itemInfoLabels.lastPlayed' => 'Last played',
+			'localMedia.itemInfoLabels.neverPlayed' => 'Not watched yet',
+			'localMedia.itemInfoLabels.completed' => 'Finished',
+			'localMedia.addSource' => 'Add source',
+			'localMedia.addSourceKinds' => 'Folder · NAS',
+			'localMedia.openSettings' => 'Open settings',
+			'localMedia.removeSourceLoses' => ({required Object items}) => 'This also clears the following, and re-adding won\'t bring it back: ${items}',
+			'localMedia.loseProgress' => ({required Object count}) => '${count} watch progress',
+			'localMedia.loseFavorites' => ({required Object count}) => '${count} featured',
+			'localMedia.losePinned' => ({required Object count}) => '${count} pinned folders',
+			'localMedia.loseHidden' => ({required Object count}) => '${count} hidden folders',
+			'localMedia.loseCovers' => ({required Object count}) => '${count} custom covers',
+			'localMedia.renameSource' => 'Rename',
+			'localMedia.renameSourceTitle' => 'Rename source',
+			'localMedia.renameSourceLabel' => 'Name',
+			'localMedia.renamed' => 'Renamed',
+			'localMedia.nasAggregateHint' => 'NAS content only includes folders you have opened. Videos and images in folders you haven\'t opened won\'t show up here.',
+			'localMedia.rescanDone' => ({required Object name}) => '"${name}" updated',
+			'localMedia.unknownSourceHint' => 'This source needs a newer version of the app',
+			'localMedia.missing.title' => 'Can\'t find this file',
+			'localMedia.missing.rescanFolder' => 'Rescan folder',
+			'localMedia.missing.relistNas' => 'Refresh this folder',
+			'localMedia.missing.removeFromList' => 'Remove from list',
+			'localMedia.missing.removed' => 'Removed from the list. The file on disk was not touched',
+			'localMedia.missing.found' => 'Found it',
+			'localMedia.missing.nasGone' => ({required Object name}) => '"${name}" is no longer on the NAS: it may have been deleted, moved or renamed. Refresh this folder to see what it contains now.',
+			'localMedia.webdav.addNas' => 'Connect NAS (WebDAV)',
+			'localMedia.webdav.connectTitle' => 'Connect NAS',
+			'localMedia.webdav.editTitle' => 'Sign in to NAS again',
+			'localMedia.webdav.hint' => 'Turn on the WebDAV service in your NAS settings, then enter its address and account.',
+			'localMedia.webdav.address' => 'Address',
+			'localMedia.webdav.addressHint' => 'e.g. 192.168.1.10:5005',
+			'localMedia.webdav.username' => 'Username',
+			'localMedia.webdav.password' => 'Password',
+			'localMedia.webdav.displayName' => 'Name (optional)',
+			'localMedia.webdav.connect' => 'Connect',
+			'localMedia.webdav.invalidAddress' => 'Invalid address',
+			'localMedia.webdav.errorAuth' => 'Wrong username or password',
+			_ => null,
+		} ?? switch (path) {
+			'localMedia.webdav.errorUnreachable' => 'Can\'t reach the server. Check the address and port, and that this device is on the same network as the NAS',
+			'localMedia.webdav.errorNotWebdav' => 'This address is not a WebDAV service',
+			'localMedia.webdav.errorGeneric' => ({required Object code}) => 'Connection failed (${code})',
+			'localMedia.webdav.errorCredUnreadable' => 'Couldn\'t read the saved password. Try again later',
+			'localMedia.webdav.certTitle' => 'Trust this server?',
+			'localMedia.webdav.certBody' => 'The server\'s certificate isn\'t trusted by the system (common with self-signed NAS certificates). Make sure this fingerprint matches the one shown in your NAS settings:',
+			'localMedia.webdav.certChangedBody' => 'This server\'s certificate is different from the one you trusted before. If you didn\'t replace your NAS certificate, someone may be impersonating it. Don\'t continue.',
+			'localMedia.webdav.trust' => 'Trust',
+			'localMedia.webdav.pickRootTitle' => 'Choose a folder to add',
+			'localMedia.webdav.serverRoot' => 'Root',
+			'localMedia.webdav.alreadyAdded' => 'This NAS folder has already been added',
+			'localMedia.webdav.relogin' => 'Sign in again',
+			'localMedia.webdav.stateAuthFailed' => 'Sign-in required',
+			'localMedia.webdav.stateCertUntrusted' => 'Server certificate changed',
+			'localMedia.webdav.stateUnreachable' => 'Can\'t reach NAS',
+			'localMedia.webdav.stateCredUnreadable' => 'Couldn\'t read password',
+			'localMedia.webdav.connected' => 'Connected',
+			'localMedia.webdav.errorForbidden' => 'This account has no WebDAV access. Grant it WebDAV permission in the NAS settings.',
+			'localMedia.webdav.errorTls' => 'Secure connection failed. Check that http:// or https:// matches the NAS settings.',
+			'localMedia.webdav.errorTryHttps' => 'If the NAS only serves HTTPS, add https:// in front of the address.',
+			'localMedia.webdav.previousStep' => 'Back',
+			'localMedia.webdav.bannerUnreachable' => 'Can\'t reach the NAS. Showing what was seen last time.',
+			'localMedia.webdav.bannerAuthFailed' => 'Login expired. Sign in again to see the latest content.',
+			'localMedia.webdav.bannerCertUntrusted' => 'The NAS certificate changed. Confirm it to continue.',
+			'localMedia.webdav.bannerCredUnreadable' => 'Couldn\'t read the saved password. Sign in again.',
+			'localMedia.mediaStoreUnavailable' => 'The device media index is only available on Android',
+			'localMedia.mediaStorePermissionDenied' => 'Video access was not granted',
+			'localMedia.mediaStorePermissionNeeded' => 'Permission needed to read device videos',
+			'localMedia.mediaStoreGrantAction' => 'Grant access',
+			'localMedia.rescan' => 'Rescan',
+			'localMedia.scanning' => ({required Object count}) => 'Scanning… ${count} found',
+			'localMedia.scanFailed' => ({required Object reason}) => 'Scan failed: ${reason}',
+			'localMedia.scanTruncated' => ({required Object count}) => 'That folder is very large — only the first ${count} files were added.',
+			'localMedia.sourceOverlaps' => ({required Object name}) => 'Already covered by the folder "${name}"',
+			'localMedia.addedAsPinnedFolder' => ({required Object name, required Object source}) => '"${name}" is inside "${source}", so it was added to pinned folders',
+			'localMedia.alreadyPinnedFolder' => ({required Object name}) => '"${name}" is already in pinned folders',
+			'localMedia.sourceAlreadyAdded' => ({required Object name}) => '"${name}" has already been added',
+			'localMedia.sourceContainsExisting' => ({required Object name}) => 'It already contains the added folder "${name}"; adding its parent folder isn\'t supported yet',
+			'localMedia.addSourceFailed' => 'Could not add that folder',
+			'localMedia.fileMissing' => 'That file is no longer on disk',
+			'localMedia.permissionDenied' => 'File access not granted. Allow it before adding a folder.',
+			'localMedia.noVideosFound' => 'No videos in this folder',
+			'localMedia.emptyTitle' => 'Add a folder or connect a NAS to watch the videos you already have',
+			'localMedia.emptyPrivacyNote' => 'Files are read on this device only. Nothing is uploaded.',
+			'localMedia.removeSourceTitle' => ({required Object name}) => 'Remove "${name}"?',
+			'localMedia.removeSourceBody' => 'The files themselves are not touched. Only this library entry is removed.',
+			'localMedia.remove' => 'Remove',
+			'localMedia.removeFolder' => 'Remove source',
+			'localMedia.removeFolderSelectTitle' => 'Select a source to remove',
+			'localMedia.longPressToRemove' => 'Long-press to remove this folder',
+			'localMedia.clearProgress' => 'Clear local watch history',
+			'localMedia.clearProgressCount' => ({required Object count}) => '${count} entries',
+			'localMedia.clearProgressEmpty' => 'No local watch history yet',
+			'localMedia.clearProgressTitle' => 'Clear local watch history?',
+			'localMedia.clearProgressBody' => 'Only playback positions and watched marks are deleted. Your files and folders stay exactly as they are.',
+			'localMedia.clearProgressDone' => ({required Object count}) => 'Cleared ${count} local watch history entries',
+			'localMedia.clearAction' => 'Clear',
+			'localMedia.iosManualRescanNotice' => 'iOS does not automatically detect new files. You will need to manually rescan after adding or deleting files.',
+			'historyPage.removeFromHistory' => 'Remove from history',
+			'historyPage.removed' => 'Removed from history',
+			'historyPage.watchedTo' => ({required Object time}) => 'Watched to ${time}',
+			'historyPage.finished' => 'Watched',
+			'historyPage.clearTabTitle' => ({required Object tab}) => 'Clear "${tab}"',
+			'historyPage.clearTabConfirm' => ({required Object tab}) => 'All history in "${tab}" will be deleted, along with the watch progress of those videos. This cannot be undone.',
+			'historyPage.rangeByLastViewed' => 'Filtered by last viewed time',
+			'ai.title' => 'AI',
+			'ai.providers' => 'Providers',
+			'ai.providersHint' => 'Add one or more AI providers, then pick which one each feature uses.',
+			'ai.addProvider' => 'Add provider',
+			'ai.noProviders' => 'No providers yet. Add one to enable AI translation, search and signature.',
+			'ai.pickPreset' => 'Pick a provider',
+			'ai.providerNameLabel' => 'Name',
+			'ai.apiKey' => 'API key',
+			'ai.baseUrl' => 'Endpoint',
+			'ai.model' => 'Model',
+			'ai.modelPick' => 'Pick a model',
+			'ai.modelEmpty' => 'Could not load the model list — typing a model name works too.',
+			'ai.advanced' => 'Advanced',
+			'ai.reasoning' => 'Reasoning model',
+			'ai.streaming' => 'Stream output',
+			'ai.structuredOutput' => 'Structured output',
+			'ai.structuredOutputHint' => 'Needed for AI search. Many relay endpoints ignore it — turn it off if search keeps failing.',
+			'ai.temperature' => 'Temperature',
+			'ai.maxTokens' => 'Max tokens',
+			'ai.maxTokensAuto' => 'Auto (model limit)',
+			'ai.test' => 'Test',
+			'ai.testOk' => 'Connection works',
+			'ai.deleteProvider' => 'Delete provider',
+			'ai.usedBy' => 'Used by',
+			'ai.taskBindings' => 'Feature assignment',
+			'ai.taskBindingsHint' => 'Each feature can use a different provider.',
+			'ai.taskTranslate' => 'Translation',
+			'ai.taskSearch' => 'AI search',
+			'ai.taskSignature' => 'Signature',
+			'ai.taskAuto' => 'Automatic',
+			'ai.usage' => 'Usage',
+			'ai.usageCalls' => 'Calls',
+			'ai.usageTokens' => 'Tokens',
+			'ai.usageFailures' => 'Failures',
+			'ai.usageReset' => 'Clear stats',
+			'ai.usageEmpty' => 'No calls yet',
+			'ai.openSettings' => 'Open AI settings',
+			'ai.notConfigured' => 'Not configured',
+			'ai.searchTitle' => 'AI search',
+			'ai.searchHint' => 'Describe what you are looking for; AI fills in the search terms and filters.',
+			'ai.searchPlaceholder' => 'e.g. recent MMD with over 10k views',
+			'ai.searchApply' => 'Search with these',
+			'ai.searchEmpty' => 'Could not turn that into search terms. Try describing it differently.',
+			'ai.searchFilters' => 'Filters',
+			'ai.searchSwitchSegment' => ({required Object segment}) => 'Switch to ${segment}',
+			'ai.searchGenerating' => 'Thinking…',
+			'ai.searchRetrying' => 'Last attempt failed, retrying…',
+			'ai.searchRetryReason' => ({required Object reason}) => 'Reason: ${reason}',
+			'ai.searchStageWaiting' => 'Sent — waiting for a reply…',
+			'ai.searchStageThinkingNext' => 'Thinking about what comes next…',
+			'ai.searchStageReasoning' => 'Reasoning…',
+			'ai.searchStageTool' => 'Test-searching…',
+			'ai.searchStageDrafting' => ({required Object chars}) => 'Writing the answer · ${chars} chars',
+			'ai.searchStageParsing' => 'Sorting out the result…',
+			'ai.searchThinking' => 'Reasoning',
+			'ai.searchKeywordNeedsQuotes' => 'This keyword is not quoted, so Iwara matches it loosely — under this sort the first page will be mostly unrelated. Put it in "quotes", or sort by relevance.',
+			'ai.searchToolProbing' => ({required Object query}) => 'Trying ${query}',
+			'ai.searchToolFound' => ({required Object count, required Object titles}) => '~${count} results · ${titles}',
+			'ai.searchToolFailed' => ({required Object reason}) => 'Couldn\'t run it: ${reason}',
+			'ai.searchToolFilterCount' => ({required Object count}) => '${count} filters',
+			'ai.searchToolExpanded' => ({required Object tags}) => 'expanded ${tags}',
+			'ai.searchToolLookupTags' => ({required Object terms}) => 'Looking up tags ${terms}',
+			'ai.searchToolTagMissing' => 'not a tag',
+			'ai.searchToolFindUser' => ({required Object name}) => 'Looking up author ${name}',
+			'ai.searchToolUsersFound' => ({required Object count, required Object users}) => '${count} users · ${users}',
+			'ai.searchPlanTitle' => 'Search plan',
+			'ai.searchPlanEstimate' => ({required Object count}) => 'About ${count} results',
+			'ai.searchToolCount' => ({required Object count}) => '${count} lookups',
+			'ai.searchWillExpandTags' => 'Also searches these tags',
+			'ai.searchTraceReasoning' => 'Reasoning',
+			'ai.searchFiltersDropped' => ({required Object count}) => 'Removed ${count} filter(s) this section does not have.',
+			'ai.revealKey' => 'Show',
+			'ai.hideKey' => 'Hide',
+			'ai.connection' => 'Connection',
+			'ai.providerEnabled' => 'Enabled',
+			'ai.providerEnabledHint' => 'Turn off to keep the settings but stop using this provider.',
+			'ai.providerModelCount' => ({required Object count}) => '${count} model(s)',
+			'ai.noModels' => 'No models',
+			'ai.noModelsHint' => 'No models yet. Pull the list from the server, or type a model name.',
+			'ai.missingApiKey' => 'API key missing',
+			'ai.providerGone' => 'This provider no longer exists.',
+			'ai.deleteProviderConfirm' => 'Delete this provider? Its models and feature assignments go with it.',
+			'ai.getApiKey' => 'Get an API key',
+			'ai.providerDocs' => 'Documentation',
+			'ai.models' => 'Models',
+			'ai.fetchModels' => 'Pull from server',
+			'ai.fetchModelsHint' => 'Pick from what this endpoint actually serves, instead of guessing a name.',
+			'ai.addModel' => 'Add a model by name',
+			'ai.deleteModel' => 'Remove model',
+			'ai.modelUnknown' => 'Not in the catalog — capabilities unknown',
+			'ai.serverDefaultModel' => 'Server default model',
+			'ai.resetToDefault' => 'Reset to default',
+			'ai.contextWindow' => ({required Object tokens}) => 'Context ${tokens}',
+			'ai.capFunctionCall' => 'Tools',
+			'ai.capReasoning' => 'Reasoning',
+			'ai.capStructuredOutput' => 'JSON output',
+			'ai.capVision' => 'Vision',
+			'ai.capFileInput' => 'Files',
+			'ai.triOn' => 'On',
+			'ai.triOff' => 'Off',
+			'ai.triAutoOn' => 'Auto (on)',
+			'ai.triAutoOff' => 'Auto (off)',
+			'ai.triAutoUnknown' => 'Auto (unknown)',
+			'ai.endpointPreview' => ({required Object url}) => 'Requests go to ${url}',
+			'ai.endpointTrailingSlash' => 'The trailing slash produces a doubled // in the path.',
+			'ai.endpointMissingVersion' => 'No version segment — most OpenAI-compatible endpoints need /v1.',
+			'ai.modelOverrideHint' => 'Everything here is optional. Leave a field alone and it follows the model\'s own capabilities and the built-in catalog.',
+			'ai.followCatalog' => ({required Object value}) => 'Following the catalog: ${value}',
+			'ai.userOverride' => 'Overridden by you',
+			'ai.sendTemperature' => 'Send temperature',
+			'ai.sendTemperatureHint' => 'Some endpoints reject a request that carries this parameter.',
+			'ai.maxTokensFromCatalog' => ({required Object tokens}) => 'Catalog says ${tokens}',
+			'ai.contextWindowLabel' => 'Context length',
+			'ai.contextWindowUnknown' => 'Not in the catalog; check the model\'s docs',
+			'ai.maxTokensHint' => 'Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model\'s own limit.',
+			'ai.catalogVersion' => ({required Object version}) => 'Provider catalog ${version}',
+			'ai.catalogMissing' => 'Provider catalog unavailable.',
+			'ai.searchModel' => 'Search models',
+			'ai.searchProvider' => 'Search providers',
+			'ai.customProvider' => 'Custom (OpenAI-compatible endpoint)',
+			'ai.customProviderHint' => 'For a relay or self-hosted gateway not in the list.',
+			'ai.wizardNext' => 'Next',
+			'ai.wizardApiKeyTitle' => 'API key',
+			'ai.wizardModelsTitle' => 'Pick models',
+			'ai.wizardVerifyTitle' => 'Verify',
+			'ai.wizardModelsHint' => 'These come from the endpoint itself. Pick the ones you want to use.',
+			'ai.wizardModelsFallbackHint' => 'Could not pull the list; these are common models for this provider.',
+			'ai.wizardNoModels' => 'No list available. Skip this step and add a model by name later — an empty model name also works, the server picks its default.',
+			'ai.wizardVerifyHint' => 'One real round-trip. A model can be listed and still fail, and only an actual request shows whether this endpoint honours JSON schema.',
+			'ai.wizardCheckChat' => 'Send a test message',
+			'ai.wizardCheckSchema' => 'Check JSON output support',
+			'ai.wizardCheckSchemaWarn' => 'This endpoint ignores JSON schema. AI search still works through the prompt-contract path, just a little slower.',
+			'ai.unsavedBadge' => 'Unsaved changes',
+			'ai.unsavedTitle' => 'Unsaved changes',
+			'ai.unsavedBody' => 'This page has changes you haven\'t saved yet. Leaving now discards them.',
+			'ai.saveAndLeave' => 'Save and leave',
+			'ai.discardChanges' => 'Discard',
+			'ai.savedToast' => 'Saved',
+			'followSearch.scopeLoaded' => 'Loaded',
+			'followSearch.scopeAll' => 'Whole list',
+			'followSearch.hint' => 'Search name or @username',
+			'followSearch.loaded' => 'Loaded data',
+			'followSearch.all' => 'Full list',
+			'followSearch.loadedCount' => ({required Object count, required Object total}) => 'Loaded ${count} / ${total}',
+			'followSearch.noLoadedMatches' => 'No matches in loaded data. Try full-list search.',
+			'followSearch.noAllMatches' => 'No matches in the full list.',
+			'followSearch.noLocalMatches' => 'No matching special follows.',
+			'followSearch.probing' => 'Checking the largest supported page size…',
+			'followSearch.complete' => ({required Object count, required Object size, required Object rounds}) => 'Full list ready: ${count} users · ${size} per page · ${rounds} requests',
+			'followSearch.incomplete' => 'Full list is incomplete. Loaded results remain searchable.',
+			'followSearch.progress' => ({required Object current, required Object total, required Object size, required Object done, required Object rounds, required Object time}) => '${current} / ${total} users · ${size} per page · ${done} / ~${rounds} requests · about ${time} left',
+			'followSearch.longWait' => 'A large list can take a long time. The estimate includes extra waiting time and updates with request speed.',
+			'followSearch.failed' => 'Could not finish loading. You can search loaded results or retry.',
+			'followSearch.cancelled' => 'Loading cancelled. Loaded results are kept.',
+			'followSearch.seconds' => ({required Object value}) => '${value} sec',
+			'followSearch.minutes' => ({required Object value}) => '${value} min',
+			'followSearch.continueSearch' => 'Continue loading',
+			'pagedSearch.mediaHint' => 'Search title or author',
+			'pagedSearch.authorWorksHint' => 'Search this author\'s works',
+			'pagedSearch.nameHint' => 'Search by name',
+			'pagedSearch.noMatches' => 'No matching results.',
+			'pagedSearch.scopeLoaded' => 'Loaded',
+			'pagedSearch.scopeAll' => 'Whole list',
+			'pagedSearch.all' => 'Full list',
+			'pagedSearch.loadedCount' => ({required Object count, required Object total}) => 'Loaded ${count} / ${total}',
+			'pagedSearch.noLoadedMatches' => 'No matches in loaded data. Try full-list search.',
+			'pagedSearch.noAllMatches' => 'No matches in the full list.',
+			'pagedSearch.probing' => 'Checking the largest supported page size…',
+			'pagedSearch.complete' => ({required Object count, required Object size, required Object rounds}) => 'Full list ready: ${count} items · ${size} per page · ${rounds} requests',
+			'pagedSearch.incomplete' => 'Full list is incomplete. Loaded results remain searchable.',
+			'pagedSearch.progress' => ({required Object current, required Object total, required Object size, required Object done, required Object rounds, required Object time}) => '${current} / ${total} items · ${size} per page · ${done} / ~${rounds} requests · about ${time} left',
+			'pagedSearch.longWait' => 'A large list can take a long time. The estimate includes extra waiting time and updates with request speed.',
+			'pagedSearch.failed' => 'Could not finish loading. You can search loaded results or retry.',
+			'pagedSearch.cancelled' => 'Loading cancelled. Loaded results are kept.',
+			'pagedSearch.seconds' => ({required Object value}) => '${value} sec',
+			'pagedSearch.minutes' => ({required Object value}) => '${value} min',
+			'pagedSearch.continueSearch' => 'Continue loading',
+			'poll.title' => 'Poll',
+			'poll.chooseThenVote' => 'Choose an option, then tap Vote',
+			'poll.vote' => 'Vote',
+			'poll.voteIrreversible' => 'Votes can\'t be changed once cast',
+			'poll.youVoted' => 'You voted',
+			'poll.totalVotes' => ({required Object count}) => 'Total votes: ${count}',
+			'poll.loginToVote' => 'Log in to vote',
+			'poll.notFound' => 'This poll has been deleted',
+			'poll.loadFailed' => 'Couldn\'t load this poll',
+			'poll.alreadyVoted' => 'You\'ve already voted in this poll',
+			'poll.voteFailed' => 'Couldn\'t submit your vote',
+			'poll.copyLink' => 'Copy poll link',
+			'poll.translateFailed' => 'Couldn\'t translate this poll',
+			'frameInterp.title' => 'Frame interpolation',
+			'frameInterp.action' => 'Interpolate to 2× frame rate',
+			'frameInterp.playInterpolated' => 'Play interpolated version',
+			'frameInterp.playOriginal' => 'Play original',
+			'frameInterp.deleteInterpolated' => 'Also delete the interpolated version',
+			'frameInterp.deleteInterpolatedDesc' => 'Deletes the interpolated video file and its task record',
+			'frameInterp.deleteInterpolatedOnly' => 'Delete interpolated version',
+			'frameInterp.deleteInterpolatedOnlyTitle' => 'Delete interpolated version?',
+			'frameInterp.deleteInterpolatedOnlyBody' => 'Only the interpolated video file and its task record are deleted. The original video is kept, and you can interpolate it again later.',
+			'frameInterp.interpolatedDeleted' => 'Interpolated version deleted',
+			'frameInterp.deleteInterpolatedFailed' => 'Couldn\'t delete the interpolated version. The file may be in use or access was denied',
+			'frameInterp.viewTasks' => 'View interpolation tasks',
+			'frameInterp.badge' => '2× FPS',
+			'frameInterp.fpsBadge' => ({required Object fps}) => '${fps} FPS',
+			'frameInterp.specLine' => ({required Object width, required Object height, required Object from, required Object to}) => '${width}×${height} · ${from} → ${to} fps',
+			'frameInterp.runningDetail' => ({required Object percent, required Object speed}) => '${percent}% · ${speed} fps',
+			'frameInterp.preparing' => 'Preparing…',
+			'frameInterp.outputMissing' => 'The interpolated file no longer exists',
+			'frameInterp.empty' => 'No interpolation tasks yet',
+			'frameInterp.emptyHint' => 'Pick “Interpolate to 2× frame rate” on a video in Local files or Downloads.',
+			'frameInterp.clearFinished' => 'Clear finished records',
+			'frameInterp.status.pending' => 'Queued',
+			'frameInterp.status.running' => 'Processing',
+			'frameInterp.status.completed' => 'Done',
+			'frameInterp.status.failed' => 'Failed',
+			'frameInterp.status.cancelled' => 'Cancelled',
+			'frameInterp.actions.play' => 'Play',
+			'frameInterp.actions.cancel' => 'Cancel',
+			'frameInterp.actions.retry' => 'Retry',
+			'frameInterp.actions.delete' => 'Delete record',
+			'frameInterp.actions.revealInFolder' => 'Show in folder',
+			'frameInterp.confirm.cancelTitle' => 'Cancel this task?',
+			'frameInterp.confirm.cancelContent' => 'Progress so far will be lost. You can retry it later from the beginning.',
+			'frameInterp.confirm.deleteTitle' => 'Delete this record?',
+			'frameInterp.confirm.deleteContent' => 'The original video is not affected.',
+			'frameInterp.confirm.deleteOutput' => 'Also delete the interpolated file',
+			'frameInterp.confirm.clearTitle' => 'Clear finished records?',
+			'frameInterp.confirm.clearContent' => 'Interpolated files stay on disk; only the records are removed.',
+			'frameInterp.confirm.enqueueTitle' => 'Interpolate this video?',
+			'frameInterp.confirm.enqueueAction' => 'Start',
+			'frameInterp.confirm.fpsUnit' => 'fps',
+			'frameInterp.confirm.saveNote' => 'Saved as a new file; the original stays untouched',
+			'frameInterp.confirm.resetTitle' => 'Progress can\'t be resumed. It starts over if you:',
+			'frameInterp.confirm.resetBackground' => 'Switch to another app or lock the screen',
+			'frameInterp.confirm.resetClosed' => 'Close the app, or the system closes it',
+			'frameInterp.toast.queued' => 'Added to the interpolation queue',
+			'frameInterp.toast.completed' => ({required Object title}) => 'Interpolation finished: ${title}',
+			'frameInterp.toast.failed' => ({required Object title}) => 'Interpolation failed: ${title}',
+			'frameInterp.reject.sourceMissing' => 'The video file no longer exists',
+			'frameInterp.reject.alreadyInterpolated' => 'This video is already an interpolated one',
+			'frameInterp.reject.alreadyQueued' => 'This video is already in the queue',
+			'frameInterp.reject.alreadyDone' => 'This video already has an interpolated version',
+			'frameInterp.reject.hdr' => 'HDR videos are not supported yet',
+			'frameInterp.reject.resolutionTooLarge' => 'The resolution is too high to interpolate',
+			'frameInterp.reject.unreadable' => 'Couldn\'t read this video',
+			'frameInterp.reject.noGpu' => 'No usable graphics card found (Vulkan support is required)',
+			'frameInterp.error.unknown' => 'Something went wrong',
+			'frameInterp.error.openInput' => 'Couldn\'t open the video',
+			'frameInterp.error.noVideo' => 'The file has no video track',
+			'frameInterp.error.decoder' => 'Couldn\'t decode the video',
+			'frameInterp.error.hdrUnsupported' => 'HDR videos are not supported yet',
+			'frameInterp.error.noGpu' => 'No usable graphics card found',
+			'frameInterp.error.model' => 'The interpolation model failed to load. Try reinstalling the component',
+			'frameInterp.error.encoder' => 'No usable video encoder',
+			'frameInterp.error.openOutput' => 'Couldn\'t create the output file',
+			'frameInterp.error.write' => 'Writing failed. The disk may be full',
+			'frameInterp.error.interpolate' => 'Processing failed. The graphics card may be out of memory',
+			'frameInterp.error.componentUnavailable' => 'The interpolation component is not available',
+			'frameInterp.error.interrupted' => 'Interrupted because the app was closed',
+			'frameInterp.error.finalizeFailed' => 'Couldn\'t save the finished file',
+			'frameInterp.error.sourceMissing' => 'The video file no longer exists',
+			'frameInterp.error.backgrounded' => 'Stopped because the app went to the background; restarts when you come back',
+			'frameInterp.error.remoteUnreachable' => 'Can\'t reach the computer doing the interpolation',
+			'frameInterp.error.remoteUnauthorized' => 'The computer revoked the pairing. Pair again.',
+			'frameInterp.error.remoteRejected' => 'The computer couldn\'t process this video',
+			'frameInterp.error.remoteCancelled' => 'Cancelled on the computer',
+			'frameInterp.notification.title' => 'Interpolating frames',
+			'frameInterp.notification.titleWithQueue' => ({required Object count}) => 'Interpolating frames · ${count} queued',
+			'frameInterp.notification.waiting' => 'Waiting to start',
+			'frameInterp.component.unsupported' => 'Frame interpolation is not available on this device',
+			'frameInterp.remote.entry' => 'Interpolate on a computer',
+			'frameInterp.remote.title' => 'LAN frame interpolation',
+			'frameInterp.remote.preferRemote' => 'Use the computer',
+			'frameInterp.remote.unpair' => 'Unpair',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => 'Unpair from "${name}"? Interpolation will run on this device.',
+			'frameInterp.remote.myComputer' => 'My computer',
+			'frameInterp.remote.address' => 'Address',
+			'frameInterp.remote.nearby' => 'Computers nearby',
+			'frameInterp.remote.manualAdd' => 'Enter address',
+			'frameInterp.remote.addressHint' => 'e.g. 192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => 'Invalid address',
+			'frameInterp.remote.probeFailed' => 'No interpolation service found at this address',
+			'frameInterp.remote.pairTooMany' => 'Too many attempts. Wait a moment and use the new code shown on the computer.',
+			'frameInterp.remote.pairUnreachable' => 'Can\'t reach this computer',
+			'frameInterp.remote.pairError' => 'Pairing failed',
+			'frameInterp.remote.hostTitle' => 'LAN frame interpolation service',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => 'The service couldn\'t start: ${error}',
+			'frameInterp.remote.pairingCode' => 'Pairing code',
+			'frameInterp.remote.firewallHint' => 'If phones can\'t find this computer, check that the system firewall allows this app, or enter one of the addresses above on the phone.',
+			'frameInterp.remote.pairedDevices' => 'Paired phones',
+			'frameInterp.remote.revoke' => 'Revoke',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '"${name}" will no longer be able to send interpolation tasks to this computer until it pairs again.',
+			'frameInterp.remote.thisDevice' => 'This device',
+			'frameInterp.remote.online' => 'Online',
+			'frameInterp.remote.offline' => 'Unreachable',
+			'frameInterp.remote.troubleshoot' => 'Can\'t find your computer?',
+			'frameInterp.remote.checkSameWifi' => 'Phone and computer on the same Wi-Fi',
+			'frameInterp.remote.checkVpn' => 'VPN or proxy off on the phone',
+			'frameInterp.remote.checkFirewall' => 'Computer firewall allows this app',
+			'frameInterp.remote.checkRouter' => 'Router: no AP isolation, not a guest network',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => 'Paired ${time}',
+			'frameInterp.remote.copyAddress' => 'Copy address',
+			'frameInterp.remote.firstUseHostTitle' => 'Let phones use this computer for interpolation?',
+			'frameInterp.remote.firstUseHostBody' => 'With LAN frame interpolation service on, phones on the same Wi-Fi can hand interpolation to this computer, which is much faster than doing it on the phone. You can turn it off anytime in Settings › LAN frame interpolation.',
+			'frameInterp.remote.firstUseHostAction' => 'Turn on',
+			'frameInterp.remote.firstUseNotNow' => 'Not now',
+			'frameInterp.remote.firstUseClientTitle' => 'Use a computer for interpolation?',
+			'frameInterp.remote.firstUseClientBody' => 'Interpolating on a phone is slow, and one video can take a long time. If a computer on the same Wi-Fi has this app, it can do the work instead.',
+			'frameInterp.remote.firstUseClientLocal' => 'Use this phone',
+			'frameInterp.remote.firstUseClientConnect' => 'Connect a computer',
+			'frameInterp.remote.checkDesktopService' => 'On the computer, open this app, go to Settings › LAN frame interpolation and turn on LAN frame interpolation service',
+			'frameInterp.remote.hostHelpTitle' => 'What is this page?',
+			'frameInterp.remote.hostHelpWhat' => 'Lets phones on the same Wi-Fi send frame interpolation to this computer. It runs much faster here, and the phone stays cool.',
+			'frameInterp.remote.hostHelpStep1' => 'Turn on "LAN frame interpolation service" here',
+			'frameInterp.remote.hostHelpStep2' => 'On the phone, go to Settings › LAN frame interpolation, tap this computer, and enter the pairing code shown here',
+			'frameInterp.remote.hostHelpStep3' => 'From then on, interpolation started on the phone runs on this computer, and the phone fetches the result when it\'s done',
+			'frameInterp.remote.hostHelpKeepOpen' => 'Keep this app running while it works. The phone and computer must be on the same Wi-Fi.',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => 'From ${name}',
+			'frameInterp.remote.uploading' => ({required Object percent}) => 'Sending to computer · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => 'Queued on computer · ${count} ahead',
+			'frameInterp.remote.remotePreparing' => 'Computer is getting ready…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => 'Processing on computer · ${percent}% · ${speed} fps',
+			'frameInterp.remote.downloading' => ({required Object percent}) => 'Fetching result · ${percent}%',
+			'tagsPromo.line' => 'Too few tags? Tag management a hassle? Suggest our web plugin to the creator',
+			'tagsPromo.title' => 'Easier tagging for creators',
+			'tagsPromo.tagline' => 'Iwara website enhancements for creators · desktop browser',
+			'tagsPromo.intro' => 'Recommend it to the creator — picking and tidying tags gets much easier.',
+			'tagsPromo.fTags' => 'Multilingual tag picker',
+			'tagsPromo.fPublish' => 'Step-by-step publishing',
+			'tagsPromo.fDrafts' => 'Drafts & templates',
+			'tagsPromo.fWall' => 'Works management wall',
+			'tagsPromo.open' => 'View the plugin',
+			'userRole.user' => 'User',
+			'userRole.current' => 'Current',
+			'userRole.limitedCan' => 'Can comment, post and reply in the forum, and upload works',
+			'userRole.limitedReview' => 'What you post waits for moderator review: minutes to days',
+			'userRole.limitedPromote' => 'Promotion comes from comments and forum replies: once enough are approved you become a User automatically. Uploading videos or images isn\'t how you get there',
+			'userRole.limitedBanned' => 'Previously banned accounts land here and aren\'t promoted automatically',
+			'userRole.restrictedBasic' => 'Only the most basic site features',
+			'userRole.restrictedNoInteract' => 'No interaction with other users at all',
+			'userRole.restrictedWho' => 'For banned accounts or special cases',
+			'userRole.admin' => 'Admin',
+			'userRole.adminDesc' => 'Can use every feature of the site.',
+			'userRole.officer' => 'Officer',
+			'userRole.officerDesc' => 'Manages site pages, rules and other admin functions, with the strongest moderation powers.',
+			'userRole.moderator' => 'Moderator',
+			'userRole.moderatorDesc' => 'Handles basic moderation: banning users and editing or removing what they post.',
+			'userRole.janitor' => 'Community Assistant',
+			'userRole.janitorDesc' => 'Can see pages others can\'t (such as private videos and the admin panel) and give warnings. Also gets everything a Premium account has.',
+			'userRole.limited' => 'Limited',
+			'userRole.restricted' => 'Restricted',
+			'donate.button' => 'Tip',
+			'donate.title' => ({required Object name}) => 'Support ${name}',
+			'donate.lead' => 'Tips on Iwara are paid in Wura, the site\'s own currency, and are sent on the website.',
+			'donate.step1Title' => 'Get Wura',
+			'donate.step1' => 'Buy a Wura voucher from the Iwara shop. The code is sent to your email.',
+			'donate.step2Title' => 'Redeem it',
+			'donate.step2' => 'Redeem the code on the website and the balance shows up in your wallet.',
+			'donate.step3Title' => 'Tip on their profile',
+			'donate.step3' => ({required Object name}) => 'Open ${name}\'s profile, tap Donate, and enter an amount and a message.',
+			'donate.whatIsWura' => 'What is Wura?',
+			'donate.loadFailed' => 'Couldn\'t load the explanation. You can read it on the website.',
+			'donate.openWeb' => 'Tip on the website',
+			'donate.whyOnlySome' => ({required Object program}) => 'Why do only some creators have this button? Tips can only go to creators who joined Iwara\'s ${program}, so the button only appears on their videos, galleries and profiles.',
+			'donate.programName' => 'Creator Program',
+			'tagPicker.title' => 'Tags',
+			'tagPicker.searchHint' => 'Search tags',
+			'tagPicker.clearSearch' => 'Clear search',
+			'tagPicker.translatedShort' => 'Tr',
+			'tagPicker.originalShort' => 'ID',
+			'tagPicker.showTranslated' => 'Show translated names',
+			'tagPicker.showOriginal' => 'Show original names',
+			'tagPicker.browseAll' => 'Browse all tags',
+			'tagPicker.browseByGroup' => 'Browse by group',
+			'tagPicker.back' => 'Back',
+			'tagPicker.close' => 'Close',
+			'tagPicker.recommended' => 'For you',
+			'tagPicker.allGroups' => 'All groups',
+			'tagPicker.searchTitle' => 'Search',
+			'tagPicker.noMatch' => 'No matching tags',
+			'tagPicker.unknownTag' => 'Not in dictionary',
+			'tagPicker.exclude' => 'Exclude',
+			'tagPicker.toInclude' => 'Switch to include',
+			'tagPicker.toExclude' => 'Switch to exclude',
+			'tagPicker.select' => 'Select',
+			'tagPicker.deselect' => 'Deselect',
+			'tagPicker.removeTag' => ({required Object name}) => 'Remove ${name}',
+			'tagPicker.modeAll' => 'All',
+			'tagPicker.modeAny' => 'Any',
+			'tagPicker.modeLabel' => 'How multiple tags match',
+			'tagPicker.clear' => 'Clear',
+			'tagPicker.cancel' => 'Cancel',
+			'tagPicker.apply' => 'Apply',
+			'tagPicker.done' => 'Done',
+			'tagPicker.selectedCount' => ({required Object n}) => '${n} selected',
+			'tagPicker.limitUsed' => ({required Object used, required Object limit}) => '${used} of ${limit} used',
+			'tagPicker.limitReached' => ({required Object limit}) => 'Up to ${limit}',
+			'tagPicker.alreadyListed' => 'Already on the list',
+			'tagPicker.sameAs' => ({required Object name}) => 'same as ${name}',
+			'tagPicker.otherBlock' => 'Other',
+			'tagPicker.drillInto' => ({required Object n, required Object name}) => '${n} tags under ${name}',
+			'tagPicker.toc' => 'On this page',
+			'tagPicker.needCategory' => 'Pick a category',
+			'tagPicker.home.pool' => 'Favorites',
+			'tagPicker.home.recent' => 'Recent',
+			'tagPicker.home.used' => 'Used before',
+			'tagPicker.home.sens' => 'Sensitive',
+			'tagPicker.home.folderTop' => 'Tags in this folder',
+			'tagPicker.home.hot' => 'Popular',
+			'tagPicker.home.mine' => 'My favorites',
+			'tagPicker.work.characters' => 'Characters',
+			'tagPicker.work.sequels' => 'Parts · Sequels',
+			'tagPicker.work.others' => 'Other',
+			'tagPicker.display.actions' => 'Tag actions',
+			'tagPicker.display.watch' => 'Watch',
+			'tagPicker.display.favorite' => 'Favorite',
+			'tagPicker.display.block' => 'Block',
+			'tagPicker.display.copy' => 'Copy',
+			'tagPicker.display.watchTag' => ({required Object name}) => 'Watch videos tagged ${name}',
+			'tagPicker.display.addFavorite' => 'Add to favorites',
+			'tagPicker.display.removeFavorite' => 'Remove from favorites',
+			'tagPicker.display.blockTag' => 'Block this tag',
+			'tagPicker.display.copyId' => 'Copy original name',
+			'tagPicker.display.copied' => ({required Object id}) => 'Copied ${id}',
+			'tagPicker.manage.blockTitle' => 'Block tags',
+			'tagPicker.manage.add' => 'Add',
+			'tagPicker.manage.replaceTitle' => 'Replace tag',
+			'tagPicker.manage.replace' => 'Replace',
+			'tagPicker.manage.details' => 'Details',
+			'tagPicker.manage.unblockTag' => 'Unblock this tag',
+			'tagPicker.groups.work' => 'Works',
+			'tagPicker.groups.character' => 'Characters',
+			'tagPicker.groups.music' => 'Music',
+			'tagPicker.groups.genre' => 'Genres',
+			'tagPicker.groups.appearance' => 'Appearance',
+			'tagPicker.groups.outfit' => 'Outfits',
+			'tagPicker.groups.adult' => 'Adult',
+			'tagPicker.groups.creator' => 'Creators',
+			'tagPicker.groups.format' => 'Format',
+			'tagPicker.groups.category' => 'Categories',
+			'tagPicker.groups.other' => 'Other',
+			'tagPicker.subs.work_game' => 'Games',
+			'tagPicker.subs.work_anime_manga' => 'Anime · Manga',
+			'tagPicker.subs.work_vtuber' => 'VTubers',
+			'tagPicker.subs.work_vocal_synth' => 'Virtual singers',
+			'tagPicker.subs.work_film_tv' => 'Film · TV',
+			'tagPicker.subs.work_other' => 'Other',
+			_ => null,
+		} ?? switch (path) {
+			'tagPicker.subs.character_game' => 'Games',
+			'tagPicker.subs.character_anime_manga' => 'Anime · Manga',
+			'tagPicker.subs.character_vtuber' => 'VTubers',
+			'tagPicker.subs.character_vocal_synth' => 'Virtual singers',
+			'tagPicker.subs.character_film_tv' => 'Film · TV',
+			'tagPicker.subs.character_original' => 'Original',
+			'tagPicker.subs.character_other' => 'Other',
+			'tagPicker.subs.music_song' => 'Songs',
+			'tagPicker.subs.music_artist' => 'Artists · Groups',
+			'tagPicker.subs.appearance_hair_eyes' => 'Hair · Eyes',
+			'tagPicker.subs.appearance_body' => 'Body',
+			'tagPicker.subs.appearance_species' => 'Species · Kemonomimi',
+			'tagPicker.subs.appearance_other' => 'Other',
+			'tagPicker.subs.outfit_swimwear' => 'Swimwear',
+			'tagPicker.subs.outfit_underwear' => 'Underwear',
+			'tagPicker.subs.outfit_uniform' => 'Uniforms',
+			'tagPicker.subs.outfit_traditional' => 'Traditional',
+			'tagPicker.subs.outfit_costume' => 'Costumes',
+			'tagPicker.subs.outfit_accessory' => 'Accessories',
+			'tagPicker.subs.outfit_exposure' => 'State of dress',
+			'tagPicker.subs.outfit_other' => 'Other',
+			'tagPicker.subs.act_sex' => 'Sex',
+			'tagPicker.subs.act_oral' => 'Oral',
+			'tagPicker.subs.act_anal' => 'Anal',
+			'tagPicker.subs.act_masturbation' => 'Masturbation',
+			'tagPicker.subs.act_toy' => 'Toys',
+			'tagPicker.subs.act_group' => 'Group',
+			'tagPicker.subs.act_position' => 'Positions',
+			'tagPicker.subs.act_other' => 'Other acts',
+			'tagPicker.subs.fetish_relationship' => 'Relationships',
+			'tagPicker.subs.fetish_domination' => 'Domination',
+			'tagPicker.subs.fetish_body' => 'Body',
+			'tagPicker.subs.fetish_fluid' => 'Fluids',
+			'tagPicker.subs.fetish_monster' => 'Monsters',
+			'tagPicker.subs.fetish_other' => 'Other fetishes',
+			'tagPicker.subs.genre_dance' => 'Dance',
+			'tagPicker.subs.genre_story' => 'Story',
+			'tagPicker.subs.genre_music_video' => 'MV · Covers',
+			'tagPicker.subs.genre_animation' => 'Art style · Animation',
+			'tagPicker.subs.genre_parody' => 'Parody',
+			'tagPicker.subs.genre_setting' => 'Settings · Holidays',
+			'tagPicker.subs.genre_other' => 'Other',
+			'tagPicker.subs.format_quality' => 'Quality',
+			'tagPicker.subs.format_orientation' => 'Aspect',
+			'tagPicker.subs.format_camera' => 'Camera · View',
+			'tagPicker.subs.format_vr' => 'VR',
+			'tagPicker.subs.format_tool' => 'Tools',
+			'tagPicker.subs.format_other' => 'Other',
 			_ => null,
 		};
 	}

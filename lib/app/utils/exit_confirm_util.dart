@@ -1,8 +1,18 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 
 class ExitConfirmUtil {
   static DateTime? _lastExitTime;
+
+  /// 仅供测试：清掉「上一次按返回」的记忆。
+  ///
+  /// ⛔ [_lastExitTime] 是 static 的，测试之间会互相串：一个测试按了一下没退成，
+  /// 下一个测试的第一下就成了「5 秒内的第二下」，于是它不按两下也能退出——两条
+  /// 测试就这么靠残留耦合在一起，单跑和全量跑结果还不一样。每个测试自己 setUp
+  /// 里清一次。
+  @visibleForTesting
+  static void resetForTest() => _lastExitTime = null;
 
   /// 处理退出操作
   /// 在 HomeShellScaffold 中，只在 home root 时调用此方法
@@ -31,23 +41,9 @@ class ExitConfirmUtil {
   }
 
   static void _showExitTip(BuildContext context) {
-    final useFixedWidth = MediaQuery.sizeOf(context).width >= 520;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Row(
-          children: [
-            const Icon(Icons.info_outline, color: Colors.white),
-            const SizedBox(width: 8),
-            Text(slang.t.common.exitConfirmTip),
-          ],
-        ),
-        duration: const Duration(seconds: 2),
-        backgroundColor: Colors.orange,
-        behavior: SnackBarBehavior.floating,
-        margin: useFixedWidth ? null : const EdgeInsets.all(8),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        width: useFixedWidth ? 400 : null,
-      ),
+    showAppToast(
+      slang.t.common.exitConfirmTip,
+      type: AppToastType.warning,
     );
   }
 }

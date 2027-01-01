@@ -1,22 +1,25 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/services/download_path_service.dart';
 import 'package:i_iwara/app/services/permission_service.dart';
 import 'package:i_iwara/app/services/filename_template_service.dart';
 import 'package:i_iwara/app/services/config_service.dart';
+import 'package:i_iwara/app/models/user.model.dart';
+import 'package:i_iwara/app/models/video.model.dart';
+import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
-import 'package:oktoast/oktoast.dart';
 import 'dart:io';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 
 /// 下载功能测试组件
 class DownloadTestWidget extends StatefulWidget {
   final bool showInDialog;
-  
+
   const DownloadTestWidget({super.key, this.showInDialog = false});
 
   /// 显示测试对话框
   static void showTestDialog(BuildContext context) {
-    showDialog(
+    showAppDialogBuilder(
       context: context,
       builder: (BuildContext context) {
         return Dialog(
@@ -43,7 +46,7 @@ class _DownloadTestWidgetState extends State<DownloadTestWidget> {
   @override
   Widget build(BuildContext context) {
     final t = slang.Translations.of(context);
-    
+
     if (widget.showInDialog) {
       return Column(
         mainAxisSize: MainAxisSize.min,
@@ -85,7 +88,7 @@ class _DownloadTestWidgetState extends State<DownloadTestWidget> {
               ],
             ),
           ),
-          
+
           // 内容区域
           Flexible(
             child: SingleChildScrollView(
@@ -96,7 +99,7 @@ class _DownloadTestWidgetState extends State<DownloadTestWidget> {
         ],
       );
     }
-    
+
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -113,16 +116,13 @@ class _DownloadTestWidgetState extends State<DownloadTestWidget> {
         Row(
           children: [
             if (!widget.showInDialog) ...[
-              Icon(
-                Icons.science,
-                color: Theme.of(context).colorScheme.primary,
-              ),
+              Icon(Icons.science, color: Theme.of(context).colorScheme.primary),
               const SizedBox(width: 8),
               Text(
                 t.settings.downloadSettings.functionalTest,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
               ),
               const Spacer(),
             ],
@@ -135,7 +135,11 @@ class _DownloadTestWidgetState extends State<DownloadTestWidget> {
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
                   : const Icon(Icons.play_arrow),
-              label: Text(_isTesting ? t.settings.downloadSettings.testInProgress : t.settings.downloadSettings.runTest),
+              label: Text(
+                _isTesting
+                    ? t.settings.downloadSettings.testInProgress
+                    : t.settings.downloadSettings.runTest,
+              ),
             ),
           ],
         ),
@@ -147,19 +151,19 @@ class _DownloadTestWidgetState extends State<DownloadTestWidget> {
           ),
         ),
 
-        if (_testResults.isNotEmpty) ...[ 
+        if (_testResults.isNotEmpty) ...[
           const SizedBox(height: 16),
           const Divider(),
           const SizedBox(height: 16),
 
           Text(
             t.settings.downloadSettings.testResults,
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
-          
+
           ..._testResults.map((result) => _buildTestResultItem(result)),
         ],
       ],
@@ -183,9 +187,9 @@ class _DownloadTestWidgetState extends State<DownloadTestWidget> {
               Expanded(
                 child: Text(
                   result.name,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
                 ),
               ),
             ],
@@ -197,7 +201,9 @@ class _DownloadTestWidgetState extends State<DownloadTestWidget> {
               child: Text(
                 result.message,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: result.passed ? Colors.green.shade600 : Colors.red.shade600,
+                  color: result.passed
+                      ? Colors.green.shade600
+                      : Colors.red.shade600,
                 ),
               ),
             ),
@@ -223,6 +229,9 @@ class _DownloadTestWidgetState extends State<DownloadTestWidget> {
       // 测试3: 文件命名模板
       results.add(await _testFilenameTemplates());
 
+      // 测试3.5: 多段结构渲染（issue #126 子文件夹归档）
+      results.add(await _testMultisegmentPaths());
+
       // 测试4: 目录创建和写入
       results.add(await _testDirectoryOperations());
 
@@ -233,9 +242,17 @@ class _DownloadTestWidgetState extends State<DownloadTestWidget> {
       final passedCount = results.where((r) => r.passed).length;
       final totalCount = results.length;
 
-      showToast('${t.settings.downloadSettings.testCompleted}: $passedCount/$totalCount ${t.settings.downloadSettings.testPassed}');
+      showAppToast(
+        '${t.settings.downloadSettings.testCompleted}: $passedCount/$totalCount ${t.settings.downloadSettings.testPassed}',
+        type: passedCount == totalCount
+            ? AppToastType.success
+            : AppToastType.warning,
+      );
     } catch (e) {
-      showToast('${t.settings.downloadSettings.testFailed}: $e');
+      showAppToast(
+        '${t.settings.downloadSettings.testFailed}: $e',
+        type: AppToastType.error,
+      );
     } finally {
       setState(() {
         _isTesting = false;
@@ -252,7 +269,9 @@ class _DownloadTestWidgetState extends State<DownloadTestWidget> {
       return TestResult(
         name: t.settings.downloadSettings.testStoragePermissionCheck,
         passed: true,
-        message: hasPermission ? t.settings.downloadSettings.testStoragePermissionGranted : t.settings.downloadSettings.testStoragePermissionMissing,
+        message: hasPermission
+            ? t.settings.downloadSettings.testStoragePermissionGranted
+            : t.settings.downloadSettings.testStoragePermissionMissing,
       );
     } catch (e) {
       return TestResult(
@@ -269,9 +288,12 @@ class _DownloadTestWidgetState extends State<DownloadTestWidget> {
       final filenameService = Get.find<FilenameTemplateService>();
       final configService = Get.find<ConfigService>();
 
-      final videoTemplate = configService[ConfigKey.VIDEO_FILENAME_TEMPLATE] as String;
-      final galleryTemplate = configService[ConfigKey.GALLERY_FILENAME_TEMPLATE] as String;
-      final imageTemplate = configService[ConfigKey.IMAGE_FILENAME_TEMPLATE] as String;
+      final videoTemplate =
+          configService[ConfigKey.VIDEO_FILENAME_TEMPLATE] as String;
+      final galleryTemplate =
+          configService[ConfigKey.GALLERY_FILENAME_TEMPLATE] as String;
+      final imageTemplate =
+          configService[ConfigKey.IMAGE_FILENAME_TEMPLATE] as String;
 
       final videoValid = filenameService.validateTemplate(videoTemplate);
       final galleryValid = filenameService.validateTemplate(galleryTemplate);
@@ -280,20 +302,86 @@ class _DownloadTestWidgetState extends State<DownloadTestWidget> {
       final allValid = videoValid && galleryValid && imageValid;
 
       String details = '';
-      details += '${t.settings.downloadSettings.testVideoTemplate}: $videoTemplate (${videoValid ? t.settings.downloadSettings.testValid : t.settings.downloadSettings.testInvalid})\n';
-      details += '${t.settings.downloadSettings.testGalleryTemplate}: $galleryTemplate (${galleryValid ? t.settings.downloadSettings.testValid : t.settings.downloadSettings.testInvalid})\n';
-      details += '${t.settings.downloadSettings.testImageTemplate}: $imageTemplate (${imageValid ? t.settings.downloadSettings.testValid : t.settings.downloadSettings.testInvalid})';
+      details +=
+          '${t.settings.downloadSettings.testVideoTemplate}: $videoTemplate (${videoValid ? t.settings.downloadSettings.testValid : t.settings.downloadSettings.testInvalid})\n';
+      details +=
+          '${t.settings.downloadSettings.testGalleryTemplate}: $galleryTemplate (${galleryValid ? t.settings.downloadSettings.testValid : t.settings.downloadSettings.testInvalid})\n';
+      details +=
+          '${t.settings.downloadSettings.testImageTemplate}: $imageTemplate (${imageValid ? t.settings.downloadSettings.testValid : t.settings.downloadSettings.testInvalid})';
 
       return TestResult(
         name: t.settings.downloadSettings.testFilenameTemplateValidation,
         passed: allValid,
-        message: allValid ? t.settings.downloadSettings.testAllTemplatesValid : '${t.settings.downloadSettings.testSomeTemplatesInvalid}\n$details',
+        message: allValid
+            ? t.settings.downloadSettings.testAllTemplatesValid
+            : '${t.settings.downloadSettings.testSomeTemplatesInvalid}\n$details',
       );
     } catch (e) {
       return TestResult(
         name: t.settings.downloadSettings.testFilenameTemplateValidation,
         passed: false,
-        message: '${t.settings.downloadSettings.testTemplateValidationFailed}: $e',
+        message:
+            '${t.settings.downloadSettings.testTemplateValidationFailed}: $e',
+      );
+    }
+  }
+
+  /// 多段模板结构自检（issue #126）：值域校验 + 样例渲染出真实的相对路径段。
+  ///
+  /// 渲染走 [FilenameTemplateService.generateVideoPathSegments] 的预览形态
+  /// （writeAuthorCache: false）——自检不该往作者首见名缓存里写合成作者。
+  Future<TestResult> _testMultisegmentPaths() async {
+    final t = slang.Translations.of(context);
+    try {
+      final filenameService = Get.find<FilenameTemplateService>();
+      final details = StringBuffer();
+
+      // 1) 值域：多段合法、超过 4 段拒绝、全点段拒绝（.. 逃逸形状）。
+      final multiValid = filenameService.validateTemplate(
+        '%authorcache/%date/%title_%quality',
+      );
+      final overflowRejected = !filenameService.validateTemplate('a/b/c/d/e');
+      final dotsRejected = !filenameService.validateTemplate('../%title');
+      final domainOk = multiValid && overflowRejected && dotsRejected;
+      details.writeln(
+        '${t.settings.downloadSettings.testMultisegmentDomain}: $domainOk',
+      );
+
+      // 2) 渲染：作者文件夹段 + 文件名段，末段自动补扩展名。
+      final video = Video(
+        id: 'test-video',
+        title: 'TestTitle',
+        user: User(
+          id: 'test-author',
+          name: 'TestAuthor',
+          username: 'test_author',
+        ),
+      );
+      final segments = filenameService.generateVideoPathSegments(
+        template: '%authorcache/%title_%quality',
+        video: video,
+        quality: '1080',
+        writeAuthorCache: false,
+      );
+      final renderOk =
+          segments.length == 2 &&
+          segments.first == 'TestAuthor' &&
+          segments.last.endsWith('.mp4');
+      details.writeln(segments.join(' › '));
+
+      final passed = domainOk && renderOk;
+      return TestResult(
+        name: t.settings.downloadSettings.testMultisegmentPaths,
+        passed: passed,
+        message: passed
+            ? details.toString().trim()
+            : '${t.settings.downloadSettings.testFailed}\n${details.toString().trim()}',
+      );
+    } catch (e) {
+      return TestResult(
+        name: t.settings.downloadSettings.testMultisegmentPaths,
+        passed: false,
+        message: '${t.settings.downloadSettings.testFailed}: $e',
       );
     }
   }
@@ -307,9 +395,9 @@ class _DownloadTestWidgetState extends State<DownloadTestWidget> {
 
       final testDir = Directory(testPath);
       final testFile = File('$testPath/.download_test');
-      
+
       final dirExistedBefore = await testDir.exists();
-      
+
       if (!dirExistedBefore) {
         await testDir.create(recursive: true);
       }
@@ -326,21 +414,27 @@ class _DownloadTestWidgetState extends State<DownloadTestWidget> {
 
       String details = '';
       details += '${t.settings.downloadSettings.testPath}: $testPath\n';
-      details += '${t.settings.downloadSettings.testBasePath}: ${pathInfo.currentPath}\n';
-      details += '${t.settings.downloadSettings.testDirectoryCreation}: ${dirExists ? t.settings.downloadSettings.testSuccess : t.settings.downloadSettings.testFailed}\n';
-      details += '${t.settings.downloadSettings.testFileWriting}: ${fileExists ? t.settings.downloadSettings.testSuccess : t.settings.downloadSettings.testFailed}\n';
-      details += '${t.settings.downloadSettings.testFileContent}: ${fileContent == 'test' ? t.settings.downloadSettings.testCorrect : t.settings.downloadSettings.testError}';
+      details +=
+          '${t.settings.downloadSettings.testBasePath}: ${pathInfo.currentPath}\n';
+      details +=
+          '${t.settings.downloadSettings.testDirectoryCreation}: ${dirExists ? t.settings.downloadSettings.testSuccess : t.settings.downloadSettings.testFailed}\n';
+      details +=
+          '${t.settings.downloadSettings.testFileWriting}: ${fileExists ? t.settings.downloadSettings.testSuccess : t.settings.downloadSettings.testFailed}\n';
+      details +=
+          '${t.settings.downloadSettings.testFileContent}: ${fileContent == 'test' ? t.settings.downloadSettings.testCorrect : t.settings.downloadSettings.testError}';
 
       return TestResult(
         name: t.settings.downloadSettings.testDirectoryOperationTest,
         passed: true,
-        message: '${t.settings.downloadSettings.testDirectoryOperationNormal}\n$details',
+        message:
+            '${t.settings.downloadSettings.testDirectoryOperationNormal}\n$details',
       );
     } catch (e) {
       return TestResult(
         name: t.settings.downloadSettings.testDirectoryOperationTest,
         passed: false,
-        message: '${t.settings.downloadSettings.testDirectoryOperationFailed}: $e',
+        message:
+            '${t.settings.downloadSettings.testDirectoryOperationFailed}: $e',
       );
     }
   }
@@ -352,9 +446,5 @@ class TestResult {
   final bool passed;
   final String message;
 
-  TestResult({
-    required this.name,
-    required this.passed,
-    required this.message,
-  });
+  TestResult({required this.name, required this.passed, required this.message});
 }

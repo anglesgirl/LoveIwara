@@ -10,6 +10,7 @@ import 'log_paths.dart';
 import 'log_file_sink.dart';
 import 'crash_detection_service.dart';
 import 'log_models.dart';
+import 'native_exit_info.dart';
 
 class LogExportService {
   final LogPaths _paths;
@@ -78,6 +79,10 @@ class LogExportService {
         fileName: 'app.json',
         content: jsonEncode({
           'version': CommonConstants.VERSION,
+          'fullVersion': CommonConstants.FULL_VERSION,
+          // 本地构建为空串；CI 包能据此精确定位到提交与 run。
+          'buildCommit': CommonConstants.BUILD_COMMIT,
+          'buildRunId': CommonConstants.BUILD_RUN_ID,
           'appName': CommonConstants.applicationName,
           'sessionId': _sessionId,
         }),
@@ -102,9 +107,33 @@ class LogExportService {
       );
       encoder.addFileSync(healthMeta, 'meta/health.json');
 
+      // 系统退出记录无条件随包导出：不依赖本次启动的异常退出标记。闪退
+      // 常常无法按需复现，系统账本里几天前的死亡记录（跨版本升级不清空）
+      // 可能就是仅存的一手死因。⛔ 这个文件**总是**写出，读取失败、系统没
+      // 记录、平台不支持都靠里面的 status 区分；导出包里没有它，只说明导出
+      // 的是没有这套代码的旧版本。
+      try {
+        await _crash.loadNativeExitRecords();
+        final exitRecordsMeta = await _writeTempFile(
+          tempDir: tempDir,
+          fileName: 'exit_records.json',
+          content: jsonEncode(await _crash.exitRecordsExportJson()),
+        );
+        encoder.addFileSync(exitRecordsMeta, 'crash/exit_records.json');
+      } catch (e) {
+        debugPrint('[LogExport] 导出系统退出记录失败: $e');
+      }
+
       // Add crash info if available
       final crashResult = _crash.lastResult;
       if (crashResult != null && crashResult.hadUncleanExit) {
+        // 启动时的异步富化可能没跑完或失败，导出前兜底再拉一次（幂等）。
+        NativeExitRecord? matchedExit;
+        try {
+          matchedExit = await _crash.enrichWithNativeExitInfo();
+        } catch (e) {
+          debugPrint('[LogExport] 拉取系统退出记录失败: $e');
+        }
         final fatalFileExists = await File(_paths.fatalSnapshotFile).exists();
         final hangFileExists = await File(_paths.hangEventsFile).exists();
         final crashMap = <String, dynamic>{
@@ -112,12 +141,22 @@ class LogExportService {
           'previousSessionId': crashResult.previousSessionId,
           'previousStartTime': crashResult.previousStartTime?.toIso8601String(),
           'previousVersion': crashResult.previousVersion,
+          // 用来去 exit_records.json 里按 pid 对上一会话的系统死因。
+          'previousPid': crashResult.previousPid,
           'fatalError': crashResult.fatalError?.toJson(),
           'lastHangEvent': crashResult.lastHangEvent?.toJson(),
+          'nativeExitInfo': {
+            // trace 全量在 crash/exit_records.json；这里只留摘要防重复膨胀。
+            'matched': matchedExit?.toJson(includeTrace: false),
+            'recent': _crash.nativeExitRecords
+                ?.map((r) => r.toJson(includeTrace: false))
+                .toList(),
+          },
           'analysis': _buildCrashAnalysis(
             crashResult: crashResult,
             fatalFileExists: fatalFileExists,
             hangFileExists: hangFileExists,
+            matchedExit: matchedExit,
           ),
         };
         final crashMeta = await _writeTempFile(
@@ -261,9 +300,9 @@ class LogExportService {
         info['osVersion'] = linux.version;
       }
 
-      info['memoryMB'] = (ProcessInfo.currentRss / 1024 / 1024).toStringAsFixed(
-        2,
-      );
+      // 曾命名为 memoryMB，实际是当前进程 RSS 而非设备内存，改名消歧。
+      info['processRssMB'] = (ProcessInfo.currentRss / 1024 / 1024)
+          .toStringAsFixed(2);
     } catch (e) {
       debugPrint('[LogExport] Failed to get device info: $e');
       info['error'] = 'Failed to collect device info';
@@ -296,7 +335,31 @@ class LogExportService {
     required CrashRecoveryResult crashResult,
     required bool fatalFileExists,
     required bool hangFileExists,
+    NativeExitRecord? matchedExit,
   }) {
+    // 卡死后再没恢复、且在最后一条 fatal 之后：进程是卡死期间被结束的（用户强关、
+    // 系统结束未响应程序）。fatal 快照只记「最后一次」被全局处理器接住的错误，
+    // 那可能是一条每次都报、应用照常跑的错误——2026-10-31 一份 Windows 报告就把
+    // 每开一次视频页都报的 NetworkManager::StartListen 当成了死因，真凶是点「下载」
+    // 时系统保存对话框卡死了整个线程。
+    final hang = crashResult.lastHangEvent;
+    final fatal = crashResult.fatalError;
+    if (hang != null &&
+        !hang.recovered &&
+        (fatal == null || hang.detectedAt.isAfter(fatal.timestamp))) {
+      final lastBeat = hang.lastHeartbeatAt?.toUtc().toIso8601String() ?? '未知';
+      return {
+        'type': 'ui_hang_unrecovered',
+        'summary':
+            '主 isolate 卡死后再未恢复（最后心跳 $lastBeat），进程随后结束，'
+            '多半是用户强关或系统结束了未响应的程序'
+            '${_hangSectionHint(hang)}'
+            '${fatal != null ? '；更早的那条 fatal 不是死因' : ''}',
+        'fatalSnapshotFileExists': fatalFileExists,
+        'hangEventsFileExists': hangFileExists,
+        if (hang.section != null) 'section': hang.section,
+      };
+    }
     if (crashResult.fatalError != null) {
       return {
         'type': 'fatal_exception',
@@ -306,9 +369,57 @@ class LogExportService {
       };
     }
     if (crashResult.lastHangEvent != null) {
+      final hangEvent = crashResult.lastHangEvent!;
       return {
         'type': 'ui_hang_or_stall',
-        'summary': '检测到上一会话的卡顿事件快照',
+        'summary': '检测到上一会话的卡顿事件快照${_hangSectionHint(hangEvent)}',
+        'fatalSnapshotFileExists': fatalFileExists,
+        'hangEventsFileExists': hangFileExists,
+        if (hangEvent.section != null) 'section': hangEvent.section,
+      };
+    }
+    // Dart 侧无快照时，系统记录的退出原因是唯一一手结论，按它细分。
+    if (matchedExit != null) {
+      final (type, summary) = switch (matchedExit.reasonCode) {
+        NativeExitRecord.reasonLowMemory => (
+          'system_low_memory_kill',
+          '系统低内存杀进程（LMK/OOM），死亡时 RSS ${(matchedExit.rssKb / 1024).toStringAsFixed(1)}MB',
+        ),
+        NativeExitRecord.reasonCrashNative => (
+          'native_crash',
+          '原生层崩溃，tombstone 见 crash/exit_records.json 中 pid=${matchedExit.pid} 的 trace',
+        ),
+        NativeExitRecord.reasonAnr => (
+          'anr_kill',
+          'ANR 被系统终止，线程栈见 crash/exit_records.json 中 pid=${matchedExit.pid} 的 trace',
+        ),
+        NativeExitRecord.reasonSignaled when matchedExit.isNativeCrash => (
+          'native_crash',
+          '原生层崩溃（${matchedExit.crashSignalName}，系统按信号终止记账）'
+              '${matchedExit.hasTrace ? '，tombstone 见 crash/exit_records.json 中 pid=${matchedExit.pid} 的 trace' : '，系统未提供 tombstone'}',
+        ),
+        NativeExitRecord.reasonSignaled => (
+          'signaled_kill',
+          '进程被信号终止（signal=${matchedExit.status}；9=SIGKILL，部分厂商 ROM 的清理也走此路径）',
+        ),
+        NativeExitRecord.reasonUserRequested ||
+        NativeExitRecord.reasonUserStopped => (
+          'user_or_system_manager_kill',
+          '用户或系统管理器主动结束（上滑清理/一键加速等）',
+        ),
+        NativeExitRecord.reasonExcessiveResourceUsage => (
+          'excessive_resource_kill',
+          '系统因资源占用过高终止进程',
+        ),
+        _ => (
+          'unclean_exit_native_reason_${matchedExit.reason.toLowerCase()}',
+          '系统记录的退出原因: ${matchedExit.reason}',
+        ),
+      };
+      return {
+        'type': type,
+        'summary': summary,
+        'nativeReason': matchedExit.reason,
         'fatalSnapshotFileExists': fatalFileExists,
         'hangEventsFileExists': hangFileExists,
       };
@@ -319,5 +430,20 @@ class LogExportService {
       'fatalSnapshotFileExists': fatalFileExists,
       'hangEventsFileExists': hangFileExists,
     };
+  }
+
+  /// 「当时在干什么」这一句。没有面包屑就什么都不加。
+  ///
+  /// ⛔ 措辞上不能写成「卡死在 X」：`section` 是**最后一条心跳当时**在跑的那一段，
+  /// 它可能在那一跳之后正常结束、真凶在别处。写成断言就会重演 2026-10-31 那次
+  /// 误判（把每次都报的那条 fatal 当成死因）。
+  String _hangSectionHint(HangEventSnapshot hang) {
+    final section = hang.section;
+    if (section == null) return '';
+    final since = hang.sectionSinceMs;
+    final sinceText = since == null
+        ? ''
+        : '，到那一跳时已跑 ${since}ms，之后又停了 ${hang.stalledMs}ms';
+    return '；最后一条心跳时在跑的关键段是 $section$sinceText';
   }
 }

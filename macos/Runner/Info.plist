@@ -12,6 +12,22 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<!-- 与 iOS 一致：不声明支持的语言，系统菜单栏和权限弹窗就只出英文。 -->
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>ja</string>
+		<string>zh-Hans</string>
+		<string>zh-Hant</string>
+		<string>ko</string>
+		<string>ru</string>
+		<string>es</string>
+		<string>fr</string>
+		<string>de</string>
+		<string>vi</string>
+		<string>id</string>
+		<string>th</string>
+	</array>
 	<key>CFBundleName</key>
 	<string>$(PRODUCT_NAME)</string>
 	<key>CFBundlePackageType</key>
@@ -57,5 +73,16 @@
     <true/>
     <key>com.apple.security.files.user-selected.read-write</key>
     <true/>
+    <!-- 连接局域网 NAS（WebDAV）。macOS 15 起本地网络隐私对未开沙盒的应用同样生效，
+         缺这一条时系统不给弹授权框，局域网请求会直接失败。 -->
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>App needs local network access to browse and play videos on your NAS and to cast to TVs.</string>
+    <!-- 投屏找 Chromecast：系统 Bonjour 浏览需要声明服务类型。 -->
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_googlecast._tcp</string>
+        <!-- 局域网补帧：手机找开着补帧服务的电脑。 -->
+        <string>_iwarafi._tcp</string>
+    </array>
 </dict>
 </plist>

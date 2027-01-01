@@ -30,18 +30,23 @@ void main() {
     test('ASCII 冒号 1:01 -> iwaraseek://61', () {
       final result = formatter.formatTimestamps('彩蛋在 1:01 哦');
       expect(result, contains('iwaraseek://61'));
-      expect(result, contains('⏱ [1:01]'));
+      expect(result, contains('[1:01]'));
     });
 
     test('中文冒号 1：01 -> iwaraseek://61', () {
       final result = formatter.formatTimestamps('彩蛋在 1：01 哦');
       expect(result, contains('iwaraseek://61'));
-      expect(result, contains('⏱ [1：01]'));
+      expect(result, contains('[1：01]'));
     });
 
     test('时:分:秒 1:23:45 -> iwaraseek://5025', () {
       final result = formatter.formatTimestamps('精彩片段 1:23:45');
       expect(result, contains('iwaraseek://5025'));
+    });
+
+    test('画面比例 16:9、4:3 不是时间', () {
+      const input = '比例16:9 或 4:3';
+      expect(formatter.formatTimestamps(input), equals(input));
     });
 
     test('非法时间 1:99 保持原样', () {

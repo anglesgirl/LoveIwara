@@ -1,62 +1,47 @@
 import 'package:get/get.dart';
+import 'package:i_iwara/app/models/page_data.model.dart';
 import 'package:i_iwara/app/models/post.model.dart';
 import 'package:i_iwara/app/services/post_service.dart';
+import 'package:i_iwara/app/ui/pages/popular_media_list/widgets/media_list_view.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
-import 'package:loading_more_list/loading_more_list.dart';
 
-class UserzPostListRepository extends LoadingMoreBase<PostModel> {
+class UserzPostListRepository extends ExtendedLoadingMoreBase<PostModel> {
   final PostService _postService = Get.find<PostService>();
   final String userId;
   UserzPostListRepository({required this.userId});
-  
-  int _pageIndex = 0;
-  bool _hasMore = true;
-  bool forceRefresh = false;
 
   @override
-  bool get hasMore => _hasMore || forceRefresh;
-
-  @override
-  Future<bool> refresh([bool notifyStateChanged = false]) async {
-    _hasMore = true;
-    _pageIndex = 0;
-    forceRefresh = !notifyStateChanged;
-    final bool result = await super.refresh(notifyStateChanged);
-    forceRefresh = false;
-    return result;
-  }
-
-  @override
-  Future<bool> loadData([bool isLoadMoreAction = false]) async {
-    bool isSuccess = false;
-    try {
-      final result = await _postService.fetchUserPostList(
-        userId,
-        page: _pageIndex,
-        limit: 10,
-      );
-
-      if (!result.isSuccess) {
-        throw Exception(result.message);
-      }
-
-      if (_pageIndex == 0) {
-        clear();
-      }
-
-      final posts = result.data?.results ?? [];
-      for (final post in posts) {
-        add(post);
-      }
-
-      _hasMore = posts.isNotEmpty;
-      _pageIndex++;
-      isSuccess = true;
-    } catch (exception, stack) {
-      isSuccess = false;
-      LogUtils.e('加载作者帖子列表失败',
-          error: exception, stack: stack, tag: 'UserzPostListRepository');
+  Future<Map<String, dynamic>> fetchDataFromSource(
+    Map<String, dynamic> params,
+    int page,
+    int limit,
+  ) async {
+    final result = await _postService.fetchUserPostList(
+      userId,
+      page: page,
+      limit: limit,
+    );
+    if (!result.isSuccess || result.data == null) {
+      throw Exception(result.message);
     }
-    return isSuccess;
+    return {'data': result.data!};
   }
-} 
+
+  @override
+  List<PostModel> extractDataList(Map<String, dynamic> response) =>
+      (response['data'] as PageData<PostModel>).results;
+
+  @override
+  int extractTotalCount(Map<String, dynamic> response) =>
+      (response['data'] as PageData<PostModel>).count;
+
+  @override
+  void logError(String message, dynamic error, [StackTrace? stackTrace]) {
+    LogUtils.e(
+      '加载作者帖子列表失败: $message',
+      error: error,
+      stack: stackTrace,
+      tag: 'UserzPostListRepository',
+    );
+  }
+}

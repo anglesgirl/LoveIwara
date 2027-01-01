@@ -27,11 +27,16 @@ class MigrationV7ConfigStorage extends Migration {
         try {
           final storedValue = storage.readData(key.key);
           if (storedValue != null) {
-            String valueStr = storedValue is List ? jsonEncode(storedValue) : storedValue.toString();
-            db.execute('''
+            String valueStr = storedValue is List
+                ? jsonEncode(storedValue)
+                : storedValue.toString();
+            db.execute(
+              '''
               INSERT OR REPLACE INTO app_config (key, value)
               VALUES (?, ?)
-            ''', [key.key, valueStr]);
+            ''',
+              [key.key, valueStr],
+            );
           }
         } catch (e) {
           // 如果某个配置项处理失败，记录日志但继续处理其他配置项
@@ -40,16 +45,10 @@ class MigrationV7ConfigStorage extends Migration {
         }
       }
 
-      db.execute('PRAGMA user_version = 7;');
       LogUtils.i('已应用迁移v7：将 config_service 的值从 StorageService 迁移到数据库');
     } catch (e) {
       LogUtils.e('迁移v7失败: $e');
       rethrow; // 重新抛出异常以便事务回滚
     }
-  }
-
-  @override
-  void down(CommonDatabase db) {
-    LogUtils.i('迁移v7无法回滚');
   }
 }

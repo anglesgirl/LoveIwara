@@ -1,15 +1,14 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 
-import 'package:dio/dio.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
+import 'package:i_iwara/utils/rx_ever.dart';
 
 import 'package:i_iwara/app/models/tag.model.dart';
 import 'package:i_iwara/app/services/config_service.dart';
+import 'package:i_iwara/app/services/tag_catalog.dart';
+import 'package:i_iwara/app/services/tag_dictionary_refresh.dart';
+import 'package:i_iwara/app/services/tag_name_index.dart';
 import 'package:i_iwara/common/constants.dart';
 import 'package:i_iwara/common/enums/media_enums.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
@@ -50,13 +49,30 @@ class _SlimTag {
 class TagLocalizationService extends GetxService {
   static TagLocalizationService get to => Get.find<TagLocalizationService>();
 
-  final Dio _dio = Dio();
+  late final TagDictionaryFetcher _fetcher = TagDictionaryFetcher(
+    url: CommonConstants.iwaraTagsLocalizationCdnUrl,
+    cacheFileName: 'iwara_tags.min.json',
+    logTag: '标签本地化',
+  );
 
   /// id -> 精简条目（仅当前语言）。
   final Map<String, _SlimTag> _entries = {};
 
   /// 数据版本号；每次词库加载/刷新/换语言后自增，便于 `Obx` 监听重建。
   final RxInt dataVersion = 0.obs;
+
+  /// 当前内存里这份词库的身份（版本 / 内容指纹 / 条目数）。
+  /// 供设置页展示，也是判断「远端那份要不要顶掉它」的依据。
+  final Rxn<DictionarySnapshot> snapshot = Rxn<DictionarySnapshot>();
+
+  /// 最近一次成功从 CDN 刷新的时间；从未成功过为 null。
+  final Rxn<DateTime> lastRefreshedAt = Rxn<DateTime>();
+
+  /// 全语言名称索引，供搜索按标签补路（见 [matchName]）。
+  TagNameIndex? _nameIndex;
+
+  /// 带分组的标签目录，供统一标签选择 / 浏览组件使用（见 [catalog]）。
+  TagCatalog? _catalog;
 
   /// 当前 [_entries] 对应的语言 key，用于判断是否需要重建。
   String? _loadedLocaleKey;
@@ -98,6 +114,21 @@ class TagLocalizationService extends GetxService {
     return to.localizeWithId(tagId);
   }
 
+  /// 注册安全的「这串字精确地是哪个标签的名字」：服务未就绪或不是标签名时返回
+  /// null。四种语言的名字都认，见 [TagNameIndex]。
+  static TagNameMatch? matchName(String text) {
+    if (!Get.isRegistered<TagLocalizationService>()) return null;
+    return to._nameIndex?.match(text);
+  }
+
+  /// 注册安全的标签目录：服务未注册或词库还没加载时为 null。
+  ///
+  /// 每次词库加载 / 刷新 / 换语言都会换成一份新目录，调用方不要长期持有旧的。
+  static TagCatalog? get catalog {
+    if (!Get.isRegistered<TagLocalizationService>()) return null;
+    return to._catalog;
+  }
+
   /// 注册安全的本地搜索：服务未就绪时返回空列表。
   static List<Tag> search(String query, {int limit = 30}) {
     if (!Get.isRegistered<TagLocalizationService>()) return const [];
@@ -126,7 +157,7 @@ class TagLocalizationService extends GetxService {
     final localeSetting =
         Get.find<ConfigService>().settings[ConfigKey.APPLICATION_LOCALE];
     if (localeSetting != null) {
-      _localeWorker = ever(localeSetting, (_) => _onLocaleChanged());
+      _localeWorker = rxEver(localeSetting, (_) => _onLocaleChanged());
     }
     // 词库就绪后再后台刷新，避免与首屏争抢资源。
     _scheduleCdnRefresh();
@@ -154,25 +185,11 @@ class TagLocalizationService extends GetxService {
     _rebuild(raw, currentLocaleKey());
   }
 
-  /// 读取词库原始 JSON 文本：优先缓存的 CDN 快照，回退到打包资源。
-  Future<String?> _readSource() async {
-    try {
-      final file = await _cacheFile();
-      if (await file.exists()) {
-        final content = await file.readAsString();
-        if (content.isNotEmpty) return content;
-      }
-    } catch (e) {
-      LogUtils.w('读取标签词库缓存失败，回退到打包资源: $e', '标签本地化');
-    }
-    try {
-      return await rootBundle
-          .loadString(CommonConstants.iwaraTagsLocalizationAsset);
-    } catch (e) {
-      LogUtils.e('加载打包标签词库失败', tag: '标签本地化', error: e);
-      return null;
-    }
-  }
+  /// 读取词库原始 JSON 文本：缓存的 CDN 快照与打包资源之间取更新的那份。
+  Future<String?> _readSource() => _fetcher.readFreshest(
+    assetKey: CommonConstants.iwaraTagsLocalizationAsset,
+    countEntries: _countTags,
+  );
 
   void _scheduleCdnRefresh() {
     if (_cdnRefreshScheduled) return;
@@ -180,52 +197,43 @@ class TagLocalizationService extends GetxService {
     unawaited(_refreshFromCdn());
   }
 
-  Future<void> _refreshFromCdn() async {
-    try {
-      final response = await _dio.get<String>(
-        CommonConstants.iwaraTagsLocalizationCdnUrl,
-        options: Options(
-          responseType: ResponseType.plain,
-          receiveTimeout: const Duration(seconds: 20),
-          sendTimeout: const Duration(seconds: 20),
-        ),
-      );
-      final content = response.data;
-      if (content == null || content.isEmpty) return;
+  /// 从 CDN 刷新词库。
+  ///
+  /// [manual] 为 true 时是用户主动触发（设置页的「检查更新」），
+  /// 会返回是否真的发生了变化，供界面给出反馈。
+  Future<bool> _refreshFromCdn({bool manual = false}) async {
+    final content = await _fetcher.fetch();
+    if (content == null) return false;
 
-      // 先校验能否解析出标签数量，避免把坏数据写入缓存。
-      final count = _peekCount(content);
-      if (count == null || count == 0) return;
+    // 先校验能否解析出条目，避免把坏数据写入缓存。
+    final incoming = peekSnapshot(content, _countTags);
+    if (incoming == null) return false;
 
-      // 仅当条目数变化时才覆盖内存（简单的「是否更新」启发式）。
-      if (count != _entries.length) {
-        _rebuild(content, currentLocaleKey());
-      }
-
-      final file = await _cacheFile();
-      await file.writeAsString(content, flush: true);
-      LogUtils.i('标签词库已从 CDN 刷新（$count 条）', '标签本地化');
-    } catch (e) {
-      // 网络失败属正常情况，已有兜底数据，静默即可。
-      LogUtils.w('从 CDN 刷新标签词库失败: $e', '标签本地化');
+    // CDN 那份确定更旧时（jsDelivr @master 缓存滞后），既不重建也不落盘——
+    // 写进缓存只会让下次冷启动多绕一圈 assetBeatsCache。
+    final stale = isStaleIncoming(snapshot.value, incoming);
+    final changed = shouldRebuild(snapshot.value, incoming);
+    if (changed) {
+      _rebuild(content, currentLocaleKey());
+      // 词库变了但多数展示控件不监听 dataVersion，主动刷一次界面。
+      Get.forceAppUpdate();
     }
+    // 即使本次没重建也要写缓存——下次冷启动会读到新的那份。
+    if (!stale) await _fetcher.writeCache(content);
+    lastRefreshedAt.value = DateTime.now();
+    LogUtils.i(
+      '标签词库已从 CDN 刷新（$incoming，'
+          '${stale ? '远端更旧，已忽略' : (changed ? '已应用' : '无变化')}）',
+      '标签本地化',
+    );
+    return changed;
   }
 
-  Future<File> _cacheFile() async {
-    final dir = await getApplicationSupportDirectory();
-    return File(p.join(dir.path, 'iwara_tags.min.json'));
-  }
+  /// 用户主动检查词库更新。返回是否有变化。
+  Future<bool> checkForUpdate() => _refreshFromCdn(manual: true);
 
-  /// 仅探测词库条目数（用于「是否更新」判断），不构建完整映射。
-  int? _peekCount(String content) {
-    try {
-      final decoded = jsonDecode(content) as Map<String, dynamic>;
-      final tags = decoded['tags'] as Map<String, dynamic>?;
-      return tags?.length;
-    } catch (_) {
-      return null;
-    }
-  }
+  static int _countTags(Map<String, dynamic> decoded) =>
+      (decoded['tags'] as Map?)?.length ?? 0;
 
   /// 解析原始 JSON，只为 [localeKey] 物化译名，重建精简映射。
   void _rebuild(String content, String localeKey) {
@@ -233,6 +241,12 @@ class TagLocalizationService extends GetxService {
       final decoded = jsonDecode(content) as Map<String, dynamic>;
       final tags = decoded['tags'] as Map<String, dynamic>?;
       if (tags == null || tags.isEmpty) return;
+      snapshot.value = DictionarySnapshot(
+        version: (decoded['version'] as num?)?.toInt() ?? 1,
+        rev: decoded['rev'] as String?,
+        count: tags.length,
+        builtAt: DateTime.tryParse('${decoded['builtAt'] ?? ''}')?.toUtc(),
+      );
 
       final next = <String, _SlimTag>{};
       tags.forEach((id, value) {
@@ -257,6 +271,11 @@ class TagLocalizationService extends GetxService {
       _entries
         ..clear()
         ..addAll(next);
+      // ⭐ 名称索引要**全语言**：中文用户搜「初音未来」要拿到日文名「初音ミク」去
+      // 补一路文本搜索。与上面那张只物化当前语言的表分开放，互不牵连。
+      _nameIndex = TagNameIndex.fromTags(tags);
+      // 目录只解析字段（几毫秒），搜索用的折叠文本等到第一次搜索才建。
+      _catalog = TagCatalog.fromTags(tags, localeKey);
       _loadedLocaleKey = localeKey;
       dataVersion.value++;
       LogUtils.i('标签词库已就绪（$localeKey，${_entries.length} 条）', '标签本地化');
@@ -288,10 +307,10 @@ class TagLocalizationService extends GetxService {
 
   /// 还原为 API 通用的 [Tag]（带正确的 type / sensitive）。
   Tag _toTag(String id, _SlimTag e) => Tag(
-        id: id,
-        type: e.ecchi ? MediaRating.ECCHI.value : MediaRating.GENERAL.value,
-        sensitive: e.sensitive,
-      );
+    id: id,
+    type: e.ecchi ? MediaRating.ECCHI.value : MediaRating.GENERAL.value,
+    sensitive: e.sensitive,
+  );
 
   /// 本地词库搜索：用「当前语言译名 / 原始 key」匹配，返回真实 [Tag]。
   ///

@@ -1,7 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:i_iwara/app/services/app_service.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
+import 'package:i_iwara/i18n/strings.g.dart' as slang;
+import 'package:i_iwara/app/utils/comment_markup.dart';
 import 'package:i_iwara/common/widgets/input/base_input_widget.dart';
 import 'package:i_iwara/app/ui/widgets/enhanced_emoji_text_field.dart';
-import 'package:i_iwara/i18n/strings.g.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_composer.dart';
 
 /// 基础对话框输入组件
 class BaseDialogInput extends StatefulWidget {
@@ -24,6 +28,22 @@ class BaseDialogInput extends StatefulWidget {
   final String? submitText;
   final String? cancelText;
 
+  /// 标题左侧的小图标（与 [BaseBottomSheetInput] 对齐）。
+  final IconData? titleIcon;
+
+  /// 这条回复冲着哪一楼去，透传给 [BaseInputWidget.quote]。
+  final ReplyQuote? quote;
+
+  /// 本弹窗是否参与小尾巴，透传给 [BaseInputWidget.allowSignature]。
+  final bool allowSignature;
+
+  /// 标题行要不要那枚跳设置的齿轮。
+  ///
+  /// 评论 / 回复 / 发帖这一族要（用户正对着小尾巴开关，改内容该一步到位）；
+  /// 借这只底座做别的事的场合不要——「编辑个人简介」弹窗上挂一枚「评论设置」
+  /// 是跑题的。
+  final bool showSettingsShortcut;
+
   const BaseDialogInput({
     super.key,
     required this.title,
@@ -44,6 +64,10 @@ class BaseDialogInput extends StatefulWidget {
     this.focusNode,
     this.submitText,
     this.cancelText,
+    this.titleIcon,
+    this.quote,
+    this.allowSignature = true,
+    this.showSettingsShortcut = true,
   });
 
   @override
@@ -52,7 +76,8 @@ class BaseDialogInput extends StatefulWidget {
 
 class _BaseDialogInputState extends State<BaseDialogInput> {
   late TextEditingController _controller;
-  final GlobalKey<EnhancedEmojiTextFieldState> _emojiTextFieldKey = GlobalKey<EnhancedEmojiTextFieldState>();
+  final GlobalKey<EnhancedEmojiTextFieldState> _emojiTextFieldKey =
+      GlobalKey<EnhancedEmojiTextFieldState>();
 
   @override
   void initState() {
@@ -81,31 +106,33 @@ class _BaseDialogInputState extends State<BaseDialogInput> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      child: Padding(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+      // 液态档由 [GlassDialogRoute] 在路由层供，这里不用自己包。
+      // ⛔ 整块内容必须可滚动：输入框现在是恒定高度（minLines == maxLines），
+      // 个人简介那种 maxLines: 10 的弹窗在矮屏 + 键盘弹起时，标题行 + 输入区 +
+      // 底栏加起来会超过 Dialog 给的高度，不滚就是一条 RenderFlex overflowed。
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // 标题栏
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Expanded(
-                  child: Text(
-                    widget.title,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  onPressed: _handleCancel,
-                  icon: const Icon(Icons.close),
-                  tooltip: t.common.close,
-                ),
-              ],
+            // 标题栏：标题 + 玻璃关闭圆钮
+            GlassComposerHeader(
+              title: widget.title,
+              icon: widget.titleIcon,
+              onClose: _handleCancel,
+              // 齿轮：用户正对着小尾巴开关，想改内容就该一步到位，而不是
+              // 关掉弹窗自己去设置树里翻。放关闭键左边（trailing 槽），
+              // 关闭永远在最右端不挪窝。
+              trailing: widget.showSettingsShortcut
+                  ? GlassIconButton(
+                      standalone: true,
+                      icon: const Icon(Icons.tune),
+                      tooltip: slang.t.settings.chatSettings.name,
+                      onPressed: NaviService.navigateToChatSettingsPage,
+                    )
+                  : null,
             ),
             const SizedBox(height: 16),
             // 输入区域
@@ -121,63 +148,21 @@ class _BaseDialogInputState extends State<BaseDialogInput> {
               showPreview: widget.showPreview,
               showRulesAgreement: widget.showRulesAgreement,
               onSubmit: _handleSubmit,
-              onCancel: _handleCancel,
               isLoading: widget.isLoading,
               errorText: widget.errorText,
               initialContent: widget.initialContent,
               enabled: widget.enabled,
               focusNode: widget.focusNode,
-              emojiTextFieldKey: widget.showEmojiPicker ? _emojiTextFieldKey : null,
+              emojiTextFieldKey: widget.showEmojiPicker
+                  ? _emojiTextFieldKey
+                  : null,
               submitText: widget.submitText,
+              quote: widget.quote,
+              allowSignature: widget.allowSignature,
             ),
           ],
         ),
       ),
     );
-  }
-}
-
-/// 显示对话框输入框的便捷方法
-class DialogInputHelper {
-  static Future<String?> showInput({
-    required BuildContext context,
-    required String title,
-    required String hintText,
-    int maxLength = 1000,
-    int maxLines = 5,
-    bool showEmojiPicker = false,
-    bool showTranslation = true,
-    bool showMarkdownHelp = true,
-    bool showPreview = true,
-    bool showRulesAgreement = false,
-    String? initialContent,
-    String? submitText,
-    String? cancelText,
-  }) async {
-    String? result;
-    
-    await showDialog<String>(
-      context: context,
-      builder: (context) => BaseDialogInput(
-        title: title,
-        hintText: hintText,
-        maxLength: maxLength,
-        maxLines: maxLines,
-        showEmojiPicker: showEmojiPicker,
-        showTranslation: showTranslation,
-        showMarkdownHelp: showMarkdownHelp,
-        showPreview: showPreview,
-        showRulesAgreement: showRulesAgreement,
-        initialContent: initialContent,
-        submitText: submitText,
-        cancelText: cancelText,
-        onSubmit: (text) {
-          result = text;
-          Navigator.of(context).pop();
-        },
-      ),
-    );
-    
-    return result;
   }
 }

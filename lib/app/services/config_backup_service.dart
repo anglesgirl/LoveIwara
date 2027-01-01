@@ -2,16 +2,19 @@ import 'dart:io';
 import 'dart:convert';
 
 import 'package:file_selector/file_selector.dart' as fs;
-import 'package:flutter/material.dart';
+import 'package:i_iwara/app/utils/desktop_save_dialog.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/services/config_service.dart';
 import 'package:i_iwara/app/services/overlay_tracker.dart';
-import 'package:i_iwara/app/ui/widgets/md_toast_widget.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/common/constants.dart';
+import 'package:i_iwara/utils/common_utils.dart';
 import 'package:i_iwara/db/database_service.dart';
+import 'package:i_iwara/db/migrations/migration_v47_history_switch_own_key.dart';
+import 'package:i_iwara/db/migrations/migration_v48_download_ask_own_key.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
-import 'package:oktoast/oktoast.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter_file_dialog/flutter_file_dialog.dart';
 import 'package:flutter/foundation.dart'; // 用于 compute()
@@ -28,8 +31,27 @@ class ConfigBackupService extends GetxService {
 
   bool _isTaskRunning = false;
 
-  /// 导出时不参与的表（下载任务与本机强相关，迁移到其他设备无意义）。
-  static const Set<String> _excludedTables = {'download_tasks'};
+  /// 导出时不参与的表（与本机强相关，迁移到其他设备无意义）。
+  ///
+  /// ⛔ 本地媒体库三表**必须**在这里：`local_media_sources.path` 与
+  /// `local_media_items.path/name` 装的是用户磁盘上的目录结构与文件名，而备份文件
+  /// 是会被用户分享、上传网盘的。在本 App 的内容域下**文件名本身就是敏感信息**，
+  /// 把它带进一个可分享的文件是隐私事故。理由与 `download_tasks` 同源，只是更重。
+  /// 顺带一层：还原到新机器上这些行也只会变成一库 `missing`，本来就没有意义。
+  ///
+  /// ⛔ **已知代价：精选（`favorited_at`）和观看进度一起丢，换机没有找回路径。**
+  /// 这是权衡后的取舍，不是漏了。精选确实是纯用户意图（不像时长/宽高能从磁盘
+  /// 重算），但它以**文件路径**为锚——把它单独捞出来备份，等于把用户的文件名清单
+  /// 装进那个会被分享的文件里，正是上面这条要防的事；而且换机之后路径对不上，
+  /// 捞出来也认不回去。要改这个决定，得先有一套不依赖路径的条目身份。
+  static const Set<String> _excludedTables = {
+    'download_tasks',
+    'local_media_sources',
+    'local_media_items',
+    'local_media_progress',
+    'local_media_folders',
+    'local_media_pinned_folders',
+  };
 
   /// app_config 中属于敏感信息的配置键（API 密钥、会话令牌、可能含账号密码的代理地址、
   /// 可能内嵌路径 token 的自建/中转网关地址）。
@@ -37,6 +59,21 @@ class ConfigBackupService extends GetxService {
   static final Set<String> _sensitiveConfigKeys = {
     ConfigKey.AI_TRANSLATION_API_KEY.key,
     ConfigKey.AI_TRANSLATION_BASE_URL.key,
+    ConfigKey.AI_PROVIDER_KEYS.key,
+    // ⛔ 档案表整格剔除，不只是密钥表。它里头有 `baseUrl`（自建/中转网关地址，
+    // 常常把 token 编在路径里）和 `headers`（用户自填的请求头，Authorization
+    // 就在这一类里）——正是上面那条 `AI_TRANSLATION_BASE_URL` 当初被拉黑的
+    // 同一样东西，换了个装法就漏出去了（2026-09-21 审查查出）。
+    //
+    // ⚠️ 整格剔除意味着恢复备份后档案的**名称 / 模型 / 参数也一并没了**。
+    // 这是认了的代价：密钥本来就不在备份里，恢复出来的档案照样不能用，让用户
+    // 重填一次 baseUrl 与模型名，好过把他的私有网关地址装进一个会被分享的文件。
+    // 真要连这些一起留，走「包含敏感信息」那条导出路径。
+    //
+    // ⛔ 这里要的是**整块不出门**（fail-closed）。别改成「只把 baseUrl /
+    // headers 抠掉、其余照抄」：那样下一个加进 AiProviderProfile 的敏感字段
+    // 又会默认漏出去，和这次踩的是同一个坑。
+    ConfigKey.AI_PROVIDER_PROFILES.key,
     ConfigKey.DEEPLX_API_KEY.key,
     ConfigKey.DEEPLX_DL_SESSION.key,
     ConfigKey.DEEPLX_BASE_URL.key,
@@ -54,13 +91,13 @@ class ConfigBackupService extends GetxService {
   }
 
   /// 导出数据库中所有用户配置表的数据（排除下载记录表），
-  /// 并将其保存成 JSON 文件（默认文件名：i_iwara_backup.json）。
+  /// 并将其保存成 JSON 文件（默认文件名：i_iwara_backup_<时间戳>.json）。
   ///
   /// [includeSensitive] 为 true 时才会把 API 密钥 / 会话令牌 / 代理地址等敏感配置写入备份，
   /// 默认 false。
   Future<void> exportConfig({bool includeSensitive = false}) async {
     if (_isTaskRunning) {
-      showToastWidget(MDToastWidget(message: slang.t.common.taskRunning, type: MDToastType.error));
+      showAppToast(slang.t.common.taskRunning, type: AppToastType.error);
       return;
     }
     _isTaskRunning = true;
@@ -118,23 +155,29 @@ class ConfigBackupService extends GetxService {
 
       // 后台 isolate 中进行 JSON 序列化
       final jsonString = await compute(_encodeData, exportedData);
+      final fileName =
+          '${CommonConstants.applicationName}_backup_${CommonUtils.exportFileTimestamp()}.json';
 
       if (Platform.isAndroid || Platform.isIOS) {
         // 移动平台：使用 try-finally 确保临时文件被删除
         final tempDir = await getTemporaryDirectory();
-        final tempFilePath = '${tempDir.path}/${CommonConstants.applicationName}_backup.json';
+        final tempFilePath = '${tempDir.path}/$fileName';
         final tempFile = File(tempFilePath);
         try {
           await tempFile.writeAsString(jsonString);
-          final params = SaveFileDialogParams(
-            sourceFilePath: tempFilePath,
-          );
+          final params = SaveFileDialogParams(sourceFilePath: tempFilePath);
           final savedPath = await FlutterFileDialog.saveFile(params: params);
           if (savedPath == null) {
             // 用户取消保存
-            showToastWidget(MDToastWidget(message: slang.t.common.operationCancelled, type: MDToastType.info));
+            showAppToast(
+              slang.t.common.operationCancelled,
+              type: AppToastType.info,
+            );
           } else {
-            showToastWidget(MDToastWidget(message: slang.t.settings.exportConfigSuccess, type: MDToastType.success));
+            showAppToast(
+              slang.t.settings.exportConfigSuccess,
+              type: AppToastType.success,
+            );
           }
         } finally {
           // 确保临时文件无论如何都被删除
@@ -144,20 +187,33 @@ class ConfigBackupService extends GetxService {
         }
       } else {
         // 桌面平台：弹出保存文件对话框
-        final fileSaveLocation = await fs.getSaveLocation(
-          acceptedTypeGroups: [const fs.XTypeGroup(label: 'JSON', extensions: ['json'])],
-          suggestedName: '${CommonConstants.applicationName}_backup.json',
+        final fileSaveLocation = await showDesktopSaveDialog(
+          purpose: '导出配置备份',
+          acceptedTypeGroups: [
+            const fs.XTypeGroup(label: 'JSON', extensions: ['json']),
+          ],
+          suggestedName: fileName,
         );
         if (fileSaveLocation == null) {
-          showToastWidget(MDToastWidget(message: slang.t.common.operationCancelled, type: MDToastType.info));
+          showAppToast(
+            slang.t.common.operationCancelled,
+            type: AppToastType.info,
+          );
           return;
         }
         final file = File(fileSaveLocation.path);
         await file.writeAsString(jsonString);
-        showToastWidget(MDToastWidget(message: slang.t.settings.exportConfigSuccess, type: MDToastType.success));
+        showAppToast(
+          slang.t.settings.exportConfigSuccess,
+          type: AppToastType.success,
+        );
       }
     } catch (e) {
-      LogUtils.e("配置导出失败: ${e.toString()}", error: e, tag: "ConfigBackupService");
+      LogUtils.e(
+        "配置导出失败: ${e.toString()}",
+        error: e,
+        tag: "ConfigBackupService",
+      );
       throw Exception("配置导出失败: ${e.toString()}");
     } finally {
       _hideLoading();
@@ -173,7 +229,7 @@ class ConfigBackupService extends GetxService {
   /// 导入失败会抛出异常，由调用方处理。
   Future<bool> importConfig() async {
     if (_isTaskRunning) {
-      showToastWidget(MDToastWidget(message: slang.t.common.taskRunning, type: MDToastType.error));
+      showAppToast(slang.t.common.taskRunning, type: AppToastType.error);
       return false;
     }
     _isTaskRunning = true;
@@ -185,7 +241,10 @@ class ConfigBackupService extends GetxService {
         const params = OpenFileDialogParams();
         final filePath = await FlutterFileDialog.pickFile(params: params);
         if (filePath == null) {
-          showToastWidget(MDToastWidget(message: slang.t.common.operationCancelled, type: MDToastType.info));
+          showAppToast(
+            slang.t.common.operationCancelled,
+            type: AppToastType.info,
+          );
           return false; // 用户取消选择
         }
         final file = File(filePath);
@@ -193,16 +252,24 @@ class ConfigBackupService extends GetxService {
       } else {
         // 桌面平台：使用 file_selector 弹出打开文件对话框
         const typeGroup = fs.XTypeGroup(label: 'JSON', extensions: ['json']);
-        final fs.XFile? file = await fs.openFile(acceptedTypeGroups: [typeGroup]);
+        final fs.XFile? file = await fs.openFile(
+          acceptedTypeGroups: [typeGroup],
+        );
         if (file == null) {
-          showToastWidget(MDToastWidget(message: slang.t.common.operationCancelled, type: MDToastType.info));
+          showAppToast(
+            slang.t.common.operationCancelled,
+            type: AppToastType.info,
+          );
           return false; // 用户取消选择
         }
         content = await file.readAsString();
       }
 
       // 在后台 isolate 中解析 JSON
-      final Map<String, dynamic> importData = await compute(_decodeData, content);
+      final Map<String, dynamic> importData = await compute(
+        _decodeData,
+        content,
+      );
 
       // 兼容 format_version 1 及以上（新版本只新增元信息字段，结构向后兼容）
       final formatVersion = importData["format_version"];
@@ -213,7 +280,9 @@ class ConfigBackupService extends GetxService {
         throw Exception("配置文件缺少有效的数据表内容");
       }
 
-      final Map<String, dynamic> tablesData = Map<String, dynamic>.from(importData["tables"]);
+      final Map<String, dynamic> tablesData = Map<String, dynamic>.from(
+        importData["tables"],
+      );
       final db = DatabaseService().database;
 
       // 当前数据库中实际存在的表，避免导入旧 / 新备份中已不存在的表
@@ -260,14 +329,27 @@ class ConfigBackupService extends GetxService {
             continue;
           }
           final String columnsJoined = columns.join(', ');
-          final String placeholders = List.filled(columns.length, '?').join(', ');
-          final stmt = db.prepare("INSERT INTO $tableName ($columnsJoined) VALUES ($placeholders);");
+          final String placeholders = List.filled(
+            columns.length,
+            '?',
+          ).join(', ');
+          final stmt = db.prepare(
+            "INSERT INTO $tableName ($columnsJoined) VALUES ($placeholders);",
+          );
           for (final row in rowsList) {
             final Map<String, dynamic> rowMap = Map<String, dynamic>.from(row);
             final values = columns.map((c) => rowMap[c]).toList();
             stmt.execute(values);
           }
           stmt.close();
+        }
+        // 备份是旧版导出的：app_config 刚被整表写回旧值，而导入不动 user_version，
+        // 改过配置语义的迁移不会再跑——这里按备份的库版本补跑它们的换算。
+        final backupDbVersion = importData["db_version"];
+        if (tablesData.containsKey('app_config')) {
+          final v = backupDbVersion is int ? backupDbVersion : 0;
+          if (v < 47) MigrationV47HistorySwitchOwnKey.reconcile(db);
+          if (v < 48) MigrationV48DownloadAskOwnKey.reconcile(db);
         }
         db.execute('COMMIT;');
       } catch (e) {
@@ -278,7 +360,11 @@ class ConfigBackupService extends GetxService {
       }
       return true;
     } catch (e) {
-      LogUtils.e("配置导入失败: ${e.toString()}", error: e, tag: "ConfigBackupService");
+      LogUtils.e(
+        "配置导入失败: ${e.toString()}",
+        error: e,
+        tag: "ConfigBackupService",
+      );
       throw Exception("配置导入失败: ${e.toString()}");
     } finally {
       _hideLoading();

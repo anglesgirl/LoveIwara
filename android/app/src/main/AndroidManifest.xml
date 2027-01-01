@@ -4,10 +4,18 @@
     <uses-permission android:name="android.permission.WRITE_SETTINGS" tools:ignore="ProtectedPermissions"/>
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED"/>
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage"/>
     <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
     <!-- Android 13+ (API 33+) 下载完成/失败通知所需 -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- 下载保活（issue #136）：有下载在跑时以 dataSync 前台服务托住进程，并持
+         CPU / Wi-Fi 锁，熄屏或切走后下载不停。见 DownloadKeepAliveService。 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <application
         android:label="Love Iwara"
         android:name=".IwaraApplication"
@@ -100,6 +108,7 @@
                 <data android:pathPattern="/forum/.*/support/.*" />
                 <data android:pathPattern="/post/.*" />
                 <data android:pathPattern="/post/.*/.*" />
+                <data android:pathPattern="/poll/.*" />
             </intent-filter>
 
             <intent-filter android:autoVerify="true">
@@ -121,6 +130,35 @@
                 <data android:mimeType="video/*" />
             </intent-filter>
         </activity>
+        <!-- 「用其他应用打开」把本地视频交给外部播放器（Quest 上的 VR 播放器、
+             手机上的 MX Player/VLC 等）时需要 content:// URI：API 24+ 直接甩
+             file:// 会抛 FileUriExposedException。exported=false + 逐次
+             FLAG_GRANT_READ_URI_PERMISSION 授权，不会敞开存储。
+             authority 与 open_file 插件的 ${applicationId}.fileProvider 区分开。 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.videoprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/video_provider_paths" />
+        </provider>
+        <!-- pasteboard 插件「复制图片到剪贴板」要把图片落成临时文件再以 content://
+             交给剪贴板；authority 固定为 ${applicationId}.provider。 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths" />
+        </provider>
+        <service
+            android:name=".DownloadKeepAliveService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data
@@ -149,6 +187,12 @@
         </intent>
         <intent>
             <action android:name="android.support.customtabs.action.CustomTabsService" />
+        </intent>
+        <!-- 「用其他应用打开」要先数一遍本机有几个能放视频的 App（API 30+ 的包
+             可见性限制下，不声明这条 queryIntentActivities 一律返回空）。 -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="video/*" />
         </intent>
     </queries>
 </manifest>

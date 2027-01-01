@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:i_iwara/app/services/app_service.dart';
@@ -7,14 +6,23 @@ import 'package:i_iwara/app/services/config_service.dart';
 import 'package:i_iwara/app/services/user_service.dart';
 import 'package:i_iwara/app/services/overlay_tracker.dart';
 import 'package:i_iwara/app/services/pop_coordinator.dart';
-import 'package:i_iwara/app/ui/pages/video_detail/services/video_cache_manager.dart';
+import 'package:i_iwara/app/ui/widgets/animated_navigation_rail_slot.dart';
+import 'package:i_iwara/app/ui/pages/community/community_page.dart';
+import 'package:i_iwara/app/ui/widgets/glass/edge_fade_scrim.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_content_brightness.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_floating_tab_bar.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_morph.dart';
+import 'package:i_iwara/app/ui/widgets/xr_panel_settings_button.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
+import 'package:i_iwara/common/enums/media_enums.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/utils/vibrate_utils.dart';
 import 'package:i_iwara/utils/easy_throttle.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
-import 'package:i_iwara/app/utils/exit_confirm_util.dart';
 import 'package:i_iwara/app/routes/app_router.dart';
 import 'package:i_iwara/app/routes/home_shell_navigation.dart';
+import 'package:i_iwara/app/ui/widgets/identity_avatar_button.dart';
+import 'package:i_iwara/app/ui/widgets/search_mode_menu.dart';
 
 /// Home shell scaffold that wraps both tab pages and detail pages.
 /// Receives [Widget child] from go_router's ShellRoute.
@@ -39,6 +47,9 @@ class _HomeShellScaffoldState extends State<HomeShellScaffold>
   final AppService appService = Get.find<AppService>();
   final UserService userService = Get.find<UserService>();
   final ConfigService configService = Get.find<ConfigService>();
+  final FocusNode _contentFocusNode = FocusNode(
+    debugLabel: 'Home shell content',
+  );
   bool _hasSyncedInitialBranch = false;
 
   @override
@@ -53,22 +64,29 @@ class _HomeShellScaffoldState extends State<HomeShellScaffold>
 
   @override
   void dispose() {
+    glassBottomBarObstruction = 0;
     userService.stopNotificationTimer();
     EasyThrottle.cancel('refresh_page');
-    EasyThrottle.cancel('switch_page');
+    _contentFocusNode.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 
+  /// 来自 Android onTrimMemory(level >= TRIM_MEMORY_RUNNING_LOW)，绝大多数是
+  /// UI_HIDDEN / BACKGROUND，即用户切后台而非真的内存告急。缓存释放已由框架
+  /// 完成（PaintingBinding 清 imageCache、ServicesBinding 清 rootBundle、引擎通知 VM GC），
+  /// 这里再清一遍无收益，仅保留日志作为闪退排查的时间锚点。
   @override
   void didHaveMemoryPressure() {
-    LogUtils.w('检测到内存压力，开始主动清理缓存', 'HomeShellScaffold');
-
-    final imageCache = PaintingBinding.instance.imageCache;
-    imageCache.clear();
-    imageCache.clearLiveImages();
-
-    VideoCacheManager().clearAll();
+    // 安卓上由 LogService 记原生转来的 onTrimMemory（带级别和系统余量），这里
+    // 再记一条就重复了。其它平台（iOS 内存警告等）只有这一个入口；以前用 d，
+    // 正式包里直接被丢掉，排查低内存闪退时一条都看不到。
+    if (!GetPlatform.isAndroid) {
+      LogUtils.w(
+        '收到系统内存压力信号，RSS ${LogUtils.currentRssMb()}MB',
+        'HomeShellScaffold',
+      );
+    }
     super.didHaveMemoryPressure();
   }
 
@@ -188,26 +206,17 @@ class _HomeShellScaffoldState extends State<HomeShellScaffold>
       return;
     }
 
-    // Switch tab
-    if (EasyThrottle.throttle(
-      'switch_page',
-      const Duration(milliseconds: 300),
-      () {
-        VibrateUtils.vibrate();
-        if (shell != null) {
-          shell.goBranch(
-            branchIndex,
-            initialLocation: branchIndex == currentBranch,
-          );
-        } else {
-          appRouter.go(_branchIndexToPath(branchIndex));
-        }
-        // Sync appService.currentIndex for Obx consumers
-        appService.currentIndex = branchIndex;
-      },
-    )) {
-      return;
+    VibrateUtils.vibrate();
+    if (shell != null) {
+      shell.goBranch(
+        branchIndex,
+        initialLocation: branchIndex == currentBranch,
+      );
+    } else {
+      appRouter.go(_branchIndexToPath(branchIndex));
     }
+    // Sync appService.currentIndex for Obx consumers.
+    appService.currentIndex = branchIndex;
   }
 
   /// Refresh the current branch page via HomeWidgetInterface.
@@ -237,7 +246,7 @@ class _HomeShellScaffoldState extends State<HomeShellScaffold>
     // - Intercept all back events inside Shell.
     // - Delegate to PopCoordinator for unified order:
     //   overlay/drawer -> internal page -> route pop.
-    // - At home root: exit immediately.
+    // - At home root: PopCoordinator 弹二次确认，5s 内再来一次才真退。
     Widget body = Builder(
       builder: (context) {
         final bool isAtRoot = _isAtHomeRoot;
@@ -283,15 +292,9 @@ class _HomeShellScaffoldState extends State<HomeShellScaffold>
               return;
             }
 
-            // At home root → 二次确认退出（5s 内再次返回才真正退出）
-            if (isAtRoot) {
-              ExitConfirmUtil.handleExit(
-                context,
-                () => SystemNavigator.pop(),
-              );
-              return;
-            }
-
+            // 首页根路由的二次确认退出长在 [PopCoordinator.handleBack] 的最后一档里
+            //（退到无处可退时才弹），这里不再单独判一次 isAtRoot —— 每个调用点各判各的，
+            // 就是宽屏侧边栏那枚返回钮直接退出的来路。
             PopCoordinator.handleBack(context);
           },
           child: widget.child,
@@ -303,13 +306,13 @@ class _HomeShellScaffoldState extends State<HomeShellScaffold>
       body: LayoutBuilder(
         builder: (context, constraints) {
           final isWide = constraints.maxWidth > 600;
+          final mediaQuery = MediaQuery.of(context);
+          final reduceMotion =
+              mediaQuery.disableAnimations || mediaQuery.accessibleNavigation;
           return Row(
             children: [
               // Side navigation rail
               Obx(() {
-                if (!appService.showRailNavi) return const SizedBox.shrink();
-                if (!isWide) return const SizedBox.shrink();
-
                 final displayOrder = _visibleOrder;
                 final currentDisplayIndex = _currentDisplayIndexForOrder(
                   displayOrder,
@@ -321,9 +324,15 @@ class _HomeShellScaffoldState extends State<HomeShellScaffold>
                 // Compute width from the actual (localized) label content so
                 // the rail stays compact in short locales and can grow when
                 // labels are longer.
-                final railWidth = _computeRailWidth(context, displayOrder);
-                return SizedBox(
+                const double railWidth = _railWidth;
+                return AnimatedNavigationRailSlot(
+                  visible: shouldShowWideNavigationRail(
+                    constraints.maxWidth,
+                    enabled: appService.showRailNavi,
+                  ),
+                  reduceMotion: reduceMotion,
                   width: railWidth,
+                  onFocusExitRequested: _contentFocusNode.requestFocus,
                   child: _buildNavigationRail(
                     context,
                     t,
@@ -335,31 +344,90 @@ class _HomeShellScaffoldState extends State<HomeShellScaffold>
               }),
               // Main content
               Expanded(
-                child: Scaffold(
-                  body: body,
-                  bottomNavigationBar: Obx(() {
-                    if (!appService.showBottomNavi) {
-                      return const SizedBox.shrink();
+                child: Focus(
+                  focusNode: _contentFocusNode,
+                  skipTraversal: true,
+                  includeSemantics: false,
+                  child: Obx(() {
+                    // 浮动底栏永远不放进 Scaffold.bottomNavigationBar。
+                    //
+                    // Scaffold 是按 `bottomNavigationBar != null` 来决定要不要给
+                    // body 套 MediaQuery.removePadding(removeBottom: true) 的；
+                    // 一旦挂上（哪怕是 SizedBox.shrink()），整个 shell 内所有页面的
+                    // MediaQuery.padding.bottom 都会变成 0，SafeArea(bottom: true)
+                    // 全部失效（历史上整套安全区失效的总根因）。
+                    //
+                    // 现在底栏是 Stack 覆盖层：列表内容从它下面透过去；同时把
+                    // 底栏占用的高度**加进** MediaQuery.padding.bottom，这样页面里
+                    // 所有按安全区让位的逻辑（SafeArea / computeBottomSafeInset /
+                    // padding.bottom）都自动把底栏算进去，不需要每页单独处理。
+                    final bool showBottomNav =
+                        appService.showBottomNavi && !isWide && _isTabRootRoute;
+
+                    final Widget content = Scaffold(body: body);
+                    if (!showBottomNav) {
+                      glassBottomBarObstruction = 0;
+                      return content;
                     }
-                    if (isWide) return const SizedBox.shrink();
-                    if (!_isTabRootRoute) return const SizedBox.shrink();
 
-                    final displayOrder = _visibleOrder;
-                    final currentDisplayIndex = _currentDisplayIndexForOrder(
-                      displayOrder,
-                    );
+                    final mq = MediaQuery.of(context);
+                    final double safeBottom = mq.padding.bottom;
+                    final double reserved =
+                        GlassTokens.floatingBarReservedExtent;
+                    // 根 Overlay 上的浮层（toast）不在本子树里，读不到下面这份
+                    // 被抬高的 MediaQuery，只能靠这个全局值避开底栏。
+                    glassBottomBarObstruction = safeBottom + reserved;
 
-                    return BottomNavigationBar(
-                      currentIndex: currentDisplayIndex,
-                      type: BottomNavigationBarType.fixed,
-                      backgroundColor: Theme.of(context).colorScheme.surface,
-                      selectedItemColor: Theme.of(context).colorScheme.primary,
-                      unselectedItemColor: Theme.of(
-                        context,
-                      ).colorScheme.onSurfaceVariant,
-                      onTap: (index) =>
-                          _handleNavigationTap(index, displayOrder),
-                      items: _buildBottomNavigationBarItems(displayOrder),
+                    // 浮动底栏的字色跟着**身后滚过去的内容**走。被采样区是
+                    // 「页面内容 + 底部蒙层」——蒙层必须算进去（它是一层实色
+                    // 面纱，底栏底下的观感已经被它改过了），底栏自己必须排除
+                    // （否则判决改底色、底色又改下次读数，来回自激）。详见
+                    // `glass_content_brightness.dart`。非液态档下整条链是透传，
+                    // 一分钱不花。
+                    return GlassContentAwareHost(
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          GlassSampledContent(
+                            child: Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                MediaQuery(
+                                  data: mq.copyWith(
+                                    padding: mq.padding.copyWith(
+                                      bottom: safeBottom + reserved,
+                                    ),
+                                  ),
+                                  child: content,
+                                ),
+                                Positioned(
+                                  left: 0,
+                                  right: 0,
+                                  bottom: 0,
+                                  child: EdgeFadeScrim.bottom(
+                                    height:
+                                        safeBottom +
+                                        reserved +
+                                        GlassTokens.bottomFadeExtent,
+                                    solidExtent: safeBottom,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Positioned(
+                            left: GlassTokens.floatingTabBarSideMargin,
+                            right: GlassTokens.floatingTabBarSideMargin,
+                            bottom:
+                                safeBottom +
+                                GlassTokens.floatingTabBarBottomMargin,
+                            child: GlassAdaptiveChrome(
+                              debugLabel: '浮动底栏',
+                              child: _buildFloatingTabBar(context),
+                            ),
+                          ),
+                        ],
+                      ),
                     );
                   }),
                 ),
@@ -369,6 +437,73 @@ class _HomeShellScaffoldState extends State<HomeShellScaffold>
         },
       ),
     );
+  }
+
+  Widget _buildFloatingTabBar(BuildContext context) {
+    final displayOrder = _visibleOrder;
+    final currentDisplayIndex = _currentDisplayIndexForOrder(displayOrder);
+
+    // 浮动底栏是整个 App 里最该「真的是玻璃」的一块：它常驻在滚动内容之上，
+    // 身后一直有东西在流动。它本身不在任何滚动容器里，正是折射透镜的适用场景。
+    //
+    // 这里不套 [LiquidGlassScope]：液态档下底栏整只（胶囊 + 果冻指示器 + 右侧
+    // 圆钮）都由 `liquid_glass_widgets` 自己画，内部没有 `GlassSurface`，套了
+    // 也没用——材质取值与全站 chrome 同源（`GlassTokens.widgetsGlass`）。
+    // 全局材质开关由 [GlassFloatingTabBar] 自己认：Material 档下它整只换成
+    // M3 的 `NavigationBar`（同样的浮动胶囊几何），不再有任何背景采样。
+    return GlassFloatingTabBar(
+      currentIndex: currentDisplayIndex,
+      onTap: (index) => _handleNavigationTap(index, displayOrder),
+      items: displayOrder.map((key) {
+        final item = AppService.navigationItems[key]!;
+        return GlassTabItem(icon: item.icon, label: item.title);
+      }).toList(),
+      action: GlassFloatingBarAction(
+        icon: Icons.search,
+        label: slang.t.common.search,
+        onPressed: _openSearchForCurrentBranch,
+        // 长按：一次性列出全部搜索模式。菜单朝上开，所以优先级最高的那条落在
+        // 最下面、贴着手指（顺序由 showGlassMenu 的 priorityNearAnchor 负责，
+        // 见 showSearchModeMenu）。
+        onLongPress: (anchorContext) => showSearchModeMenu(
+          anchorContext: anchorContext,
+          current: _searchSegmentForCurrentBranch(),
+        ),
+      ),
+    );
+  }
+
+  /// 底部独立搜索钮：按当前栏目选择默认搜索分段，统一走全局搜索对话框 → 搜索结果页。
+  void _openSearchForCurrentBranch() {
+    NaviService.navigateToSearchPage(
+      initialSegment: _searchSegmentForCurrentBranch(),
+    );
+  }
+
+  /// 当前栏目对应的默认搜索分段：点按搜索钮直接用它，长按弹出的模式菜单里它是
+  /// 打勾的那一条。
+  SearchSegment _searchSegmentForCurrentBranch() {
+    final shell = appService.navigationShell;
+    final branchIndex = shell?.currentIndex ?? appService.currentIndex;
+    String? key;
+    for (final entry in HomeShellNavigation.branchIndexByKey.entries) {
+      if (entry.value == branchIndex) {
+        key = entry.key;
+        break;
+      }
+    }
+    final SearchSegment segment = switch (key) {
+      'gallery' => SearchSegment.image,
+      // 社区栏目分论坛 / 新闻两半：在论坛那半才默认论坛分段，
+      // 新闻那半没有对应的搜索分段，落回视频。
+      'community' =>
+        CommunityPage.globalKey.currentState?.isOnForum ?? false
+            ? SearchSegment.forum
+            : SearchSegment.video,
+      // subscription / video 及未知栏目统一默认视频分段
+      _ => SearchSegment.video,
+    };
+    return segment;
   }
 
   Widget _buildNavigationRail(
@@ -392,13 +527,12 @@ class _HomeShellScaffoldState extends State<HomeShellScaffold>
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                IconButton(
-                  icon: const Icon(Icons.settings),
-                  tooltip: slang.t.common.settings,
-                  onPressed: () {
-                    AppService.switchGlobalDrawer();
-                  },
-                ),
+                _buildRailIdentityButton(context),
+                // Quest 上才在场：把空间控制面板唤到「面板与背景」那一页
+                // （见 [XrPanelSettingsButton]）。站在头像钮**下面**、上下各留一档
+                // 空隙，与身份入口分成两件事（用户 2026-09-09）。⛔ 那道空隙是它
+                // 自带的，不在这里加 —— 不在场的时候不该留下一段凭空的留白。
+                const XrPanelSettingsButton(),
                 IconButton(
                   icon: const Icon(Icons.exit_to_app),
                   tooltip: slang.t.common.back,
@@ -448,39 +582,55 @@ class _HomeShellScaffoldState extends State<HomeShellScaffold>
     );
   }
 
-  double _computeRailWidth(BuildContext context, List<String> displayOrder) {
-    // NavigationRail destination tiles include fixed paddings/indicator space.
-    // We measure label text width and add a small constant to keep things
-    // visually balanced.
-    final railTheme = NavigationRailTheme.of(context);
-    final textStyle =
-        railTheme.unselectedLabelTextStyle ??
-        Theme.of(context).textTheme.labelMedium ??
-        const TextStyle(fontSize: 12);
-    final textScaler = MediaQuery.textScalerOf(context);
-    final direction = Directionality.of(context);
-
-    double maxLabelWidth = 0;
-    for (final key in displayOrder) {
-      final title = AppService.navigationItems[key]?.title;
-      if (title == null || title.isEmpty) continue;
-
-      final painter = TextPainter(
-        text: TextSpan(text: title, style: textStyle),
-        textDirection: direction,
-        textScaler: textScaler,
-        maxLines: 1,
-      )..layout();
-
-      if (painter.width > maxLabelWidth) {
-        maxLabelWidth = painter.width;
-      }
-    }
-
-    // Default NavigationRail minWidth is ~72. Clamp to avoid very wide rails
-    // with unexpectedly long labels.
-    return (maxLabelWidth + 32).clamp(72.0, 200.0).toDouble();
+  /// 侧边栏右下角的身份入口：首页根显示设置钮（打开抽屉），一旦深入到其他
+  /// 页面（详情页等）就换成头像钮——与窄屏 header 上「头像=我」的语义对齐，
+  /// 两侧同一个功能，只是形状完全不同，用 [GlassShapeSwitcher] 做形变过渡
+  /// 而不是硬切。
+  Widget _buildRailIdentityButton(BuildContext context) {
+    final bool showAvatar = !_isAtHomeRoot;
+    return GlassShapeSwitcher(
+      child: showAvatar
+          ? const KeyedSubtree(
+              key: ValueKey('rail_identity_avatar'),
+              // ⛔ 这里**不传 forceLiquid**：侧栏是实心面，lens 在上面没有东西
+              // 可折射，而每一层液态玻璃都要一次整屏 resolve。2026-08-24 真机实测
+              // （视频详情页，播放中静置）：这一枚 44px 圆钮就是全页唯一的玻璃，
+              // 开着它 raster 8.23ms / 14.0 saveLayer 每帧，关掉 6.08ms / 8.0
+              // ——**一枚看不出效果的按钮吃掉 2.1ms**。
+              //
+              // 「看不出效果」不是推测：真/假玻璃两张截图逐像素比过，液态档下
+              // 这枚钮的壳几乎不可见（纯白 rail 折射不出东西），反倒是传统档的
+              // GlassTokens.fill 还能看出一圈柔和的壳。这正是 IdentityAvatarButton
+              // 类注释里早就记过的失效模式，当初据此让社区页跟随页面档位，只有
+              // 侧栏这一枚留了 forceLiquid——现在它也归队。
+              //
+              // 代价：这一枚失去长按跟手形变。它在实心面上本来也读不出液态感。
+              child: IdentityAvatarButton(),
+            )
+          : KeyedSubtree(
+              key: const ValueKey('rail_identity_settings'),
+              child: IconButton(
+                icon: const Icon(Icons.settings),
+                tooltip: slang.t.common.settings,
+                onPressed: () {
+                  AppService.switchGlobalDrawer();
+                },
+              ),
+            ),
+    );
   }
+
+  /// 侧边栏宽度：**钉死 M3 `NavigationRail` 的规格宽度 80**。
+  ///
+  /// ⛔ 这里原本是「量最长的那个标签，加 32，夹在 72..200」——宽度跟着语言走。
+  /// 中文（两个字）看不出问题，日文 / 英文就把整条侧栏拉到一百多、接近两百像素
+  /// （"Subscriptions" / 「サブスクリプション」），白白吃掉内容区的宽度，而且
+  /// 换个语言侧栏就换个宽度（2026-09-04 用户报的）。
+  ///
+  /// 现在每项都照旧显示标题（[NavigationRailLabelType.all]），只是**宽度不再
+  /// 跟着标题走**：装不下就单行省略（见 [_buildNavigationRailDestinations]），
+  /// 换语言侧栏宽度不变。
+  static const double _railWidth = 80;
 
   List<NavigationRailDestination> _buildNavigationRailDestinations(
     List<String> displayOrder,
@@ -491,15 +641,6 @@ class _HomeShellScaffoldState extends State<HomeShellScaffold>
         icon: Icon(item.icon),
         label: Text(item.title, maxLines: 1, overflow: TextOverflow.ellipsis),
       );
-    }).toList();
-  }
-
-  List<BottomNavigationBarItem> _buildBottomNavigationBarItems(
-    List<String> displayOrder,
-  ) {
-    return displayOrder.map((key) {
-      final item = AppService.navigationItems[key]!;
-      return BottomNavigationBarItem(icon: Icon(item.icon), label: item.title);
     }).toList();
   }
 }

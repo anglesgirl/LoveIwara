@@ -1,13 +1,32 @@
 name: Flutter Build
 
 env:
-  FLUTTER_VERSION: '3.41.2'
+  FLUTTER_VERSION: '3.50.1'
+  # CI 从官方 pub.dev 拉依赖。本机开发走国内镜像，所以 pubspec.lock 里 287 条依赖记的全是
+  # https://pub.flutter-io.cn；.github/actions/pub-get 会先在 runner 的检出里把 lock 的地址
+  # 换成这一项再装（不入库）。两边的压缩包字节一样，lock 里的 sha256 照旧逐包校验。
+  # 为什么不继续用镜像：runner 在美国，跨境冷下载时镜像 CDN 给了坏压缩包，2026-11-06 起
+  # build-ios 连挂三次（"wrong content-hash"，重跑还是同一个包）。
+  # ⛔ 这一项必须和 lock 里的 url 一致（由 pub-get 保证）：来源对不上 → 整份 lock 作废 →
+  # 按 ^ 约束重解到最新版，打出来的包根本不是本机测过的那套依赖。liquid_glass_easy 就这么
+  # 从 4.1.1 被解到 4.3.1，Windows/Impeller 上首帧出不来、整窗白屏。所以改这一项之前先看
+  # pub-get 是怎么换的，别只改这一行。
+  PUB_HOSTED_URL: 'https://pub.dev'
+  # 每个包都带上「哪次提交、哪次 run」打的：同一个 semver 会有很多次 CI 包，
+  # 报障日志里只有版本号时分不清用户装的是哪一个（2026-10-29 就栽在这上面）。
+  # 读取方在 lib/common/constants.dart 的 BUILD_COMMIT / BUILD_RUN_ID。
+  BUILD_DEFINES: '--dart-define=BUILD_COMMIT=${{ github.sha }} --dart-define=BUILD_RUN_ID=${{ github.run_id }}'
 
 on:
   workflow_dispatch:
     inputs:
       build_android:
         description: 'Build Android'
+        required: true
+        type: boolean
+        default: true
+      build_quest:
+        description: 'Build Quest (Meta Horizon OS)'
         required: true
         type: boolean
         default: true
@@ -33,7 +52,47 @@ on:
         default: true
 
 jobs:
+  # pubspec 里 `version: x.y.z+N` 的 N 就是 Android 的 versionCode（下面各 job 都不传
+  # --build-number，Flutter 直接取这里）。N 一旦比历史上出现过的值小，老用户升级时会被
+  # 系统判成降级，报「已安装更高版本，无法安装」，而构建本身全绿、下载页也看不出异常——
+  # 0.6.1 就是这么把 +3 写成 +1 发出去的。这一关要求 N 必须是 pubspec 全部历史里的最大值，
+  # 不合格就在出包之前把整条产线拦下来。
+  version-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0   # 要遍历 pubspec.yaml 的完整历史，浅克隆看不到旧版本号
+
+      - name: Check build number is monotonic
+        run: |
+          set -euo pipefail
+          # 两处 `|| true`：pipefail 下，grep/git show 没匹配到就会让整条赋值失败、
+          # set -e 直接静默掐掉脚本，反而看不到下面写好的报错。
+          CURRENT=$(sed -n 's/^version:.*+\([0-9]\{1,\}\)[[:space:]]*$/\1/p' pubspec.yaml | head -1 || true)
+          if [ -z "$CURRENT" ]; then
+            echo "::error file=pubspec.yaml::version 行缺少 +N build number，或 N 不是纯数字"
+            exit 1
+          fi
+
+          MAX=0
+          MAX_COMMIT=HEAD
+          for commit in $(git log --format=%H -- pubspec.yaml); do
+            n=$(git show "$commit:pubspec.yaml" 2>/dev/null \
+                | sed -n 's/^version:.*+\([0-9]\{1,\}\)[[:space:]]*$/\1/p' | head -1 || true)
+            [ -n "$n" ] || continue
+            if [ "$n" -gt "$MAX" ]; then MAX=$n; MAX_COMMIT=$commit; fi
+          done
+
+          echo "当前 build number: ${CURRENT} ；历史最大: ${MAX}（${MAX_COMMIT}）"
+          if [ "$CURRENT" -lt "$MAX" ]; then
+            echo "::error file=pubspec.yaml::build number 退位了：当前 +${CURRENT} < 历史最大 +${MAX}。"
+            echo "::error file=pubspec.yaml::这会让老用户升级时报「已安装更高版本，无法安装」。请把它改成大于 ${MAX} 的值。"
+            exit 1
+          fi
+
   build-android:
+    needs: version-guard
     if: ${{ inputs.build_android }}
     runs-on: ubuntu-latest
 
@@ -64,6 +123,9 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: 'stable'
           cache: true
+          # 依赖来源换成 pub.dev 后 ~/.pub-cache 里的目录是 hosted/pub.dev，和旧的镜像缓存对不上；
+          # 换个键，旧缓存就不会被恢复成一份没用的东西。
+          pub-cache-key: 'flutter-pub-pubdev-:os:-:channel:-:version:-:arch:-:hash:'
 
       - name: Setup Keystore
         run: |
@@ -71,7 +133,8 @@ jobs:
         shell: bash
 
       - name: Get dependencies
-        run: flutter pub get
+        # 先把 lock 的来源换成 PUB_HOSTED_URL，再 flutter pub get --enforce-lockfile，出错重试；说明见 .github/actions/pub-get
+        uses: ./.github/actions/pub-get
 
       - name: Setup signing keystore
         run: |
@@ -109,25 +172,146 @@ jobs:
           gomobile bind -target=android -androidapi 26 -o ../android/app/libs/echproxy.aar ./mobile/echproxy
         shell: bash
 
+      # ⛔ 必须带 --flavor standard：android/app/build.gradle 定义了 platform 维度
+      # （standard / quest）之后，AGP 就不再有「不带 flavor」的变体，裸的
+      # `flutter build apk --release` 会直接失败。quest 产物不进常规产线。
       - name: Build APK
-        run: flutter build apk --release
+        run: flutter build apk --release --flavor standard ${{ env.BUILD_DEFINES }}
 
       - name: Rename APKs with version
+        id: apks
+        run: |
+          APP_VERSION=$(grep "version:" pubspec.yaml | cut -d':' -f2 | tr -d ' ' | cut -d'+' -f1)
+          echo "version=${APP_VERSION}" >> "$GITHUB_OUTPUT"
+          mkdir -p result
+          # ⚠️ 命名顺序是 app-<abi>-<flavor>-<buildType>.apk（abi 在 flavor **前面**），
+          # 只有 universal 包是 app-<flavor>-<buildType>.apk。本地实测确认，
+          # 写反了这四条 cp 会全部找不到文件、产线直接红。
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-standard-release.apk result/i_iwara-${APP_VERSION}-arm64-v8a.apk
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-standard-release.apk result/i_iwara-${APP_VERSION}-armeabi-v7a.apk
+          cp build/app/outputs/flutter-apk/app-x86_64-standard-release.apk result/i_iwara-${APP_VERSION}-x86_64.apk
+          cp build/app/outputs/flutter-apk/app-standard-release.apk result/i_iwara-${APP_VERSION}-universal.apk
+
+      # 四个 APK 各自成为一项产物，而不是打成一个 android_builds 包。
+      # 产物名即文件名：Actions 的下载列表显示的是产物名，所以这样列表本身
+      # 就是一份「装哪个下哪个」的文件清单，只想要 arm64 的人不必把四个一起拖下来。
+      # if-no-files-found: error —— 拆成多步之后，某一步文件名对不上会产出一个空
+      # 产物且构建照样绿；这里让它直接失败。
+      - name: Upload APK (arm64-v8a)
+        uses: actions/upload-artifact@v7
+        with:
+          name: i_iwara-${{ steps.apks.outputs.version }}-arm64-v8a.apk
+          path: result/i_iwara-${{ steps.apks.outputs.version }}-arm64-v8a.apk
+          if-no-files-found: error
+
+      - name: Upload APK (armeabi-v7a)
+        uses: actions/upload-artifact@v7
+        with:
+          name: i_iwara-${{ steps.apks.outputs.version }}-armeabi-v7a.apk
+          path: result/i_iwara-${{ steps.apks.outputs.version }}-armeabi-v7a.apk
+          if-no-files-found: error
+
+      - name: Upload APK (x86_64)
+        uses: actions/upload-artifact@v7
+        with:
+          name: i_iwara-${{ steps.apks.outputs.version }}-x86_64.apk
+          path: result/i_iwara-${{ steps.apks.outputs.version }}-x86_64.apk
+          if-no-files-found: error
+
+      - name: Upload APK (universal)
+        uses: actions/upload-artifact@v7
+        with:
+          name: i_iwara-${{ steps.apks.outputs.version }}-universal.apk
+          path: result/i_iwara-${{ steps.apks.outputs.version }}-universal.apk
+          if-no-files-found: error
+
+  # Quest 包与普通安卓包分开出：它多了 48MB 的 Meta Spatial SDK、minSdk 抬到 34、
+  # 只有 arm64，任何一条都不能混进 standard 产线（见 android/app/build.gradle 的
+  # productFlavors 注释）。产物名带 quest 字样，下载列表里一眼能分开。
+  build-quest:
+    needs: version-guard
+    if: ${{ inputs.build_quest }}
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+
+    steps:
+      - name: Free Disk Space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: false
+          android: false
+          dotnet: true
+          haskell: true
+          large-packages: true
+          swap-storage: true
+
+      - uses: actions/checkout@v6
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '21'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        env:
+          FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: 'stable'
+          cache: true
+          # 依赖来源换成 pub.dev 后 ~/.pub-cache 里的目录是 hosted/pub.dev，和旧的镜像缓存对不上；
+          # 换个键，旧缓存就不会被恢复成一份没用的东西。
+          pub-cache-key: 'flutter-pub-pubdev-:os:-:channel:-:version:-:arch:-:hash:'
+
+      - name: Setup Keystore
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/keystore.jks
+        shell: bash
+
+      - name: Get dependencies
+        # 先把 lock 的来源换成 PUB_HOSTED_URL，再 flutter pub get --enforce-lockfile，出错重试；说明见 .github/actions/pub-get
+        uses: ./.github/actions/pub-get
+
+      # 只出 arm64：quest flavor 的 abiFilters + androidComponents 已经把 v7a / x86_64
+      # 关掉了（那些包里没有 Spatial 的 .so，装上即崩），这里再显式限定一次。
+      # ⛔ 失败重试一次：Gradle 9 / AGP 9 起，全新缓存的第一次构建偶发「meta-spatial-sdk
+      # 的 aar 还没下载就被拿去用」（CI 报 JetifyTransform 的 input file does not
+      # exist，2026-11-20 连续两次）。本机三次全新缓存构建里出现过一次，第二次总能过：
+      # 那时 aar 已经在缓存里了。Flutter 自己只在认出「网络错误」时重试，认不出这一句。
+      # 根因没找到，找到后去掉这层重试。
+      - name: Build Quest APK
+        run: |
+          for attempt in 1 2; do
+            if flutter build apk --release --flavor quest --target-platform android-arm64 ${{ env.BUILD_DEFINES }}; then
+              exit 0
+            fi
+            echo "::warning::Quest build attempt $attempt failed"
+          done
+          exit 1
+
+      - name: Rename Quest APK with version
+        id: quest
         run: |
           APP_VERSION=$(grep "version:" pubspec.yaml | cut -d':' -f2 | tr -d ' ' | cut -d'+' -f1)
           mkdir -p result
-          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk result/i_iwara-${APP_VERSION}-arm64-v8a.apk
-          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk result/i_iwara-${APP_VERSION}-armeabi-v7a.apk
-          cp build/app/outputs/flutter-apk/app-x86_64-release.apk result/i_iwara-${APP_VERSION}-x86_64.apk
-          cp build/app/outputs/flutter-apk/app-release.apk result/i_iwara-${APP_VERSION}-universal.apk
+          FILE=i_iwara-${APP_VERSION}-quest-arm64-v8a.apk
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-quest-release.apk result/$FILE
+          echo "file=$FILE" >> "$GITHUB_OUTPUT"
 
-      - name: Upload Android Builds
+      - name: Upload Quest APK
         uses: actions/upload-artifact@v7
         with:
-          name: android_builds
-          path: result/
+          name: ${{ steps.quest.outputs.file }}
+          path: result/${{ steps.quest.outputs.file }}
+          if-no-files-found: error
 
   build-windows:
+    needs: version-guard
     if: ${{ inputs.build_windows }}
     runs-on: windows-latest
 
@@ -142,6 +326,9 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: 'stable'
           cache: true
+          # 依赖来源换成 pub.dev 后 ~/.pub-cache 里的目录是 hosted/pub.dev，和旧的镜像缓存对不上；
+          # 换个键，旧缓存就不会被恢复成一份没用的东西。
+          pub-cache-key: 'flutter-pub-pubdev-:os:-:channel:-:version:-:arch:-:hash:'
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -155,7 +342,8 @@ jobs:
         run: choco install innosetup --no-progress
 
       - name: Get dependencies
-        run: flutter pub get
+        # 先把 lock 的来源换成 PUB_HOSTED_URL，再 flutter pub get --enforce-lockfile，出错重试；说明见 .github/actions/pub-get
+        uses: ./.github/actions/pub-get
 
       - name: Build Windows with Installer
         env:
@@ -166,18 +354,23 @@ jobs:
         run: python windows/build.py
 
       - name: Prepare Windows Artifacts
+        id: pkg
         run: |
           mkdir -p result
           mv build/windows/i_iwara-*-windows-setup.exe result/
+          # 产物名取真实文件名（含版本号），让下载列表直接显示装机文件是什么。
+          echo "file=$(cd result && ls i_iwara-*-windows-setup.exe)" >> "$GITHUB_OUTPUT"
         shell: bash
 
-      - name: Upload Windows Builds
+      - name: Upload Windows installer
         uses: actions/upload-artifact@v7
         with:
-          name: windows_builds
-          path: result/
+          name: ${{ steps.pkg.outputs.file }}
+          path: result/${{ steps.pkg.outputs.file }}
+          if-no-files-found: error
 
   build-macos:
+    needs: version-guard
     if: ${{ inputs.build_macos }}
     runs-on: macos-latest
 
@@ -192,15 +385,19 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: 'stable'
           cache: true
+          # 依赖来源换成 pub.dev 后 ~/.pub-cache 里的目录是 hosted/pub.dev，和旧的镜像缓存对不上；
+          # 换个键，旧缓存就不会被恢复成一份没用的东西。
+          pub-cache-key: 'flutter-pub-pubdev-:os:-:channel:-:version:-:arch:-:hash:'
 
       - name: Get dependencies
-        run: flutter pub get
+        # 先把 lock 的来源换成 PUB_HOSTED_URL，再 flutter pub get --enforce-lockfile，出错重试；说明见 .github/actions/pub-get
+        uses: ./.github/actions/pub-get
 
       - name: Enable macOS
         run: flutter config --enable-macos-desktop
 
       - name: Build macOS
-        run: flutter build macos --release
+        run: flutter build macos --release ${{ env.BUILD_DEFINES }}
 
       - name: Install appdmg
         run: npm install -g appdmg
@@ -247,43 +444,53 @@ jobs:
         run: bash macos/packaging/build_dmg.sh
 
       - name: Collect macOS artifact
+        id: pkg
         run: |
           mkdir -p result
           mv build/macos/i_iwara-*-macos.dmg result/
+          echo "file=$(cd result && ls i_iwara-*-macos.dmg)" >> "$GITHUB_OUTPUT"
 
-      - name: Upload macOS build
+      - name: Upload macOS DMG
         uses: actions/upload-artifact@v7
         with:
-          name: macos-release
-          path: result/
+          name: ${{ steps.pkg.outputs.file }}
+          path: result/${{ steps.pkg.outputs.file }}
+          if-no-files-found: error
 
   build-ios:
+    needs: version-guard
     if: ${{ inputs.build_ios }}
-    runs-on: macos-15
+    # ⛔ 不能再回到 macos-15 + Xcode 16.4（iOS 18.5 SDK）。2026-11-16 实测：同一提交、
+    # 同一 Flutter，CI 用 iOS 18.5 SDK 链接的包在 iOS 27 的 iPhone 上滑列表大量掉帧，
+    # 本机 Xcode 27 打的 release 包流畅。iOS 26 起，用旧 SDK 链接的 App 走系统的
+    # 兼容模式，链接的 SDK 至少要 26。
+    runs-on: macos-26
 
     steps:
       - uses: actions/checkout@v6
 
-      - name: Select Xcode 16.4
+      - name: Select Xcode (26+)
         shell: bash
         run: |
-          if [ -d /Applications/Xcode_16.4.app ]; then
-            XCODE_APP=/Applications/Xcode_16.4.app
-          else
-            shopt -s nullglob
-            matches=(/Applications/Xcode_16.4*.app)
-
-            if [ ${#matches[@]} -eq 0 ]; then
-              echo "Xcode 16.4 is not installed on this runner. Available Xcode apps:"
-              ls -1 /Applications/Xcode*.app 2>/dev/null || true
-              exit 1
-            fi
-
-            XCODE_APP="${matches[0]}"
+          shopt -s nullglob
+          # 只挑正式版（文件名不带 beta / Release_Candidate），取版本号最高的那个。
+          XCODE_APP=$(ls -d /Applications/Xcode_*.app \
+            | grep -v -i -E 'beta|release_candidate' \
+            | sort -V | tail -n 1)
+          if [ -z "$XCODE_APP" ]; then
+            echo "No Xcode found on this runner."
+            exit 1
+          fi
+          MAJOR=$(basename "$XCODE_APP" .app | sed -E 's/^Xcode_([0-9]+).*/\1/')
+          if [ "$MAJOR" -lt 26 ]; then
+            echo "Need Xcode 26+ (iOS 26+ SDK), got $XCODE_APP. Available Xcode apps:"
+            ls -1 /Applications/Xcode*.app 2>/dev/null || true
+            exit 1
           fi
 
           sudo xcode-select -s "$XCODE_APP/Contents/Developer"
           xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -293,14 +500,28 @@ jobs:
           cache: false
 
       - name: Get dependencies
-        run: flutter pub get
+        # 先把 lock 的来源换成 PUB_HOSTED_URL，再 flutter pub get --enforce-lockfile，出错重试；说明见 .github/actions/pub-get
+        uses: ./.github/actions/pub-get
 
       - name: Build iOS
-        run: flutter build ios --release --no-codesign
+        run: flutter build ios --release --no-codesign ${{ env.BUILD_DEFINES }}
+
+      - name: Check linked iOS SDK
+        # 防回退：链接的 SDK 低于 26 时 iOS 26+ 上走兼容模式、滑动大量掉帧（见 runs-on 上方注释）。
+        shell: bash
+        run: |
+          SDK=$(xcrun vtool -show-build build/ios/iphoneos/Runner.app/Runner | awk '$1=="sdk"{print $2; exit}')
+          echo "Linked iOS SDK: $SDK"
+          if [ -z "$SDK" ] || [ "${SDK%%.*}" -lt 26 ]; then
+            echo "::error::Runner is linked against iOS SDK '$SDK'; need 26 or newer."
+            exit 1
+          fi
 
       - name: Create IPA with version
+        id: pkg
         run: |
           APP_VERSION=$(grep "version:" pubspec.yaml | cut -d':' -f2 | tr -d ' ' | cut -d'+' -f1)
+          echo "file=i_iwara-${APP_VERSION}-ios.ipa" >> "$GITHUB_OUTPUT"
           mkdir -p result
           cd build/ios/iphoneos
 
@@ -323,13 +544,15 @@ jobs:
           cp -r Runner.app Payload
           zip -r ../../../result/i_iwara-${APP_VERSION}-ios.ipa Payload
 
-      - name: Upload iOS build
+      - name: Upload iOS IPA
         uses: actions/upload-artifact@v7
         with:
-          name: ios-release
-          path: result/i_iwara-*-ios.ipa
+          name: ${{ steps.pkg.outputs.file }}
+          path: result/${{ steps.pkg.outputs.file }}
+          if-no-files-found: error
 
   build-linux:
+    needs: version-guard
     if: ${{ inputs.build_linux }}
     runs-on: ubuntu-latest
 
@@ -349,24 +572,31 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: 'stable'
           cache: true
+          # 依赖来源换成 pub.dev 后 ~/.pub-cache 里的目录是 hosted/pub.dev，和旧的镜像缓存对不上；
+          # 换个键，旧缓存就不会被恢复成一份没用的东西。
+          pub-cache-key: 'flutter-pub-pubdev-:os:-:channel:-:version:-:arch:-:hash:'
 
       - name: Get dependencies
-        run: flutter pub get
+        # 先把 lock 的来源换成 PUB_HOSTED_URL，再 flutter pub get --enforce-lockfile，出错重试；说明见 .github/actions/pub-get
+        uses: ./.github/actions/pub-get
 
       - name: Enable Linux
         run: flutter config --enable-linux-desktop
 
       - name: Build Linux
-        run: flutter build linux --release
+        run: flutter build linux --release ${{ env.BUILD_DEFINES }}
 
       - name: Create TAR archive
+        id: pkg
         run: |
           APP_VERSION=$(grep "version:" pubspec.yaml | cut -d':' -f2 | tr -d ' ' | cut -d'+' -f1)
+          echo "file=i_iwara-linux-${APP_VERSION}.tar.gz" >> "$GITHUB_OUTPUT"
           mkdir -p result
           tar -czf result/i_iwara-linux-$APP_VERSION.tar.gz -C build/linux/x64/release bundle
 
-      - name: Upload Linux build
+      - name: Upload Linux tarball
         uses: actions/upload-artifact@v7
         with:
-          name: linux-release
-          path: result/
+          name: ${{ steps.pkg.outputs.file }}
+          path: result/${{ steps.pkg.outputs.file }}
+          if-no-files-found: error

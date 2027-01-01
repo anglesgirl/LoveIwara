@@ -11,6 +11,7 @@ enum IwaraUrlType {
   playlist,
   post,
   rule,
+  poll,
   unknown,
 }
 
@@ -224,6 +225,13 @@ class UrlUtils {
             originalUrl: normalizedUrl,
             site: site,
           );
+        case 'poll':
+          return IwaraUrlInfo(
+            type: IwaraUrlType.poll,
+            id: pathSegments.length > 1 ? pathSegments[1] : null,
+            originalUrl: normalizedUrl,
+            site: site,
+          );
         default:
           return IwaraUrlInfo(
             type: IwaraUrlType.unknown,
@@ -244,29 +252,6 @@ class UrlUtils {
       return 'https://www.google.com/s2/favicons?domain=$host&sz=64';
     } catch (e) {
       return '';
-    }
-  }
-
-  /// 获取 Iwara 内容类型对应的图标
-  static String getIwaraTypeEmoji(IwaraUrlType type) {
-    switch (type) {
-      case IwaraUrlType.video:
-        return '🎬';
-      case IwaraUrlType.forum:
-      case IwaraUrlType.forumThread:
-        return '📌';
-      case IwaraUrlType.image:
-        return '🖼️';
-      case IwaraUrlType.profile:
-        return '👤';
-      case IwaraUrlType.playlist:
-        return '🎵';
-      case IwaraUrlType.post:
-        return '💬';
-      case IwaraUrlType.rule:
-        return '📜';
-      case IwaraUrlType.unknown:
-        return '❓';
     }
   }
 }

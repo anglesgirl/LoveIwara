@@ -1,11 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+import 'package:i_iwara/app/ui/pages/settings/widgets/glass_setting_tiles.dart';
 import 'package:i_iwara/app/services/config_service.dart';
 import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/common/anime4k_presets.dart';
 import '../pages/video_detail/controllers/my_video_state_controller.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/app/utils/show_app_dialog.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_alert_dialog.dart';
 
 /// 通用的 Anime4K 设置组件
 class Anime4KSettingsWidget extends StatelessWidget {
@@ -13,16 +15,29 @@ class Anime4KSettingsWidget extends StatelessWidget {
   final String? infoMessage;
   final bool isNarrow;
 
+  /// 嵌入模式：不再渲染自己的卡片外壳与提示横幅，只输出一个扁平的
+  /// [ListTile]，供外部的分组卡片（如播放器设置页）直接内联，
+  /// 与同卡片内的其它条目共用行高与留白。
+  final bool embedded;
+
   const Anime4KSettingsWidget({
     super.key,
     this.showInfoCard = true,
     this.infoMessage,
     this.isNarrow = false,
+    this.embedded = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final configService = Get.find<ConfigService>();
+
+    if (embedded) {
+      return _buildPresetSelection(
+        context: context,
+        configService: configService,
+      );
+    }
 
     return Column(
       children: [
@@ -86,6 +101,28 @@ class Anime4KSettingsWidget extends StatelessWidget {
           configService[ConfigKey.ANIME4K_PRESET_ID] as String;
       final currentPreset = Anime4KPresets.getPresetById(currentPresetId);
 
+      if (embedded) {
+        final theme = Theme.of(context);
+        // 嵌在播放器设置的分组卡里：与相邻的开关行同一个行件，图标和文字才对得齐。
+        return GlassSettingTile(
+          icon: Icons.tune,
+          title: Text(slang.t.anime4k.preset, style: theme.textTheme.bodyLarge),
+          subtitle: Text(
+            currentPreset?.name ?? slang.t.anime4k.disable,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: currentPresetId.isEmpty
+                  ? theme.colorScheme.onSurfaceVariant
+                  : theme.colorScheme.primary,
+            ),
+          ),
+          trailing: Icon(
+            Icons.chevron_right,
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+          onTap: () => _showPresetSelectionDialog(context, configService),
+        );
+      }
+
       return Container(
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
         decoration: BoxDecoration(
@@ -104,7 +141,12 @@ class Anime4KSettingsWidget extends StatelessWidget {
           onTap: () => _showPresetSelectionDialog(context, configService),
           child: Row(
             children: [
-              Icon(Icons.tune, color: Theme.of(context).brightness == Brightness.dark ? Colors.white : null),
+              Icon(
+                Icons.tune,
+                color: Theme.of(context).brightness == Brightness.dark
+                    ? Colors.white
+                    : null,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -137,13 +179,32 @@ class Anime4KSettingsWidget extends StatelessWidget {
               const SizedBox(width: 8),
               Icon(
                 Icons.chevron_right,
-                color: Theme.of(context).brightness == Brightness.dark ? Colors.white : null,
+                color: Theme.of(context).brightness == Brightness.dark
+                    ? Colors.white
+                    : null,
               ),
             ],
           ),
         ),
       );
     });
+  }
+
+  /// 打开预设选择弹窗（不渲染任何行，只要弹窗）。
+  ///
+  /// 首次设置向导的播放器步用自己的设置行（与同卡片里的开关行同一套行高与
+  /// 留白），但弹窗要和播放器设置页共用同一份，所以这里把入口露出来。
+  static Future<void> showPresetDialog(BuildContext context) {
+    return const Anime4KSettingsWidget()._showPresetSelectionDialog(
+      context,
+      Get.find<ConfigService>(),
+    );
+  }
+
+  /// 当前预设的显示名（关闭时给出「关闭 Anime4K」）。
+  static String currentPresetLabel() {
+    final id = Get.find<ConfigService>()[ConfigKey.ANIME4K_PRESET_ID] as String;
+    return Anime4KPresets.getPresetById(id)?.name ?? slang.t.anime4k.disable;
   }
 
   Future<void> _showPresetSelectionDialog(
@@ -154,14 +215,9 @@ class Anime4KSettingsWidget extends StatelessWidget {
         configService[ConfigKey.ANIME4K_PRESET_ID] as String;
 
     await showAppDialog<String>(
-      AlertDialog(
-        title: Row(
-          children: [
-            Icon(Icons.tune, color: Theme.of(context).primaryColor),
-            const SizedBox(width: 8),
-            Text(slang.t.anime4k.preset),
-          ],
-        ),
+      GlassAlertDialog(
+        title: slang.t.anime4k.preset,
+        maxWidth: 560,
         content: SizedBox(
           width: double.maxFinite,
           child: ConstrainedBox(
@@ -202,6 +258,38 @@ class Anime4KSettingsWidget extends StatelessWidget {
                       ],
                     ),
                   ),
+                  // GPU 兼容性提醒：部分移动端 GPU 加载任何着色器都会黑屏（仅有声音），
+                  // 此时用户看不到画面，只能靠这里的说明找回关闭入口
+                  if (GetPlatform.isAndroid || GetPlatform.isIOS)
+                    Container(
+                      margin: const EdgeInsets.only(bottom: 16),
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Colors.orange.shade50,
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: Colors.orange.shade200),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.warning_amber_rounded,
+                            color: Colors.orange.shade700,
+                            size: 20,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              slang.t.anime4k.compatibilityTip,
+                              style: TextStyle(
+                                color: Colors.orange.shade800,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   _buildDisableOption(context, currentPresetId),
                   // 按预设类型分组显示
                   _buildPresetGroup(
@@ -244,10 +332,10 @@ class Anime4KSettingsWidget extends StatelessWidget {
           ),
         ),
         actions: [
-          TextButton.icon(
+          GlassDialogAction(
+            label: slang.t.common.cancel,
+            emphasized: false,
             onPressed: () => AppService.tryPop(),
-            icon: const Icon(Icons.close),
-            label: Text(slang.t.common.cancel),
           ),
         ],
       ),

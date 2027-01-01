@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/services/app_service.dart';
 
@@ -14,7 +14,7 @@ class TopPaddingHeightWidget extends StatelessWidget {
     if (GetPlatform.isDesktop) {
       return Obx(() {
         if (appService.showTitleBar) {
-          return const SizedBox(height: AppService.titleBarHeight);
+          return SizedBox(height: AppService.titleBarHeight);
         } else {
           return const SizedBox(height: 0);
         }

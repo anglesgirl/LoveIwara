@@ -6,6 +6,26 @@ import 'package:i_iwara/utils/logger_utils.dart';
 import 'package:sqlite3/common.dart';
 import 'package:sqlite3/sqlite3.dart';
 
+/// 分类的级联清理要动的那张表。
+///
+/// ⛔ 分类从 2026-09 起是**本地库**的维度，不只是下载任务的：
+/// [DownloadTaskRepository.deleteCategory] / `setCategoryForLocalItems` 都会写
+/// `local_media_items.category_id`。测试库里没有这张表时，删分类那条事务会抛
+/// `no such table` 并整只回滚——分类删不掉，而失败的样子是「断言说分类还在」，
+/// 看着完全不像缺一张表。
+///
+/// 这里只建被那几条 SQL 碰到的列，不复刻生产 DDL（那是迁移的事）。
+void createLocalMediaItemsTableForCategoryTests(CommonDatabase db) {
+  db.execute('''
+    CREATE TABLE local_media_items(
+      id TEXT PRIMARY KEY,
+      source_id TEXT,
+      path TEXT,
+      category_id TEXT
+    );
+  ''');
+}
+
 void createDownloadTasksTable(CommonDatabase db) {
   db.execute('''
     CREATE TABLE download_tasks(
@@ -18,6 +38,7 @@ void createDownloadTasksTable(CommonDatabase db) {
       status TEXT NOT NULL,
       supports_range INTEGER NOT NULL DEFAULT 0,
       error TEXT,
+      error_type TEXT,
       ext_data TEXT,
       created_at INTEGER NOT NULL DEFAULT (strftime('%s', 'now')),
       updated_at INTEGER NOT NULL DEFAULT (strftime('%s', 'now')),
@@ -79,7 +100,10 @@ void main() {
   });
 
   group('DownloadTaskRepository.searchTasks', () {
-    test('history filter only returns paused and completed tasks', () async {
+    // 契约变更：历史区只装已完成任务。暂停任务归活跃区（内存真源 DownloadTaskStore）
+    // 管辖——它此前会从活跃区「掉进」分页历史区，同一条任务在两个区来回搬家，
+    // 正是需要跨区去重、删除墓碑那一套补丁的根源。
+    test('history filter only returns completed tasks', () async {
       await repository.insertTask(
         taskWithStatus('pending-task', DownloadStatus.pending),
       );
@@ -104,9 +128,80 @@ void main() {
       );
 
       expect(tasks.map((task) => task.status).toSet(), {
-        DownloadStatus.paused,
         DownloadStatus.completed,
       });
+    });
+
+    test('getHistoryTasks excludes paused tasks', () async {
+      await repository.insertTask(
+        taskWithStatus('paused-task', DownloadStatus.paused),
+      );
+      await repository.insertTask(
+        taskWithStatus('completed-task', DownloadStatus.completed),
+      );
+
+      final tasks = await repository.getHistoryTasks(offset: 0, limit: 20);
+
+      expect(tasks.map((task) => task.id), ['completed-task']);
+    });
+  });
+
+  group('DownloadTaskRepository.getCompletedTasksByIds', () {
+    DownloadTask completed(String id, {required int completedAtMs}) =>
+        DownloadTask(
+          id: id,
+          url: 'https://example.test/$id',
+          savePath: '/tmp/$id',
+          fileName: 'matched_$id',
+          status: DownloadStatus.completed,
+          completedAt: DateTime.fromMillisecondsSinceEpoch(completedAtMs),
+        );
+
+    test('ids 超过单批上限时分批查询，合并后按完成时间降序', () async {
+      final total = DownloadTaskRepository.idsChunkSize * 2 + 7;
+      for (var i = 0; i < total; i++) {
+        await repository.insertTask(
+          completed('c$i', completedAtMs: 1700000000000 + i * 1000),
+        );
+      }
+      // 不在集合里的、不是已完成的都不该出现。
+      await repository.insertTask(
+        taskWithStatus('failed-task', DownloadStatus.failed),
+      );
+
+      final ids = [for (var i = 0; i < total; i++) 'c$i', 'failed-task', 'x'];
+      final tasks = await repository.getCompletedTasksByIds(ids);
+
+      expect(tasks, hasLength(total));
+      expect(tasks.first.id, 'c${total - 1}');
+      expect(tasks.last.id, 'c0');
+    });
+
+    test('套用搜索 / 分类条件；空集合直接返回空', () async {
+      await repository.insertTask(completed('a', completedAtMs: 1700000000000));
+      await repository.insertTask(
+        DownloadTask(
+          id: 'b',
+          url: 'https://example.test/b',
+          savePath: '/tmp/b',
+          fileName: 'other_b',
+          status: DownloadStatus.completed,
+        ),
+      );
+
+      expect(await repository.getCompletedTasksByIds(const []), isEmpty);
+      final tasks = await repository.getCompletedTasksByIds([
+        'a',
+        'b',
+      ], searchQuery: 'matched');
+      expect(tasks.map((t) => t.id), ['a']);
+      expect(
+        await repository.getCompletedTasksByIds([
+          'a',
+          'b',
+        ], categoryFilter: 'x'),
+        isEmpty,
+      );
     });
   });
 

@@ -12,6 +12,24 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<!-- 声明应用支持的语言。缺了这项，系统原生的上下文菜单、权限弹窗、
+	     分享面板一律只按 CFBundleDevelopmentRegion 出英文，与应用内语言对不上。
+	     新增语言时这里要跟着补一行。 -->
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>ja</string>
+		<string>zh-Hans</string>
+		<string>zh-Hant</string>
+		<string>ko</string>
+		<string>ru</string>
+		<string>es</string>
+		<string>fr</string>
+		<string>de</string>
+		<string>vi</string>
+		<string>id</string>
+		<string>th</string>
+	</array>
 	<key>CFBundleName</key>
 	<string>Love Iwara</string>
 	<key>CFBundlePackageType</key>
@@ -24,6 +42,11 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<!-- 应用锁的生物识别解锁。local_auth 明确要求这个键：缺了它，系统会
+	     直接拒绝 Face ID（iPhone 上等于生物识别整个不可用）。Touch ID 不
+	     依赖它，但同一份文案两边共用。 -->
+	<key>NSFaceIDUsageDescription</key>
+	<string>Face ID is used to unlock Love Iwara when app lock is enabled.</string>
 	<!-- iPad 只有在禁用 Split View / Slide Over 多任务时，setPreferredOrientations
 	     才能可靠驱动播放器进入真实横屏全屏。 -->
 	<key>UIRequiresFullScreen</key>
@@ -32,6 +55,30 @@
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
+	<!-- UIScene 生命周期（Flutter 3.47 / Xcode 27 起强制）。UISceneDelegateClassName
+	     指向 Runner/SceneDelegate.swift；Swift 类名需带模块前缀。
+	     如需临时回退到旧生命周期，把本键改名为 _UIApplicationSceneManifest 即可。 -->
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneClassName</key>
+					<string>UIWindowScene</string>
+					<key>UISceneDelegateClassName</key>
+					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
+					<key>UISceneConfigurationName</key>
+					<string>flutter</string>
+					<key>UISceneStoryboardFile</key>
+					<string>Main</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
 	<!-- iPhone 必须声明允许横屏，否则 setPreferredOrientations 的横屏指令完全无效
 	     （真实旋转全屏依赖它）。全局竖屏基线由启动时的 setPreferredOrientations 锁定，
 	     这里只是「允许」，不会让非播放器页面跟随重力旋转。 -->
@@ -61,7 +108,15 @@
 
     <!-- 本地网络访问权限描述 -->
     <key>NSLocalNetworkUsageDescription</key>
-    <string>App需要访问本地网络</string>
+    <string>App需要访问本地网络，用于投屏到电视和连接局域网 NAS</string>
+    <!-- 投屏找 Chromecast / 内置 Google Cast 的电视：走系统 Bonjour 浏览，
+         不需要组播 entitlement，但必须在这里声明服务类型，否则 iOS 14+ 静默返回空。 -->
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_googlecast._tcp</string>
+        <!-- 局域网补帧：手机找开着补帧服务的电脑。 -->
+        <string>_iwarafi._tcp</string>
+    </array>
 
     <!-- WiFi 权限描述 -->
     <key>NSLocationWhenInUseUsageDescription</key>

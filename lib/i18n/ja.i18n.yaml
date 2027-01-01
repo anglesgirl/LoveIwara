@@ -47,22 +47,18 @@ personalProfile:
 
 # Tutorial Service
 tutorial:
-  specialFollowFeature: "特別フォロー機能"
-  specialFollowDescription: "ここには特別にフォローしている著者が表示されます。動画、ギャラリー、著者詳細ページでフォローボタンをクリックし、「特別フォローとして追加」を選択してください。"
-  exampleAuthorInfoRow: "例：著者情報行"
-  authorName: "著者名"
-  followed: "フォロー済み"
-  specialFollowInstruction: "\"フォロー済み\"ボタンをクリック → \"特別フォローとして追加\"を選択"
-  followButtonLocations: "フォローボタンの場所："
-  videoDetailPage: "動画詳細ページ"
-  galleryDetailPage: "ギャラリー詳細ページ"
-  authorDetailPage: "著者詳細ページ"
-  afterSpecialFollow: "特別フォロー後、著者の最新コンテンツをすばやく確認できます！"
-  specialFollowManagementTip: "特別フォローリストはサイドバードロワー - フォローリスト - 特別フォローリストページで管理できます"
-  skip: スキップ
+  specialFollowFeature: "特別フォロー"
+  specialFollowDescription: "よく見る著者を特別フォローにしておくと、ここからワンタップで切り替えて最新の投稿だけを追えます。"
+  stepsTitle: "3ステップで追加"
+  stepFollowAuthor: "著者の動画・ギャラリー・プロフィールページで「フォロー」をタップ。"
+  stepPickSpecial: "もう一度「フォロー済み」をタップし、メニューから「特別フォロー」を選択。"
+  stepSwitchHere: "購読ページに戻り、上のアイコン選択でその著者に切り替え。"
+  specialFollowManagementTip: "特別フォローリストはサイドドロワー - フォローリスト - 特別フォローで管理できます。"
+  gotIt: "OK"
 
 common:
   sort: 並び替え
+  filter: フィルター
   appName: Love Iwara
   ok: 確定
   cancel: キャンセル
@@ -72,8 +68,8 @@ common:
   visit: アクセス
   loading: 読み込み中...
   scrollToTop: トップに戻る
-  # プライバシー内容、表示しない
-  privacyHint: プライバシー内容、表示しません
+  # バックグラウンドのプライバシーマスクに表示する文言
+  privacyHint: プライバシーモード中：内容は非表示です
   latest: 最新
   likesCount: いいね数
   viewsCount: 視聴回数
@@ -99,8 +95,11 @@ common:
   unfollow: フォロー解除
   specialFollow: 特別フォロー
   specialFollowed: 特別フォロー済み
-  specialFollowsManagementTip: ドラッグして並べ替え • 左スワイプで削除
+  specialFollowsManagementTip: ハンドルをドラッグで並べ替え • 右のボタンで削除
   specialFollowsManagement: 特別フォロー管理
+  removeSpecialFollow: 特別フォローを解除
+  removeSpecialFollowConfirm: '${name} を特別フォローから外しますか？'
+  noSpecialFollows: 特別フォローはまだありません
   createTimeDesc: 作成時間降順
   createTimeAsc: 作成時間昇順
   gallery: ギャラリー
@@ -110,7 +109,9 @@ common:
   success: 成功
   commentDeletedSuccessfully: コメントが削除されました
   commentUpdatedSuccessfully: コメントが更新されました
-  totalComments: '${count} 件のコメント'
+  totalComments:
+    one: '${n} 件のコメント'
+    other: '${n} 件のコメント'
   writeYourCommentHere: ここにコメントを入力...
   tmpNoReplies: 返信はありません
   loadMore: もっと読み込む
@@ -121,9 +122,15 @@ common:
   translateFailedPleaseTryAgainLater: 翻訳に失敗しました。後でもう一度お試しください
   translationResult: 翻訳結果
   justNow: たった今
-  minutesAgo: '${num} 分前'
-  hoursAgo: '${num} 時間前'
-  daysAgo: '${num} 日前'
+  minutesAgo:
+    one: '${n} 分前'
+    other: '${n} 分前'
+  hoursAgo:
+    one: '${n} 時間前'
+    other: '${n} 時間前'
+  daysAgo:
+    one: '${n} 日前'
+    other: '${n} 日前'
   editedAt: '${num} 編集'
   editComment: コメントを編集
   commentUpdated: コメントが更新されました
@@ -157,12 +164,15 @@ common:
   selectedRecords: '${num} 件のレコードが選択されました'
   cancelSelectAll: すべての選択を解除
   selectAll: すべて選択
+  invertSelection: 選択を反転
   exitEditMode: 編集モードを終了
   areYouSureYouWantToDeleteSelectedItems: '選択した ${num} 件のレコードを削除してもよろしいですか？'
   searchHistoryRecords: 検索履歴...
   settings: 設定
   subscriptions: サブスクリプション
-  videoCount: '${num} 本の動画'
+  videoCount:
+    one: '${n} 本の動画'
+    other: '${n} 本の動画'
   share: 共有
   areYouSureYouWantToShareThisPlaylist: このプレイリストを共有してもよろしいですか？
   editTitle: タイトルを編集
@@ -186,6 +196,8 @@ common:
   paused: 一時停止
   clear: クリア
   clearSelection: 選択を解除
+  selectItemsToContinue: 項目を選択してください
+  andMoreItems(num): '他 ${num} 件'
   batchDelete: 一括削除
   user: ユーザー
   post: 投稿
@@ -216,6 +228,10 @@ common:
   publishedAt: 発表時間
   externalVideo: 站外動画
   originalText: 原文
+  translatedTag: "翻訳済み"
+  translationText: "訳文"
+  alreadyInTargetLanguage: "すでに翻訳先の言語です"
+  translatingShort: "翻訳中"
   showOriginalText: 原文を表示
   showProcessedText: 処理後の原文を表示
   preview: プレビュー
@@ -223,6 +239,9 @@ common:
   agree: 同意
   disagree: 不同意
   agreeToRules: 同意ルール
+  tapToReread: 'タップで全文を再読'
+  rulesRequiredHint: '投稿する前にコミュニティルールを読んで同意してください'
+  readAndAgree: '読んで同意'
   # Base Input Dialog
   markdownSyntaxHelp: Markdown構文ヘルプ
   previewContent: 内容をプレビュー
@@ -247,6 +266,7 @@ common:
   lastSeenAt: '最終オンライン ${str}'
   download: ダウンロード
   selectQuality: 画質を選択
+  videoQualitySource: オリジナル
   selectImageQuality: 画質を選択
   imageQualityStandard: 標準
   imageQualityOriginal: オリジナル
@@ -257,6 +277,7 @@ common:
   deleteRecordsInDateRangeConfirm: 'この期間の ${num} 件の履歴を削除してもよろしいですか？この操作は取り消せません。'
   noHistoryRecordsInRange: この期間の履歴はありません
   followSuccessClickAgainToSpecialFollow: フォローに成功しました。再度クリックして特別フォロー
+  specialFollowTip: 特別フォローに追加しました。購読ページ右上のセレクターで切り替えると、すぐに確認できます
   exitConfirmTip: 本当に退出しますか？
   error: エラー
   taskRunning: "既にタスクが実行中です。しばらくお待ちください。"
@@ -280,6 +301,7 @@ common:
   tagOriginalKey: 元のタグ
   tagTranslation: 翻訳
   copy: コピー
+  selectCopy: 選択してコピー
   copiedToClipboard: クリップボードにコピーしました
   showOriginalTag: 元のタグを表示
   showTranslatedTag: 翻訳を表示
@@ -287,6 +309,7 @@ common:
   tagLocalizationGuideTitle: タグの翻訳について
   tagLocalizationGuideContent: "アプリは Iwara の元のタグ（例：mother）を、現在の言語の訳名で表示します。\n\n• タグ検索では、訳名でも元のタグでも一致します。\n• タグを長押し / 右クリックすると、元のタグと訳名を確認・コピーできます。\n• 訳名はコミュニティによる有志翻訳であり、誤りが含まれる場合があります。"
   likeThisVideo: この動画が好きな人
+  likeThisGallery: このギャラリーが好きな人
   operation: 操作
   replies: 返信
   externalLinkWarning: 外部リンク警告
@@ -420,10 +443,16 @@ authorProfile:
 favorites:
   clickToRestoreFavorite: お気に入りを復元するにはクリックしてください
   myFavorites: 私のお気に入り
+  batchCancelFavorite: お気に入りを一括解除
+  batchCancelFavoriteConfirm(count): '選択した ${count} 件のお気に入りを解除しますか？解除後もカードをタップすれば復元できます。'
+  batchCancelFavoriteSuccess(count): '${count} 件のお気に入りを解除しました'
+  batchCancelFavoriteResult(success, failed): '${success} 件を解除しました。${failed} 件は失敗しました'
 
 galleryDetail:
+  browseInSpace: 空間で閲覧
   galleryDetail: ギャラリー詳細
   viewGalleryDetail: ギャラリー詳細を表示
+  zoomReset: ズームをリセット
   copyLink: リンクをコピー
   copyImage: 画像をコピー
   saveAs: 名前を付けて保存
@@ -442,7 +471,11 @@ galleryDetail:
   relatedGalleries: 関連ギャラリー
   authorNoOtherGalleries: 他のギャラリーはありません
   noRelatedGalleries: 関連するギャラリーはありません
+  scrollLeft: 左へスクロール
+  scrollRight: 右へスクロール
   clickLeftAndRightEdgeToSwitchImage: 左端と右端をクリックして切り替え
+  rotateToLandscape: 横画面で全画面
+  backToPortrait: 縦画面に戻す
 
 playList:
   myPlayList: 私のプレイリスト
@@ -468,6 +501,12 @@ search:
   contentRating: コンテンツレーティング
   removeTag: タグを削除
   pleaseEnterSearchContent: 検索内容を入力してください
+  exactMatch: "完全一致"
+  exactMatchOnHint: "フレーズ全体で完全一致し、中国語・日本語のタイトルも併せて検索しています。タップで緩い検索に戻します。"
+  exactMatchOffHint: "緩い一致です（iwara が語を分割します）。タップでフレーズ全体の完全一致に。"
+  tagExpansion: "タグでも検索"
+  tagExpansionOnHint: "タグ「${tags}」とその日本語・英語名でも検索しています。多くの投稿はタイトルにその語を含みません。"
+  tagExpansionOffHint: "入力した語だけで検索しています。オンにするとタグ「${tags}」と各言語名でも検索します。"
   searchHistory: 検索履歴
   searchSuggestion: 検索提案
   usedTimes: 使用回数
@@ -500,8 +539,14 @@ settings:
   useTraditionalPaginationModeDesc: 従来のページネーションモードを使用すると、ページネーションモードが無効になります。ページを再レンダリングまたはアプリを再起動した後に有効になります
   showVideoProgressBottomBarWhenToolbarHidden: 底部プログレスバー
   showVideoProgressBottomBarWhenToolbarHiddenDesc: この設定は、ツールバーが非表示のときに底部プログレスバーを表示するかどうかを決定します。
-  showFullscreenUpNextHint: 「次に見る」エッジヒントを表示
-  showFullscreenUpNextHintDesc: 全画面時に小さなエッジタブを表示し、「次に見る」ドロワーをすばやく開けます。
+  seekPreviewSize: シークプレビューのサイズ
+  seekPreviewSizeDesc: プログレスバーの上に表示されるプレビュー窓の大きさ。プレイヤーのサイズと動画の縦横比には元から追従します。ここではその上で少しだけ調整します。
+  seekPreviewSizeSmall: 小
+  seekPreviewSizeStandard: 標準
+  seekPreviewSizeLarge: 大
+  seekPreviewSizeStandardDesc: プレイヤーと動画から自動的に決まるサイズ
+  showFullscreenUpNextHint: 「次に見る」の取っ手を表示
+  showFullscreenUpNextHintDesc: プレイヤー右端に取っ手を表示し、キュー（元のリスト / 再生リスト / あとで見る）を開きます。オフにすると他の入口はありません。
   basicSettings: 基本設定
   personalizedSettings: 個性化設定
   otherSettings: その他設定
@@ -536,6 +581,23 @@ settings:
   testProxyFailedWithStatusCode: 'プロキシリクエストが失敗しました。ステータスコード: ${code}'
   testProxyFailedWithException: 'プロキシリクエスト中にエラーが発生しました: ${exception}'
   proxyConfig: プロキシ設定
+  proxyEditor:
+    description: "プロキシアプリやサーバーのアドレスと HTTP ポートを入力してください。"
+    hostLabel: "サーバーアドレス"
+    portLabel: "ポート"
+    fieldsHelp: "IP アドレスまたはドメイン名と、プロキシアプリの HTTP または混合ポートを使用してください。貼り付けた URL は自動で分割されます。サブスクリプションのリンクは非対応です。"
+    hostRequired: "サーバーアドレスを入力してください。"
+    invalidHost: "127.0.0.1 や proxy.example.com などの IP アドレスまたはドメイン名を入力してください。"
+    portRequired: "ポートを入力してください。"
+    invalidPort: "1～65535 のポート番号を入力してください。"
+    useSystemProxy: "${address} を使用"
+    saved: "保存済み"
+    testConnection: "接続をテスト"
+    testing: "テスト中…"
+    testSuccess: "このプロキシから Google に接続できました。テストではプロキシを有効にしません。"
+    testFailure: "このプロキシから Google に接続できません。プロキシアプリの起動状態とアドレス、HTTP ポートを確認してください。"
+    enabled: "再起動後に保存済みのプロキシを使用します。"
+    disabled: "現在のネットワーク接続を使用します。"
   thisIsHttpProxyAddress: ここにHTTPプロキシアドレスを入力してください
   checkProxy: プロキシを確認
   proxyAddress: プロキシアドレス
@@ -574,7 +636,6 @@ settings:
   updateContent: 更新内容
   releaseDate: リリース日
   ignoreThisVersion: このバージョンを無視
-  minVersionUpdateRequired: 現在のバージョンが低すぎます。すぐに更新してください
   forceUpdateTip: "これは必須アップデートです。できるだけ早く最新バージョンにアップデートしてください"
   viewChangelog: 更新内容を表示
   alreadyLatestVersion: すでに最新バージョンです
@@ -592,25 +653,100 @@ settings:
   showUnprocessedMarkdownTextDesc: Markdownの元のテキストを表示
   markdown: Markdown
   activeBackgroundPrivacyMode: プライバシーモード
-  activeBackgroundPrivacyModeDesc: スクリーンショットを禁止し、バックグラウンド実行時に画面を隠す...
+  activeBackgroundPrivacyModeDesc: スクリーンショットと画面録画を禁止し、バックグラウンドでは画面を隠します
+  activeBackgroundPrivacyModeDescNonAndroid: バックグラウンドに移ると画面を隠します（このプラットフォームではスクリーンショットを防げません）
+  activeBackgroundPrivacyModeDescScreenshotOnly: スクリーンショットと画面録画を禁止します
   privacy: プライバシー
+  appLock: アプリロック
+  appLockEnabled: アプリロックを有効にする
+  appLockEnabledDesc: アプリを開くときに PIN または生体認証を要求し、バックグラウンドの画面も自動的に隠します
+  appLockEnabledSummary: オン · PIN で保護
+  appLockDisabledSummary: オフ
+  appLockTimeout: アプリを離れた後にロック
+  appLockTimeoutDesc: バックグラウンド移行後、再認証を要求するまでの時間
+  appLockAfterScreenOff: 画面ロック後にロック
+  appLockAfterScreenOffDesc: 端末の画面ロック後、アプリに戻るときに再認証を要求します
+  appLockTimeoutDisabled: 無効
+  appLockImmediately: すぐに
+  appLockSeconds: '${seconds} 秒'
+  appLockMinutes: '${minutes} 分'
+  appLockUseBiometrics: 生体認証を使用
+  appLockUseBiometricsDesc: 指紋認証または顔認証でロックを解除します
+  appLockBiometricsUnavailable: この端末で利用できる生体認証がありません
+  appLockSetPin: PIN を設定
+  appLockEnterPin: PIN を入力
+  appLockConfirmPin: PIN を確認
+  appLockCurrentPin: 現在の PIN を入力
+  appLockNewPin: 新しい PIN を入力
+  appLockPinRequirements: PIN は 4～8 桁の数字にしてください
+  appLockPinsDoNotMatch: PIN が一致しません
+  appLockInvalidPin: PIN が正しくありません
+  appLockSetupFailed: PIN を安全に保存できませんでした
+  appLockDisable: アプリロックを無効にするには PIN を入力してください
+  appLockChangePin: PIN を変更
+  appLockNow: 今すぐロック
+  appLockUnlock: ロック解除
+  appLockLockedTitle: ロックされています
+  appLockLockedDesc: 続行するには認証してください
+  appLockAuthenticateReason: ロックを解除するために認証してください
+  appLockEnableBiometricsReason: 生体認証によるロック解除を有効にするために認証してください
+  appLockBiometricFailed: 生体認証を完了できませんでした
+  appLockTooManyAttempts: '試行回数が多すぎます。${seconds} 秒後に再試行してください'
+  appLockCredentialUnavailableTitle: アプリロックの認証情報を読み取れません
+  appLockCredentialUnavailableDesc: システムのセキュアストレージが一時的に利用できないか、認証情報が破損しています。アプリはロックされたままです。まず再試行してください。それでも失敗する場合はアプリロックをリセットできます（アプリロックが無効になり、保存済みの PIN が削除されます）。
+  appLockRetry: 再試行
+  appLockReset: アプリロックをリセット
+  appLockResetAction: リセット
+  appLockResetConfirmTitle: アプリロックをリセットしますか？
+  appLockResetConfirmDesc: アプリロックを無効にし、保存済みの PIN と生体認証設定を削除します。後で再設定できます。
+  appLockRetrySucceeded: 認証情報を読み取れました。PIN を入力してください。
+  appLockRetryFailed: 認証情報を読み取れませんでした
   forum: フォーラム
   news: ニュース
+  community: コミュニティ
   disableForumReplyQuote: フォーラム返信引用を無効にする
   disableForumReplyQuoteDesc: フォーラム返信時の返信階層情報の携帯を無効にする
   theaterMode: 劇院モード
-  theaterModeDesc: 開啟後、プレーヤー背景がビデオカバーのぼかしバージョンに設定されます
+  theaterModeDesc: "映像の周りの黒帯に、再生中の画面から柔らかな光がにじみ出し、映像に合わせて変化します"
   appLinks: アプリリンク
   defaultBrowser: デフォルトブラウザ
   defaultBrowserDesc: システム設定でデフォルトリンク設定項目を開き、iwara.tvサイトリンクを追加してください
   themeMode: テーマモード
   themeModeDesc: この設定はアプリのテーマモードを決定します
+  glassQuality: "Rendering quality"
+  glassQualityAuto: "Automatic"
+  glassQualityAutoDesc: "Adapts to frame time; refraction can change as quality adjusts"
+  glassQualityStandard: "Smooth"
+  glassQualityPremium: "Full refraction"
+  glassPreview: "Preview"
+  glassOpacity: "Opacity"
+  glassBlur: "Background blur (sigma)"
+  glassTargetNav: "ナビゲーション"
+  glassTargetMenu: "メニュー"
+  glassThickness: "Lens thickness"
+  glassRefractiveIndex: "Refractive index"
+  glassLightIntensity: "Highlight intensity"
+  glassSaturation: "Background saturation"
+  glassChromaticAberration: "Chromatic aberration"
+  glassShadows: "Shadows"
+  glassResetParameters: "Restore glass defaults"
+  glassEffect: 画面のマテリアル
+  glassEffectDesc: アプリ全体（ヘッダーのカプセル、メニュー、ダイアログのボタン、ボトムナビゲーション）に使う素材を決めます
+  liquidGlassEffect: リキッドガラス
+  liquidGlassEffectDesc: 本物のぼかしと屈折を使う素材。見た目は最高ですが、低スペック端末ではコマ落ちや電池消費が増えることがあります
+  plainGlassEffect: Material
+  plainGlassEffectDesc: 標準的な Material 3 の画面。不透明でぼかしも影もなく、動作と電池持ちが最も良好です
+  glassEffectIntroTitle: 画面のマテリアルを選ぶ
+  glassEffectIntroContent: 現在はヘッダー・タブバー・メニューがリキッドガラス（本物のぼかしと屈折）です。端末で重いと感じる場合やシンプルな見た目が好みなら、今すぐ Material（不透明・ぼかしなし・影なし）に切り替えられます。
+  glassEffectIntroHint: 後からでも「設定 → テーマ設定 → 画面のマテリアル」でいつでも変更できます。
+  glassEffectIntroDone: これでOK
   dynamicColor: ダイナミックカラー
   dynamicColorDesc: この設定はアプリがダイナミックカラーを使用するかどうかを決定します
   useDynamicColor: ダイナミックカラーを使用
   useDynamicColorDesc: この設定はアプリがダイナミックカラーを使用するかどうかを決定します
   presetColors: プリセットカラー
   customColors: カスタムカラー
+  customColorsDisabledByDynamicColor: ダイナミックカラーが有効なため、プリセット/カスタムカラーは使用できません。先にダイナミックカラーをオフにしてください
   pickColor: カラーを選択
   cancel: キャンセル
   confirm: 確認
@@ -618,12 +754,220 @@ settings:
   recordAndRestorePlaybackProgress: 再生進度を記録して復元
   autoPlayVideoOnFirstEnter: 初回入場時に動画を自動再生
   autoPlayVideoOnFirstEnterDesc: この設定は、動画ページに初めて入った時に動画を自動再生するかどうかを決定します。
+  autoEnterFullscreen: 自動で全画面にする
+  autoEnterFullscreenDesc: プレイヤーが自動で全画面に移行するタイミング。非公開／削除済みの動画、外部サイトの動画、およびピクチャインピクチャ中は常に移行しません
+  autoEnterFullscreenOff: オフ
+  autoEnterFullscreenOffDesc: 自動では全画面にしない
+  autoEnterFullscreenOnPlaybackStart: 再生開始時
+  autoEnterFullscreenOnPlaybackStartDesc: 再生が実際に始まった瞬間に全画面へ移行する
+  autoEnterFullscreenOnDetailPageEnter: 動画を開いた時
+  autoEnterFullscreenOnDetailPageEnterDesc: 再生を待たず、動画ページを開いた時点で全画面へ移行する
+  autoEnterFullscreenKind: 全画面の種類
+  autoEnterFullscreenKindDesc: 自動でどちらの全画面にするか。デスクトップ版のみ
+  autoEnterFullscreenKindSystem: システム全画面
+  autoEnterFullscreenKindSystemDesc: ウィンドウマネージャーにウィンドウを全画面にさせる
+  autoEnterFullscreenKindApp: アプリ全画面
+  autoEnterFullscreenKindAppDesc: ウィンドウの大きさは変えず、アプリ全体をプレイヤーにする
+  autoEnterPipOnLeave: "ホームに戻ると小窓にする"
+  autoEnterPipOnLeaveDesc: "詳細ページや全画面で再生中にホームへ戻る・別のアプリに切り替えると、自動で小窓になります。一時停止中はなりません。アプリロックやバックグラウンドのプライバシーモードがオンのときも同様です"
   signature: 小尾巴
   enableSignature: 小尾巴を有効にする
   enableSignatureDesc: この設定はアプリが回覆時に小尾巴を有効にするかどうかを決定します
   enterSignature: 小尾巴を入力
   editSignature: 小尾巴を編集
   signatureContent: 小尾巴の内容
+  signaturePreview: 'プレビュー'
+  signatureSampleBody: 'ここに本文が入ります'
+  signatureRegenerate: '別の一言にする'
+  signatureNotSet: '未設定'
+  signatureRuleHint: "署名は本文の後ろに、区切り線を挟んで付きます。区切り線はアプリが入れるので、下の一文だけ書いてください。"
+  signatureInsertVariable: "変数を挿入"
+  varDate: "日付"
+  varTime: "時刻"
+  varDatetime: "日付と時刻"
+  varWeekday: "曜日"
+  varPlatform: "プラットフォーム"
+  varPick: "ランダムな一文"
+  varTitle: "タイトル"
+  varAuthor: "作者"
+  varTags: "タグ"
+  varSection: "セクション"
+  varReplyTo: "返信相手"
+  varPlaytime: "再生位置"
+  signatureContextGroup: "コンテキスト変数"
+  signatureContextHint: "値は投稿したページから入ります。動画ページならタイトル・作者・タグ・再生位置、フォーラムなら区分と階層。右側は見本の値で、埋められない部分は送信時にそのまま消えます。"
+  signatureContextValue: "ページ次第"
+  varFloor: "レス番号"
+  varDuration: "動画の長さ"
+  signatureRecipesHint: "何を書けばいいか迷ったら、ひとつ選んでそのまま使い、あとから直してください。下に出ているのが実際の見え方です。"
+  recipeWatchingName: "今見ているもの"
+  recipeWatchingTemplate: "%title% を視聴中 · %date%"
+  recipeTimestampName: "ここまで見た"
+  recipeTimestampTemplate: "%playtime% / %duration% まで視聴"
+  recipeHitokotoName: "今日の一言"
+  recipeHitokotoTemplate: "今日の一言：%hitokoto%"
+  recipeAiName: "AIに書かせる"
+  recipeAiTemplate: "%ai_hitokoto%"
+  recipeReplyName: "返信であいさつ"
+  recipeReplyTemplate: "%reply_to% さんへ · %platform% から"
+  recipeMoodName: "気分はランダム"
+  recipeMoodTemplate: "今日の気分：%pick:上々|ふつう|ないしょ%"
+  signatureRecipesTitle: "使用例"
+  signatureRecipesMore: "もっと見る"
+  signatureSceneVideo: "動画ページ"
+  signatureSceneForum: "フォーラム"
+  signatureSceneAuthor: "プロフィール"
+  signatureSceneNone: "文脈なし"
+  signatureSceneFromHistory: "見本の内容は、あなたが最近見たものから取っています。実際の送信時は、そのときのページが使われます。"
+  signatureSceneFromDemo: "履歴がまだないので、仮の見本を使っています。実際の送信時は、そのときのページが使われます。"
+  signatureDemoVideoTitle: "月明かりの中で踊る"
+  signatureDemoAuthor: "Hoshino"
+  signatureDemoTags: "mmd 4k 60fps"
+  signatureDemoThreadTitle: "画質設定のおすすめを教えてください"
+  signatureDemoSection: "総合"
+  signatureDemoQuote: "急がば回れ。"
+  signatureDemoAiQuote: "三分半あたりのあの振り向きだけで元が取れた。"
+  signatureRecipeGroupWatching: "動画を見ているとき"
+  signatureRecipeGroupReplying: "返信するとき"
+  signatureRecipeGroupForum: "フォーラムで"
+  signatureRecipeGroupDaily: "毎日ひとこと"
+  signatureRecipeGroupAi: "AI に書かせる"
+  recipeAuthorTagsName: "作者とタグ"
+  recipeAuthorTagsTemplate: "%author% · %tags%"
+  recipeFloorName: "階層への返信"
+  recipeFloorTemplate: "%floor% 階より · %reply_to% さんへ"
+  recipeSectionName: "区分を書く"
+  recipeSectionTemplate: "%section% より"
+  recipeDailyName: "日付とひとこと"
+  recipeDailyTemplate: "%date% %weekday% · %hitokoto%"
+  signatureSources: "データソース"
+  signatureAutoTranslate: "自分の言語に翻訳する"
+  signatureAutoTranslateDesc: "一言のようなデータソースは今のところ中国語だけです。取得した一文は送信の直前に翻訳されます。"
+  signatureWizardTitle: "データソースを追加"
+  signatureWizardUrlTitle: "エンドポイントのURL"
+  signatureWizardUrlHint: "一文を返してくれるURLを入力してください。下のボタンで実際に一度呼び出して、何が返ってくるか確かめます。"
+  signatureWizardFetch: "取得してみる"
+  signatureWizardSkipTest: "スキップして名前だけ変える"
+  signatureWizardPickTitle: "使いたい部分を選ぶ"
+  signatureWizardPickHint: "これがそのエンドポイントから返ってきた内容です。署名に出したい行をタップしてください。"
+  signatureWizardPickPlainHint: "このエンドポイントはテキストをそのまま返しました。全体がそのまま表示されます。"
+  signatureWizardWholeBody: "レスポンス全体"
+  signatureWizardNameTitle: "名前をつける"
+  signatureWizardNameHint: "名前はあなたが見分けるためのものです。署名から指し示すのは下の参照名のほうです。"
+  signatureWizardNext: "次へ"
+  signatureWizardDone: "完了"
+  signatureWizardStripHtml: "HTMLタグを取り除く"
+  signatureWizardAdvanced: "詳細：正規表現で抜き出す"
+  signatureWizardExtractHint: "正規表現。最初のキャプチャグループを使います"
+  signatureWizardExtractMissed: "この式に一致しなかったので、そのままの文字列を使います"
+  signatureWizardChooseTitle: "選んでください"
+  signatureWizardChooseHint: "用意されたものを選べばそれで完了です。自分のエンドポイントを指定することもできます。"
+  signatureWizardCustomSource: "自分のエンドポイントを使う"
+  signatureWizardWithOrigin: "出典も付ける"
+  signatureWizardRandomItem: "毎回ランダムに選ぶ"
+  signatureWizardSuffixTitle: "もう一つの項目をつなげる"
+  signatureWizardSuffixNone: "なし"
+  signatureOptFlavor: "内容"
+  signatureOptFlavorAny: "指定しない"
+  signatureOptFlavorOtaku: "アニメ・漫画・ゲーム"
+  signatureOptFlavorLiterary: "文学・詩"
+  signatureOptFlavorMeme: "ネット文化"
+  signatureOptLength: "長さ"
+  signatureOptLengthAny: "指定しない"
+  signatureOptLengthShort: "短い一文だけ"
+  signatureRestoreDefault: "既定に戻す"
+  signatureSourceHitokoto: "ひとこと"
+  signatureAiSourceName: "AI ひとこと"
+  signatureEditTextHint: "このコメントに既に書かれている署名です。一言も日付も今はただの文字なので自由に直せます。空にすれば署名なしになります。"
+  signatureResolving: "${name}を生成中…"
+  signaturePendingValue: "（送信時に生成）"
+  signatureAiHint: "AIがその場で書く一文で、コメントごとに新しく生成されます。設定したAIプロバイダーを使います。開くと、AIが何を見られるかを確認し、何を書くか指示できます。"
+  signatureAiUnavailable: "AI プロバイダーが未設定のため、変数パネルには表示されません。"
+  signaturePromptReset: "既定に戻す"
+  signaturePromptTry: "試す"
+  signaturePromptEdited: "変更済み"
+  signatureAiSheetTitle: "AIの一言はこう書かれる"
+  signatureAiSeeTitle: "AIが見られるもの"
+  signatureAiFactUnavailable: "ここでは取得できません"
+  signatureAiFactTapHint: "タップすると下の指示に挿入されます。"
+  signatureAiReadReply: "相手のコメント本文も読ませる"
+  signatureAiReadReplyDesc: "誰かに返信するとき、その人のコメント本文も見せます。デフォルトはオフ。それは他の人が書いた言葉です。"
+  signatureAiCannotSee: "見えないもの：${items}"
+  signatureAiCannotSeeDraft: "今書いている本文"
+  signatureAiCannotSeeReply: "相手のコメント本文"
+  signatureAiCannotSeeAccount: "あなたのアカウント情報"
+  signatureAiPrivacy: "見えるものは、AI設定で設定したプロバイダーにのみ送られます。"
+  signatureAiWhatTitle: "何を書いてほしいか"
+  signatureAiWhatHint: "自分の言葉で一言二言書けば十分です。上のチップをタップすると挿入されます。この場面で使えないものは自動的に消えます。"
+  signatureAiWhatPreview: "「${scene}」に当てはめると"
+  signatureAiDefaultInstruction: "今見ているものについて、さらっと一言つぶやいてください。タイトルはそのまま繰り返さないで。"
+  signatureAiFormatTitle: "フォーマット"
+  signatureAiFormatFixed: "一行のみ・引用符なし・署名なし"
+  signatureAiLength: "長さ"
+  signatureAiLengthShort: "短い · 約15字"
+  signatureAiLengthMedium: "普通 · 約30字"
+  signatureAiLengthLong: "長い · 約60字"
+  signatureAiLanguage: "言語"
+  signatureAiLanguageUi: "アプリに合わせる"
+  signatureAiLanguageDraft: "本文に合わせる"
+  signatureAiLanguageDraftHint: "このコメントが書かれている言語に合わせます。本文自体はAIに送られません。判別できない場合はアプリの言語になります。"
+  signatureAiAllowEmoji: "絵文字を許可"
+  signatureAiRecipesTitle: "ネタ"
+  signatureAiRecipesHint: "タップするとその指示に切り替わるので、あとはお好みで調整してください。下の一文は書いた例です。実際の生成を見たいなら「試す」をタップ。"
+  signatureAiExample: "例"
+  signatureAiRecipeNeedsReply: "先に上の「相手のコメント本文も読ませる」をオンにしてください"
+  signatureAiTryTitle: "試す"
+  signatureAiTryEmpty: "まだ試していません。「${scene}」の文脈で一文書きます。"
+  signatureAiTryNeedsProvider: "AIプロバイダを設定すると試せます。"
+  signatureAiWireTitle: "今回AIに実際に届く内容"
+  signatureAiWireSystem: "システムプロンプト（上のフォーマットから生成）"
+  signatureAiWireUser: "ユーザーメッセージ（見えるもの＋あなたの指示）"
+  signatureDemoReplyText: "今回のカメラワーク、前回よりずっと滑らかですね。照明も変えました?"
+  aiRecipeFeelName: "見た直後の一言"
+  aiRecipeFeelInstruction: "《%title%》を見終わった直後にふと漏れそうな一言を書いてください。タイトルはそのまま繰り返さないで。"
+  aiRecipeFeelExample: "夏がこんなに静かに見えるなんて知らなかった。"
+  aiRecipeRoastName: "タイトルを毒舌ツッコミ"
+  aiRecipeRoastInstruction: "《%title%》というタイトルに軽く毒舌でツッコんでください。ちょっと辛口だけど、本気で嫌味にはしないで。"
+  aiRecipeRoastExample: "タイトルの方が内容より思い切ってる。"
+  aiRecipePraiseName: "作者をベタ褒め"
+  aiRecipePraiseInstruction: "%author% を一言でベタ褒めしてください。具体的に、名前を連呼するだけにはしないで。"
+  aiRecipePraiseExample: "このセンスと手際、地球の人とは思えない。"
+  aiRecipeHaikuName: "五七五の俳句"
+  aiRecipeHaikuInstruction: "《%title%》にちなんだ五七五の俳句を、三句の間に「 / 」を入れて書いてください。"
+  aiRecipeHaikuExample: "回り続ける扇風機 / 画面の光が頬に落ちる / 夜がまた深くなる"
+  aiRecipeChuuniName: "中二セリフ"
+  aiRecipeChuuniInstruction: "中二病アニメのキャラが叫びそうな一言を、%tags% にゆるく絡めて書いてください。"
+  aiRecipeChuuniExample: "この熱、すべて受け止めてやる。"
+  aiRecipeAcrosticName: "タグ折り句"
+  aiRecipeAcrosticInstruction: "%tags% の言葉を順番に一つの文に織り込み、自然な一文にしてください。"
+  aiRecipeAcrosticExample: "夢の中もこの雰囲気で、4Kでもこのときめきは収まらない。"
+  aiRecipeGreetName: "時間帯の挨拶"
+  aiRecipeGreetInstruction: "今は %time% です。この時間帯に合わせて挨拶し、続けてさらっと一言添えてください。"
+  aiRecipeGreetExample: "深夜2時なのにまだスクロール、今夜も寝る気なさそう。"
+  aiRecipeEchoName: "相手のネタに乗る"
+  aiRecipeEchoInstruction: "%reply_to% がさっき言ったことを受けて、ノリを続ける一言を添えてください。"
+  aiRecipeEchoExample: "その通りだけど、もう3周目なんだよね。"
+  signatureVariablesGroup: "組み込み変数"
+  signatureNeedsNetwork: "ネットワークが必要"
+  signatureBuiltinSource: "標準"
+  signatureSourceIdReserved: "その名前は組み込み変数が使っています"
+  signatureSourcesTitle: "カスタムデータソース"
+  signatureSourcesHint: "一文を返すエンドポイントを指定すれば、その内容を署名に取り込めます。"
+  signatureSourcesEmpty: "データソースはまだありません"
+  signatureAddSource: "追加"
+  signatureEditSource: "データソースを編集"
+  signatureSourceName: "名前"
+  signatureSourceId: "参照名"
+  signatureSourceIdHint: "署名からこのデータソースを呼ぶときの名前"
+  signatureSourceUrl: "エンドポイントURL"
+  signatureSourcePath: "値のパス"
+  signatureSourcePathHint: "レスポンス全体がその一文なら空のままに。JSON から取り出す場合は data.text のように指定します。"
+  signatureSourceTest: "テスト"
+  signatureSourceTestOk: "取得できました"
+  signatureSourceTestFailed: "何も返ってきませんでした"
+  signatureSourceIdInvalid: "参照名に使えるのは小文字・数字・アンダースコアだけです"
+  signatureSourceIdDuplicate: "その参照名はすでに使われています"
+  signatureSourceUrlRequired: "エンドポイントURLを入力してください"
   exportConfig: "アプリ設定をエクスポート"
   exportConfigDesc: "設定と履歴（閲覧履歴、再生進捗、お気に入りなど）をファイルにエクスポートし、バックアップや他のデバイスへの同期に利用できます。ダウンロードタスクは含まれません。"
   importConfig: "アプリ設定をインポート"
@@ -653,7 +997,9 @@ settings:
   fullscreenOrientationLeftLandscape: 左横画面
   fullscreenOrientationRightLandscape: 右横画面
   screenFit: 画面サイズ
-  screenFitDesc: 現在のプレイヤーにのみ適用され、デフォルト設定としては保存されません。
+  screenFitDesc: プレイヤー内での映像の表示方法を選択します。
+  rememberScreenFit: 画面サイズを記憶
+  rememberScreenFitDesc: 有効にすると、以降開く動画に現在の選択が適用されます。
   screenFitFit: フィット
   screenFitFitDesc: アスペクト比を保ったまま全体を表示します
   screenFitStretch: ストレッチ
@@ -663,6 +1009,9 @@ settings:
   screenFitRatioDesc: この比率に引き伸ばして表示します（変形する場合があります）
   jumpLink: リンクをジャンプ
   language: 言語
+  languageNativeName: 日本語
+  followSystemLanguage: システムに従う
+  languageChangedMessage: 言語が正常に変更されました。一部の機能はアプリを再起動して有効にする必要があります。
   languageChanged: 言語設定が変更されました。アプリを再起動して有効にしてください。
   keybinding:
     title: キーボードショートカット
@@ -679,7 +1028,15 @@ settings:
     pressNewShortcut: 新しいショートカットを押してください…
     recordingCancelHint: Esc でキャンセル
     mouseHint: マウスのサイドボタン（戻る / 進む）や中ボタンも割り当て可能です
+    mouseNotSupportedInScope: このエリアはマウスボタンを処理しません。キーボードを使用してください
+    capabilityKeyboardOnly: このエリアはキーボードのみ受け付けます
+    capabilityKeyboardAndMouse: このエリアはキーボードと、マウスの中ボタン / サイドボタンを受け付けます
+    capabilityKeyboardAndMouseMobile: このエリアはキーボードと、マウスの中ボタン / 進むボタンを受け付けます（戻るボタンはシステムが使用中）
+    rejectMultipleButtons: マウスボタンは一度に一つだけ押してください
+    rejectPlatformBack: このキーはシステムが「戻る」に使用しており、割り当てると二重に戻ります
+    detectedLabel: 検出
     reservedKey: このキーはシステム予約のため割り当てできません
+    reservedForGlobalBack: このキーは「${action}」に割り当てられています。ここから戻れなくなるため、この領域では予約されています
     conflictTitle: ショートカットの競合
     conflictMessage: この組み合わせは既に「${action}」に割り当てられています。続行すると既存の割り当ては解除されます。
     conflictContinue: それでも割り当てる
@@ -702,6 +1059,10 @@ settings:
     actionGalleryZoomIn: ズームイン
     actionGalleryZoomOut: ズームアウト
     actionGalleryResetZoom: ズームリセット
+    actionGalleryPlayPause: 再生 / 一時停止
+    actionGallerySeekBackward: 巻き戻し
+    actionGallerySeekForward: 早送り
+    actionGalleryToggleMute: ミュート切替
     actionPlayPause: 再生 / 一時停止
     actionSpeedUp: 再生速度を上げる
     actionSpeedDown: 再生速度を下げる
@@ -737,15 +1098,13 @@ settings:
   # オーディオビデオ設定
   audioVideoConfig: オーディオビデオ設定
   expandBuffer: バッファ拡張
-  expandBufferInfo: 有効にすると、バッファサイズが増加し、読み込み時間が長くなりますが、再生がスムーズになります
+  expandBufferInfo: 有効にすると、より多くの動画を先読みし、不安定な回線でも途切れにくくなりますが、メモリ使用量が増えます
   videoSyncMode: ビデオ同期モード
   videoSyncModeSubtitle: オーディオビデオ同期戦略
   hardwareDecodingMode: ハードウェアデコードモード
   hardwareDecodingModeSubtitle: ハードウェアデコード設定
   enableHardwareAcceleration: ハードウェアアクセラレーションを有効にする
   enableHardwareAccelerationInfo: ハードウェアアクセラレーションを有効にすると、デコード性能が向上しますが、一部のデバイスでは互換性がない場合があります
-  useOpenSLESAudioOutput: OpenSLESオーディオ出力を使用
-  useOpenSLESAudioOutputInfo: 低遅延オーディオ出力を使用し、オーディオ性能が向上する可能性があります
   # ビデオ同期オプション
   videoSyncAudio: オーディオ同期
   videoSyncDisplayResample: ディスプレイリサンプル
@@ -768,7 +1127,7 @@ settings:
   # コンテンツブロック
   blockSettings:
     title: コンテンツブロック
-    subtitle: タイトルがキーワードや正規表現に一致する、またはブロックしたユーザーの投稿を自動的に非表示にします。判定はすべて端末内で行われ、アップロードされません。
+    subtitle: タイトルがキーワードや正規表現に一致する、ブロックしたタグが付いている、またはブロックしたユーザーの投稿を自動的に非表示にします。判定はすべて端末内で行われ、アップロードされません。
     blocked: ブロック済み
     reveal: 表示
     reblock: 再ブロック
@@ -777,6 +1136,7 @@ settings:
     reasonKeyword: 'タイトルに「${value}」を含む'
     reasonRegex: 'タイトルが正規表現「${value}」に一致'
     reasonUser: ブロックしたユーザー
+    reasonTag: 'タグ「${value}」が付いています'
     addRule: ルールを追加
     editRule: ルールを編集
     deleteRule: ルールを削除
@@ -784,6 +1144,7 @@ settings:
     keyword: キーワード
     regex: 正規表現
     userId: ユーザー
+    tag: タグ
     value: 一致させる内容
     caseSensitive: 大文字小文字を区別
     regexHint: 例 予告|特典
@@ -795,6 +1156,12 @@ settings:
     blockUserConfirm: '「${name}」をブロックしますか？その動画とギャラリーは一覧と検索で非表示になります。'
     userBlocked: ユーザーをブロックしました
     userUnblocked: ブロックを解除しました
+    selectTags: タグを選択
+    tagRequired: タグを 1 つ以上選択してください
+    blockTag: このタグをローカルでブロック
+    unblockTag: このタグのブロックを解除
+    tagBlocked: タグをブロックしました
+    tagUnblocked: タグのブロックを解除しました
     exportRules: エクスポート
     importRules: インポート
     importExport: インポート / エクスポート
@@ -814,8 +1181,8 @@ settings:
     regexEx3Desc: 「総集編」で終わるタイトルに一致
     regexEx4Pattern: 第.話
     regexEx4Desc: 「.」は任意の1文字（「第1話」「第X話」に一致）
-    regexEx5Pattern: '\d{4}'
-    regexEx5Desc: 「\d」は数字、{4} は4桁（年など）
+    regexEx5Pattern: '\\d{4}'
+    regexEx5Desc: '「\\d」は数字、{4} は4桁（年など）'
     regexEx1Sample: "新作の予告公開中"
     regexEx2Sample: "【総集編】夏まつり"
     regexEx3Sample: "夏まつり 総集編"
@@ -879,6 +1246,8 @@ settings:
     storagePermissionNotGranted: ストレージ権限が付与されていません
     storagePermissionGrantSuccess: ストレージ権限が付与されました
     storagePermissionGrantFailedButSomeFeaturesMayBeLimited: ストレージ権限が付与されませんでしたが、一部の機能が制限される可能性があります
+    storagePermissionRationale: "選択した場所にファイルを保存するには、ストレージ権限が必要です。\n\nAndroid 11 以降では公開ディレクトリへの書き込みに「すべてのファイルへのアクセス」権限が必要です。許可しない場合、ファイルはアプリ専用ディレクトリに保存されます。"
+    storagePermissionRationaleLegacy: "選択した場所にファイルを保存するには、ストレージ権限が必要です。\n\n許可しない場合、ファイルはアプリ専用ディレクトリに保存されます。"
     grantStoragePermission: ストレージ権限を付与
     customDownloadPath: カスタムダウンロードパス
     customDownloadPathDescription: 有効にすると、ダウンロードファイルのカスタム保存場所を選択できます
@@ -910,6 +1279,8 @@ settings:
     warningPublicDirectory: 警告：選択されたパブリックディレクトリにアクセスできない可能性があります。アプリ専用ディレクトリの選択をお勧めします。
     downloadPathUpdated: ダウンロードパスが更新されました
     selectPathFailed: パスの選択に失敗しました
+    pickerAlreadyActive: フォルダ選択画面はすでに開いています
+    unsupportedStorageVolume: この保存先には対応していません。本体ストレージまたは SD カード内のフォルダを選んでください。
     recommendedPathSet: 推奨パスに設定されました
     setRecommendedPathFailed: 推奨パスの設定に失敗しました
     templateResetToDefault: デフォルトテンプレートにリセットされました
@@ -920,6 +1291,8 @@ settings:
     testDownloadPathAndPermissions: ダウンロードパスと権限設定が正常に動作するかテストします
     testResults: テスト結果
     testCompleted: テスト完了
+    testMultisegmentDomain: '値域チェック（複数段 / 上限超え / 逸脱形）'
+    testMultisegmentPaths: '複数段構造のレンダリング（issue #126）'
     testPassed: 項目が通過しました
     testFailed: テスト失敗
     testStoragePermissionCheck: ストレージ権限チェック
@@ -998,6 +1371,8 @@ settings:
     setPathFailed: パスの設定に失敗しました
     # ファイル名テンプレート変数
     variableTitle: タイトル
+    variableTitletext: テキストのみのタイトル（記号なし・外部ストレージ用）
+    variableAuthorcache: '作者の初回名（改名しても変わりません）'
     variableAuthor: 作者名
     variableUsername: 作者ユーザー名
     variableQuality: 動画品質
@@ -1013,6 +1388,54 @@ settings:
     suchAsTitleQuality: '例: %title_%quality'
     suchAsTitleId: '例: %title_%id'
     suchAsTitleFilename: '例: %title_%filename'
+    structureSection: '保存構造と命名'
+    structureSectionDescription: 'ダウンロードしたファイルは、以下で選んだ方式に従ってサブフォルダへ自動整理されます。今後のダウンロードにのみ影響し、既存ファイルはそのままです。'
+    structureNoticeTitle: '新機能：作者ごとに自動で整理'
+    structureNoticeBody: '下から選ぶだけ · 今後のダウンロードにのみ影響し、既存ファイルはそのままです。'
+    presetFlat: 'フラット'
+    presetFlatDesc: 'すべてのファイルをダウンロードルート直下に置く'
+    presetAuthor: '作者別'
+    presetAuthorBadge: 'おすすめ'
+    presetAuthorDesc: '作者ごとにフォルダ分け · 名前が変わっても迷子にならない'
+    presetDate: '日付別'
+    presetDateDesc: 'ダウンロード日ごとに整理'
+    presetCustomActive: 使用中
+    structurePreviewLabel: 'プレビュー'
+    structurePreviewNote: '色付きの部分が整理の階層です。選択した方式に応じて変わります。'
+    pathTooLongWarning: '相対パスが200文字を超えています。一部の端末では保存できない場合があります'
+    pathTemplateEditorEntry: 'パステンプレート'
+    pathTemplateEditorEntryDesc: 'フォルダの階層とファイル名は自分で決められます'
+    pathTemplateEditor:
+      title: 'パステンプレート'
+      subtitle: 'ダウンロードをサブフォルダへ自動整理'
+      tabVideo: '動画'
+      tabGallery: 'ギャラリー'
+      tabImage: '単体画像'
+      previewLabel: 'プレビュー · 実際に保存される名前'
+      galleryPreviewLabel: 'プレビュー · ギャラリーテンプレート＝フォルダ名（内部画像はID名）'
+      addFolder: フォルダ階層を追加
+      folderCapReached: 'フォルダ階層の上限に達しました'
+      folderSegmentHint: '%authorcache・変数・固定文字列'
+      fileSegmentHint: '例: %title_%quality'
+      videoCapNote: '拡張子（.mp4）は自動で付きます · 段内で / を入力すると2階層に分かれます · 最大 ${max} 階層'
+      imageCapNote: '元の拡張子は自動で付きます · 段内で / を入力すると2階層に分かれます · 最大 ${max} 階層'
+      galleryCapNote: 'ギャラリーテンプレートはすべてフォルダ段（最大 ${max} 階層）· 内部画像は画像IDで命名されます'
+      trayHint: 'タップでカーソル位置に挿入 · 長押しで説明'
+      emptySegment: '空のセグメント'
+      emptySegmentSaveBlocked: '保存できません：空のセグメントを削除するか内容を入力してください'
+      tooManySegmentsSaveBlocked: '保存できません：パスのセグメント数が上限（最大4）を超えています。統合するか削減してください'
+      templateInvalidSaveBlocked: '保存できません：テンプレートに使用できない文字が含まれています'
+      variableInserted: '変数を挿入しました'
+      savedToast: '保存しました · 今後のダウンロードにのみ影響します'
+      trayCategoryContent: 'コンテンツ'
+      trayCategoryAuthor: '作者'
+      trayCategoryTime: '日時'
+      chipTitletext: テキストタイトル
+      chipAuthorcache: '作者名・固定'
+      chipDate: 日付
+      chipTime: 時刻
+      chipDatetime: 日時
+      chipCount: 連番
 favoriteTags:
   title: お気に入りタグ
   emptyIwara: お気に入りの Iwara タグはまだありません
@@ -1021,7 +1444,9 @@ favoriteTags:
   quickPickHint: お気に入りは検索のクイック選択に表示されます。
   pickerTitle: Oreno3D を選択
   searchHint: 名前または原語で検索
-  worksCount: '${count} 作品'
+  worksCount:
+    one: '${n} 作品'
+    other: '${n} 作品'
   browseEntry: 原作 / キャラ / タグを閲覧
   favoritesSection: お気に入り
   addFavorite: 追加
@@ -1034,14 +1459,7 @@ oreno3d:
   tags: タグ
   characters: キャラクター
   origin: 原作
-  thirdPartyTagsExplanation: >-
-    ここに表示される**タグ**、**キャラクター**、**原作**情報は第三者サイト **Oreno3D** が提供するものであり、参考情報です。
-
-
-    この情報ソースは日本語のみのため、現在国際化対応が不足しています。
-
-
-    もし国際化開発にご興味があれば、ぜひリポジトリにアクセスしてご協力ください！
+  thirdPartyTagsExplanation: "ここに表示される**タグ**、**キャラクター**、**原作**情報は第三者サイト **Oreno3D** が提供するものであり、参考情報です。\n\nこの情報ソースは日本語のみのため、現在国際化対応が不足しています。\n\nもし国際化開発にご興味があれば、ぜひリポジトリにアクセスしてご協力ください！"
   sortTypes:
     hot: 急上昇
     favorites: 高評価
@@ -1102,12 +1520,22 @@ subscriptions:
 
 videoDetail:
   pipMode: ピプモード
+  pipUnsupported: "この端末はピクチャーインピクチャーに対応していません"
+  pipEnterFailed: "ピクチャーインピクチャーに切り替えられませんでした"
+  pipEnterOnLeaveHint: "いまはシステムに拒否されました。ホーム画面に戻ると自動で小窓になります"
   resumeFromLastPosition: '${position} から続けて再生'
+  resumedFromHistoryTip: '${position} から再開しました'
+  restartFromBeginning: 最初から
+  dismissResumeTip: 閉じる
   localInfo:
     videoInfo: ビデオ情報
     currentQuality: 現在の品質
     duration: 再生時間
     resolution: 解像度
+    frameRate: "フレームレート"
+    frameRateValue: "${fps} fps"
+    frameRateInterpolated: "${fps} fps（補間版、元 ${from} fps）"
+    frameRateHasInterpolated: "${fps} fps（オリジナル、${to} fps 補間版あり）"
     fileInfo: ファイル情報
     fileName: ファイル名
     fileSize: ファイルサイズ
@@ -1121,6 +1549,9 @@ videoDetail:
   thisIsAPrivateVideo: これはプライベートビデオです
   getVideoInfoFailed: 'ビデオ情報の取得に失敗しました。後でもう一度お試しください'
   noVideoSourceFound: 対応するビデオソースが見つかりません
+  sourceFileMissingOnServer: '動画ファイルが Iwara のサーバー上に存在しません（HTTP 404）。ウェブ版でも再生できません。サーバー障害の可能性があるため、後でもう一度お試しください。'
+  qualityFileMissingOnServer: '「${quality}」のファイルがサーバー上にありません（HTTP 404）。画質メニューから別の画質を選んでください。'
+  playbackRetryExhausted: '動画を何度も開けなかったため、自動再試行を停止しました。後で再試行してください。'
   tagCopiedToClipboard: 'タグ "${tagId}" がクリップボードにコピーされました'
   errorLoadingVideo: ビデオの読み込み中にエラーが発生しました
   play: 再生
@@ -1141,6 +1572,7 @@ videoDetail:
   volumeMuted: 音量がミュートされています
   restoreDefaultZoom: リセット
   gestureGuide:
+    sampleVideo: サンプル動画
     title: ジェスチャー・操作ガイド
     viewGuide: ジェスチャー・操作ガイドを見る
     firstTimeIntro: プレーヤーのジェスチャーを数秒で確認しましょう。このガイドはプレーヤー設定からいつでも再表示できます。
@@ -1162,6 +1594,80 @@ videoDetail:
     dTrackpadRotate: 'トラックパッドの回転：映像を回転'
     dCtrlWheel: 'Ctrl + ホイール：カーソル中心に拡大'
     dShiftWheel: 'Shift + ホイール：カーソル中心に回転'
+    quest:
+      title: "Quest の操作を覚えよう"
+      intro: "どのボタンで何ができるか確認して、空間で試してみましょう。"
+      videoTab: "空間動画"
+      galleryTab: "空間ギャラリー"
+      scopeNote: "Quest 空間のスクリーンとウィンドウのガイドです。プレーヤー設定からいつでも開けます。"
+      catalog: "操作を選ぶ"
+      lessonCount: "${current} / ${total}"
+      previous: "前へ"
+      next: "次の操作"
+      replay: "もう一度見る"
+      pauseDemo: "デモを一時停止"
+      resumeDemo: "デモを再開"
+      looping: "操作デモ"
+      still: "静止図"
+      done: "確認して続ける"
+      leftController: "左手"
+      rightController: "右手"
+      trigger: "人差し指トリガー"
+      grip: "グリップボタン"
+      bothGrips: "両手のグリップ"
+      stick: "スティック"
+      handTracking: "ハンドトラッキング"
+      ready: "準備"
+      press: "押す"
+      hold: "押し続ける"
+      release: "離す"
+      result: "結果を見る"
+      pinch: "ピンチ"
+      selectTitle: "レイで選択する"
+      selectBody: "ボタンにレイを合わせ、人差し指トリガーを押して離すと選択できます。再生、設定、スライダーも同じ操作です。"
+      selectHint: "人差し指トリガーはボタン面の裏側、グリップボタンは持ち手の内側にあります。"
+      panelTitle: "パネルを表示・非表示"
+      panelBody: "操作パネルの外にレイを向けてトリガーを軽く押すと、表示を切り替えられます。手の場合はパネルの外で軽くピンチします。"
+      panelHint: "動かさず短く押して離してください。押したまま動かすとドラッグになります。"
+      playTitle: "再生・一時停止"
+      playBody: "操作パネルからレイを外し、右手の A または左手の X で再生・一時停止します。パネルの再生ボタンも使えます。"
+      playHint: "このショートカットは空間プレーヤー設定で無効にできます。レイがパネル上にあるときは、パネルの操作が優先されます。"
+      seekTitle: "スティックでシーク"
+      seekBody: "左右どちらのスティックでも、左・右に短く倒すと 5 秒移動します。倒し続けると加速し、離したときに表示中の時間へジャンプします。"
+      seekHint: "操作するコントローラーのレイをパネルから外してください。パネル上ではスティックがスクロール操作になります。"
+      browseTitle: "スティックで画像を送る"
+      browseBody: "左右どちらのスティックでも、左・右で前後の項目へ移動し、倒し続けると連続で送れます。フィルムストリップのサムネイルも選べます。"
+      browseHint: "ギャラリー内の動画も同じように送れます。レイが操作パネル上にあると、スティックはスクロールになります。"
+      swipeTitle: "横ドラッグでページを送る"
+      swipeBody: "画像にレイを合わせ、トリガーを押したまま左へドラッグします。ページ送りの表示が出たら離すと次へ、右へドラッグすると前へ戻ります。ピンチでも操作できます。"
+      swipeHint: "画像は 1× のときにページ送りできます。ギャラリー内の動画にも対応しています。ドラッグ中は画面が動かず、離してから切り替わります。"
+      zoomTitle: "画像の細部を拡大"
+      zoomBody: "見たい部分にレイを合わせてトリガーを押し続け、スティックを上に倒すと拡大、下に倒すと縮小します。押した位置が拡大の中心になります。"
+      zoomHint: "ウィンドウの大きさは変わらず、中の画像だけが拡大します。画像を押していないときの上下操作は視聴距離を変えます。"
+      panTitle: "拡大画像の移動とリセット"
+      panBody: "拡大後はトリガーを押したままドラッグして、別の部分を見られます。画像をダブルクリックすると 2.5× 拡大とリセットを切り替えます。手の場合は素早く 2 回ピンチします。"
+      panHint: "拡大中のドラッグは画像の移動です。ページ送りは 1× に戻してから行ってください。"
+      slideshowTitle: "スライドショーを開始"
+      slideshowBody: "画像を表示中は A / X でスライドショーを開始・停止できます。パネルで 3・5・10・20 秒の間隔や標準・元画像の画質を選べます。"
+      slideshowHint: "ギャラリー内の動画では A / X がその動画の再生・一時停止になります。設定でショートカットを有効にしてください。"
+      moveTitle: "スクリーンをつかんで移動"
+      moveBody: "持ち手の内側のグリップを押したままコントローラーを動かし、見やすい位置で離します。視聴中はスクリーンを狙わなくてもつかめます。"
+      moveHint: "アプリや操作パネルにレイを合わせると、そのウィンドウを優先してつかみます。パノラマ動画では向きを調整します。"
+      scaleTitle: "両手でスクリーンの大きさを変更"
+      scaleBody: "両方のグリップを押し続け、手を離すと拡大、近づけると縮小します。ハンドトラッキングでは両手でピンチを保って操作します。"
+      scaleHint: "平面・曲面スクリーンとギャラリーの舞台に対応します。レイを操作パネルから外してください。画面全体の大きさが変わります。"
+      distanceTitle: "視聴距離を調整"
+      distanceBody: "スティックを上に倒すと遠く、下に倒すと近くなります。ウィンドウをつかんでいる間はそのウィンドウの距離を調整します。音量はパネルで調整します。"
+      distanceHint: "レイを操作パネルから外してください。画像を押したままの上下操作は細部の拡大、パノラマ動画では見え方の調整になります。"
+      resizeTitle: "枠や角をドラッグ"
+      resizeBody: "レイを端に近づけると枠が光ります。端をトリガーやピンチでつかむと移動、角をつかんでドラッグするとサイズ変更ができます。"
+      resizeHint: "アプリ、操作パネル、スクリーンで共通の操作です。アプリの幅と高さは自由に変えられ、スクリーンは縦横比を保ちます。"
+      navigationTitle: "戻る・空間設定を開く"
+      navigationBody: "B / Y はポップアップを閉じる、パネルのホームへ戻る、パネルを隠す、アプリへ戻る、の順で一段ずつ戻ります。左手の Menu で空間設定を開けます。"
+      navigationHint: "右手の Meta ボタンはシステム用です。システムの視点リセットで正面に戻せます。スクリーンの大きさと距離は保たれます。"
+      handsTitle: "コントローラーなしで操作"
+      handsBody: "ハンドトラッキングを有効にし、システムのレイをボタンに合わせ、親指と人差し指をピンチして離します。再生、シーク、画像送りはパネルで操作できます。"
+      handsHint: "パネル外で軽くピンチすると表示を切り替えます。端をつかんで移動、角でサイズ変更、両手でピンチして広げるとスクリーンを拡大できます。"
   home: ホーム
   videoPlayer: ビデオプレーヤー
   videoPlayerInfo: プレーヤー情報
@@ -1203,7 +1709,7 @@ videoDetail:
     fetchingVideoSources: ビデオソースを取得中...
     loadingVideo: ビデオを読み込み中...
     applyingSolution: 解像度を適用中...
-    addingListeners: 監視器を追加中...
+    addingListeners: 動画サーバーに接続中...
     successFecthVideoDurationInfo: ビデオの総時間を取得しました、ビデオを読み込み中...
     successFecthVideoHeightInfo: 読み込み完了
   # キャスト
@@ -1242,6 +1748,23 @@ videoDetail:
       connectedTo: '接続済み: ${deviceName}'
       notConnected: デバイス未接続
       stopCasting: キャスト停止
+      searchFinished: '検索完了：${count} 台のデバイスが見つかりました'
+      protocolDlna: 'DLNA'
+      protocolGoogleCast: 'Google Cast'
+      addByIp: '手動で追加'
+      addByIpTitle: 'デバイスを手動で追加'
+      addByIpDesc: 'テレビやストリーミング端末の IP アドレスを入力してください。通常はテレビの「設定 → ネットワーク → ネットワーク状態」で確認できます。'
+      addByIpHint: '例：192.168.1.20'
+      addByIpAction: '検索'
+      addByIpInvalid: 'アドレスの形式が正しくありません。192.168.1.20 のような IPv4 アドレスを入力してください'
+      addByIpNotFound: '${host} でキャストデバイスが見つかりませんでした'
+      troubleshootTitle: 'デバイスが見つかりませんか？'
+      troubleshoot: '・スマホ（PC）とテレビを同じ Wi-Fi に接続してください。ゲストネットワークやルーターの AP アイソレーションが有効だと検出できません\n・VPN やプロキシアプリを使用中は検出できないことがあります。オフにして再試行してください\n・DLNA と Google Cast（Chromecast）に対応しています。Apple TV（AirPlay）や一部メーカー独自のキャスト方式には対応していません。テレビ側で DLNA を有効にしてください\n・それでも見つからない場合は「手動で追加」からテレビの IP を入力してください'
+      failure:
+        unreachable: 'デバイスに接続できません。同じ Wi-Fi にいるか確認し、VPN をオフにしてみてください'
+        timeout: 'デバイスが応答しません'
+        mediaRejected: 'デバイスがこの動画を再生できません（未対応の形式、またはリンクを開けません）'
+        deviceRejected: 'デバイスがキャスト要求を拒否しました'
   # いいねアバターコンポーネント
   likeAvatars:
     dialogTitle: 誰がこっそり「いいね」したの？
@@ -1287,7 +1810,6 @@ markdown:
   iwaraSpecialMarkdownSyntax: Iwara 専用構文
   internalLink: 站内鏈接
   supportAutoConvertLinkBelow: '以下のタイプのリンクを自動変換します：'
-  convertLinkExample: '🎬 ビデオリンク\n🖼️ 画像リンク\n👤 ユーザーリンク\n📌 フォーラムリンク\n🎵 プレイリストリンク\n💬 スレッドリンク'
   mentionUser: ユーザーを言及
   mentionUserDescription: '@後にユーザー名を入力すると、ユーザーリンクに自動変換されます'
   markdownBasicSyntax: Markdown 基本構文
@@ -1315,6 +1837,9 @@ markdown:
   syntax: 語法
 
 forum:
+  attachQuote: '引用を付ける'
+  replyToFloor: '#${floor} @${username} に返信'
+  removeQuote: '引用を削除'
   recent: 最近
   category: カテゴリ
   lastReply: 最終返信
@@ -1384,6 +1909,8 @@ forum:
     other: その他の未分類のコンテンツ
   reply: 回覆
   pendingReview: 審査中
+  floorNotFound: 'その投稿は存在しないか削除されました'
+  floorNotLoadedYet: 'その投稿はさらに前にあります。続きを読み込むと移動できます'
   editedAt: 編集日時
   copySuccess: クリップボードにコピーされました
   copySuccessForMessage: 'クリップボードにコピーされました: ${str}'
@@ -1438,6 +1965,8 @@ notifications:
   kApprovedPost: 投稿が承認されました
   kApprovedForumPost: フォーラム投稿が承認されました
   kRejectedContent: コンテンツ審査が拒否されました
+  kWarning: "サイトからの警告"
+  kWarningHint: "運営からアカウントに警告が出されました。コミュニティルールをご確認ください。詳細はウェブ版でご覧ください。"
   kUnknownType: 不明な通知タイプ
 
 conversation:
@@ -1461,6 +1990,7 @@ conversation:
   deleteThisMessage: このメッセージを削除
   deleteThisMessageSubtitle: この操作は取り消せません
   writeMessageHere: ここにメッセージを入力...
+  lastMessageFromMe: "自分: "
   sendMessage: メッセージを送信
 
 splash:
@@ -1523,6 +2053,10 @@ download:
     deleteTaskError: 'タスクの削除に失敗しました'
     taskNotFound: 'タスクが見つかりません'
     canNotRefreshVideoTask: 'ビデオタスクの更新に失敗しました'
+    videoRemovedCanNotRefresh: 'この動画は削除されたか存在しないため、ダウンロードリンクを再取得できません'
+    videoInaccessibleCanNotRefresh: 'この動画にアクセスできません。非公開になっているか、再ログインが必要な可能性があります'
+    videoQualityGone: 'この画質は提供されなくなりました。ダウンロードを追加し直してください'
+    refreshLinkNetworkFailed: 'ネットワークエラーのため、現在ダウンロードリンクを再取得できません。しばらくしてから再試行してください'
     taskAlreadyProcessing: 'タスクはすでに処理中です'
     failedToLoadTasks: 'タスクの読み込みに失敗しました'
     partialDownloadFailedWithMessage: '部分ダウンロードに失敗しました: ${message}'
@@ -1532,6 +2066,14 @@ download:
   downloadList: ダウンロードリスト
   viewDownloadList: ダウンロードリストを表示
   download: ダウンロード
+  selectDownloadTitle: ダウンロードを選択
+  qualitySectionLabel: 画質
+  categorySectionLabel: '分類'
+  saveToPreviewLabel: '保存先'
+  saveToPreviewSuggested: '推奨ファイル名：${name}（システムダイアログで変更可）'
+  saveToPreviewChange: 変更…
+  lastUsedBadge: 前回選択
+  pickedBadge: 選択中
   forceDeleteTask: 強制削除タスク
   startDownloading: ダウンロードを開始
   clearAllFailedTasks: すべての失敗タスクをクリア
@@ -1585,12 +2127,74 @@ download:
   allStatus: すべてのステータス
   typeLabel: 'タイプ: ${label}'
   allTypes: すべてのタイプ
+  taskType: 種類
   video: 動画
   gallery: ギャラリー
   other: その他
   clearFilters: フィルターをクリア
   pauseAll: すべて一時停止
   resumeAll: すべて開始
+  remainingTime: "残り ${time}"
+  timeline:
+    today: "今日"
+    yesterday: "昨日"
+    thisWeek: "今週"
+    thisMonth: "今月"
+  errorTypes:
+    network: ネットワークエラー、再試行できます
+    serverRejected: サーバーに拒否されました。再ログインが必要かもしれません
+    notFound: リソースが失効または削除されました
+    diskFull: ストレージの空き容量が不足しています
+    fileInUse: ファイルが他のプログラムに使用されています
+    permission: 書き込み権限がありません
+    cancelled: キャンセルされました
+    unknown: 不明なエラー
+  errorDetailCopied: エラー詳細をコピーしました
+  errorDetailCopyHint: 長押しでエラー詳細をコピー
+  restoredPaused:
+    banner: '前回終了時に未完了だったタスク ${num} 件を一時停止しました'
+    resume: すべて再開
+    dismiss: 閉じる
+  actions:
+    open: 開く
+    play: 再生
+    openWith: 他のアプリで開く
+    redownload: 再ダウンロード
+    relocate: ファイルを移動…
+    categorize: 分類…
+    viewOnline: オンラインページを見る
+    delete: 削除…
+    redownloadStarted: '${count} 件の再ダウンロードを開始しました'
+    redownloadNone: 再ダウンロードできる項目がありません
+    deleteTitle: '${count} 件のダウンロードを削除しますか？'
+    deleteSummary: '${count} 件 · ${size}'
+    deleteSummaryNoSize: '${count} 件'
+    deleteGalleryNote: 'うち ${count} 件のギャラリーはサイズに含まれていません'
+    deleteFiles: ディスク上のファイルも削除
+    deleteFilesDesc: オフにするとリストの記録だけを削除し、ファイルはそのまま残ります
+    deleteFilesAllMissing: ファイルはすでにないため、記録だけを削除します
+    deleteDone: '${count} 件を削除しました'
+    deletePartial: '${failed} 件のファイルを削除できませんでした（使用中の可能性があります）。記録は残しています'
+    removeRecordAnyway: 記録だけ削除
+    fileMissing: ファイルが見つかりません
+    filePending: 今はファイルが見つかりません（復元できる可能性があります）
+    statusActive: 進行中
+    statusCompleted: 完了
+    needsAttention: 要対応
+    needsAttentionCount: '要対応 · ${count}'
+    organize: 整理
+    checkIntegrity: ファイルの整合性をチェック…
+    migrateToCurrent: 現在のダウンロードフォルダへ移動…
+    migrateNone: すべてのダウンロード済みコンテンツは現在のダウンロードフォルダにあります
+  notice:
+    failed: '${count} 件のダウンロードが失敗しました'
+    retryAll: すべて再試行
+    view: 表示
+    missing: 'ダウンロード済みの ${count} 件のファイルが見つかりません'
+    handle: 対処…
+    outside: '古いダウンロードフォルダに ${count} 件残っています'
+    migrate: 移動
+    dismiss: 閉じる
   emptyTaskList: ダウンロードタスクがありません
   noMatchingTasks: 一致するタスクがありません
   deleteByDate:
@@ -1611,11 +2215,147 @@ download:
     deleting: 削除中 ${done}/${total}…
     resultSuccess: ${count}件のタスクを削除しました
     resultPartial: ${deleted}件を削除、${skipped}件をスキップ（使用中）
+  relocation:
+    moveFiles: ファイルを移動
+    moveFilesEllipsis: ファイルを移動…
+    chooseDestination: ファイルの移動先
+    currentDownloadDir: 現在のダウンロードフォルダ
+    otherFolder: 別のフォルダを選択…
+    pickerUnsupported: この端末ではフォルダを選択できません。ダウンロードはアプリ専用フォルダに保存されます。
+    planning: ファイルを確認しています…
+    confirmTitle: ファイルを移動しますか？
+    confirmNote: ディスク上でファイルを移動します。視聴位置、VR 設定、お気に入りも一緒に引き継がれます。
+    nothingToMove: 選択した項目はどれも移動できません。各項目の理由は下を確認してください。
+    move: 移動
+    moving: '移動中 ${done}/${total}'
+    stop: 停止
+    stopping: 現在の項目が終わったら停止します…
+    resultTitle: 移動が完了しました
+    resultMoved: '${count} 件を移動しました'
+    cancelled: 停止しました。移動済みの項目はすべて完全です。
+    alreadyRunning: 別の移動がすでに実行中です
+    destination: 移動先
+    statMove: 移動予定
+    statSkip: スキップ
+    statRenamed: 名前変更
+    statMoved: 移動済み
+    statFailed: 未移動
+    statLeftover: 残存
+    sectionMove: 移動する項目
+    sectionSkip: スキップする項目
+    sectionMoved: 移動済み
+    sectionFailed: 移動されなかった項目（元の場所のまま）
+    sectionLeftover: 削除しきれなかった古いフォルダ
+    leftoverHint: 新しい場所のコピーは完全です。これらの残りは削除して構いません。
+    from: 移動元
+    to: 移動先
+    renamedBadge: '同じ名前があるため「${name}」として保存します'
+    showPaths: パスを表示
+    hidePaths: パスを隠す
+    revealInFolder: フォルダで表示
+    copyPath: パスをコピー
+    pathCopied: パスをコピーしました
+    stateDownloading: 'ダウンロード中 ${percent}%'
+    statePending: ダウンロード待ち
+    statePaused: '${percent}% で一時停止中'
+    stateFailed: ダウンロード失敗
+    skipAlreadyThere: すでにこのフォルダにあります
+    skipInsideSource: 移動先がこのギャラリー自身のフォルダの中にあります
+    reasonBusy: 別の操作（削除または移動）を実行中
+    reasonSourceLocked: ファイルが使用中（再生中など）のため元の場所から削除できませんでした。何も変更していません。
+    reasonNoSpace: 移動先の空き容量が不足したため、残りをすべて停止しました。
+    reasonVerifyFailed: コピーしたファイルのサイズが元と一致しなかったため、コピーを破棄しました。
+    reasonIoError: ファイルの読み書きに失敗しました。何も変更していません。
+    systemMessage: 'システムメッセージ：${message}'
+    outsideTitle: 'ダウンロード済みの ${count} 件がこのフォルダの外にあります'
+    outsideSubtitle: 今の場所でもそのまま再生できます。ここへ移動するとひとまとめにできます。
+    moveHere: ここへ移動
+    missingTitle: ファイルが見つかりません
+    recordedLocation: 記録されている場所
+    legendExists: 存在する
+    legendMissing: 見つからない
+    diagVolume: 'ストレージ「${volume}」が利用できません。SD カードや外付けドライブが接続されていない可能性があります。'
+    diagVolumeShort: 'ストレージ「${volume}」が未接続'
+    diagContainer: アプリの更新後、システムがアプリの保存場所を移動しました。ファイルはここにあります：
+    diagContainerShort: 更新後に保存場所が変わりました
+    diagNoAccess: この場所を読み取る権限がありません。「すべてのファイルへのアクセス」を許可してから再確認してください。
+    diagNoAccessShort: この場所を読み取る権限がありません
+    diagFolder: 'フォルダ「${folder}」はもう存在しません。'
+    diagFolderShort: 'フォルダ「${folder}」が存在しません'
+    diagFile: 'フォルダはありますが、「${name}」が中にありません。'
+    diagFileShort: 元のフォルダにありません
+    diagCandidates: そのフォルダに、これと思われるもの（名前が変わった可能性）が見つかりました：
+    diagNoCandidates: そのフォルダに同じサイズのファイルはありませんでした。
+    useThis: これを使う
+    fixPath: パスを修正
+    checkAgain: 再確認
+    grantPermission: 権限を許可
+    locate: 別のフォルダで探す…
+    deleteRecord: 記録を削除
+    locateNotFound: そのフォルダにこのダウンロードのファイルはありません
+    located: 見つかりました。記録を新しい場所に更新しました
+    stillMissing: まだ見つかりません
+    downloadedOn: '${date} にダウンロード'
+    galleryImages: '${count} 枚'
+    unfinishedDownloading: 'ダウンロード中 ${percent}%：一時停止してから途中のデータごと移動し、移動後に再開'
+    unfinishedPending: 'ダウンロード待ち：移動後にもう一度キューに入れます'
+    unfinishedPaused: '${percent}% で一時停止中：途中のデータごと移動し、一時停止のまま'
+    unfinishedFailed: 'ダウンロード失敗：途中のデータごと移動'
+    noDataYet: 'まだ何もダウンロードされていないため、保存先だけ変更します'
+    missingGroup: 'ファイルが見つからない ${count} 件'
+    missingSkip: 'そのまま'
+    missingRedownload: '移動先に再ダウンロード'
+    missingRemove: '記録を削除'
+    missingRemoveVolumeNote: 'うち ${count} 件は未接続のストレージ上にあるため削除しません'
+    failedGroup: 'ダウンロード失敗の ${count} 件'
+    failedMoveOnly: '移動のみ'
+    failedMoveAndRetry: '移動して再ダウンロード'
+    failedRemove: 'タスクを削除'
+    failedRemoveNote: '途中までダウンロードしたファイルも削除されます'
+    execute: '実行'
+    actionWillRedownload: '移動先に再ダウンロードします'
+    actionWillRemove: 'この記録を削除します'
+    actionWillKeep: 'ストレージ未接続のため残します'
+    actionWillRetry: '移動後に再ダウンロード'
+    actionWillRemoveTask: 'このタスクを削除します'
+    statRedownload: '再ダウンロード'
+    statRemoved: '削除済み'
+    sectionRedownloaded: '再ダウンロードを開始しました'
+    sectionRedownloadFailed: '再ダウンロードを開始できませんでした'
+    redownloadFailedHint: 'ダウンロードリンクが無効になっている可能性があります（作品が削除または非公開）。後でダウンロード一覧から再試行できます。'
+    sectionRemoved: '削除済み'
+    sectionKept: '残した項目（ストレージ未接続）'
+    redownload: '再ダウンロード'
+    redownloadStarted: '再ダウンロードを開始しました'
+    redownloadNotStarted: '再ダウンロードを開始できませんでした'
+    diagFileShortWithCandidates: '元のフォルダに同じサイズのファイルがあります（名前変更の可能性）'
+    cleanupMenu: '無効な記録を整理…'
+    cleanupScanning: '確認中 ${done}/${total}'
+    cleanupTitle: '無効な記録を整理'
+    cleanupNone: '完了済みの ${count} 件を確認しました。ファイルはすべてあります。'
+    statChecked: '確認済み'
+    statMissing: '見つからない'
+    statKeep: '残す推奨'
+    cleanupGroupGone: 'ファイルがありません'
+    cleanupGroupRecoverable: 'まだ取り戻せる可能性あり'
+    cleanupRecoverableHint: 'ストレージ未接続、権限なし、または名前変更の可能性があるため、既定では選択しません。項目を開くと詳細の確認と復旧ができます。'
+    selectAll: 'すべて選択'
+    selectNone: '選択解除'
+    removeSelected: '選択を削除（${count}）'
+    redownloadSelected: '選択を再ダウンロード（${count}）'
+    processing: '処理中 ${done}/${total}'
+    cleanupRemoved: '${count} 件の記録を削除しました'
+    cleanupRedownloaded: '${count} 件の再ダウンロードを開始しました'
+    tapForDetail: '詳細'
+    deleteRecordFailed: '記録を削除できませんでした。後でもう一度お試しください'
+    sectionNotAttempted: '未処理（停止したため元のまま）'
+    unexpectedError: 'エラーで停止しました：${message}。移動済みの項目はすべて完全です。'
   category:
     manageTitle: カテゴリーの管理
     label: カテゴリー
     uncategorized: 未分類
     manage: 管理
+    createShortcut: 新規作成
     newCategoryHint: 新しいカテゴリー名
     createSuccess: カテゴリーを作成しました
     createFailed: カテゴリーの作成に失敗しました
@@ -1631,9 +2371,84 @@ download:
     renameSuccess: 名前を変更しました
     renameFailed: 名前の変更に失敗しました
     deleteTitle: カテゴリーの削除
-    deleteConfirm: 'カテゴリー「${title}」を削除しますか？このカテゴリーの${count}件のダウンロードは「未分類」へ移動され、ファイルは削除されません。'
+    deleteConfirm: 'カテゴリ「${title}」を削除しますか？中の ${count} 件は「未分類」へ移動し、ファイルは削除されません。'
     deleteSuccess: カテゴリーを削除しました
     deleteFailed: カテゴリーの削除に失敗しました
+  location:
+    sectionTitle: 保存先
+    behaviorSection: ダウンロードの動作
+    namingSection: ファイル名
+    advancedSection: 詳細
+    advancedSubtitle: 書き込み診断などのツール
+    volumeInternal: 内部ストレージ
+    volumeSdCard: SD カード
+    volumeExternalDrive: 外付けドライブ
+    appSpace: アプリ専用領域
+    downloadsFolder: ダウンロード
+    askEveryTime: 毎回確認する
+    askEveryTimeDesc: 'ダウンロードのたびに保存先を選びます。一括ダウンロードは ${location} に保存されます'
+    firstDownloadNotice: 'ダウンロードを開始しました。保存先は「${location}」です（ダウンロード設定で変更できます）'
+    freeSpace: '空き ${size}'
+    statusWritable: 書き込み可
+    statusNeedsPermission: 許可が必要
+    statusFallback: 一時的に別の場所へ保存
+    statusLowSpace: 空き容量不足
+    statusChecking: 確認中
+    grant: 許可
+    fix: 修復
+    changeLocation: 保存先を変更
+    openInFileManager: ファイルマネージャーで開く
+    moreActions: その他
+    copyPath: パスをコピー
+    pathCopied: パスをコピーしました
+    manualInput: パスを手動入力（上級者向け）
+    restoreDefault: デフォルトに戻す
+    runDiagnostics: 診断を実行
+    restoredDefault: デフォルトの保存先に戻しました
+    sheetTitle: 保存先を選択
+    chooseOtherFolder: 別のフォルダを選択…
+    chooseOtherFolderDesc: システムのファイル選択画面から選びます
+    optionRecommendedDesc: おすすめ · 許可不要
+    optionRecommendedLegacyDesc: おすすめ · ストレージの許可が必要
+    optionAppPrivateDesc: アンインストール時に削除 · ギャラリーに表示されません
+    optionRemovableDesc: 「全ファイルへのアクセス」が必要
+    optionDesktopDownloadsDesc: おすすめ · システムのダウンロードフォルダ
+    optionAskEveryTimeDesc: ダウンロードのたびにフォルダを選びます
+    current: 現在
+    fallbackBanner: 選択したフォルダが一時的に使えなかったため、前回のダウンロードはアプリ領域に保存されました。
+    fallbackReasonPermission: ストレージの許可がありません
+    fallbackReasonVolumeMissing: ストレージが接続されていません
+    fallbackReasonCannotCreate: フォルダを作成できません
+    fallbackReasonNotWritable: フォルダに書き込めません
+    fallbackDetail: '一時的に別の場所へ保存中：${reason}'
+    errorUnresolvable: この場所はクラウドドライブや他のアプリのもので、直接書き込めません。端末のストレージか SD カードのフォルダを選んでください。
+    errorNotWritable: このフォルダには書き込めません（読み取り専用、システムで保護されている、または切断されています）。保存先は変更されていません。
+    errorVolumeMissing: このストレージが見つかりません（取り外されたか、接続されていません）。保存先は変更されていません。
+    permissionTitle: 許可が必要です
+    permissionAllFiles: このフォルダに書き込むには「全ファイルへのアクセス」が必要です。許可したくない場合は「ダウンロード › LoveIwara」を使えます。
+    permissionLegacy: このフォルダに書き込むにはストレージの許可が必要です。許可したくない場合はアプリ専用領域を使えます。
+    useDownloadsInstead: ダウンロード › LoveIwara を使う
+    useAppSpaceInstead: アプリ専用領域を使う
+    goToSettings: 許可する
+    permissionDenied: 許可されなかったため、保存先は変更されていません。
+    checking: この場所を確認しています…
+    confirmTitle: この場所を使いますか？
+    confirmFree: '空き容量 ${size}'
+    confirmOutside: 'ダウンロード済みの ${count} 件は元の場所に残っています'
+    confirmOutsideDesc: 今後のダウンロードは新しい場所に保存されます。ダウンロード済みのものはどうしますか？
+    moveThem: 移動する
+    keepThem: 元の場所に残す
+    decideLater: あとで決める
+    useThisLocation: この場所を使う
+    locationChanged: 保存先を変更しました
+    manualTitle: パスを手動入力
+    manualLabel: フォルダのパス
+    manualHint: '例: /storage/emulated/0/Download/LoveIwara'
+    manualSubmit: 確認して使う
+    manualEmpty: パスを入力してください
+    manualNotAbsolute: 完全な絶対パスを入力してください
+    fixStillFailing: この場所はまだ使えません。別の場所を選んでください。
+    fixed: 保存先が使えるようになりました
   maxConcurrentDownloads: 最大同時ダウンロード数
   maxConcurrentDownloadsDesc: '同時にダウンロードするタスク数（1-5）'
   stillInDevelopment: 開発中
@@ -1677,8 +2492,17 @@ downloadNotifications:
   failedBody: '${name} のダウンロードに失敗しました'
   completedToast: '${name} をダウンロードしました'
   failedToast: '${name} のダウンロードに失敗しました'
+  savedToFolder: '${dir} に保存しました'
+  savedAsRenamed: '${name} として保存しました（同名ファイルが既にあります）'
+  savedToAppFolder: 'アプリフォルダに保存しました — ${target} に書き込めません（${reason}）'
+  viewFolder: 'フォルダを表示'
+  fixInSettings: '設定で修正'
   channelName: ダウンロード状態
   channelDescription: ダウンロードの完了と失敗の通知
+  progressChannelName: 'ダウンロードの進行状況'
+  progressChannelDescription: 'ダウンロード中は常に表示され、画面オフや他のアプリ使用中もダウンロードを継続します'
+  ongoingTitle: '${count} 件をダウンロード中'
+  ongoingQueued: '${count} 件待機中'
 
 favorite:
   errors:
@@ -1720,6 +2544,11 @@ favorite:
   editFolderSuccess: フォルダー名を更新しました
   editFolderFailed: フォルダー名の更新に失敗しました
   searchTags: タグを検索
+  noTagsInFolder: このフォルダーの作品にはまだタグがありません
+  tagFilterMatchAll: 選択したタグをすべて含む作品のみ表示します
+  clearSelectedTags: 選択したタグをクリア
+  selectedTagCount: "${count} 件選択中"
+  noMatchingTags: 一致するタグがありません
 
 translation:
   currentService: 現在のサービス
@@ -1788,7 +2617,7 @@ translation:
   promptMustContainTargetLang: "プロンプトには[TL]プレースホルダーを含めてください"
   aiTranslationWillBeDisabled: "AI翻訳が自動的に無効にされます"
   aiTranslationWillBeDisabledDueToConfigChange: "基本設定を変更したため、AI翻訳が自動的に無効にされます"
-  aiTranslationWillBeDisabledDueToPromptChange: "翻訳プロンプトを変更したため、AI翻訳が自動的に無効にされます" 
+  aiTranslationWillBeDisabledDueToPromptChange: "翻訳プロンプトを変更したため、AI翻訳が自動的に無効にされます"
   aiTranslationWillBeDisabledDueToParamChange: "パラメーター設定を変更したため、AI翻訳が自動的に無効にされます"
   onlyOpenAIAPISupported: "現在、OpenAI互換のAPI形式（application/jsonリクエストボディ形式）のみサポートされています"
   streamingTranslation: "ストリーミング翻訳"
@@ -1922,6 +2751,12 @@ mediaPlayer:
   checkNetworkConnection: "ネットワーク接続を確認して再試行してください"
   appMayLackMediaPermission: "アプリに必要なメディア再生権限が不足している可能性があります"
   tryOtherVideoPlayer: "他のビデオプレイヤーをお試しください"
+  unrecognizedVideoFormat: "認識できない動画ファイル"
+  unrecognizedVideoFormatSuggestion: "リンクが失効したか、返ってきたものが動画ではない可能性があります。再試行するか、他のアプリで開いてください。"
+  accessDenied: "サーバーがこのアクセスを拒否しました（403）"
+  accessDeniedSuggestion: "再生リンクの有効期限が切れている可能性が高いです。「再試行」で取り直すか、他のアプリで開いてください。"
+  mute: "ミュート"
+  unmute: "ミュート解除"
   video: "ビデオ"
   # CDNサーバー選択
   serverSelector: CDNサーバー選択
@@ -1948,6 +2783,7 @@ mediaPlayer:
   localVideoPathEmpty: "ローカルビデオパスが空です"
   localVideoFileNotExists: "ローカルビデオファイルが存在しません: ${path}"
   unableToPlayLocalVideo: "ローカルビデオを再生できません: ${error}"
+  unableToPlayNasVideo: "NAS の動画を再生できません：${error}"
   # ファイルのドラッグ＆ドロップ
   dropVideoFileHere: "ここにビデオファイルをドロップして再生"
   supportedFormats: "対応形式: MP4, MKV, AVI, MOV, WEBM など"
@@ -1965,6 +2801,20 @@ mediaPlayer:
   playbackFailureDiagnosticsHint: "再生失敗が続いています。設定 > 診断とフィードバック からログをエクスポートして報告してください"
   openSettingsAction: "表示"
 
+  # プレーヤー通知チップと問題一覧
+  notice:
+    semanticsPrefix: "再生の通知: ${message}"
+    networkUnstable: "通信をご確認ください。再生が途切れる場合があります"
+    audioTrackUnavailable: "音声を再生できません。映像はこのまま続きます"
+    hardwareDecodeFellBack: "ソフトウェアデコードに切り替え。電池消費が増えます"
+    videoDecodeProblem: "画質の切り替えをお試しください。映像が乱れます"
+    repeatedPlaybackProblems: "ログを書き出して報告してください。エラーが続いています"
+    issuesSheetTitle: "再生の問題"
+    issueOccurrences: "${count} 回発生"
+    issueAtPosition: "位置 ${position}"
+    noIssuesRecorded: "記録された問題はありません"
+    exportLogsAction: "ログを書き出す"
+
 diagnostics:
   infoSectionTitle: "診断情報"
   appVersionLabel: "アプリバージョン"
@@ -1974,7 +2824,12 @@ diagnostics:
   secureStorageHealthy: "利用可能"
   secureStorageRecovered: "リセットで自己修復済み（既存データは消去）"
   secureStorageUnavailable: "利用不可（ログイン状態は代替暗号化で保存）"
+  secureStoragePlatformOptOut: "プラットフォーム方針によりローカル暗号化（macOS ではシステムキーチェーンを使用しません）"
   secureStorageDualWrite: "（二重保存の保護が有効）"
+  schemaHealthLabel: データベース構造
+  schemaHealthOk: 正常
+  schemaHealthRepairedNow: 今回の起動でセーフティネットにより修復（マイグレーション未適用）
+  schemaHealthRepairedBefore: 過去にセーフティネットにより修復
   logPolicySectionTitle: "ログポリシー"
   configServiceUnavailable: "設定サービスが未初期化のため、ログポリシーを調整できません"
   enableLoggingTitle: "ログ記録を有効化"
@@ -2121,6 +2976,8 @@ log:
   logSizeLimitSetSuccess: "ログサイズ上限を ${size} に設定しました"
 
 emoji:
+  recentlyUsed: '最近使った'
+  insertedCount: '${count} 個挿入しました'
   name: 絵文字
   size: サイズ
   small: 小
@@ -2189,6 +3046,9 @@ displaySettings:
   navigationOrderSettings: ナビゲーション順序設定
   customNavigationOrder: カスタムナビゲーション順序
   customNavigationOrderDesc: ボトムナビゲーションバーとサイドバーのページ表示順序を調整
+  mediaCardSettings: 'メディアカード'
+  followingMarkTitle: 'フォロー中の作者を表示'
+  followingMarkDesc: 'フォロー中の人のアバター右下にチェック、特別フォローには星を付けます。購読ページでは星だけ、作者ページでは作者本人には付けません'
 
 # レイアウト設定
 layoutSettings:
@@ -2241,6 +3101,16 @@ layoutSettings:
   save: 保存
 
 # ナビゲーション順序設定
+bottomNav:
+  # 下部バー／サイドレール専用の**短い**ラベル。common.* を流用しないこと：
+  # あちらは全画面で使われており、短くすると無関係なページに波及する。
+  # 320dp 画面・5 タブでは 1 枠あたり約 35.6dp しかない（漢字 3 文字が上限）。
+  video: 動画
+  gallery: 画像
+  subscription: 購読
+  community: 広場
+  localMedia: 端末
+
 navigationOrderSettings:
   title: ナビゲーション順序設定
   customNavigationOrder: カスタムナビゲーション順序
@@ -2259,7 +3129,7 @@ navigationOrderSettings:
   show: 表示
   hide: 非表示
   hidden: 非表示中
-  hideHint: 目のアイコンをタップしてフォーラムとニュースの表示・非表示を切り替えます
+  hideHint: 目のアイコンをタップしてコミュニティと端末内のファイルの表示・非表示を切り替えます
   # ナビゲーション項目の説明
   videoDescription: 人気の動画コンテンツを閲覧
   galleryDescription: 画像とギャラリーを閲覧
@@ -2267,6 +3137,8 @@ navigationOrderSettings:
   forumDescription: コミュニティディスカッションに参加
 
   newsDescription: 公式ニュース、記事、放送を閲覧
+  communityDescription: フォーラムの議論と公式ニュース・記事・ブロードキャスト
+  localMediaDescription: この端末に保存された動画と画像を閲覧
 
 news:
   title: ニュース
@@ -2286,10 +3158,10 @@ searchFilter:
   copyToClipboard: "クリップボードにコピー"
   copied: "コピーしました"
   filterCount: "${count} 個のフィルター"
-  
+
   # フィルターボタンウィジェット
   filterSettings: "フィルター設定"
-  
+
   # フィルター行ウィジェット
   field: "フィールド"
   operator: "演算子"
@@ -2312,7 +3184,7 @@ searchFilter:
   pleaseFillStartValue: "開始値を入力してください"
   pleaseFillEndValue: "終了値を入力してください"
   rangeValueFormatError: "範囲値の形式エラー"
-  
+
   # フィルター演算子
   contains: "含む"
   equals: "等しい"
@@ -2324,7 +3196,7 @@ searchFilter:
   range: "範囲"
   in: "いずれかを含む"
   notIn: "いずれも含まない"
-  
+
   # フィルターフィールドタイプ
   username: "ユーザー名"
   nickname: "ニックネーム"
@@ -2344,16 +3216,16 @@ searchFilter:
   videoCount: "動画数"
   createDate: "作成日"
   content: "コンテンツ"
-  
+
   # 評価オプション
   all: "すべて"
   adult: "成人向け"
   general: "一般"
-  
+
   # ブール値
   yes: "はい"
   no: "いいえ"
-  
+
   # コンテンツタイプ
   users: "ユーザー"
   videos: "動画"
@@ -2369,6 +3241,8 @@ searchFilter:
     latest: "最新"
     views: "視聴回数"
     likes: "いいね数"
+  # フィルタードロワー
+  drawerSubtitle: "変更は即時反映されます"
 
 firstTimeSetup:
   welcome:
@@ -2392,6 +3266,10 @@ firstTimeSetup:
     title: "プレーヤー設定"
     subtitle: "再生コントロールを構成"
     description: "よく使う再生設定を素早く設定"
+  spatial:
+    title: "空間再生"
+    subtitle: "ヘッドセットでの再生と閲覧"
+    description: "ヘッドセットでは、動画もギャラリーもこの浮かぶパネル内ではなく空間に表示されます"
   completion:
     title: "設定完了"
     subtitle: "すぐに始められます"
@@ -2402,6 +3280,9 @@ firstTimeSetup:
     checkboxSubtitle: "不同意の場合、アプリを利用できません"
   common:
     settingsChangeableTip: "これらの設定はいつでも設定画面で変更できます"
+    previousStep: "前のステップ"
+    nextStep: "次のステップ"
+    finishSetup: "設定を完了"
     agreeAgreementSnackbar: "まず利用規約とコミュニティルールに同意してください"
 
 proxyHelper:
@@ -2484,6 +3365,8 @@ anime4k:
     mode_a_fast_darken: "Mode A (Fast) + ライン暗化"
     mode_a_hq_thin: "Mode A (HQ) + ライン細化"
   performanceTip: "💡 ヒント：デバイスのパフォーマンスに基づいて適切なプリセットを選択してください。ローエンドデバイスでは軽量プリセットをお勧めします。"
+  compatibilityTip: "⚠️ 一部のモバイル GPU（Kirin 980 / Mali-G76 など）はカスタムシェーダーを一切描画できません。音声だけで画面が真っ暗になる場合は、ここで Anime4K をオフにしてください。"
+  autoDisabledOnRenderFailure: "お使いのデバイスの GPU が Anime4K シェーダーを描画できなかったため、自動的に無効化しました。"
 
 siteMode:
   title: サイトモード
@@ -2535,11 +3418,26 @@ defaultBlacklistReminder:
   goManage: 管理する
   dismiss: 後で
 
+# 「隐藏敏感内容」开关（账号设置，与标签黑名单无关）
+hideSensitiveReminder:
+  contentFilter: "コンテンツの絞り込み"
+  desc: "オンにすると、センシティブなタグが付いた動画や画像はすべて検索と一覧に表示されなくなります。タグのブラックリストとは別物で、ブラックリストにそのタグがなくても表示されません。iwara のアカウント設定と同期します。"
+  blacklistHint: "自分で追加したタグだけを隠します"
+  turnedOff: "「センシティブな内容を非表示」をオフにしました。一覧を再読み込みすると反映されます"
+  turnedOn: "「センシティブな内容を非表示」をオンにしました"
+  updateFailed: "「センシティブな内容を非表示」を変更できませんでした：${error}"
+  reminderTitle: "「センシティブな内容を非表示」がオンになっています"
+  reminderContent: "お使いの iwara アカウントでは「センシティブな内容を非表示」がオンになっています。センシティブなタグが付いた動画や画像を、検索と一覧からまとめて隠す設定です。タグのブラックリストとは別物で、ブラックリストにそのタグがなくても、オンの間は表示されません。\n\nお知らせは今回だけです。タグのブラックリストのページやプロフィールページでいつでも切り替えられます。"
+  keepOn: "オンのままにする"
+  goSettings: "設定を開く"
+  turnOff: "オフにする"
+
 # 色覚アシスト（色覚補正フィルター）
 colorVisionAssist:
   title: "色覚アシスト"
   description: "色覚障がいのあるユーザー向けに動画の色を補正します。Anime4K と併用できます"
   galleryDescription: "色覚障がいのあるユーザー向けにギャラリー画像の色を補正します（プレイヤーの設定とは独立）"
+  galleryDescriptionSpatial: "色覚障がいのあるユーザー向けにギャラリー画像の色を補正します。このパネル内の 2D ビューアーにのみ適用され、空間スクリーン上の画像はネイティブ描画のためこのフィルターを通りません"
   disable: "オフ"
   disableDescription: "色補正を行いません"
   protanopia: "赤色覚アシスト（1型）"
@@ -2550,3 +3448,976 @@ colorVisionAssist:
   tritanopiaDescription: "3型色覚（青と黄の識別が困難）向け"
   appliedToast: "${filterName}を適用しました（即時反映）"
   disabledToast: "色覚アシストをオフにしました"
+externalPlayer:
+  title: "他のアプリで開く"
+  description: "再生中の動画を端末内の別のプレイヤーに渡します（VR ヘッドセットの Skybox や Pigasus、スマホの MX Player や VLC など）"
+  openWithOtherApp: "他のアプリを選んで開く"
+  openWithOtherAppDescription: "システムの選択画面からプレイヤーを選びます"
+  openWithSystemPlayer: "既定のプレイヤーで開く"
+  openWithSystemPlayerDescription: "システムに関連付けられた既定の動画アプリに渡します"
+  copyLink: "動画リンクをコピー"
+  copyLinkDescription: "URL の貼り付けにしか対応しないプレイヤー（Skybox、DeoVR など）向け"
+  linkCopied: "動画リンクをコピーしました"
+  sourceLocal: "ローカルファイル"
+  sourceOnline: "直リンク"
+  sourceOnlineWithQuality: '直リンク · ${quality}'
+  onlineLinkExpiryHint: "直リンクには有効期限があり、外部プレイヤーで再生途中に切れることがあります。先にダウンロードしてから渡すのが確実です"
+  vrPlayerHint: "VR プレイヤーが選択画面に出てこない場合は「動画リンクをコピー」してプレイヤー内で貼り付けてください"
+  noHandler: "動画を開けるアプリが見つかりません"
+  handoffFailed: '受け渡しに失敗しました: ${message}'
+  handoffFailedUnknown: "受け渡しに失敗しました"
+  sourceUnavailable: "現在の動画のアドレスを取得できません。しばらくしてからお試しください"
+  localFileMissing: "ローカルファイルが存在しません。削除された可能性があります"
+  handedOff: "外部プレイヤーに渡しました"
+  desktopSectionTitle: "外部プレイヤー"
+  managePlayers: "外部プレイヤーの管理"
+  # 説明はプラットフォームごとに分岐：選ぶ対象そのものが違ううえ、例に挙げるアプリも各プラットフォームにしか存在しない
+  managePlayersDescWindows: "HereSphere、DeoVR、Whirligig といった PCVR プレイヤーはシステムの既定アプリではありません。その .exe を指定すると、再生画面から現在の動画を直接渡せるようになります"
+  managePlayersDescMac: "IINA、VLC、mpv などのアプリケーションを指定すると、再生画面から現在の動画を直接渡せるようになります"
+  managePlayersDescLinux: "mpv、VLC、Celluloid などの実行ファイルを指定すると、再生画面から現在の動画を直接渡せるようになります"
+  pickExecutableHintWindows: "プレイヤーのインストール先にある .exe 本体を選んでください（例：HereSphere.exe、vlc.exe）。デスクトップのショートカット（.lnk）は使えません"
+  pickExecutableHintMac: "「アプリケーション」からプレイヤーの .app を選んでください（例：IINA.app）。中の実行ファイルは自動で特定します"
+  pickExecutableHintLinux: "プレイヤーの実行ファイルを選んでください（例：/usr/bin/mpv）。which mpv で場所が分かります"
+  emptyStateGuide: '設定すると、再生画面の「他のアプリで開く」に項目として直接並びます。よく使われるもの：${examples}'
+  detectNothingFoundGuide: "インストール済みのプレイヤーは見つかりませんでした。独自のフォルダーやポータブル版は検出できないので、「プレイヤーを追加」から手動で指定してください"
+  detectNothingNew: "新しいプレイヤーはありません。インストール済みのものはすべて一覧に入っています"
+  detectFailed: "検出に失敗しました。「プレイヤーを追加」から手動で指定できます"
+  advancedOptions: "詳細設定"
+  playerNameHint: "空欄ならファイル名を使います"
+  executablePathRequired: "先にプレイヤーの実行ファイルを選んでください"
+  playerCount: '${count} 件設定済み'
+  noPlayerConfigured: "外部プレイヤーはまだ設定されていません"
+  autoDetect: "自動検出"
+  detecting: "検出中…"
+  detectFound: '${count} 件のプレイヤーを検出しました'
+  detectNothingFound: "新しいプレイヤーは見つかりませんでした。手動で追加できます"
+  autoDetectedTag: "自動検出"
+  addPlayer: "プレイヤーを追加"
+  editPlayer: "プレイヤーを編集"
+  playerName: "名前"
+  executablePath: "実行ファイル"
+  browse: "参照"
+  argumentTemplate: "起動オプション"
+  argumentTemplateHint: "{input} が動画のパスまたは URL に置き換わります。空欄なら唯一の引数として渡します"
+  nameAndPathRequired: "名前と実行ファイルは必須です"
+  testLaunch: "テスト起動"
+  testLaunched: "プレイヤーを起動しました"
+  testFailed: "起動に失敗しました。実行ファイルのパスを確認してください"
+  executableMissing: "実行ファイルが見つかりません"
+  openWithNamed: '${name} で開く'
+  managePlayersEntry: "外部プレイヤーを管理…"
+watchLater:
+  title: あとで見る
+  addToWatchLater: あとで見る
+  removeFromWatchLater: あとで見るから削除
+  addedToWatchLater: あとで見るに追加しました
+  alreadyInWatchLater: すでにあとで見るに入っています
+  removedFromWatchLater: あとで見るから削除しました
+  removedCount: ${count} 件を削除しました
+  viewWatchLaterList: リストを見る
+  addFailed: あとで見るへの追加に失敗しました
+  invalidItem: 利用できません
+  clearWatched: 視聴済みを削除
+  watchedCleared: 視聴済み ${count} 件を削除しました
+  noWatchedToClear: 視聴済みの項目はありません
+  emptyVideo: あとで見るに追加された動画はありません
+  emptyGallery: あとで見るに追加されたギャラリーはありません
+  filterAll: すべて
+  filterUnwatched: 未視聴
+  sortRecentlyAdded: 追加が新しい順
+  sortEarliestAdded: 追加が古い順
+  watched: 視聴済み
+  playlistLoadFailed: 再生リストの読み込みに失敗しました
+  noPlaylists: 再生リストがありません
+  undo: 元に戻す
+  clearWatchedConfirm: このタブの視聴済みをすべて削除しますか？元に戻せません。
+  emptyUnwatchedVideo: 未視聴の動画はありません
+  emptyUnwatchedGallery: 未視聴のギャラリーはありません
+  queueLoadFailed: 読み込みに失敗しました。タップで再試行
+mediaMenu:
+  like: いいね
+  unlike: いいねを取り消す
+  viewAuthor: 作者ページを見る
+  inFolders: ${count} 個のフォルダ
+  inPlaylists: ${count} 個の再生リスト
+  downloaded: ダウンロード済み
+mediaPreview:
+  preview: プレビュー
+  openDetail: 開く
+  moreActions: その他の操作
+  previousImage: 前の画像
+  nextImage: 次の画像
+playbackQueue:
+  galleryImageCount: '${count} 枚'
+  upNext: 次に見る
+  sourceTab: 元のリスト
+  emptyQueue: このキューに再生できる動画はありません
+  emptyGalleryQueue: このキューに画像集はありません
+  nowPlaying: 再生中
+  myPlaylists: 自分の再生リスト
+  authorPlaylists: 作者の再生リスト
+  openQueue: 次に見る
+  continueInQueue: 現在のキューで続けて再生
+  continueInQueueSubtitle: 1本終わると自動で次を再生します。オンの間は「再生終了後にリピート」は無効です
+  repeatDisabledByQueue: 「現在のキューで続けて再生」がオンのため無効です
+  playNext: 次を再生
+  queueEnded: このキューの最後の項目です
+  playNextHint: タップで次を再生、長押しで「次に見る」を開きます
+  authorVideos: 作者の動画
+  authorGalleries: 作者の画像集
+  favoriteFolders: お気に入りフォルダ
+  localFiles: この端末のファイル
+  currentFolder: このファイルのフォルダ
+  playThisFolder: このフォルダの動画キューを見る
+  browseThisFolder: このフォルダのギャラリーキューを見る
+  downloads: ダウンロード済み
+  otherPlaylists: 他の人の再生リスト
+  nothingHere: 何もありません
+
+vrFormat:
+  playInSpace: 空間プレイヤーで再生
+  handingOff: 空間へ引き渡し中…
+  title: 再生モード
+  spatialSectionTitle: 空間再生
+  spatialSectionDesc: ヘッドセットでは動画はこのパネル内には描かれず、空間プレイヤーがスクリーンに映します。
+  spatialPanelEntry: 空間コントロールパネル
+  spatialPanelEntryDesc: スクリーンの距離・大きさ・湾曲、背景環境、さらに再生速度・リピート・自動非表示は空間コントロールパネルで調整します。
+  spatialGuideEntry: ヘッドセット操作ガイド
+  spatialGuideEntryDesc: コントローラーのボタン、スクリーンを掴んで移動、スティックでシークとページ送り
+  spatialFlatOmitted: タッチ操作・画質補正・音声/映像パラメーターは 2D プレーヤー専用です。空間プレイヤーは別のエンジンで動くため、ここには表示されません。
+  spatialGallerySectionTitle: 空間ギャラリー
+  spatialGalleryPanelDesc: スライドショーの間隔、短い動画の単体リピート、スクリーンの湾曲は空間コントロールパネルで調整します。
+  autoEnterGallery: ギャラリー画像を空間ギャラリーで開く
+  autoEnterGalleryDesc: Quest では、画像をタップするとこのパネル内のビューアではなく、空間のスクリーンでギャラリー全体を閲覧します（フィルムストリップ・スライドショー・スティックでページ送り）。
+  panelSettings: パネルと背景
+  panelSettingsDesc: このアプリパネルの距離と、背後に透ける部屋の量
+  panelDistance: パネルの距離
+  panelDistanceValue: '${meters} m'
+  panelResetPlacement: 位置をリセット
+  panelResetBackground: 既定に戻す
+  panelBackground: 背景の不透明度
+  panelBackgroundHint: '0%：真っ黒な環境 · 100%：環境光に照らされた実際の部屋'
+  panelUnavailable: パネルが今は表示されていません。少し待ってからお試しください
+  desc: この動画をどの形状で再生するかを選びます。サイト側に情報がないため、自動判定は初期値を示すだけで、最終的にはあなたの選択が優先されます。
+  sectionFlat: 平面
+  sectionStereo: 平面立体
+  sectionPanorama: VR パノラマ
+  flat: 通常の動画
+  flatDesc: 何も加工せずそのまま再生します
+  flatSideBySide: 左右 3D
+  flatSideBySideDesc: 1 フレームに左右の目が並ぶ形式。左目だけを表示し比率を戻します
+  flatTopBottom: 上下 3D
+  flatTopBottomDesc: 1 フレームに上下の目が並ぶ形式。上半分だけを表示し比率を戻します
+  vr180SideBySide: VR180 左右
+  vr180SideBySideDesc: 半球パノラマ + 左右両眼。最も一般的な VR 素材です
+  vr180Mono: VR180 単眼
+  vr180MonoDesc: 半球パノラマ。1 フレームに片目だけ
+  vr360Mono: VR360 単眼
+  vr360MonoDesc: 全周パノラマ。1 フレームに片目だけ
+  vr360TopBottom: VR360 上下
+  vr360TopBottomDesc: 全周パノラマ + 上下両眼
+  resetView: 視点をリセット
+  resetViewDesc: 見ている向きと視野角を正面に戻します
+  resetToAuto: 自動判定に戻す
+  resetToAutoDesc: この動画の手動設定を忘れ、自動判定に任せます
+  manualBadge: 手動で指定済み
+  panoramaHint: 画面をドラッグで見回し、ピンチで視野角を変更
+  gyroControl: "ジャイロで視点操作"
+  gyroControlDesc: "VR パノラマ再生中は端末を動かすと見回せます。ドラッグで微調整もできます"
+  gyroPromptTitle: "ジャイロ操作をオンにしますか？"
+  gyroPromptBody: "ジャイロセンサーをオンにして、よりリアルな VR 体験にしますか？この機能は設定でオフにできます。"
+  gyroPromptEnable: "オンにする"
+  gyroPromptDecline: "今はしない"
+  panoramaGestureNotice: 見回し中は画面のドラッグが視点操作になります。シークはシークバーをお使いください
+  shaderUnsupported: この端末ではリアルタイムの見回しに対応していないため、片目表示に切り替えました
+  handoffTooltip: 別の方法で再生
+  suggestedBadge: おすすめ
+  suggestedEntryDesc: '${format} の可能性があります。タップで切り替え'
+  suggestionTitle: 'これは VR 動画かもしれません（${format}）'
+  suggestionTitleShort: これは VR 動画かもしれません
+  suggestionAction: VR で再生
+  suggestionDismiss: 表示しない
+localMedia:
+  # フォルダ閲覧（端末タブ）。「よく使う場所」= ユーザーがピン留めしたフォルダ。
+  browse:
+    pinnedSection: よく使う場所
+    sourcesSection: フォルダ
+    pin: よく使う場所に追加
+    unpin: よく使う場所から削除
+    pinned: よく使う場所に追加しました
+    unpinned: よく使う場所から削除しました
+    folderCount: "${count} 個のフォルダ"
+    videoCount: "${count} 本の動画"
+    imageCount: "${count} 枚の画像"
+    emptyFolder: このフォルダは空です
+    videosSection: 動画
+    imagesSection: 画像
+    galleriesSection: ギャラリー
+    filterAll: すべて
+    searchInFolder: このフォルダ内を検索
+    searchHint: 名前で検索
+    clearSearch: 検索をクリア
+    searchNoResult: '「${query}」に一致するものはありません'
+    viewAllFolders: "${count} 件のフォルダをすべて表示"
+    viewAllVideos: "${count} 件の動画をすべて表示"
+    viewAllImages: "${count} 枚の画像をすべて表示"
+    viewAllGalleries: "${count} 件のギャラリーをすべて表示"
+    location: 場所
+    sourceMissing: このソースはもうありません
+    notScannedYet: このフォルダはまだスキャンされていません
+    scanning: このフォルダーを読み込んでいます…
+    deleteFileTitle: このファイルを削除しますか？
+    deleteFileBody: '「${name}」はこの端末から完全に削除されます。元に戻せません。'
+    hideFolder: このフォルダを隠す
+    unhideFolder: 非表示を解除
+    showHiddenFolders: 隠したフォルダを表示
+    includeDotFolders: "「.」で始まるフォルダもスキャン"
+    dotFoldersIncluded: "「.」で始まるフォルダのスキャンを開始しました"
+    dotFoldersExcluded: "「.」で始まるフォルダをスキャンしなくなりました"
+    showDotFolders: "「.」で始まるフォルダを表示"
+    dotFoldersSkipped: "ここには「.」で始まる未スキャンのフォルダが ${count} 個あります"
+    scanDotFoldersAction: "このソースで有効にする"
+    otherAppsPrivateNotice: "Android 11 以降、他のアプリの Android/data・Android/obb 内のファイルはどのアプリからも読み取れず、本アプリでも回避できません。元のアプリで動画を Download などの共有フォルダにダウンロードまたはエクスポートしてから、そのフォルダを追加してください。再生中のキャッシュは通常分割されており、読み取れても再生できません。"
+    folderHidden: 非表示にしました。スキャンもスキップします
+    folderUnhidden: 非表示を解除しました
+    hiddenFolderBadge: 非表示
+    deleteFolder: フォルダを削除
+    deleteFolderTitle: このフォルダを削除しますか？
+    deleteFolderBody: '「${name}」と中身のすべてがこの端末から完全に削除されます。元に戻せません。'
+    deleteFolderIncludesOthers: 中にある他のファイルも一緒に削除されます
+    folderDeleted: フォルダを削除しました
+    deleteFolderFailed: 削除に失敗しました。権限がないか、中のファイルが使用中の可能性があります
+    deleteGalleryTitle: このギャラリーを削除しますか？
+    deleteGalleryBody: '「${name}」のダウンロード記録とローカル画像ファイルが削除されます。この操作は取り消せません。'
+    galleryResourceMissing: ローカルリソースが存在しないため、記録を削除しました
+    viewDownloadDetail: ダウンロード詳細を表示
+    viewOnlineGallery: ウェブで表示
+    pickFolderTitle: フォルダーを選ぶ
+    useThisFolder: このフォルダーを使う
+    noSubfolders: サブフォルダーはありません
+    storageRoot: 端末のストレージ
+    homeFolder: ホームフォルダ
+    filesystemRoot: ルートディレクトリ
+    folderUnreadable: このフォルダーは読み取れません
+    setCover: サムネイルを設定
+    setAsFolderCover: フォルダーのサムネイルにする
+    folderCoverSet: フォルダーのサムネイルを更新しました
+    setFolderCoverPick: カバーに設定…
+    restoreAutoCover: 自動カバーに戻す
+    autoCoverRestored: 自動カバーに戻しました
+    rescanFolder: このフォルダを再スキャン
+    coverPickerTitle: フレームを選ぶ
+    folderCoverPickerTitle: カバーを選択
+    coverPickerEmpty: このフォルダにはまだ使える画像がありません。動画のサムネイルはバックグラウンドで生成中の可能性があります。
+    coverSaved: サムネイルを更新しました
+    coverSaveFailed: サムネイルを保存できませんでした
+    coverUnavailable: このファイルから映像を読み取れません
+    deleted: 削除しました
+    deleteFailed: 削除できませんでした。使用中か権限がない可能性があります
+    openFolder: 開く
+    favorite: お気に入りに追加
+    unfavorite: お気に入りから削除
+    favorited: お気に入りに追加しました
+    unfavorited: お気に入りから削除しました
+    sortBy: 並び替え
+    sortAscending: 昇順
+    sortDescending: 降順
+    sortFieldName: ファイル名
+    sortFieldModified: 更新日
+    sortFieldDuration: 再生時間
+    sortFieldSize: サイズ
+    sortFieldResolution: 解像度
+    sortFieldFileType: ファイル形式
+    sortFieldFps: フレームレート
+    sortFieldFavorited: お気に入り追加日
+    emptyAllVideos: 動画がまだ見つかりません。「フォルダ」から追加してください。
+    emptyAllImages: 画像がまだ見つかりません。「フォルダ」から追加してください。
+    emptyFavorites: お気に入りはまだありません。動画の「⋮」メニューから追加できます。
+    emptyPinned: よく使うフォルダはまだありません。「フォルダ」で長押しして「よく使う」に設定してください。
+    emptyDownloadedVideos: ダウンロード済みの動画はまだありません。
+    emptyDownloadedGalleries: ダウンロード済みのギャラリーはまだありません。
+    folderInfo: フォルダ情報
+    folderInfoName: 名前
+    folderInfoPath: パス
+    folderInfoSource: ソース
+    folderInfoContents: 内容
+    folderInfoSize: 使用容量
+    folderInfoScannedAt: 最終スキャン
+    folderInfoNeverScanned: まだスキャンしていません
+    folderInfoNoPath: このソースには開けるフォルダがありません
+    copyPath: パスをコピー
+    pathCopied: パスをコピーしました
+  tabFolders: フォルダ
+  tabFavoriteVideos: お気に入り
+  tabAllVideos: すべての動画
+  tabAllImages: すべての画像
+  tabDownloadedVideos: ダウンロード済み動画
+  tabDownloadedGalleries: ダウンロード済みギャラリー
+  title: この端末のファイル
+  sourceOnline: Iwara オンライン
+  manageSources: ソースを管理
+  moveToCategory: カテゴリへ移動
+  manageCategories: カテゴリを管理
+  suggestedFolders: 動画が見つかったフォルダー
+  sortRecentlyAdded: 追加が新しい順
+  sortRecentlyPlayed: 最近再生した順
+  sortName: 名前
+  sortDuration: 長さ
+  sortSize: サイズ
+  sortFolder: フォルダー
+  sortRecentlyModified: 更新が新しい順
+  sortCount: 枚数
+  folderCardItemCount: "${count} 枚"
+  downloadsSource: ダウンロード済み
+  builtInSourceHint: 「ダウンロード済み」は自動で管理されます
+  filterByCategory: カテゴリで絞り込む
+  longPressToCategorize: 長押しでカテゴリへ移動
+  uncategorized: 未分類
+  setCategoryFailed: カテゴリの設定に失敗しました
+  categoryUpdated: カテゴリを更新しました
+  addFolder: フォルダーを追加
+  addDeviceVideos: 端末の動画をスキャン
+  mediaStoreSourceName: 端末の動画
+  scanQueued: "スキャン待ち"
+  itemInfo: "ファイル情報"
+  revealInFolder: "フォルダーで表示"
+  rescanAll: "すべて再スキャン"
+  rescanAllStarted: "${count} 件のソースを再スキャンします"
+  searchLibrary: "検索"
+  searchIncludeSubfolders: "サブフォルダーを含む"
+  searchThisFolderOnly: "このフォルダーのみ"
+  searchResultCount: "${count} 件"
+  savedServers: "保存済みの NAS"
+  newServer: "新しい NAS に接続"
+  itemInfoLabels:
+    size: "サイズ"
+    resolution: "解像度"
+    duration: "長さ"
+    modified: "更新日時"
+    lastPlayed: "最後に再生"
+    neverPlayed: "未視聴"
+    completed: "視聴済み"
+  addSource: "ソースを追加"
+  addSourceKinds: "フォルダー · NAS"
+  openSettings: "設定を開く"
+  removeSourceLoses: "次の内容も一緒に消え、追加し直しても戻りません：${items}"
+  loseProgress: "視聴進捗 ${count} 件"
+  loseFavorites: "おすすめ ${count} 件"
+  losePinned: "よく使うフォルダー ${count} 件"
+  loseHidden: "非表示設定 ${count} 件"
+  loseCovers: "手動で選んだカバー ${count} 枚"
+  renameSource: "名前を変更"
+  renameSourceTitle: "ソース名を変更"
+  renameSourceLabel: "名前"
+  renamed: "名前を変更しました"
+  nasAggregateHint: "NAS の内容は開いたことのあるフォルダーだけが対象です。開いていないフォルダーの動画や画像はここに表示されません。"
+  rescanDone: "「${name}」を更新しました"
+  unknownSourceHint: このソースを使うにはアプリの更新が必要です
+  missing:
+    title: "このファイルが見つかりません"
+    rescanFolder: "フォルダーを再スキャン"
+    relistNas: "このフォルダーを再読み込み"
+    removeFromList: "リストから削除"
+    removed: "リストから削除しました。ディスク上のファイルは変更していません"
+    found: "見つかりました"
+    nasGone: "NAS 上に「${name}」が見つかりません。削除・移動・名前変更された可能性があります。このフォルダーを再読み込みすると、現在の中身を確認できます。"
+  webdav:
+    addNas: "NAS に接続（WebDAV）"
+    connectTitle: "NAS に接続"
+    editTitle: "NAS に再ログイン"
+    hint: "NAS の管理画面で WebDAV サービスを有効にしてから、アドレスとアカウントを入力してください。"
+    address: "アドレス"
+    addressHint: "例：192.168.1.10:5005"
+    username: "ユーザー名"
+    password: "パスワード"
+    displayName: "名前（任意）"
+    connect: "接続"
+    invalidAddress: "アドレスの形式が正しくありません"
+    errorAuth: "ユーザー名またはパスワードが違います"
+    errorUnreachable: "サーバーに接続できません。アドレスとポート、端末と NAS が同じネットワークにあるか確認してください"
+    errorNotWebdav: "このアドレスは WebDAV サービスではありません"
+    errorGeneric: "接続に失敗しました（${code}）"
+    errorCredUnreadable: "保存したパスワードを読み込めませんでした。しばらくしてから再試行してください"
+    certTitle: "このサーバーを信頼しますか？"
+    certBody: "サーバーの証明書はシステムに信頼されていません（NAS の自己署名証明書でよくあります）。下のフィンガープリントが NAS の管理画面の表示と一致するか確認してください："
+    certChangedBody: "このサーバーの証明書は前回信頼したものと異なります。NAS の証明書を変更していない場合、なりすましの可能性があります。続行しないでください。"
+    trust: "信頼する"
+    pickRootTitle: "追加するフォルダーを選択"
+    serverRoot: "ルート"
+    alreadyAdded: "この NAS フォルダーは追加済みです"
+    relogin: "再ログイン"
+    stateAuthFailed: "再ログインが必要"
+    stateCertUntrusted: "サーバー証明書が変更されました"
+    stateUnreachable: "NAS に接続できません"
+    stateCredUnreadable: "パスワードを読み込めません"
+    connected: "接続済み"
+    errorForbidden: "このアカウントには WebDAV のアクセス権がありません。NAS の WebDAV 設定で許可してください"
+    errorTls: "安全な接続に失敗しました。アドレスの http:// / https:// が NAS の設定と一致しているか確認してください"
+    errorTryHttps: "NAS が HTTPS のみの場合は、アドレスの前に https:// を付けてください"
+    previousStep: "戻る"
+    bannerUnreachable: "NAS に接続できません。前回の内容を表示しています"
+    bannerAuthFailed: "ログインが切れました。再ログインすると最新の内容が見られます"
+    bannerCertUntrusted: "NAS の証明書が変わりました。確認すると続行できます"
+    bannerCredUnreadable: "保存したパスワードを読み取れませんでした。再ログインしてください"
+  mediaStoreUnavailable: 端末のメディアインデックスは Android でのみ利用できます
+  mediaStorePermissionDenied: 動画へのアクセスが許可されていません
+  mediaStorePermissionNeeded: 端末の動画を読み込むには許可が必要です
+  mediaStoreGrantAction: 許可する
+  rescan: 再スキャン
+  scanning: "スキャン中… ${count} 件見つかりました"
+  scanFailed: "スキャンに失敗しました：${reason}"
+  scanTruncated: "このフォルダーは非常に大きいため、最初の ${count} 件のみ取り込みました。"
+  sourceOverlaps: "フォルダー「${name}」に既に含まれています"
+  addedAsPinnedFolder: "「${name}」は「${source}」の中にあるため、よく使うフォルダーに追加しました"
+  alreadyPinnedFolder: "「${name}」は既によく使うフォルダーにあります"
+  sourceAlreadyAdded: "「${name}」は既に追加されています"
+  sourceContainsExisting: "追加済みのフォルダー「${name}」を含んでいるため、その親フォルダーはまだ追加できません"
+  addSourceFailed: フォルダーを追加できませんでした
+  fileMissing: このファイルはディスク上にありません
+  permissionDenied: "ファイルアクセスが許可されていません。フォルダーを追加する前に許可してください"
+  noVideosFound: このフォルダーに動画はありません
+  emptyTitle: "フォルダーを追加するか NAS に接続して、手元の動画を見る"
+  emptyPrivacyNote: 端末内でのみ読み取ります。アップロードは一切ありません。
+  removeSourceTitle: "「${name}」を削除しますか？"
+  removeSourceBody: "ファイル自体はそのままです。ライブラリーから外すだけです。"
+  remove: 削除
+  removeFolder: "ソースを削除"
+  removeFolderSelectTitle: "削除するソースを選択"
+  longPressToRemove: 長押しでこのフォルダーを削除
+  clearProgress: ローカル視聴履歴を消去
+  clearProgressCount: "${count} 件"
+  clearProgressEmpty: ローカル視聴履歴はまだありません
+  clearProgressTitle: ローカル視聴履歴を消去しますか？
+  clearProgressBody: 再生位置と「視聴済み」の印だけを削除します。ファイルとフォルダーはそのままです。
+  clearProgressDone: "ローカル視聴履歴を ${count} 件消去しました"
+  clearAction: 消去
+  iosManualRescanNotice: iOSでは新しいファイルは自動検出されません。ファイルを追加または削除した後は、手動で再スキャンする必要があります。
+historyPage:
+  removeFromHistory: "履歴から削除"
+  removed: "履歴から削除しました"
+  watchedTo: "${time} まで視聴"
+  finished: "視聴済み"
+  clearTabTitle: "「${tab}」を消去"
+  clearTabConfirm: "「${tab}」の履歴をすべて削除し、該当する動画の視聴位置も消去します。この操作は元に戻せません。"
+  rangeByLastViewed: "最終閲覧日時で絞り込み"
+
+ai:
+  title: "AI"
+  providers: "プロバイダー"
+  providersHint: "1つ以上のAIプロバイダーを追加し、各機能で使用するプロバイダーを指定します。"
+  addProvider: "プロバイダーを追加"
+  noProviders: "プロバイダーがまだありません。追加するとAI翻訳・検索・署名機能が利用可能になります。"
+  pickPreset: "プロバイダーを選択"
+  providerNameLabel: "名前"
+  apiKey: "APIキー"
+  baseUrl: "エンドポイント"
+  model: "モデル"
+  modelPick: "モデルを選択"
+  modelEmpty: "モデルリストを取得できませんでした。直接モデル名を入力しても利用できます。"
+  advanced: "詳細設定"
+  reasoning: "推論モデル"
+  streaming: "ストリーミング出力"
+  structuredOutput: "構造化出力"
+  structuredOutputHint: "AI検索で必要です。多くの中継エンドポイントでは対応していないため、検索が失敗し続ける場合は無効にしてください。"
+  temperature: "サンプリング温度"
+  maxTokens: "最大トークン数"
+  maxTokensAuto: "自動（モデル上限）"
+  test: "テスト"
+  testOk: "接続成功"
+  deleteProvider: "プロバイダーを削除"
+  usedBy: "使用先"
+  taskBindings: "機能の割り当て"
+  taskBindingsHint: "機能ごとに異なるプロバイダーを指定できます。"
+  taskTranslate: "翻訳"
+  taskSearch: "AI検索"
+  taskSignature: "署名"
+  taskAuto: "自動"
+  usage: "使用状況"
+  usageCalls: "呼び出し回数"
+  usageTokens: "トークン数"
+  usageFailures: "失敗"
+  usageReset: "統計をリセット"
+  usageEmpty: "呼び出し履歴はまだありません"
+  openSettings: "AI設定を開く"
+  notConfigured: "未設定"
+  searchTitle: "AI検索"
+  searchHint: "探したいものを文章で説明すると、AIが検索キーワードと絞り込み条件を入力します。"
+  searchPlaceholder: "例：再生回数1万回以上の最新MMD"
+  searchApply: "この条件で検索"
+  searchEmpty: "検索条件を抽出できませんでした。別の表現で試してみてください。"
+  searchFilters: "フィルター"
+  searchSwitchSegment: "「${segment}」に切り替え"
+  searchGenerating: "考え中…"
+  searchRetrying: "前回は失敗しました。再試行中…"
+  searchRetryReason: "原因：${reason}"
+  searchStageWaiting: "リクエスト送信済み、応答待ち…"
+  searchStageThinkingNext: "次の手を考えています…"
+  searchStageReasoning: "推論中…"
+  searchStageTool: "検索を試しています…"
+  searchStageDrafting: "回答を作成中 · ${chars} 文字"
+  searchStageParsing: "結果を整理中…"
+  searchThinking: "思考の過程"
+  searchKeywordNeedsQuotes: "このキーワードは引用符で囲まれていないため、iwara は細かく分解して緩く一致させます。この並び順だと1ページ目はほぼ無関係です。\"引用符\"で囲むか、関連度順にしてください。"
+  searchToolProbing: "${query} で試し検索"
+  searchToolFound: "約 ${count} 件 · ${titles}"
+  searchToolFailed: "試し検索に失敗：${reason}"
+  searchToolFilterCount: "フィルター ${count} 件"
+  searchToolExpanded: "${tags} で補完"
+  searchToolLookupTags: "タグを検索 ${terms}"
+  searchToolTagMissing: "タグなし"
+  searchToolFindUser: "作者を検索 ${name}"
+  searchToolUsersFound: "${count} 人 · ${users}"
+  searchPlanTitle: "検索プラン"
+  searchPlanEstimate: "約 ${count} 件"
+  searchToolCount: "${count} 回照会"
+  searchWillExpandTags: "このタグでも自動検索"
+  searchTraceReasoning: "推論"
+  searchFiltersDropped: "このセクションに無い絞り込みを ${count} 件削除しました。"
+  revealKey: "Show"
+  hideKey: "Hide"
+  connection: "Connection"
+  providerEnabled: "Enabled"
+  providerEnabledHint: "Turn off to keep the settings but stop using this provider."
+  providerModelCount: "${count} model(s)"
+  noModels: "No models"
+  noModelsHint: "No models yet. Pull the list from the server, or type a model name."
+  missingApiKey: "API key missing"
+  providerGone: "This provider no longer exists."
+  deleteProviderConfirm: "Delete this provider? Its models and feature assignments go with it."
+  getApiKey: "Get an API key"
+  providerDocs: "Documentation"
+  models: "Models"
+  fetchModels: "Pull from server"
+  fetchModelsHint: "Pick from what this endpoint actually serves, instead of guessing a name."
+  addModel: "Add a model by name"
+  deleteModel: "Remove model"
+  modelUnknown: "Not in the catalog — capabilities unknown"
+  serverDefaultModel: "Server default model"
+  resetToDefault: "Reset to default"
+  contextWindow: "Context ${tokens}"
+  capFunctionCall: "Tools"
+  capReasoning: "Reasoning"
+  capStructuredOutput: "JSON output"
+  capVision: "Vision"
+  capFileInput: "Files"
+  triOn: "On"
+  triOff: "Off"
+  triAutoOn: "Auto (on)"
+  triAutoOff: "Auto (off)"
+  triAutoUnknown: "Auto (unknown)"
+  endpointPreview: "Requests go to ${url}"
+  endpointTrailingSlash: "The trailing slash produces a doubled // in the path."
+  endpointMissingVersion: "No version segment — most OpenAI-compatible endpoints need /v1."
+  modelOverrideHint: "Everything here is optional. Leave a field alone and it follows the model's own capabilities and the built-in catalog."
+  followCatalog: "Following the catalog: ${value}"
+  userOverride: "Overridden by you"
+  sendTemperature: "Send temperature"
+  sendTemperatureHint: "Some endpoints reject a request that carries this parameter."
+  maxTokensFromCatalog: "Catalog says ${tokens}"
+  contextWindowLabel: "コンテキスト長"
+  contextWindowUnknown: "カタログに記載なし。モデルの資料を参照"
+  maxTokensHint: "Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model's own limit."
+  catalogVersion: "Provider catalog ${version}"
+  catalogMissing: "Provider catalog unavailable."
+  searchModel: "Search models"
+  searchProvider: "Search providers"
+  customProvider: "Custom (OpenAI-compatible endpoint)"
+  customProviderHint: "For a relay or self-hosted gateway not in the list."
+  wizardNext: "Next"
+  wizardApiKeyTitle: "API key"
+  wizardModelsTitle: "Pick models"
+  wizardVerifyTitle: "Verify"
+  wizardModelsHint: "These come from the endpoint itself. Pick the ones you want to use."
+  wizardModelsFallbackHint: "Could not pull the list; these are common models for this provider."
+  wizardNoModels: "No list available. Skip this step and add a model by name later — an empty model name also works, the server picks its default."
+  wizardVerifyHint: "One real round-trip. A model can be listed and still fail, and only an actual request shows whether this endpoint honours JSON schema."
+  wizardCheckChat: "Send a test message"
+  wizardCheckSchema: "Check JSON output support"
+  wizardCheckSchemaWarn: "This endpoint ignores JSON schema. AI search still works through the prompt-contract path, just a little slower."
+  unsavedBadge: "Unsaved changes"
+  unsavedTitle: "Unsaved changes"
+  unsavedBody: "This page has changes you haven't saved yet. Leaving now discards them."
+  saveAndLeave: "Save and leave"
+  discardChanges: "Discard"
+  savedToast: "Saved"
+
+followSearch:
+  scopeLoaded: "読込済み"
+  scopeAll: "全件"
+  hint: "名前・@ユーザー名を検索"
+  loaded: "読込済み"
+  all: "全件検索"
+  loadedCount: "読込済み ${count} / ${total}"
+  noLoadedMatches: "読込済みデータに一致なし。全件検索をお試しください。"
+  noAllMatches: "全件に一致するユーザーはいません。"
+  noLocalMatches: "一致する特別フォローはいません。"
+  probing: "対応する最大ページサイズを確認中…"
+  complete: "全件読込完了：${count} 人 · 1ページ ${size} 件 · ${rounds} リクエスト"
+  incomplete: "全件の読込は未完了です。読込済みの結果を検索できます。"
+  progress: "${current} / ${total} 人 · 1ページ ${size} 件 · ${done} / 約 ${rounds} リクエスト · 残り約 ${time}"
+  longWait: "件数が多いと時間がかかります。余裕を含む予測を通信速度に応じて更新します。"
+  failed: "読込未完了。読込済みの結果を検索するか再試行できます。"
+  cancelled: "読込を中止しました。取得済みデータは保持します。"
+  seconds: "${value} 秒"
+  minutes: "${value} 分"
+  continueSearch: "読込を続ける"
+pagedSearch:
+  mediaHint: "タイトル・作者を検索"
+  authorWorksHint: "この作者の作品を検索"
+  nameHint: "名前で検索"
+  noMatches: "一致する結果はありません。"
+  scopeLoaded: "読込済み"
+  scopeAll: "全件"
+  all: "全件検索"
+  loadedCount: "読込済み ${count} / ${total}"
+  noLoadedMatches: "読込済みデータに一致なし。全件検索をお試しください。"
+  noAllMatches: "全件に一致する項目はありません。"
+  probing: "対応する最大ページサイズを確認中…"
+  complete: "全件読込完了：${count} 件 · 1ページ ${size} 件 · ${rounds} リクエスト"
+  incomplete: "全件の読込は未完了です。読込済みの結果を検索できます。"
+  progress: "${current} / ${total} 件 · 1ページ ${size} 件 · ${done} / 約 ${rounds} リクエスト · 残り約 ${time}"
+  longWait: "件数が多いと時間がかかります。余裕を含む予測を通信速度に応じて更新します。"
+  failed: "読込未完了。読込済みの結果を検索するか再試行できます。"
+  cancelled: "読込を中止しました。取得済みデータは保持します。"
+  seconds: "${value} 秒"
+  minutes: "${value} 分"
+  continueSearch: "読込を続ける"
+poll:
+  title: "投票"
+  chooseThenVote: "選択肢を選んでから「投票」を押してください"
+  vote: "投票"
+  voteIrreversible: "投票後は変更できません"
+  youVoted: "投票済み"
+  totalVotes: "合計 ${count} 票"
+  loginToVote: "ログインして投票"
+  notFound: "この投票は削除されています"
+  loadFailed: "投票を読み込めませんでした"
+  alreadyVoted: "この投票にはすでに投票しています"
+  voteFailed: "投票を送信できませんでした"
+  copyLink: "投票のリンクをコピー"
+  translateFailed: "投票を翻訳できませんでした"
+frameInterp:
+  title: "フレーム補間タスク"
+  action: "フレーム補間（2倍のフレームレートで生成）"
+  playInterpolated: "補間版を再生"
+  playOriginal: "オリジナルを再生"
+  deleteInterpolated: "補間版も削除する"
+  deleteInterpolatedDesc: "補間した動画ファイルとそのタスク記録を削除します"
+  deleteInterpolatedOnly: "補間版を削除"
+  deleteInterpolatedOnlyTitle: "補間版を削除しますか？"
+  deleteInterpolatedOnlyBody: "補間した動画ファイルとそのタスク記録だけを削除します。元の動画はそのまま残り、後でもう一度補間できます。"
+  interpolatedDeleted: "補間版を削除しました"
+  deleteInterpolatedFailed: "補間版を削除できませんでした。ファイルが使用中か、権限がない可能性があります"
+  viewTasks: "補間タスクを表示"
+  badge: "補間"
+  fpsBadge: "${fps} FPS"
+  specLine: "${width}×${height} · ${from} → ${to} fps"
+  runningDetail: "${percent}% · ${speed} fps"
+  preparing: "準備中…"
+  outputMissing: "補間後のファイルが見つかりません"
+  empty: "フレーム補間タスクはまだありません"
+  emptyHint: "「ローカルファイル」または「ダウンロード」で動画を選び、「フレーム補間」を実行してください。"
+  clearFinished: "完了した記録を消去"
+  status:
+    pending: "待機中"
+    running: "処理中"
+    completed: "完了"
+    failed: "失敗"
+    cancelled: "キャンセルされました"
+  actions:
+    play: "再生"
+    cancel: "キャンセル"
+    retry: "再試行"
+    delete: "記録を削除"
+    revealInFolder: "フォルダーで表示"
+  confirm:
+    cancelTitle: "このタスクをキャンセルしますか？"
+    cancelContent: "ここまでの進捗は失われます。後で最初からやり直せます。"
+    deleteTitle: "この記録を削除しますか？"
+    deleteContent: "元の動画には影響しません。"
+    deleteOutput: "補間後のファイルも削除する"
+    clearTitle: "完了した記録を消去しますか？"
+    clearContent: "補間後のファイルはディスクに残り、記録だけが削除されます。"
+    enqueueTitle: "フレーム補間しますか？"
+    enqueueAction: "補間を開始"
+    fpsUnit: "fps"
+    saveNote: "新しいファイルとして保存され、元の動画はそのまま残ります"
+    resetTitle: "途中再開には未対応です。次の場合は最初からやり直しになります："
+    resetBackground: "他のアプリに切り替える、または画面をロックする"
+    resetClosed: "アプリを閉じる、またはシステムに終了される"
+  toast:
+    queued: "フレーム補間キューに追加しました"
+    completed: "フレーム補間が完了しました：${title}"
+    failed: "フレーム補間に失敗しました：${title}"
+  reject:
+    sourceMissing: "動画ファイルが見つかりません"
+    alreadyInterpolated: "この動画はすでに補間済みです"
+    alreadyQueued: "この動画はすでにキューに入っています"
+    alreadyDone: "この動画には補間版がすでにあります"
+    hdr: "HDR 動画にはまだ対応していません"
+    resolutionTooLarge: "解像度が高すぎるため補間できません"
+    unreadable: "この動画を読み込めませんでした"
+    noGpu: "使用可能なグラフィックスカードが見つかりません（Vulkan 対応が必要です）"
+  error:
+    unknown: "問題が発生しました"
+    openInput: "動画を開けませんでした"
+    noVideo: "ファイルに映像トラックがありません"
+    decoder: "動画をデコードできませんでした"
+    hdrUnsupported: "HDR 動画にはまだ対応していません"
+    noGpu: "使用可能なグラフィックスカードが見つかりません"
+    model: "補間モデルの読み込みに失敗しました。コンポーネントを再インストールしてみてください"
+    encoder: "使用可能な動画エンコーダーがありません"
+    openOutput: "出力ファイルを作成できませんでした"
+    write: "書き込みに失敗しました。ディスクの空き容量が不足している可能性があります"
+    interpolate: "処理に失敗しました。グラフィックスメモリが不足している可能性があります"
+    componentUnavailable: "フレーム補間コンポーネントを利用できません"
+    interrupted: "アプリが終了したため中断されました"
+    finalizeFailed: "完成したファイルを保存できませんでした"
+    sourceMissing: "動画ファイルが見つかりません"
+    backgrounded: "アプリがバックグラウンドに移ったため中断しました。戻ると自動で再開します"
+    remoteUnreachable: "補間を処理する PC に接続できません"
+    remoteUnauthorized: "PC 側でペアリングが取り消されました。再度ペアリングしてください"
+    remoteRejected: "PC でこの動画を処理できませんでした"
+    remoteCancelled: "PC 側でキャンセルされました"
+  notification:
+    title: "フレーム補間中"
+    titleWithQueue: "フレーム補間中 · 待機 ${count} 件"
+    waiting: "開始待ち"
+  component:
+    unsupported: "このデバイスではフレーム補間を利用できません"
+  remote:
+    entry: "PC でフレーム補間"
+    title: "LAN フレーム補間"
+    preferRemote: "PC で補間する"
+    unpair: "ペアリング解除"
+    unpairConfirm: "「${name}」とのペアリングを解除しますか？ 補間はこの端末で処理されます。"
+    myComputer: "マイコンピュータ"
+    address: "アドレス"
+    nearby: "近くの PC"
+    manualAdd: "アドレスを入力"
+    addressHint: "例：192.168.1.5:47821"
+    addressInvalid: "アドレスの形式が正しくありません"
+    probeFailed: "このアドレスに補間サービスが見つかりません"
+    pairTooMany: "試行回数が多すぎます。少し待ってから PC に表示された新しいコードで試してください。"
+    pairUnreachable: "この PC に接続できません"
+    pairError: "ペアリングに失敗しました"
+    hostTitle: "LAN フレーム補間サービス"
+    hostStartFailed: "サービスを開始できませんでした：${error}"
+    pairingCode: "ペアリングコード"
+    firewallHint: "スマホからこの PC が見つからない場合は、ファイアウォールでこのアプリが許可されているか確認するか、上のアドレスをスマホで手動入力してください。"
+    pairedDevices: "ペアリング済みのスマホ"
+    revoke: "取り消す"
+    revokeConfirm: "取り消すと「${name}」はこの PC に補間を依頼できなくなり、再ペアリングが必要になります。"
+    thisDevice: "この端末"
+    online: "オンライン"
+    offline: "接続できません"
+    troubleshoot: "パソコンが見つからない？"
+    checkSameWifi: "スマホとパソコンを同じ Wi-Fi に接続"
+    checkVpn: "スマホの VPN・プロキシをオフ"
+    checkFirewall: "パソコンのファイアウォールでこのアプリを許可"
+    checkRouter: "ルーターの AP アイソレーションがオフ、ゲストネットワークではない"
+    pairedAt: "${time} にペアリング"
+    copyAddress: "アドレスをコピー"
+    firstUseHostTitle: "スマホからこのPCで補間できるようにしますか？"
+    firstUseHostBody: "「LAN フレーム補間サービス」をオンにすると、同じWi-Fiのスマホが補間をこのPCに任せられます。スマホで処理するよりずっと速くなります。「設定 › LAN フレーム補間」でいつでもオフにできます。"
+    firstUseHostAction: "オンにする"
+    firstUseNotNow: "今はしない"
+    firstUseClientTitle: "PCで補間しますか？"
+    firstUseClientBody: "スマホでの補間は遅く、動画1本に長い時間がかかることがあります。同じWi-Fiにこのアプリを入れたPCがあれば、そちらで処理できます。"
+    firstUseClientLocal: "このスマホで補間"
+    firstUseClientConnect: "PCに接続"
+    checkDesktopService: "PCでこのアプリを開き、「設定 › LAN フレーム補間」で「LAN フレーム補間サービス」をオンにします"
+    hostHelpTitle: "このページについて"
+    hostHelpWhat: "同じ Wi-Fi にいるスマホのフレーム補間をこのパソコンで処理します。パソコンの方がずっと速く、スマホも熱くなりません。"
+    hostHelpStep1: "ここで「LAN フレーム補間サービス」をオンにします"
+    hostHelpStep2: "スマホで「設定 › LAN フレーム補間」を開き、このパソコンを選んで、ここに表示されたペアリングコードを入力します"
+    hostHelpStep3: "以降、スマホで始めた補間はこのパソコンで処理され、終わるとスマホが結果を自動で受け取ります"
+    hostHelpKeepOpen: "処理中はこのアプリを起動したままにしてください。スマホとパソコンは同じ Wi-Fi に接続してください"
+    fromDevice: "${name} から"
+    uploading: "PC に送信中 · ${percent}%"
+    queued: "PC で待機中 · 前に ${count} 件"
+    remotePreparing: "PC で準備中…"
+    processing: "PC で処理中 · ${percent}% · ${speed} fps"
+    downloading: "受信中 · ${percent}%"
+tagsPromo:
+  line: "タグが少ない？タグ管理が面倒？作者に Web 拡張機能をおすすめ"
+  title: "作者がもっと楽にタグ付けできるように"
+  tagline: "クリエイター向け Iwara Web 版の拡張 · パソコンのブラウザで使用"
+  intro: "作者に紹介すれば、タグ選びや整理がずっと楽になります。"
+  fTags: "多言語タグ選択"
+  fPublish: "段階的な投稿"
+  fDrafts: "下書きとテンプレート"
+  fWall: "作品管理ウォール"
+  open: "拡張機能を見る"
+userRole:
+  user: "一般ユーザー"
+  current: "現在"
+  limitedCan: "コメント、フォーラムの投稿・返信、作品のアップロードができます"
+  limitedReview: "投稿した内容はモデレーターの審査待ち：数分〜数日"
+  limitedPromote: "昇格の決め手はコメントとフォーラムの返信：承認が十分に増えると自動で一般ユーザーに。動画や画像のアップロードで上がるわけではありません"
+  limitedBanned: "停止歴のあるアカウントはここになり、自動昇格しません"
+  restrictedBasic: "サイトの最も基本的な機能のみ"
+  restrictedNoInteract: "他のユーザーとは一切やり取りできません"
+  restrictedWho: "停止されたアカウントや特別な場合"
+  admin: "管理者"
+  adminDesc: "サイトのすべての機能を使えます。"
+  officer: "オフィサー"
+  officerDesc: "ページやルールなどの管理機能を扱い、最も強い処理権限を持ちます。"
+  moderator: "モデレーター"
+  moderatorDesc: "基本的なモデレーションを担当：ユーザーの停止、投稿の編集や削除。"
+  janitor: "コミュニティアシスタント"
+  janitorDesc: "一般には見えないページ（非公開動画や管理パネルなど）にアクセスでき、警告を出せます。プレミアムの特典もすべて付きます。"
+  limited: "制限付き"
+  restricted: "制約付き"
+donate:
+  button: "投げ銭"
+  title: "${name} を応援"
+  lead: "Iwara の投げ銭はサイト内通貨 Wura で行い、ウェブ版で手続きします。"
+  step1Title: "Wura を用意"
+  step1: "Iwara ショップで Wura バウチャーを購入します。コードはメールで届きます"
+  step2Title: "ウォレットに引き換え"
+  step2: "ウェブ版でコードを引き換えると、残高がウォレットに反映されます"
+  step3Title: "プロフィールで投げ銭"
+  step3: "${name} のプロフィールを開き「寄付」を押して、金額とメッセージを入力します"
+  whatIsWura: "Wura とは？"
+  loadFailed: "説明を読み込めませんでした。ウェブ版でご確認ください"
+  openWeb: "ウェブ版で投げ銭する"
+  whyOnlySome: "このボタンがある作者とない作者がいるのはなぜ？投げ銭を受け取れるのは Iwara の「${program}」に参加した作者だけなので、その作者の動画・ギャラリー・プロフィールにだけ表示されます。"
+  programName: "クリエイタープログラム"
+tagPicker:
+  title: "タグ"
+  searchHint: "タグを検索"
+  clearSearch: "検索をクリア"
+  translatedShort: "訳"
+  originalShort: "原"
+  showTranslated: "訳名で表示"
+  showOriginal: "原名で表示"
+  browseAll: "すべてのタグを見る"
+  browseByGroup: "グループ別に見る"
+  back: "戻る"
+  close: "閉じる"
+  recommended: "おすすめ"
+  allGroups: "すべてのグループ"
+  searchTitle: "検索"
+  noMatch: "一致するタグがありません"
+  unknownTag: "辞書にない"
+  exclude: "除外"
+  toInclude: "含めるに変更"
+  toExclude: "除外に変更"
+  select: "選択"
+  deselect: "選択を解除"
+  removeTag: "${name} を外す"
+  modeAll: "すべて"
+  modeAny: "いずれか"
+  modeLabel: "複数タグの一致条件"
+  clear: "クリア"
+  cancel: "キャンセル"
+  apply: "適用"
+  done: "完了"
+  selectedCount: "${n} 個選択中"
+  limitUsed: "${used} / ${limit} 使用中"
+  limitReached: "最大 ${limit} 個"
+  alreadyListed: "すでにリストにあります"
+  sameAs: "${name} と同じ"
+  otherBlock: "その他"
+  drillInto: "${name} の ${n} 個のタグ"
+  toc: "このページの目次"
+  needCategory: "カテゴリを選ぶ"
+  home:
+    pool: "よく使う"
+    recent: "最近"
+    used: "使ったことがある"
+    sens: "センシティブ"
+    folderTop: "フォルダ内のタグ"
+    hot: "人気"
+    mine: "マイよく使う"
+  work:
+    characters: "キャラクター"
+    sequels: "シリーズ · 続編"
+    others: "その他"
+  display:
+    actions: "タグの操作"
+    watch: "動画を見る"
+    favorite: "よく使う"
+    block: "ブロック"
+    copy: "コピー"
+    watchTag: "「${name}」の動画を見る"
+    addFavorite: "よく使うに追加"
+    removeFavorite: "よく使うから外す"
+    blockTag: "このタグをブロック"
+    copyId: "原名をコピー"
+    copied: "${id} をコピーしました"
+  manage:
+    blockTitle: "タグをブロック"
+    add: "追加"
+    replaceTitle: "タグを置き換え"
+    replace: "置き換え"
+    details: "詳細"
+    unblockTag: "このタグのブロックを解除"
+  groups(map):
+    work: "作品"
+    character: "キャラクター"
+    music: "音楽"
+    genre: "ジャンル"
+    appearance: "外見"
+    outfit: "服装"
+    adult: "成人向け"
+    creator: "作者"
+    format: "仕様"
+    category: "カテゴリ"
+    other: "その他"
+  subs(map):
+    work_game: "ゲーム"
+    work_anime_manga: "アニメ · マンガ"
+    work_vtuber: "VTuber"
+    work_vocal_synth: "バーチャルシンガー"
+    work_film_tv: "映画 · ドラマ"
+    work_other: "その他"
+    character_game: "ゲーム"
+    character_anime_manga: "アニメ · マンガ"
+    character_vtuber: "VTuber"
+    character_vocal_synth: "バーチャルシンガー"
+    character_film_tv: "映画 · ドラマ"
+    character_original: "オリジナル"
+    character_other: "その他"
+    music_song: "楽曲"
+    music_artist: "歌手 · グループ"
+    appearance_hair_eyes: "髪色 · 瞳の色"
+    appearance_body: "体型"
+    appearance_species: "種族 · ケモミミ"
+    appearance_other: "その他"
+    outfit_swimwear: "水着"
+    outfit_underwear: "下着"
+    outfit_uniform: "制服"
+    outfit_traditional: "伝統衣装"
+    outfit_costume: "コスチューム"
+    outfit_accessory: "アクセサリー"
+    outfit_exposure: "着衣の状態"
+    outfit_other: "その他"
+    act_sex: "セックス"
+    act_oral: "オーラル"
+    act_anal: "アナル"
+    act_masturbation: "オナニー"
+    act_toy: "おもちゃ"
+    act_group: "複数人"
+    act_position: "体位"
+    act_other: "その他の行為"
+    fetish_relationship: "関係性"
+    fetish_domination: "支配"
+    fetish_body: "身体"
+    fetish_fluid: "体液"
+    fetish_monster: "異種"
+    fetish_other: "その他の性癖"
+    genre_dance: "ダンス"
+    genre_story: "ストーリー"
+    genre_music_video: "MV · 踊ってみた"
+    genre_animation: "画風 · アニメーション"
+    genre_parody: "パロディ"
+    genre_setting: "シチュエーション · 季節行事"
+    genre_other: "その他"
+    format_quality: "画質"
+    format_orientation: "画面比率"
+    format_camera: "カメラ · 視点"
+    format_vr: "VR"
+    format_tool: "ツール"
+    format_other: "その他"

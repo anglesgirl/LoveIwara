@@ -1,14 +1,46 @@
 // ignore_for_file: constant_identifier_names
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:i_iwara/app/models/sort.model.dart';
 import 'package:i_iwara/i18n/strings.g.dart';
 
 class CommonConstants {
   CommonConstants._internal();
 
-  // 应用版本
-  static const String VERSION = '0.5.0';
+  // 应用版本（semver 部分，不含 build 号）
+  //
+  // ⛔ 版本号在这个仓库里有三份真相：pubspec.yaml 的 `version:`、这里、以及
+  //    update_logs.yaml 的 currentVersion，全靠手改。漏改这里的后果是**静默**的
+  //    ——更新检测拿的就是它，要么永远提示有更新，要么永远不提示。
+  //    test/app/services/version_metadata_test.dart 是挡住这件事的闸门。
+  static const String VERSION = '0.9.0';
+
+  /// 构建号，对应 pubspec.yaml `version: x.y.z+N` 里的 `N`。
+  ///
+  /// 存在的理由：同一个 semver 重新打包（热修）只有 build 号变。少了它，
+  /// `0.5.1+3 → 0.5.1+4` 这种发布**在更新检测里是隐形的**。
+  /// 参与比较的规则见 [AppVersion]（lib/utils/app_version.dart）。
+  static const int BUILD_NUMBER = 6;
+
+  /// 完整版本号 `x.y.z+N`，只用于版本比较；展示给用户的仍然是 [VERSION]。
+  static const String FULL_VERSION = '$VERSION+$BUILD_NUMBER';
+
+  /// 打这个包的提交（完整 SHA）与 CI run id，由 CI 用 `--dart-define` 注入
+  /// （.github/workflows/build.yml 的 BUILD_DEFINES）；本地构建为空串。
+  ///
+  /// 存在的理由：同一个 [FULL_VERSION] 会有很多次 CI 包，报障日志里只有版本号时
+  /// 分不清用户装的是哪一个——2026-10-29 一份闪退日志就因此误判了用户的构建。
+  static const String BUILD_COMMIT = String.fromEnvironment('BUILD_COMMIT');
+  static const String BUILD_RUN_ID = String.fromEnvironment('BUILD_RUN_ID');
+
+  /// 一眼可读的构建标识，如 `456b9564 · run 40538694493`；本地构建为 `local`。
+  static String get buildTag {
+    if (BUILD_COMMIT.isEmpty) return 'local';
+    final commit = BUILD_COMMIT.length > 8
+        ? BUILD_COMMIT.substring(0, 8)
+        : BUILD_COMMIT;
+    return BUILD_RUN_ID.isEmpty ? commit : '$commit · run $BUILD_RUN_ID';
+  }
 
   // 应用名称
   static String? applicationName = 'i_iwara';
@@ -19,18 +51,24 @@ class CommonConstants {
   static String packageName = 'm.c.g.a.i_iwara';
 
   // 原生文件处理 MethodChannel 名（须与 MainActivity.kt 的 FILE_HANDLER_CHANNEL 一致）
-  static const String fileHandlerChannelName = 'com.example.i_iwara/file_handler';
+  static const String fileHandlerChannelName =
+      'com.example.i_iwara/file_handler';
+
+  // Android MediaStore 查询与变更通知 MethodChannel。
+  static const String androidMediaStoreChannelName =
+      'com.example.i_iwara/media_store';
 
   static String webName = 'iwara';
 
   // 应用图标路径
   static String launcherIconPath = 'assets/icon/launcher_icon_v2.png';
 
-  // 默认语言占位符，如果修改的话，注意 @{link /lib/xxxi18n.yml} 文件中对应的翻译
-  static String defaultLanguagePlaceholder = '[TL]';
-
   // 网站基础URL
   static const String iwaraBaseUrl = 'https://www.iwara.tv';
+
+  /// 我们给创作者做的浏览器插件（下载与安装页）
+  static const String iwaraEnhancedUrl =
+      'https://foxsensei001.github.io/iwara-enhanced/';
 
   // 网站domain
   static const String iwaraDomain = 'iwara.tv';
@@ -58,6 +96,13 @@ class CommonConstants {
   // 图片资源基础URL
   static const String iwaraImageBaseUrl = 'https://i.iwara.tv';
 
+  /// 文件资源基础 URL。
+  ///
+  /// 与 [iwaraImageBaseUrl] 是同一套存储（同一个 id/name 取回来的字节一模一样），
+  /// 区别只在 WAF：`i.iwara.tv` 对**路径以视频扩展名结尾**的请求一律回 Cloudflare
+  /// 的「Just a moment...」挑战页，理由与实测数据写在 `MediaFile.baseUrl` 上。
+  static const String iwaraFileBaseUrl = 'https://files.iwara.tv';
+
   // Iwara 标签本地化映射 —— 打包内的兜底资源（离线可用）
   static const String iwaraTagsLocalizationAsset =
       'assets/data/iwara_tags.min.json';
@@ -73,6 +118,15 @@ class CommonConstants {
   // Oreno3d 元数据本地化映射 —— jsDelivr CDN（指向本仓库 tool/data 下的快照，便于热更新词库）
   static const String oreno3dTagsLocalizationCdnUrl =
       'https://cdn.jsdelivr.net/gh/FoxSensei001/LoveIwara@master/tool/data/oreno3d_tags/oreno3d_tags.min.json';
+
+  // AI 供应商与模型目录 —— 打包内兜底资源（离线可用）
+  // 生成脚本与出处见 tool/data/ai_catalog/（上游是 Cherry Studio 的 provider-registry，MIT）
+  static const String aiCatalogAsset = 'assets/data/ai_catalog.min.json';
+
+  // AI 目录 —— jsDelivr CDN。⭐ 走它之后「某家换了地址」「出了新模型」推到 master
+  // 就到位，不用发版；与上面两份词库共用 TagDictionaryFetcher 那套拉取/缓存。
+  static const String aiCatalogCdnUrl =
+      'https://cdn.jsdelivr.net/gh/FoxSensei001/LoveIwara@master/tool/data/ai_catalog/ai_catalog.min.json';
 
   // 是否设置过亮度
   static bool isSetBrightness = false;
@@ -368,6 +422,13 @@ class ApiConstants {
   // 用户发帖子冷却时间
   static String userPostCooldown() => '/user/post/cooldown';
 
+  // 投票详情（未登录可读；登录后多一个本人所投选项的 `vote`）
+  static String poll(String id) => '/poll/$id';
+
+  // 投票（成功 201、返回体为空）
+  static String pollVote(String pollId, int optionId) =>
+      '/poll/$pollId/vote/$optionId';
+
   // 论坛帖子冷却时间
   static String forumThreadCooldown() => '/user/forumThread/cooldown';
 
@@ -469,4 +530,12 @@ enum SortId {
   it,
   pt,
   ru,
+  // 本机文件列表专用 tab 身份，不会发送给线上接口。
+  localAdded,
+  localPlayed,
+  localName,
+  localDuration,
+  localSize,
+  localFolder,
+  localCount,
 }

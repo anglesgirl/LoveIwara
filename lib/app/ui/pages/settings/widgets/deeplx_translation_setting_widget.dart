@@ -1,11 +1,16 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_iwara/app/models/api_result.model.dart';
 import 'package:i_iwara/app/services/config_service.dart';
 import 'package:i_iwara/app/services/translation_service.dart';
 import 'package:i_iwara/app/ui/pages/settings/widgets/settings_app_bar.dart';
+import 'package:i_iwara/app/ui/pages/settings/widgets/glass_setting_tiles.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_alert_dialog.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_composer.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_dropdown_field.dart';
 import 'package:i_iwara/app/ui/widgets/media_query_insets_fix.dart';
+import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/utils/logger_utils.dart';
 import 'dart:convert';
@@ -53,8 +58,6 @@ class _DeepLXTranslationSettingsWidgetState
   bool _hasTested = false;
   AITestResult? _testResult;
   String _selectedEndpointType = 'Free';
-  bool _obscureApiKey = true;
-  bool _obscureDlSession = true;
 
   // Constants
   final List<String> _endpointTypes = ['Free', 'Pro', 'Official'];
@@ -151,17 +154,13 @@ class _DeepLXTranslationSettingsWidgetState
   }
 
   void _showValidationDialog() {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(slang.t.translation.needVerification),
-        content: Text(slang.t.translation.needVerificationContent),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(slang.t.translation.confirm),
-          ),
-        ],
+    showAppDialog(
+      Builder(
+        builder: (context) => GlassAlertDialog(
+          title: slang.t.translation.needVerification,
+          content: Text(slang.t.translation.needVerificationContent),
+          actions: [GlassDialogAction.pop(label: slang.t.translation.confirm)],
+        ),
       ),
     );
   }
@@ -181,12 +180,9 @@ class _DeepLXTranslationSettingsWidgetState
   Widget build(BuildContext context) {
     return Form(
       key: _formKey,
-      child: CustomScrollView(
+      child: GlassSettingsScaffold(
+        title: slang.t.translation.deeplxTranslation,
         slivers: [
-          BlurredSliverAppBar(
-            title: slang.t.translation.deeplxTranslation,
-            isWideScreen: widget.isWideScreen,
-          ),
           SliverPadding(
             padding: const EdgeInsets.all(16),
             sliver: SliverLayoutBuilder(
@@ -474,16 +470,8 @@ class _DeepLXTranslationSettingsWidgetState
           ],
         ),
         const SizedBox(height: 8),
-        DropdownButtonFormField<String>(
-          initialValue: _selectedEndpointType,
-          isExpanded: true,
-          decoration: InputDecoration(
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 8,
-            ),
-          ),
+        GlassDropdownField<String>(
+          value: _selectedEndpointType,
           items: _endpointTypes.map((type) {
             String description;
             switch (type) {
@@ -499,14 +487,7 @@ class _DeepLXTranslationSettingsWidgetState
               default:
                 description = type;
             }
-            return DropdownMenuItem<String>(
-              value: type,
-              child: Text(
-                description,
-                overflow: TextOverflow.ellipsis,
-                maxLines: 1,
-              ),
-            );
+            return GlassDropdownItem(value: type, label: description);
           }).toList(),
           onChanged: (value) {
             if (value != null) {
@@ -611,33 +592,34 @@ class _DeepLXTranslationSettingsWidgetState
           ],
         ),
         const SizedBox(height: 8),
-        TextFormField(
-          controller: controller,
-          decoration: InputDecoration(
-            hintText: hintText,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 8,
+        GlassInputSurface(
+          borderRadius: 12,
+          child: TextFormField(
+            controller: controller,
+            decoration: glassFieldDecoration(context, hint: hintText).copyWith(
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 8,
+              ),
+              helperText: helperText,
+              helperMaxLines: 2,
             ),
-            helperText: helperText,
-            helperMaxLines: 2,
+            validator: (value) {
+              if (configKey == ConfigKey.DEEPLX_BASE_URL &&
+                  (value == null || value.trim().isEmpty)) {
+                return slang.t.translation.serverAddress.isEmpty
+                    ? slang.t.translation.thisFieldCannotBeEmpty
+                    : slang.t.translation.serverAddress;
+              }
+              return null;
+            },
+            onChanged: (value) {
+              configService[configKey] = value;
+              if (configKey == ConfigKey.DEEPLX_BASE_URL) {
+                _onSettingsChanged(); // Reset status
+              }
+            },
           ),
-          validator: (value) {
-            if (configKey == ConfigKey.DEEPLX_BASE_URL &&
-                (value == null || value.trim().isEmpty)) {
-              return slang.t.translation.serverAddress.isEmpty
-                  ? slang.t.translation.thisFieldCannotBeEmpty
-                  : slang.t.translation.serverAddress;
-            }
-            return null;
-          },
-          onChanged: (value) {
-            configService[configKey] = value;
-            if (configKey == ConfigKey.DEEPLX_BASE_URL) {
-              _onSettingsChanged(); // Reset status
-            }
-          },
         ),
       ],
     );
@@ -664,30 +646,32 @@ class _DeepLXTranslationSettingsWidgetState
           ],
         ),
         const SizedBox(height: 8),
-        TextFormField(
-          controller: _apiKeyController,
-          obscureText: _obscureApiKey,
-          decoration: InputDecoration(
-            hintText: slang.t.translation.apiKeyOptionalHint,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 8,
-            ),
-            suffixIcon: IconButton(
-              icon: Icon(
-                _obscureApiKey ? Icons.visibility : Icons.visibility_off,
-                size: 20,
-              ),
-              onPressed: () => setState(() => _obscureApiKey = !_obscureApiKey),
-            ),
-            helperText: slang.t.translation.apiKeyOptionalHelperText,
-            helperMaxLines: 2,
+        GlassInputSurface(
+          borderRadius: 12,
+          child: TextFormField(
+            controller: _apiKeyController,
+            // 不用密码模式：安卓上会弹系统安全键盘、粘贴不了剪贴板历史（用户 2026-12-10 要求）。
+            autocorrect: false,
+            // ⛔ 别加 enableSuggestions: false：Flutter 安卓引擎会把它映射成
+            // TYPE_TEXT_VARIATION_VISIBLE_PASSWORD，国内 ROM 照样弹安全键盘。
+            style: const TextStyle(fontFamily: 'monospace'),
+            decoration:
+                glassFieldDecoration(
+                  context,
+                  hint: slang.t.translation.apiKeyOptionalHint,
+                ).copyWith(
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                  helperText: slang.t.translation.apiKeyOptionalHelperText,
+                  helperMaxLines: 2,
+                ),
+            onChanged: (value) {
+              configService[ConfigKey.DEEPLX_API_KEY] = value;
+              _onSettingsChanged();
+            },
           ),
-          onChanged: (value) {
-            configService[ConfigKey.DEEPLX_API_KEY] = value;
-            _onSettingsChanged();
-          },
         ),
       ],
     );
@@ -714,38 +698,39 @@ class _DeepLXTranslationSettingsWidgetState
           ],
         ),
         const SizedBox(height: 8),
-        TextFormField(
-          controller: _dlSessionController,
-          obscureText: _obscureDlSession,
-          decoration: InputDecoration(
-            hintText: slang.t.translation.dlSessionHint,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 8,
-            ),
-            suffixIcon: IconButton(
-              icon: Icon(
-                _obscureDlSession ? Icons.visibility : Icons.visibility_off,
-                size: 20,
-              ),
-              onPressed: () =>
-                  setState(() => _obscureDlSession = !_obscureDlSession),
-            ),
-            helperText: slang.t.translation.dlSessionHelperText,
-            helperMaxLines: 2,
+        GlassInputSurface(
+          borderRadius: 12,
+          child: TextFormField(
+            controller: _dlSessionController,
+            // 不用密码模式：安卓上会弹系统安全键盘、粘贴不了剪贴板历史（用户 2026-12-10 要求）。
+            autocorrect: false,
+            // ⛔ 别加 enableSuggestions: false：Flutter 安卓引擎会把它映射成
+            // TYPE_TEXT_VARIATION_VISIBLE_PASSWORD，国内 ROM 照样弹安全键盘。
+            style: const TextStyle(fontFamily: 'monospace'),
+            decoration:
+                glassFieldDecoration(
+                  context,
+                  hint: slang.t.translation.dlSessionHint,
+                ).copyWith(
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                  helperText: slang.t.translation.dlSessionHelperText,
+                  helperMaxLines: 2,
+                ),
+            validator: (value) {
+              if (_selectedEndpointType == 'Pro' &&
+                  (value == null || value.trim().isEmpty)) {
+                return slang.t.translation.proModeRequiresDlSession;
+              }
+              return null;
+            },
+            onChanged: (value) {
+              configService[ConfigKey.DEEPLX_DL_SESSION] = value;
+              _onSettingsChanged();
+            },
           ),
-          validator: (value) {
-            if (_selectedEndpointType == 'Pro' &&
-                (value == null || value.trim().isEmpty)) {
-              return slang.t.translation.proModeRequiresDlSession;
-            }
-            return null;
-          },
-          onChanged: (value) {
-            configService[ConfigKey.DEEPLX_DL_SESSION] = value;
-            _onSettingsChanged();
-          },
         ),
       ],
     );
@@ -971,7 +956,8 @@ class _DeepLXTranslationSettingsWidgetState
       elevation: 2,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      child: SwitchListTile(
+      child: GlassSwitchItem(
+        icon: Icons.translate,
         title: Text(
           slang.t.translation.enableDeepLXTranslation,
           style: Theme.of(context).textTheme.titleMedium,
@@ -984,10 +970,6 @@ class _DeepLXTranslationSettingsWidgetState
         ),
         value: _isDeepLXEnabled,
         onChanged: _handleSwitchChange,
-        secondary: Icon(
-          Icons.translate,
-          color: Theme.of(context).colorScheme.primary,
-        ),
       ),
     );
   }

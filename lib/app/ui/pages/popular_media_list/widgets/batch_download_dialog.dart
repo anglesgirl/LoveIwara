@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_alert_dialog.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/models/video.model.dart';
 import 'package:i_iwara/app/models/image.model.dart';
@@ -6,11 +7,12 @@ import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/services/batch_download_service.dart';
 import 'package:i_iwara/app/services/config_service.dart';
 import 'package:i_iwara/app/ui/pages/download/widgets/download_category_picker.dart';
-import 'package:i_iwara/app/ui/widgets/md_toast_widget.dart';
+import 'package:i_iwara/app/ui/pages/download/widgets/download_manager_shortcut_button.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
-import 'package:oktoast/oktoast.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/app/utils/show_app_dialog.dart';
+import 'package:i_iwara/utils/common_utils.dart';
 
 /// 批量下载对话框
 /// 包含三个阶段：清晰度选择、下载进度、下载结果
@@ -106,8 +108,14 @@ class _BatchDownloadDialogState<T> extends State<BatchDownloadDialog<T>> {
 
     LogUtils.d('构建批量下载对话框, 阶段: $_phase, 标题: $title', 'BatchDownloadDialog');
 
-    return AlertDialog(
-      title: Text(title.isNotEmpty ? title : t.download.batchDownload.title),
+    return GlassAlertDialog(
+      title: title.isNotEmpty ? title : t.download.batchDownload.title,
+      // 下载进行中不给：弹窗一关，`mounted` 随之落空，批量任务的结果阶段与
+      // `onComplete`（清空选择）就都没人接了；而不关就跳转，弹窗会盖在下载页
+      // 上面。两头都不安全，这一阶段只留「取消」。
+      titleActions: _phase == _DialogPhase.downloading
+          ? const []
+          : downloadDialogShortcutButtons,
       content: SizedBox(
         width: 400, // 给予一个基础宽度，防止 layout 问题
         child: SingleChildScrollView(child: _buildContent(context, t)),
@@ -189,7 +197,7 @@ class _BatchDownloadDialogState<T> extends State<BatchDownloadDialog<T>> {
               children: List.generate(_qualityOptions.length, (index) {
                 final quality = _qualityOptions[index];
                 return RadioListTile<String>(
-                  title: Text(quality),
+                  title: Text(CommonUtils.getQualityDisplayLabel(t, quality)),
                   value: quality,
                   dense: true,
                   contentPadding: EdgeInsets.zero,
@@ -448,39 +456,45 @@ class _BatchDownloadDialogState<T> extends State<BatchDownloadDialog<T>> {
     }
   }
 
-  List<Widget> _buildActions(slang.Translations t) {
+  List<GlassDialogAction> _buildActions(slang.Translations t) {
     switch (_phase) {
       case _DialogPhase.selectQuality:
         return [
-          TextButton(
+          GlassDialogAction(
+            label: t.common.cancel,
+            emphasized: false,
             onPressed: () => AppService.tryPop(),
-            child: Text(t.common.cancel),
           ),
-          FilledButton(
+          GlassDialogAction(
+            label: t.download.batchDownload.startDownload,
             onPressed: _startDownload,
-            child: Text(t.download.batchDownload.startDownload),
           ),
         ];
       case _DialogPhase.downloading:
         return [
-          TextButton(onPressed: _cancelDownload, child: Text(t.common.cancel)),
+          GlassDialogAction(
+            label: t.common.cancel,
+            emphasized: false,
+            onPressed: _cancelDownload,
+          ),
         ];
       case _DialogPhase.result:
         return [
-          TextButton(
+          GlassDialogAction(
+            label: t.download.viewDownloadList,
+            emphasized: false,
             onPressed: () {
               AppService.tryPop();
               widget.onComplete?.call(); // 清空选择
               NaviService.navigateToDownloadTaskListPage();
             },
-            child: Text(t.download.viewDownloadList),
           ),
-          FilledButton(
+          GlassDialogAction(
+            label: t.common.confirm,
             onPressed: () {
               AppService.tryPop();
               widget.onComplete?.call();
             },
-            child: Text(t.common.confirm),
           ),
         ];
     }
@@ -544,13 +558,12 @@ class _BatchDownloadDialogState<T> extends State<BatchDownloadDialog<T>> {
         stack: stack,
       );
       if (mounted) {
-        showToastWidget(
-          MDToastWidget(
-            message: slang.t.download.batchDownload
-                .batchDownloadFailedWithException(exception: e.toString()),
-            type: MDToastType.error,
+        showAppToast(
+          slang.t.download.batchDownload.batchDownloadFailedWithException(
+            exception: e.toString(),
           ),
-          position: ToastPosition.top,
+          type: AppToastType.error,
+          position: AppToastPosition.top,
         );
         AppService.tryPop();
       }

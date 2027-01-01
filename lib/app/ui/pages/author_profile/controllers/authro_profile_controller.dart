@@ -1,15 +1,17 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:get/get.dart';
-import 'package:i_iwara/app/ui/widgets/md_toast_widget.dart';
+import 'package:i_iwara/app/services/signature_service.dart';
+import 'package:i_iwara/utils/rx_ever.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/i18n/strings.g.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
-import 'package:oktoast/oktoast.dart';
 
 import '../../../../../common/constants.dart';
 import '../../../../models/api_request_access.model.dart';
 import '../../../../models/api_result.model.dart';
 import '../../../../models/user.model.dart';
 import '../../../../services/api_service.dart';
+import '../../../../services/following_index.dart';
 import '../../../../services/user_service.dart';
 import '../../comment/controllers/comment_controller.dart';
 
@@ -39,12 +41,16 @@ class AuthorProfileController extends GetxController {
   void _bindCommentController(String authorId) {
     if (Get.isRegistered<CommentController>(tag: authorId)) {
       commentController = Get.find<CommentController>(tag: authorId);
-      return;
+    } else {
+      commentController = Get.put(
+        CommentController(id: authorId, type: CommentType.profile),
+        tag: authorId,
+      );
     }
-    commentController = Get.put(
-      CommentController(id: authorId, type: CommentType.profile),
-      tag: authorId,
-    );
+    // 小尾巴的上下文：作者页上没有「作品」，只有这个人——`{author}` 指的就是
+    // 留言板的主人。重新绑定时也要重挂，那条闭包认的是当前这位作者。
+    commentController.signatureContextBuilder = () =>
+        SignatureContext(author: author.value?.name);
   }
 
   @override
@@ -54,7 +60,7 @@ class AuthorProfileController extends GetxController {
 
     initFetch();
 
-    worker = ever(_userService.currentUser, (user) {
+    worker = rxEver(_userService.currentUser, (user) {
       if (user != null) {
         fetchRelationshipStatus();
       }
@@ -100,6 +106,15 @@ class AuthorProfileController extends GetxController {
         requestAccess: ApiRequestAccess.optionalAuthShortWait,
       );
       author.value = User.fromJson(authorData.data['user']);
+      // 个人页接口给的 following 是准的（列表接口的一律是 false）：记下来给头像的关注徽章用。
+      // 只记 true：匿名兜底读到的 following 也是 false，不能拿来抹掉已知的关注
+      if (author.value!.following) {
+        FollowingIndex.instance.record(
+          _userService.currentUser.value?.id,
+          author.value!.id,
+          true,
+        );
+      }
       _bindCommentController(author.value!.id);
       authorDescription.value = authorData.data['body'];
       var header = authorData.data['header'];
@@ -180,9 +195,10 @@ class AuthorProfileController extends GetxController {
     try {
       ApiResult res = await _userService.followUser(userId);
       if (!res.isSuccess) {
-        showToastWidget(
-          MDToastWidget(message: res.message, type: MDToastType.error),
-          position: ToastPosition.bottom,
+        showAppToast(
+          res.message,
+          type: AppToastType.error,
+          position: AppToastPosition.bottom,
         );
         return;
       }
@@ -203,9 +219,10 @@ class AuthorProfileController extends GetxController {
     try {
       ApiResult res = await _userService.unfollowUser(userId);
       if (!res.isSuccess) {
-        showToastWidget(
-          MDToastWidget(message: res.message, type: MDToastType.error),
-          position: ToastPosition.bottom,
+        showAppToast(
+          res.message,
+          type: AppToastType.error,
+          position: AppToastPosition.bottom,
         );
         return;
       }

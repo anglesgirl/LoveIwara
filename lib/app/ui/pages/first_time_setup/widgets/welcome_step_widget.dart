@@ -1,14 +1,17 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
-import 'package:i_iwara/app/services/config_service.dart';
 import 'package:i_iwara/app/services/app_service.dart';
+import 'package:i_iwara/app/services/config_service.dart';
+import 'package:i_iwara/app/ui/pages/first_time_setup/widgets/shared/layouts.dart';
+import 'package:i_iwara/app/ui/pages/first_time_setup/widgets/shared/setting_tiles.dart';
+import 'package:i_iwara/app/ui/pages/first_time_setup/widgets/shared/step_container.dart';
+import 'package:i_iwara/app/ui/pages/settings/widgets/glass_setting_tiles.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_alert_dialog.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
+import 'package:i_iwara/app/utils/show_app_dialog.dart';
+import 'package:i_iwara/common/constants.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/utils/common_utils.dart';
-import 'package:i_iwara/app/ui/widgets/md_toast_widget.dart';
-import 'package:oktoast/oktoast.dart';
-import 'package:i_iwara/common/constants.dart';
-import 'package:i_iwara/app/ui/pages/first_time_setup/widgets/shared/layouts.dart';
-import 'package:i_iwara/app/utils/show_app_dialog.dart';
 
 class WelcomeStepWidget extends StatelessWidget {
   final String title;
@@ -28,282 +31,95 @@ class WelcomeStepWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final configService = Get.find<ConfigService>();
 
-    return StepResponsiveScaffold(
-      desktopBuilder: (context, theme) =>
-          _buildDesktopLayout(context, theme, configService),
-      mobileBuilder: (context, theme, isNarrow) =>
-          _buildMobileLayout(context, theme, isNarrow, configService),
+    return StepPageLayout(
+      subtitle: subtitle,
+      description: description,
+      hero: const _AppIconHero(),
+      content: GlassSettingSection(
+        children: [
+          Obx(
+            () => StepActionTile(
+              icon: Icons.language,
+              title: slang.t.settings.language,
+              value: _languageOptions[_currentLocaleKey(configService)] ?? '',
+              valueHighlighted:
+                  _currentLocaleKey(configService) != _systemLocaleKey,
+              onTap: () => _showLanguageDialog(context, configService),
+            ),
+          ),
+        ],
+      ),
+      tip: StepTipBanner.info(
+        slang.t.firstTimeSetup.common.settingsChangeableTip,
+      ),
     );
   }
 
-  Widget _buildDesktopLayout(
-    BuildContext context,
-    ThemeData theme,
-    ConfigService configService,
-  ) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          flex: 1,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // 副标题
-              Text(
-                subtitle,
-                style: theme.textTheme.displaySmall?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: theme.colorScheme.onSurface,
-                ),
-              ),
-              const SizedBox(height: 24),
-              // 描述
-              Text(
-                description,
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                  height: 1.5,
-                ),
-              ),
-              const SizedBox(height: 24),
-              _buildLanguageSelector(context, theme, false, configService),
-            ],
-          ),
-        ),
-        const SizedBox(width: 80),
-        Expanded(
-          flex: 1,
-          child: Container(
-            alignment: Alignment.center,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(16),
-              child: Image.asset(
-                CommonConstants.launcherIconPath,
-                width: 120,
-                height: 120,
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
+  static const String _systemLocaleKey = 'system';
 
-  Widget _buildMobileLayout(
-    BuildContext context,
-    ThemeData theme,
-    bool isNarrow,
-    ConfigService configService,
-  ) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(height: isNarrow ? 16 : 24),
-        // 应用图标
-        Center(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(16),
-            child: Image.asset(
-              CommonConstants.launcherIconPath,
-              width: isNarrow ? 72 : 96,
-              height: isNarrow ? 72 : 96,
-            ),
-          ),
-        ),
-        SizedBox(height: isNarrow ? 20 : 32),
-        // 副标题
-        Text(
-          subtitle,
-          style:
-              (isNarrow
-                      ? theme.textTheme.titleMedium
-                      : theme.textTheme.headlineSmall)
-                  ?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: theme.colorScheme.onSurface,
-                  ),
-        ),
-        SizedBox(height: isNarrow ? 20 : 32),
-        // 描述
-        Text(
-          description,
-          style: theme.textTheme.bodyLarge?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-            height: 1.5,
-          ),
-        ),
-        SizedBox(height: isNarrow ? 16 : 24),
-        _buildLanguageSelector(context, theme, isNarrow, configService),
-      ],
-    );
-  }
-
-  // 语言选择控件（符合 Step Widget 的风格）
-  Widget _buildLanguageSelector(
-    BuildContext context,
-    ThemeData theme,
-    bool isNarrow,
-    ConfigService configService,
-  ) {
-    return Obx(() {
-      final currentLabel =
-          _languageOptions[_currentLocaleKey(configService)] ?? '';
-      return Container(
-        padding: EdgeInsets.all(isNarrow ? 12 : 16),
-        decoration: BoxDecoration(
-          color: theme.colorScheme.surface,
-          borderRadius: BorderRadius.circular(isNarrow ? 12 : 16),
-          border: Border.all(
-            color: theme.colorScheme.outline.withValues(alpha: 0.2),
-          ),
-        ),
-        child: Row(
-          children: [
-            Container(
-              padding: EdgeInsets.all(isNarrow ? 6 : 8),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.surfaceContainer,
-                borderRadius: BorderRadius.circular(isNarrow ? 8 : 10),
-              ),
-              child: Icon(
-                Icons.language,
-                size: isNarrow ? 18 : 20,
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-            SizedBox(width: isNarrow ? 12 : 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    slang.t.settings.language,
-                    style:
-                        (isNarrow
-                                ? theme.textTheme.bodyMedium
-                                : theme.textTheme.titleSmall)
-                            ?.copyWith(
-                              fontWeight: FontWeight.w600,
-                              color: theme.colorScheme.onSurface,
-                            ),
-                  ),
-                  SizedBox(height: isNarrow ? 2 : 4),
-                  Text(
-                    currentLabel,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(width: isNarrow ? 12 : 16),
-            TextButton.icon(
-              onPressed: () => _showLanguageDialog(context, configService),
-              icon: const Icon(Icons.edit_outlined, size: 16),
-              label: Text('修改'),
-            ),
-          ],
-        ),
-      );
-    });
-  }
-
-  // 跟随系统文案
-  static const Map<String, String> _followSystemTexts = {
-    'en': 'Follow System',
-    'ja': 'システムに従う',
-    'zh-CN': '跟随系统',
-    'zh-TW': '跟隨系統',
-  };
-
+  // 语言列表就地由 slang 生成：新增语言只要往 lib/i18n 丢一份 yaml，这里零改动。
+  // 与设置页同一套口径：每项显示**那门语言自己的母语名**，「跟随系统」用
+  // **设备语言**说，都不能走 `slang.t`（那只给当前语言）。读之前先
+  // `CommonUtils.ensureAllAppLocalesLoaded()`，否则没加载过的语言会静默退回英文。
   Map<String, String> get _languageOptions => {
-    'system': _getFollowSystemText(),
-    'en': 'English',
-    'ja': '日本語',
-    'zh-CN': '简体中文',
-    'zh-TW': '繁体中文',
+    _systemLocaleKey: _getFollowSystemText(),
+    // 顺序走 CommonUtils.appLocaleDisplayOrder（英/日/简/繁优先，其余按二次元受众规模），
+    // 不用 AppLocale.values 的字母序；新增语言会由 orderedAppLocales 兜底补在末尾。
+    for (final locale in CommonUtils.orderedAppLocales)
+      locale.languageTag: locale.translations.settings.languageNativeName,
   };
 
+  // 跟随系统文案；设备语言没适配时 parse 会退回 en
   String _getFollowSystemText() {
-    final deviceLocale = CommonUtils.getDeviceLocale();
-    return _followSystemTexts[deviceLocale] ?? _followSystemTexts['en']!;
+    final deviceLocale = slang.AppLocaleUtils.parse(
+      CommonUtils.getDeviceLocale(),
+    );
+    return deviceLocale.translations.settings.followSystemLanguage;
   }
 
   String _currentLocaleKey(ConfigService configService) {
-    return configService[ConfigKey.APPLICATION_LOCALE] ?? 'system';
+    return configService[ConfigKey.APPLICATION_LOCALE] ?? _systemLocaleKey;
   }
 
-  void _showLanguageDialog(BuildContext context, ConfigService configService) {
+  Future<void> _showLanguageDialog(
+    BuildContext context,
+    ConfigService configService,
+  ) async {
+    // 列表要显示每门语言自己的母语名，先确保所有语言的译文都加载好（幂等）。
+    await CommonUtils.ensureAllAppLocalesLoaded();
+    if (!context.mounted) return;
+
     showAppDialog(
-      AlertDialog(
-        title: Row(
-          children: [
-            const Icon(Icons.language),
-            const SizedBox(width: 8),
-            Text(slang.t.settings.language),
-          ],
-        ),
+      GlassAlertDialog(
+        title: slang.t.settings.language,
+        // ⛔ 列表现在是「跟随系统 + 12 门语言」13 行，比面板高：小屏 / 横屏下
+        // 这个 Column 会直接 RenderFlex overflow（375x667 溢出 117px、
+        // 844x390 溢出 374px）。装得下时与不加 `scrollable` 完全一致
+        // （面板尺寸实测不变），装不下才滚。
+        scrollable: true,
         content: SizedBox(
-          width: double.minPositive,
+          width: double.maxFinite,
           child: Obx(
-            () => ConstrainedBox(
-              constraints: const BoxConstraints(maxHeight: 360),
-              child: RadioGroup<String>(
-                groupValue: configService[ConfigKey.APPLICATION_LOCALE],
-                onChanged: (String? value) async {
-                  if (value != null) {
-                    configService.updateApplicationLocale(value);
-                    if (value == 'system') {
-                      slang.LocaleSettings.useDeviceLocale();
-                    } else {
-                      slang.AppLocale? targetLocale;
-                      for (final locale in slang.AppLocale.values) {
-                        if (locale.languageTag.toLowerCase() ==
-                            value.toLowerCase()) {
-                          targetLocale = locale;
-                          break;
-                        }
-                      }
-                      if (targetLocale != null) {
-                        slang.LocaleSettings.setLocale(targetLocale);
-                      }
-                    }
-                    Get.forceAppUpdate();
-
-                    final String message = _resolveLanguageChangedMessage(
-                      value,
-                    );
-                    showToastWidget(
-                      MDToastWidget(
-                        message: message,
-                        type: MDToastType.success,
-                      ),
-                    );
-
-                    AppService.tryPop();
-                  }
-                },
-                child: ListView(
-                  shrinkWrap: true,
-                  children: _languageOptions.entries.map((entry) {
-                    return RadioListTile<String>(
-                      title: Text(entry.value),
-                      value: entry.key,
-                      dense: true,
-                      contentPadding: EdgeInsets.zero,
-                    );
-                  }).toList(),
-                ),
-              ),
+            () => Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: _languageOptions.entries.map((entry) {
+                return GlassChoiceItem<String>(
+                  value: entry.key,
+                  groupValue: _currentLocaleKey(configService),
+                  title: Text(entry.value),
+                  onChanged: (value) =>
+                      _applyLanguage(context, configService, value),
+                );
+              }).toList(),
             ),
           ),
         ),
-        actions: <Widget>[
-          TextButton(
+        actions: <GlassDialogAction>[
+          GlassDialogAction(
+            label: slang.t.common.cancel,
+            emphasized: false,
             onPressed: () => AppService.tryPop(context: context),
-            child: Text(slang.t.common.cancel),
           ),
         ],
       ),
@@ -311,26 +127,67 @@ class WelcomeStepWidget extends StatelessWidget {
     );
   }
 
-  // 与设置页一致：根据选择值/系统语言确定提示文案
-  static const Map<String, String> _languageChangedMessages = {
-    'en':
-        'Language changed successfully, some features require restarting the app to take effect.',
-    'ja': '言語が正常に変更されました。一部の機能はアプリを再起動して有効にする必要があります。',
-    'zh-CN': '语言切换成功，部分功能需重启应用生效',
-    'zh-TW': '語言切換成功，部分功能需重啟應用生效',
-  };
-
-  String _resolveLanguageChangedMessage(String selectedValue) {
-    String localeKey = selectedValue;
-    if (localeKey == 'system') {
-      final deviceLocale = CommonUtils.getDeviceLocale();
-      if (_languageChangedMessages.containsKey(deviceLocale)) {
-        localeKey = deviceLocale;
-      } else {
-        localeKey = 'en';
+  void _applyLanguage(
+    BuildContext context,
+    ConfigService configService,
+    String value,
+  ) {
+    configService.updateApplicationLocale(value);
+    if (value == _systemLocaleKey) {
+      slang.LocaleSettings.useDeviceLocale();
+    } else {
+      slang.AppLocale? targetLocale;
+      for (final locale in slang.AppLocale.values) {
+        if (locale.languageTag.toLowerCase() == value.toLowerCase()) {
+          targetLocale = locale;
+          break;
+        }
+      }
+      if (targetLocale != null) {
+        slang.LocaleSettings.setLocale(targetLocale);
       }
     }
-    return _languageChangedMessages[localeKey] ??
-        _languageChangedMessages['en']!;
+    Get.forceAppUpdate();
+
+    showAppToast(
+      _resolveLanguageChangedMessage(value),
+      type: AppToastType.success,
+    );
+
+    AppService.tryPop();
+  }
+
+  // 与设置页一致：提示语用**刚切到的那门语言**显示——用户下一眼看到的就是它。
+  // 选「跟随系统」时，那门语言就是设备语言（没适配时 parse 会退回 en）。
+  String _resolveLanguageChangedMessage(String selectedValue) {
+    final targetLocale = slang.AppLocaleUtils.parse(
+      selectedValue == _systemLocaleKey
+          ? CommonUtils.getDeviceLocale()
+          : selectedValue,
+    );
+    return targetLocale.translations.settings.languageChangedMessage;
+  }
+}
+
+/// 欢迎步的应用图标。
+///
+/// 尺寸跟着断点走，圆角按尺寸的比例算（固定 16 的话，120 的图标看着是「切了
+/// 个角」，72 的又快成圆的了）。
+class _AppIconHero extends StatelessWidget {
+  const _AppIconHero();
+
+  @override
+  Widget build(BuildContext context) {
+    final double size = stepIsDesktop(context)
+        ? 120
+        : (stepIsNarrow(context) ? 72 : 96);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(size * 0.22),
+      child: Image.asset(
+        CommonConstants.launcherIconPath,
+        width: size,
+        height: size,
+      ),
+    );
   }
 }

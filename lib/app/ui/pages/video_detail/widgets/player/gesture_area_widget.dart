@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/common/constants.dart';
@@ -554,9 +554,7 @@ class GestureAreaState extends State<GestureArea>
         /// "当你使用一个没有颜色（即 color: null）的 Container 时，如果它没有子组件绘制任何内容，Flutter 可能不会为这个区域分配绘制层。这意味这个区域在视觉上是透明的，但在命中测试中也是"不可命中"的，因为没有实际的绘制内容。"
         /// 离谱奥
         color: Colors.transparent,
-        child: Stack(
-          children: [if (infoMessageWidget != null) infoMessageWidget],
-        ),
+        child: Stack(children: [?infoMessageWidget]),
       ),
     );
   }

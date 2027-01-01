@@ -47,22 +47,18 @@ personalProfile:
 
 # Tutorial Service
 tutorial:
-  specialFollowFeature: "Special Follow Feature"
-  specialFollowDescription: "This shows authors you follow specially. Go to video, gallery, or author detail pages, click the follow button, then select \"Add as Special Follow\"."
-  exampleAuthorInfoRow: "Example: Author Info Row"
-  authorName: "Author Name"
-  followed: "Followed"
-  specialFollowInstruction: "Click \"Followed\" button → Select \"Add as Special Follow\""
-  followButtonLocations: "Follow Button Locations:"
-  videoDetailPage: "Video Detail Page"
-  galleryDetailPage: "Gallery Detail Page"
-  authorDetailPage: "Author Detail Page"
-  afterSpecialFollow: "After Special Follow, you can quickly view the latest content of the author!"
-  specialFollowManagementTip: "Special Follow list can be managed in Sidebar - Following List - Special Follow List page"
-  skip: Skip
+  specialFollowFeature: "Special Follow"
+  specialFollowDescription: "Mark the authors you watch most as special follows, then jump straight to their latest uploads from here."
+  stepsTitle: "Three steps"
+  stepFollowAuthor: "Tap Follow on the author's video, gallery, or profile page."
+  stepPickSpecial: "Tap Followed again, then pick Special Follow from the menu."
+  stepSwitchHere: "Come back here and switch to that author with the avatar picker above."
+  specialFollowManagementTip: "Manage the special follow list under Sidebar - Following List - Special Follows."
+  gotIt: "Got it"
 
 common:
   sort: Sort
+  filter: Filter
   appName: Love Iwara
   ok: OK
   cancel: Cancel
@@ -72,7 +68,7 @@ common:
   visit: Visit
   loading: Loading...
   scrollToTop: Scroll to Top
-  privacyHint: Privacy content, not displayed
+  privacyHint: Privacy mode is on, content is hidden
   latest: Latest
   likesCount: Likes
   viewsCount: Views
@@ -105,7 +101,9 @@ common:
   success: Success
   commentDeletedSuccessfully: Comment Deleted Successfully
   commentUpdatedSuccessfully: Comment Updated Successfully
-  totalComments: '${count} Comments'
+  totalComments:
+    one: '${n} Comment'
+    other: '${n} Comments'
   writeYourCommentHere: Write your comment here...
   tmpNoReplies: No replies yet
   loadMore: Load More
@@ -116,9 +114,15 @@ common:
   translateFailedPleaseTryAgainLater: Translate failed, please try again later
   translationResult: Translation Result
   justNow: Just Now
-  minutesAgo: '${num} minutes ago'
-  hoursAgo: '${num} hours ago'
-  daysAgo: '${num} days ago'
+  minutesAgo:
+    one: '${n} minute ago'
+    other: '${n} minutes ago'
+  hoursAgo:
+    one: '${n} hour ago'
+    other: '${n} hours ago'
+  daysAgo:
+    one: '${n} day ago'
+    other: '${n} days ago'
   editedAt: '${num} edited'
   editComment: Edit Comment
   commentUpdated: Comment Updated
@@ -152,12 +156,15 @@ common:
   selectedRecords: 'Selected ${num} records'
   cancelSelectAll: Cancel Select All
   selectAll: Select All
+  invertSelection: Invert Selection
   exitEditMode: Exit Edit Mode
   areYouSureYouWantToDeleteSelectedItems: 'Are you sure you want to delete selected ${num} items?'
   searchHistoryRecords: Search History Records...
   settings: Settings
   subscriptions: Subscriptions
-  videoCount: '${num} videos'
+  videoCount:
+    one: '${n} video'
+    other: '${n} videos'
   share: Share
   areYouSureYouWantToShareThisPlaylist: Are you sure you want to share this playlist?
   editTitle: Edit Title
@@ -180,6 +187,8 @@ common:
   paused: Paused
   clear: Clear
   clearSelection: Clear Selection
+  selectItemsToContinue: Select items to continue
+  andMoreItems(num): 'and ${num} more'
   batchDelete: Batch Delete
   user: User
   post: Post
@@ -210,6 +219,10 @@ common:
   publishedAt: Published At
   externalVideo: External Video
   originalText: Original Text
+  translatedTag: "Translated"
+  translationText: "Translation"
+  alreadyInTargetLanguage: "Already in the target language"
+  translatingShort: "Translating"
   showOriginalText: Show Original Text
   showProcessedText: Show Processed Text
   preview: Preview
@@ -217,6 +230,9 @@ common:
   agree: Agree
   disagree: Disagree
   agreeToRules: Agree to Rules
+  tapToReread: 'Tap to read again'
+  rulesRequiredHint: 'Read and agree to the community rules before posting'
+  readAndAgree: 'Read & agree'
   # Base Input Dialog
   markdownSyntaxHelp: Markdown Syntax Help
   previewContent: Preview Content
@@ -241,6 +257,7 @@ common:
   lastSeenAt: 'Last seen ${str}'
   download: Download
   selectQuality: Select Quality
+  videoQualitySource: Source
   selectImageQuality: Select image quality
   imageQualityStandard: Standard
   imageQualityOriginal: Original
@@ -251,13 +268,17 @@ common:
   deleteRecordsInDateRangeConfirm: 'Are you sure you want to delete ${num} history records in this date range? This cannot be undone.'
   noHistoryRecordsInRange: No history records in this date range
   followSuccessClickAgainToSpecialFollow: Followed successfully, click again to special follow
+  specialFollowTip: Added to special follows — pick them from the selector at the top-right of the Subscriptions page for quick access
   exitConfirmTip: Are you sure you want to exit?
   error: Error
   taskRunning: "A task is already running, please wait."
   operationCancelled: "Operation cancelled."
   unsavedChanges: "You have unsaved changes"
-  specialFollowsManagementTip: Drag to reorder • Swipe left to remove
+  specialFollowsManagementTip: Drag the handle to reorder • Tap the button to remove
   specialFollowsManagement: Special Follows Management
+  removeSpecialFollow: Remove special follow
+  removeSpecialFollowConfirm: 'Remove ${name} from special follows?'
+  noSpecialFollows: No special follows yet
   createTimeDesc: Create Time Desc
   createTimeAsc: Create Time Asc
   # Pagination related
@@ -279,6 +300,7 @@ common:
   tagOriginalKey: Original Tag
   tagTranslation: Translation
   copy: Copy
+  selectCopy: "Select & Copy"
   copiedToClipboard: Copied to clipboard
   showOriginalTag: Show Original Tag
   showTranslatedTag: Show Translation
@@ -286,6 +308,7 @@ common:
   tagLocalizationGuideTitle: About Tag Localization
   tagLocalizationGuideContent: "The app shows Iwara's raw tags (e.g. mother) using the name in your current language.\n\n• When searching tags, both the translation and the original tag match.\n• Long-press / right-click a tag to view and copy its original key and translation.\n• Translations are community-maintained and best-effort — they may contain mistakes."
   likeThisVideo: Like This Video
+  likeThisGallery: Like This Gallery
   operation: Operation
   replies: Replies
   externalLinkWarning: External Link Warning
@@ -419,10 +442,16 @@ authorProfile:
 favorites:
   clickToRestoreFavorite: Click to restore favorite
   myFavorites: My Favorites
+  batchCancelFavorite: Remove selected favorites
+  batchCancelFavoriteConfirm(count): 'Remove the ${count} selected item(s) from favorites? You can restore them by tapping the cards afterwards.'
+  batchCancelFavoriteSuccess(count): 'Removed ${count} item(s) from favorites'
+  batchCancelFavoriteResult(success, failed): 'Removed ${success} item(s), ${failed} failed'
 
 galleryDetail:
+  browseInSpace: Browse in space
   galleryDetail: Gallery Detail
   viewGalleryDetail: View Gallery Detail
+  zoomReset: Reset zoom
   copyLink: Copy Link
   copyImage: Copy Image
   saveAs: Save As
@@ -441,7 +470,11 @@ galleryDetail:
   relatedGalleries: Related Galleries
   authorNoOtherGalleries: No other galleries from this author
   noRelatedGalleries: No related galleries
+  scrollLeft: Scroll left
+  scrollRight: Scroll right
   clickLeftAndRightEdgeToSwitchImage: Click Left and Right Edge to Switch Image
+  rotateToLandscape: Landscape Fullscreen
+  backToPortrait: Back to Portrait
 
 playList:
   myPlayList: My Play List
@@ -467,6 +500,12 @@ search:
   contentRating: Content Rating
   removeTag: Remove Tag
   pleaseEnterSearchContent: Please enter search content
+  exactMatch: "Exact"
+  exactMatchOnHint: "Matching the phrase exactly, and searching Chinese and Japanese titles too. Tap for a looser search."
+  exactMatchOffHint: "Loose matching — Iwara splits the words up. Tap to match the exact phrase."
+  tagExpansion: "Also search the tag"
+  tagExpansionOnHint: "Also searching the tag “${tags}” and its Japanese/English names — many uploads never put your word in the title."
+  tagExpansionOffHint: "Searching only your exact words. Turn on to also search the tag “${tags}” and its names in other languages."
   searchHistory: Search History
   searchSuggestion: Search Suggestion
   usedTimes: Used Times
@@ -499,8 +538,14 @@ settings:
   useTraditionalPaginationModeDesc: Enable traditional pagination mode, disable waterfall mode. Takes effect after re-rendering the page or restarting the app
   showVideoProgressBottomBarWhenToolbarHidden: Show Video Progress Bottom Bar When Toolbar Hidden
   showVideoProgressBottomBarWhenToolbarHiddenDesc: This configuration determines whether the video progress bottom bar will be shown when the toolbar is hidden.
-  showFullscreenUpNextHint: Show Up Next Edge Hint
-  showFullscreenUpNextHintDesc: Show a small edge tab in fullscreen so you can quickly open the Up Next drawer.
+  seekPreviewSize: Seek Preview Size
+  seekPreviewSizeDesc: How large the preview window above the progress bar is. It already follows the player size and the video's aspect ratio; this only nudges it.
+  seekPreviewSizeSmall: Small
+  seekPreviewSizeStandard: Standard
+  seekPreviewSizeLarge: Large
+  seekPreviewSizeStandardDesc: The size derived from the player and the video
+  showFullscreenUpNextHint: Show the "Up next" handle
+  showFullscreenUpNextHintDesc: Shows a small handle on the right edge of the player that opens the queue drawer (source / playlist / watch later). There is no other way in once it is off.
   basicSettings: Basic Settings
   personalizedSettings: Personalized Settings
   otherSettings: Other Settings
@@ -535,6 +580,23 @@ settings:
   testProxyFailedWithStatusCode: 'Test proxy failed, status code: ${code}'
   testProxyFailedWithException: 'Test proxy failed, exception: ${exception}'
   proxyConfig: Proxy Config
+  proxyEditor:
+    description: "Enter the server address and port from your HTTP proxy app or server."
+    hostLabel: "Server address"
+    portLabel: "Port"
+    fieldsHelp: "Use an IP address or domain name and the HTTP or mixed port from your proxy app. Pasted URLs are split automatically. Subscription links are not supported."
+    hostRequired: "Enter a server address."
+    invalidHost: "Enter an IP address or domain name, such as 127.0.0.1 or proxy.example.com."
+    portRequired: "Enter a port."
+    invalidPort: "Enter a port from 1 to 65535."
+    useSystemProxy: "Use ${address}"
+    saved: "Saved"
+    testConnection: "Test connection"
+    testing: "Testing…"
+    testSuccess: "This proxy can reach Google. Testing does not enable the proxy."
+    testFailure: "Could not reach Google through this proxy. Check that your proxy app is running and the address and HTTP port are correct."
+    enabled: "Use the saved proxy after restarting."
+    disabled: "Use the current network connection."
   thisIsHttpProxyAddress: This is http proxy address
   checkProxy: Check Proxy
   proxyAddress: Proxy Address
@@ -573,7 +635,6 @@ settings:
   updateContent: Update Content
   releaseDate: Release Date
   ignoreThisVersion: Ignore This Version
-  minVersionUpdateRequired: Current version is too low, please update as soon as possible
   forceUpdateTip: "This is a mandatory update. Please update to the latest version as soon as possible"
   viewChangelog: View Changelog
   alreadyLatestVersion: Already the latest version
@@ -591,25 +652,100 @@ settings:
   showUnprocessedMarkdownTextDesc: Show the original text of the markdown
   markdown: Markdown
   activeBackgroundPrivacyMode: Privacy Mode
-  activeBackgroundPrivacyModeDesc: Prevent screenshots, hide screen when running in the background...
+  activeBackgroundPrivacyModeDesc: Block screenshots and screen recording, and hide the screen in the background
+  activeBackgroundPrivacyModeDescNonAndroid: Hide the screen when the app goes to the background (this platform cannot block screenshots)
+  activeBackgroundPrivacyModeDescScreenshotOnly: Block screenshots and screen recording
   privacy: Privacy
+  appLock: App Lock
+  appLockEnabled: Enable app lock
+  appLockEnabledDesc: Require a PIN or biometrics to open the app; the background preview is hidden automatically
+  appLockEnabledSummary: On · PIN protected
+  appLockDisabledSummary: Off
+  appLockTimeout: Lock after leaving app
+  appLockTimeoutDesc: Time allowed in the background before authentication is required
+  appLockAfterScreenOff: Lock after screen lock
+  appLockAfterScreenOffDesc: Require authentication after the device screen is locked
+  appLockTimeoutDisabled: Disabled
+  appLockImmediately: Immediately
+  appLockSeconds: '${seconds} seconds'
+  appLockMinutes: '${minutes} minutes'
+  appLockUseBiometrics: Use biometrics
+  appLockUseBiometricsDesc: Unlock with fingerprint or face recognition
+  appLockBiometricsUnavailable: No enrolled biometrics are available on this device
+  appLockSetPin: Set PIN
+  appLockEnterPin: Enter PIN
+  appLockConfirmPin: Confirm PIN
+  appLockCurrentPin: Enter current PIN
+  appLockNewPin: Enter new PIN
+  appLockPinRequirements: PIN must contain 4–8 digits
+  appLockPinsDoNotMatch: PINs do not match
+  appLockInvalidPin: Incorrect PIN
+  appLockSetupFailed: Could not securely save the PIN
+  appLockDisable: Enter PIN to disable app lock
+  appLockChangePin: Change PIN
+  appLockNow: Lock now
+  appLockUnlock: Unlock
+  appLockLockedTitle: Locked
+  appLockLockedDesc: Authenticate to continue
+  appLockAuthenticateReason: Authenticate to unlock
+  appLockEnableBiometricsReason: Authenticate to enable biometric unlock
+  appLockBiometricFailed: Biometric authentication was not completed
+  appLockTooManyAttempts: 'Too many attempts. Try again in ${seconds}s'
+  appLockCredentialUnavailableTitle: Can't read the app lock credential
+  appLockCredentialUnavailableDesc: The system secure storage is temporarily unavailable, or the credential is corrupted. The app stays locked. Try again first; if it keeps failing you can reset the app lock, which turns it off and clears the saved PIN.
+  appLockRetry: Retry
+  appLockReset: Reset app lock
+  appLockResetAction: Reset
+  appLockResetConfirmTitle: Reset app lock?
+  appLockResetConfirmDesc: This turns off the app lock and clears the saved PIN and biometric setting. You can set it up again afterwards.
+  appLockRetrySucceeded: Credential read succeeded. Enter your PIN.
+  appLockRetryFailed: Still unable to read the credential
   forum: Forum
   news: News
+  community: Community
   disableForumReplyQuote: Disable Forum Reply Quote
   disableForumReplyQuoteDesc: Disable carrying replied floor information when replying in forum
   theaterMode: Theater Mode
-  theaterModeDesc: After opening, the player background will be set to the blurred version of the video cover
+  theaterModeDesc: "The black bars around the video glow with soft light from the current frame, following the video"
   appLinks: App Links
   defaultBrowser: Default Browse
   defaultBrowserDesc: Please open the default link configuration item in the system settings and add the iwara.tv website link
   themeMode: Theme Mode
   themeModeDesc: This configuration determines the theme mode of the app
+  glassQuality: "Rendering quality"
+  glassQualityAuto: "Automatic"
+  glassQualityAutoDesc: "Adapts to frame time; refraction can change as quality adjusts"
+  glassQualityStandard: "Smooth"
+  glassQualityPremium: "Full refraction"
+  glassPreview: "Preview"
+  glassOpacity: "Opacity"
+  glassBlur: "Background blur (sigma)"
+  glassTargetNav: "Navigation"
+  glassTargetMenu: "Menu"
+  glassThickness: "Lens thickness"
+  glassRefractiveIndex: "Refractive index"
+  glassLightIntensity: "Highlight intensity"
+  glassSaturation: "Background saturation"
+  glassChromaticAberration: "Chromatic aberration"
+  glassShadows: "Shadows"
+  glassResetParameters: "Restore glass defaults"
+  glassEffect: Interface Material
+  glassEffectDesc: Chooses the material used across the app — header capsules, menus, dialog buttons and the bottom navigation bar
+  liquidGlassEffect: Liquid Glass
+  liquidGlassEffectDesc: Configurable glass tint, refraction and blur, with liquid interactions
+  plainGlassEffect: Material
+  plainGlassEffectDesc: Standard Material 3 surfaces — opaque, no blur, no shadows. Best performance and battery life
+  glassEffectIntroTitle: Pick your interface material
+  glassEffectIntroContent: Headers, the tab bar and menus use liquid glass — real blur and refraction. If it feels slow on your device, or you prefer something plainer, switch to Material now (opaque surfaces, no blur, no shadows).
+  glassEffectIntroHint: You can change this any time in Settings → Theme → Interface Material.
+  glassEffectIntroDone: Keep it
   dynamicColor: Dynamic Color
   dynamicColorDesc: This configuration determines whether the app uses dynamic color
   useDynamicColor: Use Dynamic Color
   useDynamicColorDesc: This configuration determines whether the app uses dynamic color
   presetColors: Preset Colors
   customColors: Custom Colors
+  customColorsDisabledByDynamicColor: Dynamic color is on, so preset/custom colors are unavailable. Turn off dynamic color first.
   pickColor: Pick Color
   cancel: Cancel
   confirm: Confirm
@@ -617,12 +753,220 @@ settings:
   recordAndRestorePlaybackProgress: Record and Restore Playback Progress
   autoPlayVideoOnFirstEnter: Auto Play Video on First Enter
   autoPlayVideoOnFirstEnterDesc: This setting determines whether the video starts playing automatically when first entering the video page.
+  autoEnterFullscreen: Enter Fullscreen Automatically
+  autoEnterFullscreenDesc: When the player should go fullscreen on its own. Private, deleted and external videos are always left alone, as is picture-in-picture.
+  autoEnterFullscreenOff: 'Off'
+  autoEnterFullscreenOffDesc: Never enter fullscreen on its own
+  autoEnterFullscreenOnPlaybackStart: When Playback Starts
+  autoEnterFullscreenOnPlaybackStartDesc: Go fullscreen the moment playback actually starts
+  autoEnterFullscreenOnDetailPageEnter: On Opening The Video
+  autoEnterFullscreenOnDetailPageEnterDesc: Go fullscreen as soon as the video page opens, without waiting for playback
+  autoEnterFullscreenKind: Fullscreen Type
+  autoEnterFullscreenKindDesc: Which kind of fullscreen to enter automatically. Desktop only.
+  autoEnterFullscreenKindSystem: System Fullscreen
+  autoEnterFullscreenKindSystemDesc: Let the window manager take the window fullscreen
+  autoEnterFullscreenKindApp: App Fullscreen
+  autoEnterFullscreenKindAppDesc: Keep the window as it is and turn the whole app into the player
+  autoEnterPipOnLeave: "Picture-in-picture when leaving"
+  autoEnterPipOnLeaveDesc: "While a video is playing on its detail page or in fullscreen, going home or switching apps shrinks it into picture-in-picture. Not when paused, or while app lock or background privacy mode is on"
   signature: Signature
   enableSignature: Enable Signature
   enableSignatureDesc: This configuration determines whether the app will add signature when replying
   enterSignature: Enter Signature
   editSignature: Edit Signature
   signatureContent: Signature Content
+  signaturePreview: 'Preview'
+  signatureSampleBody: 'Your message goes here'
+  signatureRegenerate: 'Regenerate'
+  signatureNotSet: 'Not set'
+  signatureRuleHint: "Your signature is appended after the body, separated by a horizontal rule. The app adds the rule for you — just write the line below."
+  signatureInsertVariable: "Insert a variable"
+  varDate: "Date"
+  varTime: "Time"
+  varDatetime: "Date & time"
+  varWeekday: "Weekday"
+  varPlatform: "Platform"
+  varPick: "Random pick"
+  varTitle: "Title"
+  varAuthor: "Author"
+  varTags: "Tags"
+  varSection: "Section"
+  varReplyTo: "Replying to"
+  varPlaytime: "Playback position"
+  signatureContextGroup: "Context variables"
+  signatureContextHint: "Filled in from wherever you post: a video page knows the title, author, tags and playback position; the forum knows the section and the floor. The column on the right shows sample values — anything that cannot be filled simply disappears when you send."
+  signatureContextValue: "Depends on the page"
+  varFloor: "Floor"
+  varDuration: "Video length"
+  signatureRecipesHint: "Not sure what to write? Tap one to use it, then edit it. What you see below is how it will actually look."
+  recipeWatchingName: "What I am watching"
+  recipeWatchingTemplate: "Watching %title% · %date%"
+  recipeTimestampName: "Where I got to"
+  recipeTimestampTemplate: "At %playtime% of %duration%"
+  recipeHitokotoName: "Quote of the day"
+  recipeHitokotoTemplate: "Quote of the day: %hitokoto%"
+  recipeAiName: "Let the AI write it"
+  recipeAiTemplate: "%ai_hitokoto%"
+  recipeReplyName: "Say hi when replying"
+  recipeReplyTemplate: "Re: %reply_to% · sent from %platform%"
+  recipeMoodName: "Rotating mood"
+  recipeMoodTemplate: "Mood today: %pick:great|so-so|do not ask%"
+  signatureRecipesTitle: "Examples"
+  signatureRecipesMore: "More examples"
+  signatureSceneVideo: "On a video"
+  signatureSceneForum: "In the forum"
+  signatureSceneAuthor: "On a profile"
+  signatureSceneNone: "No context"
+  signatureSceneFromHistory: "The sample content comes from what you watched most recently. When you actually post, it uses the page you are on."
+  signatureSceneFromDemo: "No history yet, so a stand-in example is used. When you actually post, it uses the page you are on."
+  signatureDemoVideoTitle: "Dancing in the Moonlight"
+  signatureDemoAuthor: "Hoshino"
+  signatureDemoTags: "mmd 4k 60fps"
+  signatureDemoThreadTitle: "Any advice on quality settings?"
+  signatureDemoSection: "General"
+  signatureDemoQuote: "Slow is smooth, smooth is fast."
+  signatureDemoAiQuote: "That turn around the three-minute mark was worth the whole thing."
+  signatureRecipeGroupWatching: "While watching"
+  signatureRecipeGroupReplying: "When replying"
+  signatureRecipeGroupForum: "In the forum"
+  signatureRecipeGroupDaily: "A new line every day"
+  signatureRecipeGroupAi: "Let the AI write it"
+  recipeAuthorTagsName: "Author and tags"
+  recipeAuthorTagsTemplate: "%author% · %tags%"
+  recipeFloorName: "Replying to a floor"
+  recipeFloorTemplate: "From floor %floor% · re %reply_to%"
+  recipeSectionName: "Name the board"
+  recipeSectionTemplate: "From the %section% board"
+  recipeDailyName: "Date plus a quote"
+  recipeDailyTemplate: "%date% %weekday% · %hitokoto%"
+  signatureSources: "Data sources"
+  signatureAutoTranslate: "Translate into my language"
+  signatureAutoTranslateDesc: "Quote sources like Hitokoto only serve Chinese. The line is translated right before it goes out."
+  signatureWizardTitle: "Add a data source"
+  signatureWizardUrlTitle: "Endpoint address"
+  signatureWizardUrlHint: "Enter a URL that returns a line of text. The button below actually calls it, so you can see what comes back."
+  signatureWizardFetch: "Fetch it"
+  signatureWizardSkipTest: "Skip and just rename"
+  signatureWizardPickTitle: "Pick the part you want"
+  signatureWizardPickHint: "This is what that endpoint returned. Tap the line you want your signature to show."
+  signatureWizardPickPlainHint: "This endpoint returned plain text, so the whole thing is what gets shown."
+  signatureWizardWholeBody: "The whole response"
+  signatureWizardNameTitle: "Give it a name"
+  signatureWizardNameHint: "The name is just for you. The reference name below is what your signature uses to point at it."
+  signatureWizardNext: "Next"
+  signatureWizardDone: "Done"
+  signatureWizardStripHtml: "Remove HTML tags"
+  signatureWizardAdvanced: "Advanced: extract with a pattern"
+  signatureWizardExtractHint: "Regular expression; the first capture group wins"
+  signatureWizardExtractMissed: "That pattern did not match, so the text is left as is"
+  signatureWizardChooseTitle: "Pick a source"
+  signatureWizardChooseHint: "Tap a ready-made one and you are done. Or point at any endpoint of your own."
+  signatureWizardCustomSource: "Use my own endpoint"
+  signatureWizardWithOrigin: "Show where it came from"
+  signatureWizardRandomItem: "Pick a different one every time"
+  signatureWizardSuffixTitle: "Append another field"
+  signatureWizardSuffixNone: "Nothing"
+  signatureOptFlavor: "Content"
+  signatureOptFlavorAny: "Anything"
+  signatureOptFlavorOtaku: "Anime, manga & games"
+  signatureOptFlavorLiterary: "Literature & poetry"
+  signatureOptFlavorMeme: "Internet culture"
+  signatureOptLength: "Length"
+  signatureOptLengthAny: "Any length"
+  signatureOptLengthShort: "Short lines only"
+  signatureRestoreDefault: "Restore default"
+  signatureSourceHitokoto: "Hitokoto (random quote)"
+  signatureAiSourceName: "AI-written line"
+  signatureEditTextHint: "This is the signature already written into this comment — the quote line and the AI line are plain text now, edit them however you like. Clear it to drop the signature."
+  signatureResolving: "Generating ${name}…"
+  signaturePendingValue: "(generated when you send)"
+  signatureAiHint: "A line the AI writes on the spot, new for every comment, using the AI provider you set up. Open it to see what it can see and tell it what to write."
+  signatureAiUnavailable: "No AI provider configured yet, so this source stays hidden in the variable panel."
+  signaturePromptReset: "Restore default"
+  signaturePromptTry: "Try it"
+  signaturePromptEdited: "edited"
+  signatureAiSheetTitle: "How the AI line is written"
+  signatureAiSeeTitle: "What the AI can see"
+  signatureAiFactUnavailable: "not available here"
+  signatureAiFactTapHint: "Tap one to insert it into your instruction below."
+  signatureAiReadReply: "Let it read what they said"
+  signatureAiReadReplyDesc: "When you reply to someone, also show it the text of their comment. Off by default: those are someone else's words."
+  signatureAiCannotSee: "Can't see: ${items}"
+  signatureAiCannotSeeDraft: "the comment you're writing"
+  signatureAiCannotSeeReply: "what they said"
+  signatureAiCannotSeeAccount: "your account"
+  signatureAiPrivacy: "What it can see is sent only to the provider you set up in AI settings."
+  signatureAiWhatTitle: "What should it write"
+  signatureAiWhatHint: "A sentence or two in your own language is enough. Tap a chip above to insert it; anything this page can't provide simply disappears."
+  signatureAiWhatPreview: "Filled in for \"${scene}\""
+  signatureAiDefaultInstruction: "Riff on what I'm looking at in one offhand line. Don't repeat the title."
+  signatureAiFormatTitle: "Format"
+  signatureAiFormatFixed: "One line · no quotes · no attribution"
+  signatureAiLength: "Length"
+  signatureAiLengthShort: "Short · ~40 chars"
+  signatureAiLengthMedium: "Medium · ~70 chars"
+  signatureAiLengthLong: "Long · ~95 chars"
+  signatureAiLanguage: "Language"
+  signatureAiLanguageUi: "App language"
+  signatureAiLanguageDraft: "Match my comment"
+  signatureAiLanguageDraftHint: "Uses whatever script your comment is written in. The comment itself is never sent to the AI; if it can't tell, it uses the app language."
+  signatureAiAllowEmoji: "Allow emoji"
+  signatureAiRecipesTitle: "Ideas"
+  signatureAiRecipesHint: "Tap one to use its instruction, then tweak it. The line underneath is a written example; tap Try it to see a real one."
+  signatureAiExample: "Example"
+  signatureAiRecipeNeedsReply: "Turn on \"Let it read what they said\" above first"
+  signatureAiTryTitle: "Try it"
+  signatureAiTryEmpty: "Not tried yet. It will write one using the \"${scene}\" context."
+  signatureAiTryNeedsProvider: "Set up an AI provider first to try it."
+  signatureAiWireTitle: "What the AI actually receives"
+  signatureAiWireSystem: "System prompt (built from the format above)"
+  signatureAiWireUser: "User message (what it can see + your instruction)"
+  signatureDemoReplyText: "The camera work is so much smoother than last time. New lighting too?"
+  aiRecipeFeelName: "A quick reaction"
+  aiRecipeFeelInstruction: "Write the kind of line that slips out right after watching \"%title%\". Don't repeat the title."
+  aiRecipeFeelExample: "Didn't know summer could look this quiet."
+  aiRecipeRoastName: "Roast the title"
+  aiRecipeRoastInstruction: "Roast the title \"%title%\" a little. Cheeky, not mean."
+  aiRecipeRoastExample: "The title is braver than the video."
+  aiRecipePraiseName: "Hype the creator"
+  aiRecipePraiseInstruction: "Hype up %author% in one line. Be specific, and don't just shout their name."
+  aiRecipePraiseExample: "That timing and taste can't be from this planet."
+  aiRecipeHaikuName: "5-7-5 haiku"
+  aiRecipeHaikuInstruction: "Write a 5-7-5 haiku inspired by \"%title%\", with \" / \" between the three parts."
+  aiRecipeHaikuExample: "fan keeps on turning / screen light pooling on my face / night sinks one more inch"
+  aiRecipeChuuniName: "Anime battle cry"
+  aiRecipeChuuniInstruction: "Write a line an over-the-top anime character would shout, loosely tied to %tags%."
+  aiRecipeChuuniExample: "I'll take every last bit of this heat!"
+  aiRecipeAcrosticName: "Tag acrostic"
+  aiRecipeAcrosticInstruction: "Work the words from %tags% into one sentence, in order, and make it read naturally."
+  aiRecipeAcrosticExample: "Every frame in 4K and my heart still can't keep up."
+  aiRecipeGreetName: "Time-of-day greeting"
+  aiRecipeGreetInstruction: "It's %time% right now. Say hi in a way that fits the hour, then add a passing thought."
+  aiRecipeGreetExample: "2 a.m. and still scrolling, so sleep is off the table again."
+  aiRecipeEchoName: "Riff on their joke"
+  aiRecipeEchoInstruction: "Pick up what %reply_to% just said and add one line that runs with it."
+  aiRecipeEchoExample: "You're right, and I'm already on my third loop."
+  signatureVariablesGroup: "Built-in variables"
+  signatureNeedsNetwork: "Needs network"
+  signatureBuiltinSource: "Built-in"
+  signatureSourceIdReserved: "That name is taken by a built-in variable"
+  signatureSourcesTitle: "Custom data sources"
+  signatureSourcesHint: "Point at any endpoint that returns a line of text and you can pull it into your signature."
+  signatureSourcesEmpty: "No data sources yet"
+  signatureAddSource: "Add"
+  signatureEditSource: "Edit data source"
+  signatureSourceName: "Name"
+  signatureSourceId: "Reference name"
+  signatureSourceIdHint: "How your signature will refer to this source"
+  signatureSourceUrl: "Endpoint URL"
+  signatureSourcePath: "Value path"
+  signatureSourcePathHint: "Leave empty if the whole response is the text. Use data.text to pick that field out of a JSON response."
+  signatureSourceTest: "Test"
+  signatureSourceTestOk: "Got it"
+  signatureSourceTestFailed: "Nothing came back"
+  signatureSourceIdInvalid: "Reference names take lowercase letters, digits and underscores only"
+  signatureSourceIdDuplicate: "That reference name is already taken"
+  signatureSourceUrlRequired: "An endpoint URL is required"
   exportConfig: "Export App Configuration"
   exportConfigDesc: "Export settings and history (browsing history, playback progress, favorites, etc.) to a file for backup or transfer to another device. Download tasks are not included."
   importConfig: "Import App Configuration"
@@ -652,7 +996,9 @@ settings:
   fullscreenOrientationLeftLandscape: Left Landscape
   fullscreenOrientationRightLandscape: Right Landscape
   screenFit: Screen Size
-  screenFitDesc: Only applies to the current player and won't be saved as the default.
+  screenFitDesc: Choose how the video fills the player area.
+  rememberScreenFit: Remember Screen Size
+  rememberScreenFitDesc: Apply the selected size to videos opened later.
   screenFitFit: Fit
   screenFitFitDesc: Show the entire frame while keeping the aspect ratio
   screenFitStretch: Stretch
@@ -662,6 +1008,9 @@ settings:
   screenFitRatioDesc: Force this aspect ratio; the image may be distorted
   jumpLink: Jump Link
   language: Language
+  languageNativeName: English
+  followSystemLanguage: Follow System
+  languageChangedMessage: Language changed successfully, some features require restarting the app to take effect.
   languageChanged: Language setting has been changed, please restart the app to take effect.
   keybinding:
     title: Keyboard Shortcuts
@@ -678,7 +1027,15 @@ settings:
     pressNewShortcut: Press the new shortcut…
     recordingCancelHint: Press Esc to cancel
     mouseHint: You can also bind mouse side buttons (back / forward) or the middle button
+    mouseNotSupportedInScope: This area does not handle mouse buttons; use the keyboard instead
+    capabilityKeyboardOnly: This area accepts keyboard keys only
+    capabilityKeyboardAndMouse: This area accepts keyboard keys, plus the mouse middle and side buttons
+    capabilityKeyboardAndMouseMobile: This area accepts keyboard keys, plus the mouse middle and forward buttons (the back button is taken by the system)
+    rejectMultipleButtons: Press one mouse button at a time
+    rejectPlatformBack: The system already uses this for Back; binding it would go back twice
+    detectedLabel: Detected
     reservedKey: This key is reserved by the system and cannot be bound
+    reservedForGlobalBack: This key is bound to "${action}"; it stays reserved here so you can still leave this screen
     conflictTitle: Shortcut Conflict
     conflictMessage: This combination is already bound to "${action}". Continuing will remove the existing binding.
     conflictContinue: Bind Anyway
@@ -701,6 +1058,10 @@ settings:
     actionGalleryZoomIn: Zoom In
     actionGalleryZoomOut: Zoom Out
     actionGalleryResetZoom: Reset Zoom
+    actionGalleryPlayPause: Play / Pause
+    actionGallerySeekBackward: Rewind
+    actionGallerySeekForward: Fast Forward
+    actionGalleryToggleMute: Toggle Mute
     actionPlayPause: Play / Pause
     actionSpeedUp: Increase Speed
     actionSpeedDown: Decrease Speed
@@ -736,15 +1097,13 @@ settings:
   # Audio Video Configuration
   audioVideoConfig: Audio Video Configuration
   expandBuffer: Expand Buffer
-  expandBufferInfo: When enabled, the buffer size increases, loading time becomes longer but playback is smoother
+  expandBufferInfo: When enabled, more video is buffered ahead, so playback stalls less on unstable networks, but it uses more memory
   videoSyncMode: Video Sync Mode
   videoSyncModeSubtitle: Audio-video synchronization strategy
   hardwareDecodingMode: Hardware Decoding Mode
   hardwareDecodingModeSubtitle: Hardware decoding settings
   enableHardwareAcceleration: Enable Hardware Acceleration
   enableHardwareAccelerationInfo: Enabling hardware acceleration can improve decoding performance, but some devices may not be compatible
-  useOpenSLESAudioOutput: Use OpenSLES Audio Output
-  useOpenSLESAudioOutputInfo: Use low-latency audio output, may improve audio performance
   # Video sync options
   videoSyncAudio: Audio Sync
   videoSyncDisplayResample: Display Resample
@@ -767,7 +1126,7 @@ settings:
   # Content blocking
   blockSettings:
     title: Content Block
-    subtitle: Automatically hide videos and galleries whose title matches a keyword or pattern, or that come from a blocked user. All matching happens on your device — nothing is uploaded.
+    subtitle: Automatically hide videos and galleries whose title matches a keyword or pattern, that carry a blocked tag, or that come from a blocked user. All matching happens on your device — nothing is uploaded.
     blocked: Blocked
     reveal: Show
     reblock: Block again
@@ -776,6 +1135,7 @@ settings:
     reasonKeyword: 'Title contains "${value}"'
     reasonRegex: 'Title matches "${value}"'
     reasonUser: From a blocked user
+    reasonTag: 'Tagged "${value}"'
     addRule: Add rule
     editRule: Edit rule
     deleteRule: Delete rule
@@ -783,6 +1143,7 @@ settings:
     keyword: Keyword
     regex: Regex
     userId: User
+    tag: Tag
     value: Text to match
     caseSensitive: Case sensitive
     regexHint: e.g. trailer|teaser
@@ -794,6 +1155,12 @@ settings:
     blockUserConfirm: 'Block "${name}"? Their videos and galleries will be hidden from lists and search.'
     userBlocked: User blocked
     userUnblocked: User unblocked
+    selectTags: Select tags
+    tagRequired: Select at least one tag
+    blockTag: Block this tag locally
+    unblockTag: Unblock this tag
+    tagBlocked: Tag blocked
+    tagUnblocked: Tag unblocked
     exportRules: Export
     importRules: Import
     importExport: Import / Export
@@ -807,14 +1174,14 @@ settings:
     regexHelpTapHint: Tap an example to fill it in.
     regexEx1Pattern: trailer|teaser|bonus
     regexEx1Desc: Match any one of these words ("|" means "or")
-    regexEx2Pattern: '^\[.*\]'
+    regexEx2Pattern: '^\\[.*\\]'
     regexEx2Desc: Titles that start with [brackets]
     regexEx3Pattern: 'Collection$'
     regexEx3Desc: Titles that end with "Collection"
-    regexEx4Pattern: 'Ep\.\d+'
-    regexEx4Desc: '\d+ is one or more digits — matches "Ep.12"'
-    regexEx5Pattern: '\d{4}'
-    regexEx5Desc: \d is a digit and {4} means four in a row (e.g. a year)
+    regexEx4Pattern: 'Ep\\.\\d+'
+    regexEx4Desc: '\\d+ is one or more digits — matches "Ep.12"'
+    regexEx5Pattern: '\\d{4}'
+    regexEx5Desc: '\\d is a digit and {4} means four in a row (e.g. a year)'
     regexEx1Sample: "New Game Teaser Out Now"
     regexEx2Sample: "[Remux] Full Movie"
     regexEx3Sample: "Spring Art Collection"
@@ -878,6 +1245,8 @@ settings:
     storagePermissionNotGranted: Storage Permission Not Granted
     storagePermissionGrantSuccess: Storage Permission Grant Success
     storagePermissionGrantFailedButSomeFeaturesMayBeLimited: Storage Permission Grant Failed But Some Features May Be Limited
+    storagePermissionRationale: "To save downloads to the folder you pick, the app needs storage access.\n\nOn Android 11 and later this means the \"All files access\" permission; without it, files are saved to the app-private folder instead."
+    storagePermissionRationaleLegacy: "To save downloads to the folder you pick, the app needs storage access.\n\nWithout it, files are saved to the app-private folder instead."
     grantStoragePermission: Grant Storage Permission
     customDownloadPath: Custom Download Path
     customDownloadPathDescription: When enabled, you can choose a custom save location for downloaded files
@@ -909,6 +1278,8 @@ settings:
     warningPublicDirectory: "Warning: Selected public directory may not be accessible. Recommend selecting app-specific directory."
     downloadPathUpdated: Download path updated
     selectPathFailed: Failed to select path
+    pickerAlreadyActive: The folder picker is already open
+    unsupportedStorageVolume: Unsupported storage location. Pick a folder on device storage or the SD card.
     recommendedPathSet: Set to recommended path
     setRecommendedPathFailed: Failed to set recommended path
     templateResetToDefault: Reset to default template
@@ -919,6 +1290,8 @@ settings:
     testDownloadPathAndPermissions: Test if download path and permission configuration work properly
     testResults: Test Results
     testCompleted: Test completed
+    testMultisegmentDomain: Value domain (multi-segment / overflow / escape shapes)
+    testMultisegmentPaths: Multi-segment structure rendering (issue #126)
     testPassed: items passed
     testFailed: Test failed
     testStoragePermissionCheck: Storage Permission Check
@@ -997,6 +1370,8 @@ settings:
     setPathFailed: Failed to set path
     # Filename template variables
     variableTitle: Title
+    variableTitletext: Plain-text title (no symbols; for external storage)
+    variableAuthorcache: Author first-seen name (stable across renames)
     variableAuthor: Author name
     variableUsername: Author username
     variableQuality: Video quality
@@ -1012,6 +1387,55 @@ settings:
     suchAsTitleQuality: 'For example: %title_%quality'
     suchAsTitleId: 'For example: %title_%id'
     suchAsTitleFilename: 'For example: %title_%filename'
+    # [Save structure & naming] (issue #126 subfolder archiving)
+    structureSection: Save structure & naming
+    structureSectionDescription: 'Downloads are organized into subfolders by the scheme below. Only affects future downloads; existing files stay put.'
+    structureNoticeTitle: New — organize downloads by author automatically
+    structureNoticeBody: Pick a scheme below · only affects future downloads, existing files stay put.
+    presetFlat: Flat
+    presetFlatDesc: All files sit directly in the download root
+    presetAuthor: By author
+    presetAuthorBadge: Recommended
+    presetAuthorDesc: One folder per author — renames don't split it
+    presetDate: By date
+    presetDateDesc: Grouped by download date
+    presetCustomActive: In use
+    structurePreviewLabel: Preview
+    structurePreviewNote: Colored segments are the organization levels — they follow the selected scheme.
+    pathTooLongWarning: Relative path exceeds 200 characters — saving may fail on some devices
+    pathTemplateEditorEntry: Custom path template
+    pathTemplateEditorEntryDesc: Decide folder levels and file naming yourself
+    pathTemplateEditor:
+      title: Path template
+      subtitle: Auto-organize downloads into subfolders
+      tabVideo: Video
+      tabGallery: Gallery
+      tabImage: Single image
+      previewLabel: Preview — the actual save result after cleaning
+      galleryPreviewLabel: Preview — gallery template names the folder (inner images use the image ID)
+      addFolder: Add a folder level
+      folderCapReached: Folder level limit reached
+      folderSegmentHint: '%authorcache, a variable or plain text'
+      fileSegmentHint: 'e.g. %title_%quality'
+      videoCapNote: 'The .mp4 extension is added automatically · typing / inside a segment splits it into two levels · up to ${max} folder levels'
+      imageCapNote: 'The original extension is added automatically · typing / inside a segment splits it into two levels · up to ${max} folder levels'
+      galleryCapNote: 'Gallery template is all folder segments, up to ${max} levels · inner images keep the image ID naming'
+      trayHint: Tap to insert at the cursor · long-press for details
+      emptySegment: Empty segment
+      emptySegmentSaveBlocked: Cannot save — fill in or remove the empty segment(s)
+      tooManySegmentsSaveBlocked: 'Cannot save — too many path segments (max 4). Merge or remove some'
+      templateInvalidSaveBlocked: 'Cannot save — the template contains invalid characters'
+      variableInserted: 'Variable inserted'
+      savedToast: Saved — only affects future downloads
+      trayCategoryContent: Content
+      trayCategoryAuthor: Author
+      trayCategoryTime: Time
+      chipTitletext: Plain-text title
+      chipAuthorcache: 'Author · fixed'
+      chipDate: Date
+      chipTime: Time
+      chipDatetime: Date & time
+      chipCount: Index
 favoriteTags:
   title: Favorite Tags
   emptyIwara: No favorite Iwara tags yet
@@ -1020,7 +1444,9 @@ favoriteTags:
   quickPickHint: Favorited items appear as quick picks in search.
   pickerTitle: Select Oreno3D
   searchHint: Search by name or original
-  worksCount: '${count} works'
+  worksCount:
+    one: '${n} work'
+    other: '${n} works'
   browseEntry: Browse origin / character / tag
   favoritesSection: Favorites
   addFavorite: Add
@@ -1033,14 +1459,7 @@ oreno3d:
   tags: Tags
   characters: Characters
   origin: Origin
-  thirdPartyTagsExplanation: >-
-    The **tags**, **characters**, and **origin** information displayed here are provided by the third-party site **Oreno3D** for reference only.
-
-
-    Since this information source is only available in Japanese, it currently lacks internationalization adaptation.
-
-
-    If you are interested in contributing to internationalization efforts, please visit the repository to help improve it!
+  thirdPartyTagsExplanation: "The **tags**, **characters**, and **origin** information displayed here are provided by the third-party site **Oreno3D** for reference only.\n\nSince this information source is only available in Japanese, it currently lacks internationalization adaptation.\n\nIf you are interested in contributing to internationalization efforts, please visit the repository to help improve it!"
   sortTypes:
     hot: Hot
     favorites: Favorites
@@ -1101,12 +1520,22 @@ subscriptions:
 
 videoDetail:
   pipMode: PiP Mode
+  pipUnsupported: "Picture-in-picture is not supported on this device"
+  pipEnterFailed: "Failed to enter picture-in-picture"
+  pipEnterOnLeaveHint: "The system blocked picture-in-picture for now. Go to the home screen and it will open automatically"
   resumeFromLastPosition: 'Resume from last position: ${position}'
+  resumedFromHistoryTip: 'Resumed from ${position}'
+  restartFromBeginning: Start over
+  dismissResumeTip: Dismiss
   localInfo:
     videoInfo: Video Info
     currentQuality: Current Quality
     duration: Duration
     resolution: Resolution
+    frameRate: "Frame rate"
+    frameRateValue: "${fps} fps"
+    frameRateInterpolated: "${fps} fps (interpolated, original ${from} fps)"
+    frameRateHasInterpolated: "${fps} fps (original, ${to} fps version available)"
     fileInfo: File Info
     fileName: File Name
     fileSize: File Size
@@ -1120,6 +1549,9 @@ videoDetail:
   thisIsAPrivateVideo: This is a private video
   getVideoInfoFailed: 'Get video info failed, please try again later'
   noVideoSourceFound: No video source found
+  sourceFileMissingOnServer: 'The video file is missing on the Iwara server (HTTP 404), so it will not play on the website either. The server may be having problems; try again later.'
+  qualityFileMissingOnServer: 'The “${quality}” file is missing on the server (HTTP 404). Pick another quality from the quality menu.'
+  playbackRetryExhausted: 'The video failed to open several times in a row, so automatic retries have stopped. Tap retry to try again later.'
   tagCopiedToClipboard: 'Tag "${tagId}" copied to clipboard'
   errorLoadingVideo: Error loading video
   play: Play
@@ -1140,6 +1572,7 @@ videoDetail:
   volumeMuted: Volume is muted
   restoreDefaultZoom: Restore
   gestureGuide:
+    sampleVideo: Sample video
     title: Gestures & Interaction Guide
     viewGuide: Gestures & Interaction Guide
     firstTimeIntro: Take a few seconds to learn the player gestures. You can reopen this guide anytime from the player settings.
@@ -1161,6 +1594,80 @@ videoDetail:
     dTrackpadRotate: 'Trackpad rotate: rotate the picture'
     dCtrlWheel: 'Ctrl + wheel: zoom around the cursor'
     dShiftWheel: 'Shift + wheel: rotate around the cursor'
+    quest:
+      title: "Get comfortable in Quest"
+      intro: "See which control does what, then try it in your space."
+      videoTab: "Spatial video"
+      galleryTab: "Spatial gallery"
+      scopeNote: "For screens and windows in your Quest space. Reopen anytime from player settings."
+      catalog: "Explore the controls"
+      lessonCount: "${current} of ${total}"
+      previous: "Previous"
+      next: "Next control"
+      replay: "Replay demo"
+      pauseDemo: "Pause demo"
+      resumeDemo: "Resume demo"
+      looping: "Control demo"
+      still: "Still illustration"
+      done: "Got it, continue"
+      leftController: "Left hand"
+      rightController: "Right hand"
+      trigger: "Index trigger"
+      grip: "Grip button"
+      bothGrips: "Both grip buttons"
+      stick: "Thumbstick"
+      handTracking: "Hand tracking"
+      ready: "Ready"
+      press: "Press"
+      hold: "Hold"
+      release: "Release"
+      result: "See the result"
+      pinch: "Pinch"
+      selectTitle: "Point and select"
+      selectBody: "Aim the ray at a button, then press and release the index trigger. Use it for play, settings and sliders on the control panel."
+      selectHint: "The index trigger is behind the button face. The grip button on the inner handle grabs windows."
+      panelTitle: "Show or hide the panel"
+      panelBody: "Point outside the control panel, then tap the index trigger to show or hide it. With hand tracking, a quick pinch outside the panel does the same."
+      panelHint: "Use a short tap without dragging. Holding and moving is a drag, not a panel toggle."
+      playTitle: "Play and pause"
+      playBody: "Point away from the control panel and press A on the right or X on the left to play or pause. You can also select the panel’s play button."
+      playHint: "This default shortcut can be disabled in spatial player settings. When pointing at the panel, input goes to the panel."
+      seekTitle: "Scrub with the stick"
+      seekBody: "Nudge either stick left or right for a 5-second step. Hold it to scrub faster while previewing the target time. Release to commit the seek."
+      seekHint: "Keep that controller’s ray off the control panel. A stick pointing at the panel scrolls the panel instead."
+      browseTitle: "Browse with the stick"
+      browseBody: "Move either stick left or right for the previous or next item; hold to keep browsing. You can also select a thumbnail in the filmstrip."
+      browseHint: "Videos in a gallery are items too. Pointing at the control panel makes the stick scroll the panel."
+      swipeTitle: "Drag across to turn a page"
+      swipeBody: "Aim at the image, hold the index trigger and drag left. Release after the page-turn cue to advance; drag right to go back. A pinch-and-drag works too."
+      swipeHint: "Images must be at 1× to turn pages by dragging. Gallery videos support it too. The stage stays still until you release."
+      zoomTitle: "Zoom into the image"
+      zoomBody: "Aim at a detail in the image, hold the index trigger, then push the stick up to zoom in or down to zoom out. Zoom is anchored where you pressed."
+      zoomHint: "This enlarges the image inside its window. Without holding the image, up/down adjusts viewing distance."
+      panTitle: "Pan and restore the image"
+      panBody: "Once zoomed in, hold the index trigger and drag to look around. Double-tap the image to zoom to 2.5× or restore it. With hands, pinch twice quickly."
+      panHint: "Dragging pans a zoomed image. Restore to 1× before dragging to turn pages."
+      slideshowTitle: "Start a slideshow"
+      slideshowBody: "On an image, A / X starts or pauses the slideshow. The panel offers 3, 5, 10 or 20-second intervals and standard or original image quality."
+      slideshowHint: "On a gallery video, A / X controls that video’s playback. The controller shortcut must be enabled in settings."
+      moveTitle: "Grab and move the screen"
+      moveBody: "Hold the grip button on the inner handle, move the controller to position the screen, then release. While watching, you can grab the screen without aiming at it."
+      moveHint: "Aiming at the app window or control panel grabs that window first. In panoramic video, gripping adjusts orientation."
+      scaleTitle: "Resize with both hands"
+      scaleBody: "Hold both grip buttons. Spread your hands to enlarge the screen, or bring them together to shrink it. With hand tracking, hold a pinch in both hands."
+      scaleHint: "For flat or curved screens, including the gallery stage. Keep rays off the control panel. This resizes the whole screen."
+      distanceTitle: "Adjust viewing distance"
+      distanceBody: "Push the stick up to move the screen away, or down to bring it closer. While grabbing a window, up/down moves that window. Adjust volume on the panel."
+      distanceHint: "Point away from the control panel. Holding an image changes up/down to image zoom; panoramic videos adjust the view instead."
+      resizeTitle: "Use the edges and corners"
+      resizeBody: "The frame lights up as your ray approaches an edge. Hold the trigger or pinch on an edge to move the window; drag a corner to resize it."
+      resizeHint: "Works on the app window, control panel and screen. The app window changes width and height; screens keep their aspect ratio."
+      navigationTitle: "Go back and open settings"
+      navigationBody: "B / Y goes back one level: close a popup or return to the panel home, hide the panel, then return to the app. The left Menu button opens spatial settings."
+      navigationHint: "The right Meta button belongs to the system. System recenter brings the view back in front while preserving screen size and distance."
+      handsTitle: "Use your hands"
+      handsBody: "With hand tracking enabled, aim the system ray at a button, pinch your thumb and index finger, then release. Use the panel for playback, seeking and gallery navigation."
+      handsHint: "Pinch outside to toggle the panel. Pinch an edge to move, a corner to resize, or pinch with both hands and spread to enlarge the screen."
   home: Home
   videoPlayer: Video Player
   videoPlayerInfo: Video Player Info
@@ -1202,7 +1709,7 @@ videoDetail:
     fetchingVideoSources: Fetching video sources...
     loadingVideo: Loading video...
     applyingSolution: Applying solution...
-    addingListeners: Adding listeners...
+    addingListeners: Connecting to video server...
     successFecthVideoDurationInfo: Successfully fetched video duration, starting to load video...
     successFecthVideoHeightInfo: Loading completed
   # 投屏
@@ -1241,6 +1748,23 @@ videoDetail:
       connectedTo: 'Connected to: ${deviceName}'
       notConnected: No device connected
       stopCasting: Stop Casting
+      searchFinished: 'Search finished, ${count} device(s) found'
+      protocolDlna: 'DLNA'
+      protocolGoogleCast: 'Google Cast'
+      addByIp: 'Add manually'
+      addByIpTitle: 'Add device manually'
+      addByIpDesc: 'Enter the IP address of your TV or streaming box. You can usually find it under Settings → Network → Network status on the TV.'
+      addByIpHint: 'e.g. 192.168.1.20'
+      addByIpAction: 'Find'
+      addByIpInvalid: 'Invalid address. Enter an IPv4 address like 192.168.1.20'
+      addByIpNotFound: 'No cast device found at ${host}'
+      troubleshootTitle: 'Can''t find your device?'
+      troubleshoot: '• Your phone/computer and the TV must be on the same Wi-Fi. Guest networks and routers with AP isolation block discovery\n• A VPN or proxy app may block discovery; turn it off and try again\n• DLNA and Google Cast (Chromecast) are supported. Apple TV (AirPlay) and some vendors'' proprietary casting protocols are not; make sure DLNA / screen sharing is enabled on the TV\n• Still nothing? Tap "Add manually" and enter the TV''s IP address'
+      failure:
+        unreachable: 'Can''t reach the device. Make sure it is on the same Wi-Fi and try turning off your VPN'
+        timeout: 'The device did not respond'
+        mediaRejected: 'The device can''t play this video (unsupported format or the link can''t be opened)'
+        deviceRejected: 'The device rejected the cast request'
   # Like Avatars Component
   likeAvatars:
     dialogTitle: Who's secretly liking
@@ -1284,7 +1808,6 @@ markdown:
   iwaraSpecialMarkdownSyntax: Iwara Special Markdown Syntax
   internalLink: Internal Link
   supportAutoConvertLinkBelow: 'Support auto convert link below:'
-  convertLinkExample: '🎬 Video Link\n🖼️ Image Link\n👤 User Link\n📌 Forum Link\n🎵 Playlist Link\n💬 Thread Link'
   mentionUser: Mention User
   mentionUserDescription: 'Input @ followed by username, will be automatically converted to user link'
   markdownBasicSyntax: Markdown Basic Syntax
@@ -1312,6 +1835,9 @@ markdown:
   syntax: Syntax
 
 forum:
+  attachQuote: 'Attach quote'
+  replyToFloor: 'Reply #${floor} @${username}'
+  removeQuote: 'Remove quote'
   recent: Recent
   category: Category
   lastReply: Last Reply
@@ -1381,6 +1907,8 @@ forum:
     other: Other unclassified content
   reply: Reply
   pendingReview: Pending Review
+  floorNotFound: 'That post no longer exists'
+  floorNotLoadedYet: 'That post is further up — load more replies to jump to it'
   editedAt: Edited At
   copySuccess: Copied to clipboard
   copySuccessForMessage: 'Copied to clipboard: ${str}'
@@ -1435,6 +1963,8 @@ notifications:
   kApprovedPost: Post approved
   kApprovedForumPost: Forum post approved
   kRejectedContent: Content review rejected
+  kWarning: "Warning from the site"
+  kWarningHint: "The moderators issued a warning on your account. Please follow the community rules. See the website for details."
   kUnknownType: Unknown notification type
 
 conversation:
@@ -1458,6 +1988,7 @@ conversation:
   deleteThisMessage: Delete this message
   deleteThisMessageSubtitle: This operation cannot be undone
   writeMessageHere: Write message here...
+  lastMessageFromMe: "You: "
   sendMessage: Send message
 
 splash:
@@ -1519,6 +2050,10 @@ download:
     deleteFileError: 'Failed to delete file, possibly because the file is being used by another process'
     deleteTaskError: 'Failed to delete task'
     canNotRefreshVideoTask: 'Failed to refresh video task'
+    videoRemovedCanNotRefresh: 'This video was deleted or no longer exists, so the download link cannot be refreshed'
+    videoInaccessibleCanNotRefresh: 'This video is not accessible, it may be private or you may need to sign in again'
+    videoQualityGone: 'This quality is no longer offered, please add the download again'
+    refreshLinkNetworkFailed: 'Network error, the download link cannot be refreshed right now, please try again later'
     taskAlreadyProcessing: 'Task already processing'
     taskNotFound: 'Task not found'
     failedToLoadTasks: 'Failed to load tasks'
@@ -1529,6 +2064,14 @@ download:
   downloadList: Download List
   viewDownloadList: View Download List
   download: Download
+  selectDownloadTitle: Select Download
+  qualitySectionLabel: Quality
+  categorySectionLabel: Category
+  saveToPreviewLabel: Will save to
+  saveToPreviewSuggested: 'Suggested file name: ${name} (editable in the system dialog)'
+  saveToPreviewChange: Change…
+  lastUsedBadge: Last used
+  pickedBadge: Selected
   startDownloading: Start Downloading
   clearAllFailedTasks: Clear All Failed Tasks
   clearAllFailedTasksConfirmation: 'Are you sure you want to clear all failed download tasks? The files of these tasks will also be deleted.'
@@ -1582,12 +2125,74 @@ download:
   allStatus: All Status
   typeLabel: 'Type: ${label}'
   allTypes: All Types
+  taskType: Type
   video: Video
   gallery: Gallery
   other: Other
   clearFilters: Clear filters
   pauseAll: Pause all
   resumeAll: Start all
+  remainingTime: "${time} left"
+  timeline:
+    today: "Today"
+    yesterday: "Yesterday"
+    thisWeek: "This week"
+    thisMonth: "This month"
+  errorTypes:
+    network: Network problem, retry may help
+    serverRejected: Rejected by server, you may need to sign in again
+    notFound: Resource is gone or was deleted
+    diskFull: Not enough storage space
+    fileInUse: File is in use by another program
+    permission: No write permission
+    cancelled: Cancelled
+    unknown: Unknown error
+  errorDetailCopied: Error details copied
+  errorDetailCopyHint: Long press to copy error details
+  restoredPaused:
+    banner: '${num} unfinished tasks from last session were paused'
+    resume: Resume all
+    dismiss: Dismiss
+  actions:
+    open: Open
+    play: Play
+    openWith: Open with another app
+    redownload: Download again
+    relocate: Move files to…
+    categorize: Categorize…
+    viewOnline: View online page
+    delete: Delete…
+    redownloadStarted: 'Started downloading ${count} items again'
+    redownloadNone: Nothing to download again
+    deleteTitle: 'Delete ${count} downloads?'
+    deleteSummary: '${count} items · ${size}'
+    deleteSummaryNoSize: '${count} items'
+    deleteGalleryNote: 'Size of ${count} galleries not included'
+    deleteFiles: Also delete files from disk
+    deleteFilesDesc: When off, only the list entries are removed and the files stay where they are
+    deleteFilesAllMissing: The files are already gone; only the entries will be removed
+    deleteDone: 'Deleted ${count} items'
+    deletePartial: 'Could not delete the files of ${failed} items (they may be in use); their entries were kept'
+    removeRecordAnyway: Remove entries anyway
+    fileMissing: File is missing
+    filePending: File not found right now, it may still be recoverable
+    statusActive: In progress
+    statusCompleted: Completed
+    needsAttention: Needs attention
+    needsAttentionCount: 'Needs attention · ${count}'
+    organize: Organize
+    checkIntegrity: Check file integrity…
+    migrateToCurrent: Move to current download folder…
+    migrateNone: Everything is already in the current download folder
+  notice:
+    failed: '${count} downloads failed'
+    retryAll: Retry all
+    view: View
+    missing: 'Files of ${count} downloaded items are missing'
+    handle: Handle…
+    outside: '${count} items are still in the old download folder'
+    migrate: Move
+    dismiss: Dismiss
   emptyTaskList: No download tasks yet
   noMatchingTasks: No matching tasks
   deleteByDate:
@@ -1608,11 +2213,147 @@ download:
     deleting: 'Deleting ${done}/${total}…'
     resultSuccess: 'Deleted ${count} task(s)'
     resultPartial: 'Deleted ${deleted} task(s); ${skipped} skipped (in use)'
+  relocation:
+    moveFiles: Move files
+    moveFilesEllipsis: Move files…
+    chooseDestination: Move files to
+    currentDownloadDir: Current download folder
+    otherFolder: Choose another folder…
+    pickerUnsupported: Folders can't be picked on this device. Downloads stay in the app's own folder.
+    planning: Checking files…
+    confirmTitle: Move files?
+    confirmNote: Files are moved on disk. Watch progress, VR settings and favorites move with them.
+    nothingToMove: Nothing in the selection can be moved. See the reason for each item below.
+    move: Move
+    moving: 'Moving ${done}/${total}'
+    stop: Stop
+    stopping: Stopping after the current item…
+    resultTitle: Move finished
+    resultMoved: '${count} item(s) moved'
+    cancelled: Stopped. Items already moved are complete.
+    alreadyRunning: Another move is already in progress
+    destination: Destination
+    statMove: To move
+    statSkip: Skipped
+    statRenamed: Renamed
+    statMoved: Moved
+    statFailed: Not moved
+    statLeftover: Left behind
+    sectionMove: Will be moved
+    sectionSkip: Will be skipped
+    sectionMoved: Moved
+    sectionFailed: Not moved (left where it was)
+    sectionLeftover: Old folders not fully removed
+    leftoverHint: The copy at the new location is complete. These leftovers can be deleted.
+    from: From
+    to: To
+    renamedBadge: 'Name taken, will be saved as "${name}"'
+    showPaths: Show paths
+    hidePaths: Hide paths
+    revealInFolder: Show in folder
+    copyPath: Copy path
+    pathCopied: Path copied
+    stateDownloading: 'downloading, ${percent}%'
+    statePending: waiting to download
+    statePaused: 'paused at ${percent}%'
+    stateFailed: download failed
+    skipAlreadyThere: Already in this folder
+    skipInsideSource: The destination is inside this gallery's own folder
+    reasonBusy: Busy with another operation (deleting or moving)
+    reasonSourceLocked: The file is in use (for example, playing), so it couldn't be removed from the old location. Nothing was changed.
+    reasonNoSpace: The destination ran out of space. The rest of the batch was stopped.
+    reasonVerifyFailed: The copy didn't match the original's size. The copy was discarded.
+    reasonIoError: Couldn't read or write the file. Nothing was changed.
+    systemMessage: 'System message: ${message}'
+    outsideTitle: '${count} downloaded item(s) are outside this folder'
+    outsideSubtitle: They still play where they are. Move them here to keep everything together.
+    moveHere: Move here
+    missingTitle: Files not found
+    recordedLocation: Recorded location
+    legendExists: still exists
+    legendMissing: missing
+    diagVolume: 'Storage "${volume}" is not available. The SD card or external drive may not be connected.'
+    diagVolumeShort: 'storage "${volume}" not connected'
+    diagContainer: 'After an app update, the system moved the app''s storage. The file is still here:'
+    diagContainerShort: app storage moved after update
+    diagNoAccess: The app doesn't have permission to read this location. Grant "All files access" and check again.
+    diagNoAccessShort: no permission to read this location
+    diagFolder: 'The folder "${folder}" no longer exists.'
+    diagFolderShort: 'folder "${folder}" no longer exists'
+    diagFile: 'The folder is still there, but "${name}" isn''t in it.'
+    diagFileShort: 'not found in its folder'
+    diagCandidates: 'Found something in that folder that looks like it (maybe renamed):'
+    diagNoCandidates: Nothing with the same size was found in that folder.
+    useThis: Use this
+    fixPath: Fix path
+    checkAgain: Check again
+    grantPermission: Grant permission
+    locate: Find in another folder…
+    deleteRecord: Delete record
+    locateNotFound: This download's files aren't in that folder
+    located: Found. The record now points to the new location.
+    stillMissing: Still not found
+    downloadedOn: 'Downloaded ${date}'
+    galleryImages: '${count} images'
+    unfinishedDownloading: 'Downloading ${percent}%: paused first, the downloaded part moves too, then continues'
+    unfinishedPending: 'Waiting to download: re-queued after the move'
+    unfinishedPaused: 'Paused at ${percent}%: the downloaded part moves too, stays paused'
+    unfinishedFailed: 'Download failed: the downloaded part moves too'
+    noDataYet: 'Nothing downloaded yet, only the save location changes'
+    missingGroup: '${count} item(s) with missing files'
+    missingSkip: 'Leave as is'
+    missingRedownload: 'Re-download to the destination'
+    missingRemove: 'Remove records'
+    missingRemoveVolumeNote: '${count} of them are on storage that isnt connected and wont be removed'
+    failedGroup: '${count} failed download(s)'
+    failedMoveOnly: 'Just move'
+    failedMoveAndRetry: 'Move, then re-download'
+    failedRemove: 'Remove tasks'
+    failedRemoveNote: 'Their partially downloaded files are deleted too'
+    execute: 'Apply'
+    actionWillRedownload: 'Will be re-downloaded to the destination'
+    actionWillRemove: 'This record will be removed'
+    actionWillKeep: 'Storage not connected, will be kept'
+    actionWillRetry: 'Re-downloaded after the move'
+    actionWillRemoveTask: 'This task will be removed'
+    statRedownload: 'Re-download'
+    statRemoved: 'Removed'
+    sectionRedownloaded: 'Re-download started'
+    sectionRedownloadFailed: 'Couldnt start re-download'
+    redownloadFailedHint: 'Usually the download link is no longer valid (the work was deleted or made private). You can retry later from the download list.'
+    sectionRemoved: 'Removed'
+    sectionKept: 'Kept (storage not connected)'
+    redownload: 'Re-download'
+    redownloadStarted: 'Re-download started'
+    redownloadNotStarted: 'Couldnt start re-download'
+    diagFileShortWithCandidates: 'a file with the same size is in its folder, maybe renamed'
+    cleanupMenu: 'Clean up broken records…'
+    cleanupScanning: 'Checking ${done}/${total}'
+    cleanupTitle: 'Clean up broken records'
+    cleanupNone: 'Checked ${count} completed download(s). All files are there.'
+    statChecked: 'Checked'
+    statMissing: 'Missing'
+    statKeep: 'Keep'
+    cleanupGroupGone: 'Files are gone'
+    cleanupGroupRecoverable: 'May still be recoverable'
+    cleanupRecoverableHint: 'Storage not connected, no permission, or maybe renamed. Not selected by default. Open an item to see details and recover it.'
+    selectAll: 'Select all'
+    selectNone: 'Select none'
+    removeSelected: 'Remove selected (${count})'
+    redownloadSelected: 'Re-download selected (${count})'
+    processing: 'Processing ${done}/${total}'
+    cleanupRemoved: '${count} record(s) removed'
+    cleanupRedownloaded: 'Re-download started for ${count} item(s)'
+    tapForDetail: 'Details'
+    deleteRecordFailed: 'Couldnt delete the record. Try again later.'
+    sectionNotAttempted: 'Not processed (stopped, left as is)'
+    unexpectedError: 'Stopped because of an error: ${message}. Items already moved are complete.'
   category:
     manageTitle: Manage categories
     label: Categories
     uncategorized: Uncategorized
     manage: Manage
+    createShortcut: New
     newCategoryHint: New category name
     createSuccess: Category created
     createFailed: Failed to create category
@@ -1628,9 +2369,84 @@ download:
     renameSuccess: Category renamed
     renameFailed: Failed to rename category
     deleteTitle: Delete category
-    deleteConfirm: 'Delete category "${title}"? Its ${count} download(s) will be moved to Uncategorized; the files will not be deleted.'
+    deleteConfirm: 'Delete the category "${title}"? The ${count} items in it move to Uncategorized. No files are deleted.'
     deleteSuccess: Category deleted
     deleteFailed: Failed to delete category
+  location:
+    sectionTitle: Save location
+    behaviorSection: Download behavior
+    namingSection: File naming
+    advancedSection: Advanced
+    advancedSubtitle: Write diagnostics and other tools
+    volumeInternal: Internal storage
+    volumeSdCard: SD card
+    volumeExternalDrive: External drive
+    appSpace: App-only storage
+    downloadsFolder: Downloads
+    askEveryTime: Ask every time
+    askEveryTimeDesc: 'Choose where to save for each download. Batch downloads go to ${location}'
+    firstDownloadNotice: 'Download started. Files are saved to "${location}". You can change this in download settings'
+    freeSpace: '${size} free'
+    statusWritable: Writable
+    statusNeedsPermission: Needs permission
+    statusFallback: Temporarily redirected
+    statusLowSpace: Low space
+    statusChecking: Checking
+    grant: Grant
+    fix: Fix
+    changeLocation: Change location
+    openInFileManager: Open in file manager
+    moreActions: More
+    copyPath: Copy path
+    pathCopied: Path copied
+    manualInput: Enter path manually (advanced)
+    restoreDefault: Restore default
+    runDiagnostics: Run diagnostics
+    restoredDefault: Restored the default location
+    sheetTitle: Choose download location
+    chooseOtherFolder: Choose another folder…
+    chooseOtherFolderDesc: Pick one with the system file picker
+    optionRecommendedDesc: Recommended · no permission needed
+    optionRecommendedLegacyDesc: Recommended · needs storage permission
+    optionAppPrivateDesc: Deleted on uninstall · hidden from the gallery
+    optionRemovableDesc: 'Needs "All files access"'
+    optionDesktopDownloadsDesc: Recommended · your Downloads folder
+    optionAskEveryTimeDesc: Pick a folder for each download
+    current: Current
+    fallbackBanner: Your last download was temporarily saved to app storage because the chosen folder could not be used.
+    fallbackReasonPermission: storage permission is missing
+    fallbackReasonVolumeMissing: the storage device is not connected
+    fallbackReasonCannotCreate: the folder could not be created
+    fallbackReasonNotWritable: the folder cannot be written to
+    fallbackDetail: 'Temporarily redirected: ${reason}'
+    errorUnresolvable: This location belongs to a cloud drive or another app and cannot be written to directly. Choose a folder on your device storage or SD card.
+    errorNotWritable: This folder cannot be written to (read-only, protected by the system, or disconnected). The location was not changed.
+    errorVolumeMissing: This storage device cannot be found (removed or not connected). The location was not changed.
+    permissionTitle: Permission needed
+    permissionAllFiles: 'Writing to this folder needs "All files access". If you''d rather not allow that, use "Downloads › LoveIwara" instead.'
+    permissionLegacy: 'Writing to this folder needs the storage permission. If you''d rather not allow that, use app-only storage instead.'
+    useDownloadsInstead: Use Downloads › LoveIwara
+    useAppSpaceInstead: Use app-only storage
+    goToSettings: Grant
+    permissionDenied: Permission was not granted. The location was not changed.
+    checking: Checking this location…
+    confirmTitle: Use this location?
+    confirmFree: '${size} free'
+    confirmOutside: '${count} downloaded item(s) stay in the old location'
+    confirmOutsideDesc: New downloads will be saved here. What about the ones you already have?
+    moveThem: Move them here
+    keepThem: Keep them where they are
+    decideLater: Decide later
+    useThisLocation: Use this location
+    locationChanged: Download location changed
+    manualTitle: Enter path manually
+    manualLabel: Folder path
+    manualHint: 'e.g. /storage/emulated/0/Download/LoveIwara'
+    manualSubmit: Check and use
+    manualEmpty: Enter a path
+    manualNotAbsolute: Enter a full absolute path
+    fixStillFailing: This location still cannot be used. Choose another one.
+    fixed: The location works again
   maxConcurrentDownloads: Max concurrent downloads
   maxConcurrentDownloadsDesc: 'Number of tasks downloading at the same time (1-5)'
   stillInDevelopment: Still in development
@@ -1674,8 +2490,18 @@ downloadNotifications:
   failedBody: '${name} failed to download'
   completedToast: '${name} downloaded'
   failedToast: '${name} download failed'
+  # 完成回执带相对目录（issue #126）：静默偏差一律显式化
+  savedToFolder: 'Saved to ${dir}'
+  savedAsRenamed: 'Saved as ${name} — a file with the same name already exists'
+  savedToAppFolder: 'Saved to the app folder — could not write ${target} (${reason})'
+  viewFolder: View folder
+  fixInSettings: Fix in Settings
   channelName: Download status
   channelDescription: Notifications for completed and failed downloads
+  progressChannelName: 'Download progress'
+  progressChannelDescription: 'Shown while downloads are running so they keep going with the screen off or in another app'
+  ongoingTitle: 'Downloading ${count}'
+  ongoingQueued: '${count} queued'
 
 favorite:
   errors:
@@ -1716,6 +2542,11 @@ favorite:
   editFolderSuccess: Folder updated successfully
   editFolderFailed: Failed to update folder
   searchTags: Search tags
+  noTagsInFolder: No tags on the items in this folder yet
+  tagFilterMatchAll: Shows only items carrying every selected tag
+  clearSelectedTags: Clear selected tags
+  selectedTagCount: "${count} selected"
+  noMatchingTags: No matching tags
 
 translation:
   currentService: Current Service
@@ -1780,11 +2611,11 @@ translation:
   advancedSettings: "Advanced Settings"
   translationPrompt: "Translation Prompt"
   promptHint: "Please enter translation prompt, use [TL] as the placeholder for the target language"
-  promptHelperText: "The prompt must contain [TL] as the placeholder for the target language"  
+  promptHelperText: "The prompt must contain [TL] as the placeholder for the target language"
   promptMustContainTargetLang: "The prompt must contain [TL] placeholder"
   aiTranslationWillBeDisabled: "AI translation will be disabled"
   aiTranslationWillBeDisabledDueToConfigChange: "Due to the change of basic configuration, AI translation will be disabled"
-  aiTranslationWillBeDisabledDueToPromptChange: "Due to the change of translation prompt, AI translation will be disabled" 
+  aiTranslationWillBeDisabledDueToPromptChange: "Due to the change of translation prompt, AI translation will be disabled"
   aiTranslationWillBeDisabledDueToParamChange: "Due to the change of parameter configuration, AI translation will be disabled"
   onlyOpenAIAPISupported: "Currently only supports OpenAI-compatible API format (application/json request body)"
   streamingTranslation: "Streaming Translation"
@@ -1900,6 +2731,17 @@ translation:
   noModelsFound: No models found
 
 # Navigation Order Settings
+bottomNav:
+  # Short labels for the bottom bar / rail only. Do NOT reuse common.* here:
+  # those strings are used all over the app and shortening them would leak
+  # into unrelated pages. A tab label gets ~35.6dp on a 320dp screen with five
+  # tabs, so keep these under ~6 characters.
+  video: Video
+  gallery: Gallery
+  subscription: Feed
+  community: Forum
+  localMedia: Local
+
 navigationOrderSettings:
   title: Navigation Order Settings
   customNavigationOrder: Custom Navigation Order
@@ -1918,7 +2760,7 @@ navigationOrderSettings:
   show: Show
   hide: Hide
   hidden: Hidden
-  hideHint: Tap the eye icon to show or hide Forum and News
+  hideHint: Tap the eye icon to show or hide Community and local files
   # Navigation item descriptions
   videoDescription: Browse popular video content
   galleryDescription: Browse images and galleries
@@ -1926,6 +2768,8 @@ navigationOrderSettings:
   forumDescription: Participate in community discussions
 
   newsDescription: Browse official news, articles, and broadcasts
+  communityDescription: Forum discussions plus official news, articles and broadcasts
+  localMediaDescription: Browse videos and images stored on this device
 
 news:
   title: News
@@ -1943,6 +2787,9 @@ displaySettings:
   navigationOrderSettings: Navigation Order Settings
   customNavigationOrder: Custom Navigation Order
   customNavigationOrderDesc: Adjust the display order of pages in the bottom navigation bar and sidebar
+  mediaCardSettings: 'Media cards'
+  followingMarkTitle: 'Mark followed creators'
+  followingMarkDesc: 'People you follow get a check on their avatar, special follows a star. The subscriptions page shows only stars, and a creator''s own page leaves the creator unmarked'
 
 # Layout Settings
 layoutSettings:
@@ -2013,6 +2860,12 @@ mediaPlayer:
   checkNetworkConnection: "Please check your network connection and try again"
   appMayLackMediaPermission: "The app may lack necessary media playback permissions"
   tryOtherVideoPlayer: "Please try using other video players"
+  unrecognizedVideoFormat: "Unrecognized video file"
+  unrecognizedVideoFormatSuggestion: "The link may have expired, or the response was not a video. Try again, or open it with another app."
+  accessDenied: "The server refused this request (403)"
+  accessDeniedSuggestion: "The playback link has most likely expired. Tap Retry to fetch it again, or open it with another app."
+  mute: "Mute"
+  unmute: "Unmute"
   video: "VIDEO"
   # CDN Server Selection
   serverSelector: CDN Server Selection
@@ -2039,6 +2892,7 @@ mediaPlayer:
   localVideoPathEmpty: "Local video path is empty"
   localVideoFileNotExists: "Local video file does not exist: ${path}"
   unableToPlayLocalVideo: "Unable to play local video: ${error}"
+  unableToPlayNasVideo: "Unable to play the NAS video: ${error}"
   # File drag and drop
   dropVideoFileHere: "Drop video file here to play"
   supportedFormats: "Supported formats: MP4, MKV, AVI, MOV, WEBM, etc."
@@ -2050,6 +2904,21 @@ mediaPlayer:
   videoLoadErrorWithDetail: "Video load error: ${event}"
   playbackFailureDiagnosticsHint: "Repeated playback failures detected. Go to Settings > Diagnostics & Feedback to export logs."
   openSettingsAction: "View"
+
+  # Player notice chip & playback issue sheet
+  notice:
+    semanticsPrefix: "Playback notice: ${message}"
+    networkUnstable: "Check your network; playback may stutter"
+    audioTrackUnavailable: "No sound available; the video keeps playing"
+    hardwareDecodeFellBack: "Switched to software decoding; may use more power"
+    videoDecodeProblem: "Try another quality; the picture may glitch"
+    repeatedPlaybackProblems: "Export logs to report repeated playback issues"
+    issuesSheetTitle: "Playback issues"
+    issueOccurrences: "Occurred ${count} times"
+    issueAtPosition: "At ${position}"
+    noIssuesRecorded: "No issues recorded"
+    exportLogsAction: "Export logs"
+
   # Image Widget
   imageLoadFailed: "Image Load Failed"
   unsupportedImageFormat: "Unsupported Image Format"
@@ -2064,7 +2933,12 @@ diagnostics:
   secureStorageHealthy: "Available"
   secureStorageRecovered: "Self-healed by reset (previous data cleared)"
   secureStorageUnavailable: "Unavailable (login saved with fallback encryption)"
+  secureStoragePlatformOptOut: "Local encryption by platform policy (system keychain not used on macOS)"
   secureStorageDualWrite: " (dual-write protection on)"
+  schemaHealthLabel: Database schema
+  schemaHealthOk: OK
+  schemaHealthRepairedNow: Repaired by the safety net on this launch (migration did not take effect)
+  schemaHealthRepairedBefore: Was repaired by the safety net before
   logPolicySectionTitle: "Log Policy"
   configServiceUnavailable: "Config service is not initialized. Log policy cannot be adjusted."
   enableLoggingTitle: "Enable logging"
@@ -2212,6 +3086,8 @@ log:
   logSizeLimitSetSuccess: 'Log size limit set to ${size}'
 
 emoji:
+  recentlyUsed: 'Recent'
+  insertedCount: '${count} inserted'
   name: Emoji
   size: Size
   small: Small
@@ -2282,10 +3158,10 @@ searchFilter:
   copyToClipboard: "Copy to Clipboard"
   copied: "Copied"
   filterCount: "${count} filters"
-  
+
   # Filter Button Widget
   filterSettings: "Filter Settings"
-  
+
   # Filter Row Widget
   field: "Field"
   operator: "Operator"
@@ -2308,7 +3184,7 @@ searchFilter:
   pleaseFillStartValue: "Please fill start value"
   pleaseFillEndValue: "Please fill end value"
   rangeValueFormatError: "Range value format error"
-  
+
   # Filter Operators
   contains: "Contains"
   equals: "Equals"
@@ -2320,7 +3196,7 @@ searchFilter:
   range: "Range"
   in: "Contains Any"
   notIn: "Not Contains Any"
-  
+
   # Filter Field Types
   username: "Username"
   nickname: "Nickname"
@@ -2340,16 +3216,16 @@ searchFilter:
   videoCount: "Video Count"
   createDate: "Create Date"
   content: "Content"
-  
+
   # Rating Options
   all: "All"
   adult: "Adult"
   general: "General"
-  
+
   # Boolean Values
   yes: "Yes"
   no: "No"
-  
+
   # Content Types
   users: "Users"
   videos: "Videos"
@@ -2358,13 +3234,15 @@ searchFilter:
   forumThreads: "Forum Threads"
   forumPosts: "Forum Posts"
   playlists: "Playlists"
-  
+
   # Sort Types for common search
   sortTypes:
     relevance: "Relevance"
     latest: "Latest"
     views: "Views"
     likes: "Likes"
+  # Filter drawer
+  drawerSubtitle: "Changes apply instantly"
 
 firstTimeSetup:
   welcome:
@@ -2388,6 +3266,10 @@ firstTimeSetup:
     title: "Player Settings"
     subtitle: "Configure playback controls"
     description: "Quickly set commonly used playback preferences"
+  spatial:
+    title: "Spatial Playback"
+    subtitle: "Watching and browsing on the headset"
+    description: "On the headset, videos and galleries appear in the space around you instead of inside this floating panel"
   completion:
     title: "Complete Setup"
     subtitle: "You're ready to start your journey"
@@ -2398,6 +3280,9 @@ firstTimeSetup:
     checkboxSubtitle: "You cannot use the app if you disagree"
   common:
     settingsChangeableTip: "These settings can be changed anytime in Settings"
+    previousStep: "Previous step"
+    nextStep: "Next step"
+    finishSetup: "Finish setup"
     agreeAgreementSnackbar: "Please agree to the user agreement and community rules first"
 
 proxyHelper:
@@ -2480,6 +3365,8 @@ anime4k:
     mode_a_fast_darken: "Mode A (Fast) + Line Darkening"
     mode_a_hq_thin: "Mode A (HQ) + Line Thinning"
   performanceTip: "💡 Tip: Choose appropriate presets based on device performance. Low-end devices are recommended to use lightweight presets."
+  compatibilityTip: "⚠️ Some mobile GPUs (e.g. Kirin 980 / Mali-G76) cannot render any custom shader. If the picture turns black while audio keeps playing, turn Anime4K off here."
+  autoDisabledOnRenderFailure: "Your device's GPU failed to render the Anime4K shader, so it has been turned off automatically."
 
 siteMode:
   title: Site Mode
@@ -2531,11 +3418,26 @@ defaultBlacklistReminder:
   goManage: Manage
   dismiss: Not now
 
+# 「隐藏敏感内容」开关（账号设置，与标签黑名单无关）
+hideSensitiveReminder:
+  contentFilter: "Content filtering"
+  desc: "When on, every video and image with a sensitive tag is hidden from search and lists. This is separate from your tag blacklist: even if those tags are not blacklisted, the content stays hidden. Synced with your iwara account settings."
+  blacklistHint: "Hides only the tags you added yourself"
+  turnedOff: "“Hide Sensitive Content” is off. Refresh a list to see the change."
+  turnedOn: "“Hide Sensitive Content” is on"
+  updateFailed: "Failed to update “Hide Sensitive Content”: ${error}"
+  reminderTitle: "“Hide Sensitive Content” is on"
+  reminderContent: "Your iwara account has “Hide Sensitive Content” turned on. It hides every video and image with a sensitive tag from search and lists. This is separate from the tag blacklist: even if those tags are not on your blacklist, the content stays hidden while it is on.\n\nWe will only remind you once. You can change it any time on the Tag Blacklist page or your profile page."
+  keepOn: "Keep it on"
+  goSettings: "Settings"
+  turnOff: "Turn off"
+
 # Color Vision Assist (colorblind filter)
 colorVisionAssist:
   title: "Color Vision Assist"
   description: "Corrects video colors for color-vision-deficient viewers, can be used together with Anime4K"
   galleryDescription: "Corrects gallery image colors for color-vision-deficient viewers (independent of the player switch)"
+  galleryDescriptionSpatial: "Corrects gallery image colors for color-vision-deficient viewers. Applies only to the 2D viewer inside this panel — images on the spatial screen are rendered natively and do not pass through this filter"
   disable: "Off"
   disableDescription: "No color correction"
   protanopia: "Red Assist (Protanopia)"
@@ -2546,3 +3448,977 @@ colorVisionAssist:
   tritanopiaDescription: "For tritanopia — difficulty distinguishing blue and yellow"
   appliedToast: "${filterName} applied, takes effect immediately"
   disabledToast: "Color vision assist disabled"
+externalPlayer:
+  title: "Open with another app"
+  description: "Hand the current video to another player on this device, such as Skybox or Pigasus on a VR headset, or MX Player and VLC on a phone"
+  openWithOtherApp: "Choose another app"
+  openWithOtherAppDescription: "Show the system chooser and pick a player to take over"
+  openWithSystemPlayer: "Open in default player"
+  openWithSystemPlayerDescription: "Hand it to the system's default video app"
+  copyLink: "Copy video link"
+  copyLinkDescription: "For players that can only paste a URL, such as Skybox or DeoVR"
+  linkCopied: "Video link copied"
+  sourceLocal: "Local file"
+  sourceOnline: "Direct link"
+  sourceOnlineWithQuality: 'Direct link · ${quality}'
+  onlineLinkExpiryHint: "Direct links expire, so an external player may stop partway through. Downloading first is the reliable route."
+  vrPlayerHint: "If your VR player is missing from the chooser, use Copy video link and paste it inside that player."
+  noHandler: "No app on this device can open the video"
+  handoffFailed: 'Handoff failed: ${message}'
+  handoffFailedUnknown: "Handoff failed"
+  sourceUnavailable: "Could not get the current video address, please try again"
+  localFileMissing: "The local file no longer exists"
+  handedOff: "Handed off to the external player"
+  desktopSectionTitle: "External players"
+  managePlayers: "Manage external players"
+  # Copy is split per platform: the three platforms ask for genuinely different
+  # things, and the example apps only exist on their own platform.
+  managePlayersDescWindows: "PCVR players like HereSphere, DeoVR and Whirligig are not the system default app. Point this at their .exe and you can hand the current video over straight from the player."
+  managePlayersDescMac: "Point this at players such as IINA, VLC or mpv and you can hand the current video over straight from the player."
+  managePlayersDescLinux: "Point this at players such as mpv, VLC or Celluloid and you can hand the current video over straight from the player."
+  pickExecutableHintWindows: "Pick the main .exe inside the player's install folder, e.g. HereSphere.exe or vlc.exe. Desktop shortcuts (.lnk) will not work."
+  pickExecutableHintMac: "Pick the player's .app in Applications, e.g. IINA.app — the real executable inside is located for you."
+  pickExecutableHintLinux: "Pick the player's executable, e.g. /usr/bin/mpv. Running which mpv will tell you where it lives."
+  emptyStateGuide: 'Once configured it shows up as its own entry under Open with another app on the player page. Common ones: ${examples}'
+  detectNothingFoundGuide: "No installed players found. Custom install folders and portable builds cannot be detected — use Add player to point at one yourself."
+  detectNothingNew: "No new players found; everything installed is already in the list"
+  detectFailed: "Detection failed — use Add player to point at one yourself"
+  advancedOptions: "Advanced"
+  playerNameHint: "Leave empty to use the file name"
+  executablePathRequired: "Choose the player's executable first"
+  playerCount: '${count} configured'
+  noPlayerConfigured: "No external player configured yet"
+  autoDetect: "Auto-detect"
+  detecting: "Detecting…"
+  detectFound: 'Found ${count} player(s)'
+  detectNothingFound: "No new players found, add one manually"
+  autoDetectedTag: "detected"
+  addPlayer: "Add player"
+  editPlayer: "Edit player"
+  playerName: "Name"
+  executablePath: "Executable"
+  browse: "Browse"
+  argumentTemplate: "Launch arguments"
+  argumentTemplateHint: "Use {input} for the video path or URL. Leave empty to pass it as the only argument."
+  nameAndPathRequired: "Name and executable are both required"
+  testLaunch: "Test launch"
+  testLaunched: "Player launched"
+  testFailed: "Launch failed, check the executable path"
+  executableMissing: "Executable not found"
+  openWithNamed: 'Open in ${name}'
+  managePlayersEntry: "Manage external players…"
+watchLater:
+  title: Watch Later
+  addToWatchLater: Watch later
+  removeFromWatchLater: Remove from Watch Later
+  addedToWatchLater: Added to Watch Later
+  alreadyInWatchLater: Already in Watch Later
+  removedFromWatchLater: Removed from Watch Later
+  removedCount: Removed ${count} items
+  viewWatchLaterList: View list
+  addFailed: Failed to add to Watch Later
+  invalidItem: Unavailable
+  clearWatched: Clear watched
+  watchedCleared: Cleared ${count} watched items
+  noWatchedToClear: Nothing watched to clear
+  emptyVideo: No videos in Watch Later yet
+  emptyGallery: No galleries in Watch Later yet
+  filterAll: All
+  filterUnwatched: Unwatched
+  sortRecentlyAdded: Recently added
+  sortEarliestAdded: Earliest added
+  watched: Watched
+  playlistLoadFailed: Failed to load playlists
+  noPlaylists: No playlists yet
+  undo: Undo
+  clearWatchedConfirm: Clear everything you have already watched in this tab? This cannot be undone.
+  emptyUnwatchedVideo: Nothing left to watch here
+  emptyUnwatchedGallery: Nothing left to view here
+  queueLoadFailed: Failed to load, tap to retry
+mediaMenu:
+  like: Like
+  unlike: Unlike
+  viewAuthor: View author
+  inFolders: ${count} folders
+  inPlaylists: ${count} playlists
+  downloaded: Downloaded
+mediaPreview:
+  preview: Preview
+  openDetail: Open
+  moreActions: More actions
+  previousImage: Previous image
+  nextImage: Next image
+playbackQueue:
+  galleryImageCount: '${count} images'
+  upNext: Up next
+  sourceTab: Source
+  emptyQueue: Nothing playable in this queue
+  emptyGalleryQueue: No galleries in this queue
+  nowPlaying: Now playing
+  myPlaylists: My playlists
+  authorPlaylists: Author's playlists
+  openQueue: Up next
+  continueInQueue: Keep playing from the current queue
+  continueInQueueSubtitle: Plays the next item automatically; disables "repeat when finished"
+  repeatDisabledByQueue: Disabled while "keep playing from the current queue" is on
+  playNext: Play next
+  queueEnded: This is the last item in the queue
+  playNextHint: Tap to play the next item, long-press to open Up next
+  authorVideos: Author's videos
+  authorGalleries: Author's galleries
+  favoriteFolders: Favorite folders
+  localFiles: On this device
+  currentFolder: This file's folder
+  playThisFolder: View this folder’s video queue
+  browseThisFolder: View this folder’s gallery queue
+  downloads: Downloaded
+  otherPlaylists: Other user's playlists
+  nothingHere: Nothing here
+
+vrFormat:
+  playInSpace: Play in the spatial player
+  handingOff: Handing off to space…
+  title: Playback mode
+  spatialSectionTitle: Spatial playback
+  spatialSectionDesc: On the headset a video is not drawn inside this panel — the spatial player puts it on a screen in the room.
+  spatialPanelEntry: Spatial control panel
+  spatialPanelEntryDesc: Screen distance, size and curvature, the background environment, plus speed, repeat and auto-hide all live in the spatial control panel.
+  spatialGuideEntry: Headset controls guide
+  spatialGuideEntryDesc: Controller buttons, grabbing the screen, stick seek and page turns
+  spatialFlatOmitted: Touch gestures, image enhancement and the audio/video parameters only apply to the 2D player; the spatial player runs on a different engine, so they are not listed here.
+  spatialGallerySectionTitle: Spatial gallery
+  spatialGalleryPanelDesc: Slideshow interval, single-clip repeat and screen curvature are all adjusted in the spatial control panel.
+  autoEnterGallery: Open gallery images in the spatial gallery
+  autoEnterGalleryDesc: On Quest, tapping an image opens the whole gallery on the floating screen with a filmstrip, slideshow and controller paging instead of the viewer inside this panel.
+  panelSettings: Panel & background
+  panelSettingsDesc: How far this app panel sits, and how much of your room shows behind it
+  panelDistance: Panel distance
+  panelDistanceValue: '${meters} m'
+  panelResetPlacement: Reset placement
+  panelResetBackground: Reset to default
+  panelBackground: Background transparency
+  panelBackgroundHint: '0%: black surroundings · 100%: your real room, ambient-lit'
+  panelUnavailable: The panel is not in place right now — try again in a moment
+  desc: Choose the geometry this video should be played with. The site does not provide this information, so auto-detection only picks a starting point — your choice wins.
+  sectionFlat: Flat
+  sectionStereo: Flat 3D
+  sectionPanorama: VR panorama
+  flat: Normal video
+  flatDesc: Play as-is, no remapping
+  flatSideBySide: Side-by-side 3D
+  flatSideBySideDesc: One eye per half, left and right; shows the left eye and restores its aspect ratio
+  flatTopBottom: Over-under 3D
+  flatTopBottomDesc: One eye per half, top and bottom; shows the top half and restores its aspect ratio
+  vr180SideBySide: VR180 side-by-side
+  vr180SideBySideDesc: Hemispherical panorama with both eyes — the most common VR source
+  vr180Mono: VR180 mono
+  vr180MonoDesc: Hemispherical panorama, a single eye per frame
+  vr360Mono: VR360 mono
+  vr360MonoDesc: Full surround panorama, a single eye per frame
+  vr360TopBottom: VR360 over-under
+  vr360TopBottomDesc: Full surround panorama with both eyes stacked
+  resetView: Reset view
+  resetViewDesc: Return the look direction and field of view to the front
+  resetToAuto: Back to auto-detect
+  resetToAutoDesc: Forget the manual choice for this video and let detection decide again
+  manualBadge: Set manually
+  panoramaHint: Drag the picture to look around, pinch to change the field of view
+  gyroControl: "Motion control"
+  gyroControlDesc: "In VR panorama mode, turn your phone to look around; dragging still fine-tunes the view"
+  gyroPromptTitle: "Turn on motion control?"
+  gyroPromptBody: "Turn on motion sensing for a better VR experience? You can turn this off in Settings."
+  gyroPromptEnable: "Turn on"
+  gyroPromptDecline: "Not now"
+  panoramaGestureNotice: While looking around, dragging turns the view — use the progress bar to seek
+  shaderUnsupported: This device cannot render live panorama; showing a single eye instead
+  handoffTooltip: Play another way
+  suggestedBadge: Suggested
+  suggestedEntryDesc: 'Looks like ${format} — tap to switch'
+  suggestionTitle: 'This may be a VR video (${format})'
+  suggestionTitleShort: This may be a VR video
+  suggestionAction: Play as VR
+  suggestionDismiss: Dismiss
+localMedia:
+  # Folder browsing (the Local tab). "Quick access" = folders the user pinned.
+  browse:
+    pinnedSection: Quick access
+    sourcesSection: Folders
+    pin: Add to quick access
+    unpin: Remove from quick access
+    pinned: Added to quick access
+    unpinned: Removed from quick access
+    folderCount: "${count} folders"
+    videoCount: "${count} videos"
+    imageCount: "${count} images"
+    emptyFolder: This folder is empty
+    videosSection: Videos
+    imagesSection: Images
+    galleriesSection: Galleries
+    filterAll: All
+    searchInFolder: Search in this folder
+    searchHint: Search by name
+    clearSearch: Clear search
+    searchNoResult: 'Nothing matches "${query}"'
+    viewAllFolders: "View all ${count} folders"
+    viewAllVideos: "View all ${count} videos"
+    viewAllImages: "View all ${count} images"
+    viewAllGalleries: "View all ${count} galleries"
+    location: Location
+    sourceMissing: This source is gone
+    notScannedYet: This folder has not been scanned yet
+    scanning: Reading this folder…
+    deleteFileTitle: Delete this file?
+    deleteFileBody: '"${name}" will be permanently removed from this device. This cannot be undone.'
+    hideFolder: Hide this folder
+    unhideFolder: Unhide
+    showHiddenFolders: Show hidden folders
+    includeDotFolders: "Scan folders starting with ."
+    dotFoldersIncluded: "Now scanning folders starting with ."
+    dotFoldersExcluded: "No longer scanning folders starting with ."
+    showDotFolders: "Show folders starting with ."
+    dotFoldersSkipped: "${count} folders starting with . here are not scanned"
+    scanDotFoldersAction: "Enable for this source"
+    otherAppsPrivateNotice: "Since Android 11, no app can read other apps' files in Android/data or Android/obb, and this app can't work around it. Download or export the videos to a public folder such as Download in the original app, then add that folder here. Streaming caches are usually split into chunks and can't be played even if read."
+    folderHidden: Hidden — scanning will skip it too
+    folderUnhidden: No longer hidden
+    hiddenFolderBadge: Hidden
+    deleteFolder: Delete folder
+    deleteFolderTitle: Delete this folder?
+    deleteFolderBody: '"${name}" and everything inside it will be permanently deleted from this device. This cannot be undone.'
+    deleteFolderIncludesOthers: Other files inside will be deleted too
+    folderDeleted: Folder deleted
+    deleteFolderFailed: Delete failed — permission denied, or a file inside is in use
+    deleteGalleryTitle: Delete this gallery?
+    deleteGalleryBody: 'The download record and local image files of "${name}" will be deleted. This cannot be undone.'
+    galleryResourceMissing: Local files no longer exist. Record cleaned up.
+    viewDownloadDetail: View download details
+    viewOnlineGallery: View on website
+    pickFolderTitle: Choose a folder
+    useThisFolder: Use this folder
+    noSubfolders: No subfolders here
+    storageRoot: Device storage
+    homeFolder: Home
+    filesystemRoot: Filesystem root
+    folderUnreadable: This folder cannot be read
+    setCover: Set cover
+    setAsFolderCover: Use as folder cover
+    folderCoverSet: Folder cover updated
+    setFolderCoverPick: Set cover…
+    restoreAutoCover: Restore automatic cover
+    autoCoverRestored: Automatic cover restored
+    rescanFolder: Rescan this folder
+    coverPickerTitle: Pick a frame
+    folderCoverPickerTitle: Choose cover
+    coverPickerEmpty: No images available in this folder yet. Video thumbnails may still be generating in the background.
+    coverSaved: Cover updated
+    coverSaveFailed: Could not save the cover
+    coverUnavailable: No video frame could be read from this file
+    deleted: Deleted
+    deleteFailed: Could not delete — the file may be in use or not writable
+    openFolder: Open
+    favorite: Add to favorites
+    unfavorite: Remove from favorites
+    favorited: Added to favorites
+    unfavorited: Removed from favorites
+    sortBy: Sort by
+    sortAscending: Ascending
+    sortDescending: Descending
+    sortFieldName: Name
+    sortFieldModified: Date modified
+    sortFieldDuration: Duration
+    sortFieldSize: Size
+    sortFieldResolution: Resolution
+    sortFieldFileType: File type
+    sortFieldFps: Frame rate
+    sortFieldFavorited: Date favorited
+    emptyAllVideos: No videos found yet. Add a folder under Folders to get started.
+    emptyAllImages: No images found yet. Add a folder under Folders to get started.
+    emptyFavorites: No favorites yet. Add one from a video's ⋮ menu.
+    emptyPinned: No pinned folders yet. Long-press a folder under Folders and choose Pin.
+    emptyDownloadedVideos: No finished video downloads yet.
+    emptyDownloadedGalleries: No finished gallery downloads yet.
+    folderInfo: Folder info
+    folderInfoName: Name
+    folderInfoPath: Path
+    folderInfoSource: Source
+    folderInfoContents: Contents
+    folderInfoSize: Size on disk
+    folderInfoScannedAt: Last scanned
+    folderInfoNeverScanned: Not scanned yet
+    folderInfoNoPath: This source has no folder to open
+    copyPath: Copy path
+    pathCopied: Path copied
+  tabFolders: Folders
+  tabFavoriteVideos: Favorites
+  tabAllVideos: All videos
+  tabAllImages: All images
+  tabDownloadedVideos: Downloaded videos
+  tabDownloadedGalleries: Downloaded galleries
+  title: On this device
+  sourceOnline: Iwara online
+  manageSources: Manage sources
+  moveToCategory: Move to category
+  manageCategories: Manage categories
+  suggestedFolders: Folders with videos
+  sortRecentlyAdded: Recently added
+  sortRecentlyPlayed: Recently played
+  sortName: Name
+  sortDuration: Duration
+  sortSize: Size
+  sortFolder: Folder
+  sortRecentlyModified: Recently modified
+  sortCount: Count
+  folderCardItemCount: "${count} images"
+  downloadsSource: Downloaded
+  builtInSourceHint: Downloaded is managed automatically
+  filterByCategory: Filter by category
+  longPressToCategorize: Long-press to move to a category
+  uncategorized: Uncategorized
+  setCategoryFailed: Could not set category
+  categoryUpdated: Category updated
+  addFolder: Add folder
+  addDeviceVideos: Scan device videos
+  mediaStoreSourceName: Device videos
+  scanQueued: "Waiting to scan"
+  itemInfo: "File info"
+  revealInFolder: "Show in folder"
+  rescanAll: "Rescan all"
+  rescanAllStarted: "Rescanning ${count} sources"
+  searchLibrary: "Search"
+  searchIncludeSubfolders: "Include subfolders"
+  searchThisFolderOnly: "This folder only"
+  searchResultCount: "Found ${count}"
+  savedServers: "Saved NAS"
+  newServer: "Connect a new NAS"
+  itemInfoLabels:
+    size: "Size"
+    resolution: "Resolution"
+    duration: "Duration"
+    modified: "Modified"
+    lastPlayed: "Last played"
+    neverPlayed: "Not watched yet"
+    completed: "Finished"
+  addSource: "Add source"
+  addSourceKinds: "Folder · NAS"
+  openSettings: "Open settings"
+  removeSourceLoses: "This also clears the following, and re-adding won't bring it back: ${items}"
+  loseProgress: "${count} watch progress"
+  loseFavorites: "${count} featured"
+  losePinned: "${count} pinned folders"
+  loseHidden: "${count} hidden folders"
+  loseCovers: "${count} custom covers"
+  renameSource: "Rename"
+  renameSourceTitle: "Rename source"
+  renameSourceLabel: "Name"
+  renamed: "Renamed"
+  nasAggregateHint: "NAS content only includes folders you have opened. Videos and images in folders you haven't opened won't show up here."
+  rescanDone: "\"${name}\" updated"
+  unknownSourceHint: This source needs a newer version of the app
+  missing:
+    title: "Can't find this file"
+    rescanFolder: "Rescan folder"
+    relistNas: "Refresh this folder"
+    removeFromList: "Remove from list"
+    removed: "Removed from the list. The file on disk was not touched"
+    found: "Found it"
+    nasGone: "\"${name}\" is no longer on the NAS: it may have been deleted, moved or renamed. Refresh this folder to see what it contains now."
+  webdav:
+    addNas: "Connect NAS (WebDAV)"
+    connectTitle: "Connect NAS"
+    editTitle: "Sign in to NAS again"
+    hint: "Turn on the WebDAV service in your NAS settings, then enter its address and account."
+    address: "Address"
+    addressHint: "e.g. 192.168.1.10:5005"
+    username: "Username"
+    password: "Password"
+    displayName: "Name (optional)"
+    connect: "Connect"
+    invalidAddress: "Invalid address"
+    errorAuth: "Wrong username or password"
+    errorUnreachable: "Can't reach the server. Check the address and port, and that this device is on the same network as the NAS"
+    errorNotWebdav: "This address is not a WebDAV service"
+    errorGeneric: "Connection failed (${code})"
+    errorCredUnreadable: "Couldn't read the saved password. Try again later"
+    certTitle: "Trust this server?"
+    certBody: "The server's certificate isn't trusted by the system (common with self-signed NAS certificates). Make sure this fingerprint matches the one shown in your NAS settings:"
+    certChangedBody: "This server's certificate is different from the one you trusted before. If you didn't replace your NAS certificate, someone may be impersonating it. Don't continue."
+    trust: "Trust"
+    pickRootTitle: "Choose a folder to add"
+    serverRoot: "Root"
+    alreadyAdded: "This NAS folder has already been added"
+    relogin: "Sign in again"
+    stateAuthFailed: "Sign-in required"
+    stateCertUntrusted: "Server certificate changed"
+    stateUnreachable: "Can't reach NAS"
+    stateCredUnreadable: "Couldn't read password"
+    connected: "Connected"
+    errorForbidden: "This account has no WebDAV access. Grant it WebDAV permission in the NAS settings."
+    errorTls: "Secure connection failed. Check that http:// or https:// matches the NAS settings."
+    errorTryHttps: "If the NAS only serves HTTPS, add https:// in front of the address."
+    previousStep: "Back"
+    bannerUnreachable: "Can't reach the NAS. Showing what was seen last time."
+    bannerAuthFailed: "Login expired. Sign in again to see the latest content."
+    bannerCertUntrusted: "The NAS certificate changed. Confirm it to continue."
+    bannerCredUnreadable: "Couldn't read the saved password. Sign in again."
+  mediaStoreUnavailable: The device media index is only available on Android
+  mediaStorePermissionDenied: Video access was not granted
+  mediaStorePermissionNeeded: Permission needed to read device videos
+  mediaStoreGrantAction: Grant access
+  rescan: Rescan
+  scanning: "Scanning… ${count} found"
+  scanFailed: "Scan failed: ${reason}"
+  scanTruncated: "That folder is very large — only the first ${count} files were added."
+  sourceOverlaps: "Already covered by the folder \"${name}\""
+  addedAsPinnedFolder: "\"${name}\" is inside \"${source}\", so it was added to pinned folders"
+  alreadyPinnedFolder: "\"${name}\" is already in pinned folders"
+  sourceAlreadyAdded: "\"${name}\" has already been added"
+  sourceContainsExisting: "It already contains the added folder \"${name}\"; adding its parent folder isn't supported yet"
+  addSourceFailed: Could not add that folder
+  fileMissing: That file is no longer on disk
+  permissionDenied: "File access not granted. Allow it before adding a folder."
+  noVideosFound: No videos in this folder
+  emptyTitle: "Add a folder or connect a NAS to watch the videos you already have"
+  emptyPrivacyNote: Files are read on this device only. Nothing is uploaded.
+  removeSourceTitle: "Remove \"${name}\"?"
+  removeSourceBody: "The files themselves are not touched. Only this library entry is removed."
+  remove: Remove
+  removeFolder: "Remove source"
+  removeFolderSelectTitle: "Select a source to remove"
+  longPressToRemove: Long-press to remove this folder
+  clearProgress: Clear local watch history
+  clearProgressCount: "${count} entries"
+  clearProgressEmpty: No local watch history yet
+  clearProgressTitle: Clear local watch history?
+  clearProgressBody: Only playback positions and watched marks are deleted. Your files and folders stay exactly as they are.
+  clearProgressDone: "Cleared ${count} local watch history entries"
+  clearAction: Clear
+  iosManualRescanNotice: iOS does not automatically detect new files. You will need to manually rescan after adding or deleting files.
+historyPage:
+  removeFromHistory: "Remove from history"
+  removed: "Removed from history"
+  watchedTo: "Watched to ${time}"
+  finished: "Watched"
+  clearTabTitle: "Clear \"${tab}\""
+  clearTabConfirm: "All history in \"${tab}\" will be deleted, along with the watch progress of those videos. This cannot be undone."
+  rangeByLastViewed: "Filtered by last viewed time"
+
+ai:
+  title: "AI"
+  providers: "Providers"
+  providersHint: "Add one or more AI providers, then pick which one each feature uses."
+  addProvider: "Add provider"
+  noProviders: "No providers yet. Add one to enable AI translation, search and signature."
+  pickPreset: "Pick a provider"
+  providerNameLabel: "Name"
+  apiKey: "API key"
+  baseUrl: "Endpoint"
+  model: "Model"
+  modelPick: "Pick a model"
+  modelEmpty: "Could not load the model list — typing a model name works too."
+  advanced: "Advanced"
+  reasoning: "Reasoning model"
+  streaming: "Stream output"
+  structuredOutput: "Structured output"
+  structuredOutputHint: "Needed for AI search. Many relay endpoints ignore it — turn it off if search keeps failing."
+  temperature: "Temperature"
+  maxTokens: "Max tokens"
+  maxTokensAuto: "Auto (model limit)"
+  test: "Test"
+  testOk: "Connection works"
+  deleteProvider: "Delete provider"
+  usedBy: "Used by"
+  taskBindings: "Feature assignment"
+  taskBindingsHint: "Each feature can use a different provider."
+  taskTranslate: "Translation"
+  taskSearch: "AI search"
+  taskSignature: "Signature"
+  taskAuto: "Automatic"
+  usage: "Usage"
+  usageCalls: "Calls"
+  usageTokens: "Tokens"
+  usageFailures: "Failures"
+  usageReset: "Clear stats"
+  usageEmpty: "No calls yet"
+  openSettings: "Open AI settings"
+  notConfigured: "Not configured"
+  searchTitle: "AI search"
+  searchHint: "Describe what you are looking for; AI fills in the search terms and filters."
+  searchPlaceholder: "e.g. recent MMD with over 10k views"
+  searchApply: "Search with these"
+  searchEmpty: "Could not turn that into search terms. Try describing it differently."
+  searchFilters: "Filters"
+  searchSwitchSegment: "Switch to ${segment}"
+  searchGenerating: "Thinking…"
+  searchRetrying: "Last attempt failed, retrying…"
+  searchRetryReason: "Reason: ${reason}"
+  searchStageWaiting: "Sent — waiting for a reply…"
+  searchStageThinkingNext: "Thinking about what comes next…"
+  searchStageReasoning: "Reasoning…"
+  searchStageTool: "Test-searching…"
+  searchStageDrafting: "Writing the answer · ${chars} chars"
+  searchStageParsing: "Sorting out the result…"
+  searchThinking: "Reasoning"
+  searchKeywordNeedsQuotes: "This keyword is not quoted, so Iwara matches it loosely — under this sort the first page will be mostly unrelated. Put it in \"quotes\", or sort by relevance."
+  searchToolProbing: "Trying ${query}"
+  searchToolFound: "~${count} results · ${titles}"
+  searchToolFailed: "Couldn't run it: ${reason}"
+  searchToolFilterCount: "${count} filters"
+  searchToolExpanded: "expanded ${tags}"
+  searchToolLookupTags: "Looking up tags ${terms}"
+  searchToolTagMissing: "not a tag"
+  searchToolFindUser: "Looking up author ${name}"
+  searchToolUsersFound: "${count} users · ${users}"
+  searchPlanTitle: "Search plan"
+  searchPlanEstimate: "About ${count} results"
+  searchToolCount: "${count} lookups"
+  searchWillExpandTags: "Also searches these tags"
+  searchTraceReasoning: "Reasoning"
+  searchFiltersDropped: "Removed ${count} filter(s) this section does not have."
+  revealKey: "Show"
+  hideKey: "Hide"
+  connection: "Connection"
+  providerEnabled: "Enabled"
+  providerEnabledHint: "Turn off to keep the settings but stop using this provider."
+  providerModelCount: "${count} model(s)"
+  noModels: "No models"
+  noModelsHint: "No models yet. Pull the list from the server, or type a model name."
+  missingApiKey: "API key missing"
+  providerGone: "This provider no longer exists."
+  deleteProviderConfirm: "Delete this provider? Its models and feature assignments go with it."
+  getApiKey: "Get an API key"
+  providerDocs: "Documentation"
+  models: "Models"
+  fetchModels: "Pull from server"
+  fetchModelsHint: "Pick from what this endpoint actually serves, instead of guessing a name."
+  addModel: "Add a model by name"
+  deleteModel: "Remove model"
+  modelUnknown: "Not in the catalog — capabilities unknown"
+  serverDefaultModel: "Server default model"
+  resetToDefault: "Reset to default"
+  contextWindow: "Context ${tokens}"
+  capFunctionCall: "Tools"
+  capReasoning: "Reasoning"
+  capStructuredOutput: "JSON output"
+  capVision: "Vision"
+  capFileInput: "Files"
+  triOn: "On"
+  triOff: "Off"
+  triAutoOn: "Auto (on)"
+  triAutoOff: "Auto (off)"
+  triAutoUnknown: "Auto (unknown)"
+  endpointPreview: "Requests go to ${url}"
+  endpointTrailingSlash: "The trailing slash produces a doubled // in the path."
+  endpointMissingVersion: "No version segment — most OpenAI-compatible endpoints need /v1."
+  modelOverrideHint: "Everything here is optional. Leave a field alone and it follows the model's own capabilities and the built-in catalog."
+  followCatalog: "Following the catalog: ${value}"
+  userOverride: "Overridden by you"
+  sendTemperature: "Send temperature"
+  sendTemperatureHint: "Some endpoints reject a request that carries this parameter."
+  maxTokensFromCatalog: "Catalog says ${tokens}"
+  contextWindowLabel: "Context length"
+  contextWindowUnknown: "Not in the catalog; check the model's docs"
+  maxTokensHint: "Leave empty to follow the catalog. Enter 0 to omit the parameter entirely and let the server use the model's own limit."
+  catalogVersion: "Provider catalog ${version}"
+  catalogMissing: "Provider catalog unavailable."
+  searchModel: "Search models"
+  searchProvider: "Search providers"
+  customProvider: "Custom (OpenAI-compatible endpoint)"
+  customProviderHint: "For a relay or self-hosted gateway not in the list."
+  wizardNext: "Next"
+  wizardApiKeyTitle: "API key"
+  wizardModelsTitle: "Pick models"
+  wizardVerifyTitle: "Verify"
+  wizardModelsHint: "These come from the endpoint itself. Pick the ones you want to use."
+  wizardModelsFallbackHint: "Could not pull the list; these are common models for this provider."
+  wizardNoModels: "No list available. Skip this step and add a model by name later — an empty model name also works, the server picks its default."
+  wizardVerifyHint: "One real round-trip. A model can be listed and still fail, and only an actual request shows whether this endpoint honours JSON schema."
+  wizardCheckChat: "Send a test message"
+  wizardCheckSchema: "Check JSON output support"
+  wizardCheckSchemaWarn: "This endpoint ignores JSON schema. AI search still works through the prompt-contract path, just a little slower."
+  unsavedBadge: "Unsaved changes"
+  unsavedTitle: "Unsaved changes"
+  unsavedBody: "This page has changes you haven't saved yet. Leaving now discards them."
+  saveAndLeave: "Save and leave"
+  discardChanges: "Discard"
+  savedToast: "Saved"
+
+followSearch:
+  scopeLoaded: "Loaded"
+  scopeAll: "Whole list"
+  hint: "Search name or @username"
+  loaded: "Loaded data"
+  all: "Full list"
+  loadedCount: "Loaded ${count} / ${total}"
+  noLoadedMatches: "No matches in loaded data. Try full-list search."
+  noAllMatches: "No matches in the full list."
+  noLocalMatches: "No matching special follows."
+  probing: "Checking the largest supported page size…"
+  complete: "Full list ready: ${count} users · ${size} per page · ${rounds} requests"
+  incomplete: "Full list is incomplete. Loaded results remain searchable."
+  progress: "${current} / ${total} users · ${size} per page · ${done} / ~${rounds} requests · about ${time} left"
+  longWait: "A large list can take a long time. The estimate includes extra waiting time and updates with request speed."
+  failed: "Could not finish loading. You can search loaded results or retry."
+  cancelled: "Loading cancelled. Loaded results are kept."
+  seconds: "${value} sec"
+  minutes: "${value} min"
+  continueSearch: "Continue loading"
+pagedSearch:
+  mediaHint: "Search title or author"
+  authorWorksHint: "Search this author's works"
+  nameHint: "Search by name"
+  noMatches: "No matching results."
+  scopeLoaded: "Loaded"
+  scopeAll: "Whole list"
+  all: "Full list"
+  loadedCount: "Loaded ${count} / ${total}"
+  noLoadedMatches: "No matches in loaded data. Try full-list search."
+  noAllMatches: "No matches in the full list."
+  probing: "Checking the largest supported page size…"
+  complete: "Full list ready: ${count} items · ${size} per page · ${rounds} requests"
+  incomplete: "Full list is incomplete. Loaded results remain searchable."
+  progress: "${current} / ${total} items · ${size} per page · ${done} / ~${rounds} requests · about ${time} left"
+  longWait: "A large list can take a long time. The estimate includes extra waiting time and updates with request speed."
+  failed: "Could not finish loading. You can search loaded results or retry."
+  cancelled: "Loading cancelled. Loaded results are kept."
+  seconds: "${value} sec"
+  minutes: "${value} min"
+  continueSearch: "Continue loading"
+poll:
+  title: "Poll"
+  chooseThenVote: "Choose an option, then tap Vote"
+  vote: "Vote"
+  voteIrreversible: "Votes can't be changed once cast"
+  youVoted: "You voted"
+  totalVotes: "Total votes: ${count}"
+  loginToVote: "Log in to vote"
+  notFound: "This poll has been deleted"
+  loadFailed: "Couldn't load this poll"
+  alreadyVoted: "You've already voted in this poll"
+  voteFailed: "Couldn't submit your vote"
+  copyLink: "Copy poll link"
+  translateFailed: "Couldn't translate this poll"
+frameInterp:
+  title: "Frame interpolation"
+  action: "Interpolate to 2× frame rate"
+  playInterpolated: "Play interpolated version"
+  playOriginal: "Play original"
+  deleteInterpolated: "Also delete the interpolated version"
+  deleteInterpolatedDesc: "Deletes the interpolated video file and its task record"
+  deleteInterpolatedOnly: "Delete interpolated version"
+  deleteInterpolatedOnlyTitle: "Delete interpolated version?"
+  deleteInterpolatedOnlyBody: "Only the interpolated video file and its task record are deleted. The original video is kept, and you can interpolate it again later."
+  interpolatedDeleted: "Interpolated version deleted"
+  deleteInterpolatedFailed: "Couldn't delete the interpolated version. The file may be in use or access was denied"
+  viewTasks: "View interpolation tasks"
+  badge: "2× FPS"
+  fpsBadge: "${fps} FPS"
+  specLine: "${width}×${height} · ${from} → ${to} fps"
+  runningDetail: "${percent}% · ${speed} fps"
+  preparing: "Preparing…"
+  outputMissing: "The interpolated file no longer exists"
+  empty: "No interpolation tasks yet"
+  emptyHint: "Pick “Interpolate to 2× frame rate” on a video in Local files or Downloads."
+  clearFinished: "Clear finished records"
+  status:
+    pending: "Queued"
+    running: "Processing"
+    completed: "Done"
+    failed: "Failed"
+    cancelled: "Cancelled"
+  actions:
+    play: "Play"
+    cancel: "Cancel"
+    retry: "Retry"
+    delete: "Delete record"
+    revealInFolder: "Show in folder"
+  confirm:
+    cancelTitle: "Cancel this task?"
+    cancelContent: "Progress so far will be lost. You can retry it later from the beginning."
+    deleteTitle: "Delete this record?"
+    deleteContent: "The original video is not affected."
+    deleteOutput: "Also delete the interpolated file"
+    clearTitle: "Clear finished records?"
+    clearContent: "Interpolated files stay on disk; only the records are removed."
+    enqueueTitle: "Interpolate this video?"
+    enqueueAction: "Start"
+    fpsUnit: "fps"
+    saveNote: "Saved as a new file; the original stays untouched"
+    resetTitle: "Progress can't be resumed. It starts over if you:"
+    resetBackground: "Switch to another app or lock the screen"
+    resetClosed: "Close the app, or the system closes it"
+  toast:
+    queued: "Added to the interpolation queue"
+    completed: "Interpolation finished: ${title}"
+    failed: "Interpolation failed: ${title}"
+  reject:
+    sourceMissing: "The video file no longer exists"
+    alreadyInterpolated: "This video is already an interpolated one"
+    alreadyQueued: "This video is already in the queue"
+    alreadyDone: "This video already has an interpolated version"
+    hdr: "HDR videos are not supported yet"
+    resolutionTooLarge: "The resolution is too high to interpolate"
+    unreadable: "Couldn't read this video"
+    noGpu: "No usable graphics card found (Vulkan support is required)"
+  error:
+    unknown: "Something went wrong"
+    openInput: "Couldn't open the video"
+    noVideo: "The file has no video track"
+    decoder: "Couldn't decode the video"
+    hdrUnsupported: "HDR videos are not supported yet"
+    noGpu: "No usable graphics card found"
+    model: "The interpolation model failed to load. Try reinstalling the component"
+    encoder: "No usable video encoder"
+    openOutput: "Couldn't create the output file"
+    write: "Writing failed. The disk may be full"
+    interpolate: "Processing failed. The graphics card may be out of memory"
+    componentUnavailable: "The interpolation component is not available"
+    interrupted: "Interrupted because the app was closed"
+    finalizeFailed: "Couldn't save the finished file"
+    sourceMissing: "The video file no longer exists"
+    backgrounded: "Stopped because the app went to the background; restarts when you come back"
+    remoteUnreachable: "Can't reach the computer doing the interpolation"
+    remoteUnauthorized: "The computer revoked the pairing. Pair again."
+    remoteRejected: "The computer couldn't process this video"
+    remoteCancelled: "Cancelled on the computer"
+  notification:
+    title: "Interpolating frames"
+    titleWithQueue: "Interpolating frames · ${count} queued"
+    waiting: "Waiting to start"
+  component:
+    unsupported: "Frame interpolation is not available on this device"
+  remote:
+    entry: "Interpolate on a computer"
+    title: "LAN frame interpolation"
+    preferRemote: "Use the computer"
+    unpair: "Unpair"
+    unpairConfirm: "Unpair from \"${name}\"? Interpolation will run on this device."
+    myComputer: "My computer"
+    address: "Address"
+    nearby: "Computers nearby"
+    manualAdd: "Enter address"
+    addressHint: "e.g. 192.168.1.5:47821"
+    addressInvalid: "Invalid address"
+    probeFailed: "No interpolation service found at this address"
+    pairTooMany: "Too many attempts. Wait a moment and use the new code shown on the computer."
+    pairUnreachable: "Can't reach this computer"
+    pairError: "Pairing failed"
+    hostTitle: "LAN frame interpolation service"
+    hostStartFailed: "The service couldn't start: ${error}"
+    pairingCode: "Pairing code"
+    firewallHint: "If phones can't find this computer, check that the system firewall allows this app, or enter one of the addresses above on the phone."
+    pairedDevices: "Paired phones"
+    revoke: "Revoke"
+    revokeConfirm: "\"${name}\" will no longer be able to send interpolation tasks to this computer until it pairs again."
+    thisDevice: "This device"
+    online: "Online"
+    offline: "Unreachable"
+    troubleshoot: "Can't find your computer?"
+    checkSameWifi: "Phone and computer on the same Wi-Fi"
+    checkVpn: "VPN or proxy off on the phone"
+    checkFirewall: "Computer firewall allows this app"
+    checkRouter: "Router: no AP isolation, not a guest network"
+    pairedAt: "Paired ${time}"
+    copyAddress: "Copy address"
+    firstUseHostTitle: "Let phones use this computer for interpolation?"
+    firstUseHostBody: "With LAN frame interpolation service on, phones on the same Wi-Fi can hand interpolation to this computer, which is much faster than doing it on the phone. You can turn it off anytime in Settings › LAN frame interpolation."
+    firstUseHostAction: "Turn on"
+    firstUseNotNow: "Not now"
+    firstUseClientTitle: "Use a computer for interpolation?"
+    firstUseClientBody: "Interpolating on a phone is slow, and one video can take a long time. If a computer on the same Wi-Fi has this app, it can do the work instead."
+    firstUseClientLocal: "Use this phone"
+    firstUseClientConnect: "Connect a computer"
+    checkDesktopService: "On the computer, open this app, go to Settings › LAN frame interpolation and turn on LAN frame interpolation service"
+    hostHelpTitle: "What is this page?"
+    hostHelpWhat: "Lets phones on the same Wi-Fi send frame interpolation to this computer. It runs much faster here, and the phone stays cool."
+    hostHelpStep1: "Turn on \"LAN frame interpolation service\" here"
+    hostHelpStep2: "On the phone, go to Settings › LAN frame interpolation, tap this computer, and enter the pairing code shown here"
+    hostHelpStep3: "From then on, interpolation started on the phone runs on this computer, and the phone fetches the result when it's done"
+    hostHelpKeepOpen: "Keep this app running while it works. The phone and computer must be on the same Wi-Fi."
+    fromDevice: "From ${name}"
+    uploading: "Sending to computer · ${percent}%"
+    queued: "Queued on computer · ${count} ahead"
+    remotePreparing: "Computer is getting ready…"
+    processing: "Processing on computer · ${percent}% · ${speed} fps"
+    downloading: "Fetching result · ${percent}%"
+tagsPromo:
+  line: "Too few tags? Tag management a hassle? Suggest our web plugin to the creator"
+  title: "Easier tagging for creators"
+  tagline: "Iwara website enhancements for creators · desktop browser"
+  intro: "Recommend it to the creator — picking and tidying tags gets much easier."
+  fTags: "Multilingual tag picker"
+  fPublish: "Step-by-step publishing"
+  fDrafts: "Drafts & templates"
+  fWall: "Works management wall"
+  open: "View the plugin"
+userRole:
+  user: "User"
+  current: "Current"
+  limitedCan: "Can comment, post and reply in the forum, and upload works"
+  limitedReview: "What you post waits for moderator review: minutes to days"
+  limitedPromote: "Promotion comes from comments and forum replies: once enough are approved you become a User automatically. Uploading videos or images isn't how you get there"
+  limitedBanned: "Previously banned accounts land here and aren't promoted automatically"
+  restrictedBasic: "Only the most basic site features"
+  restrictedNoInteract: "No interaction with other users at all"
+  restrictedWho: "For banned accounts or special cases"
+  admin: "Admin"
+  adminDesc: "Can use every feature of the site."
+  officer: "Officer"
+  officerDesc: "Manages site pages, rules and other admin functions, with the strongest moderation powers."
+  moderator: "Moderator"
+  moderatorDesc: "Handles basic moderation: banning users and editing or removing what they post."
+  janitor: "Community Assistant"
+  janitorDesc: "Can see pages others can't (such as private videos and the admin panel) and give warnings. Also gets everything a Premium account has."
+  limited: "Limited"
+  restricted: "Restricted"
+donate:
+  button: "Tip"
+  title: "Support ${name}"
+  lead: "Tips on Iwara are paid in Wura, the site's own currency, and are sent on the website."
+  step1Title: "Get Wura"
+  step1: "Buy a Wura voucher from the Iwara shop. The code is sent to your email."
+  step2Title: "Redeem it"
+  step2: "Redeem the code on the website and the balance shows up in your wallet."
+  step3Title: "Tip on their profile"
+  step3: "Open ${name}'s profile, tap Donate, and enter an amount and a message."
+  whatIsWura: "What is Wura?"
+  loadFailed: "Couldn't load the explanation. You can read it on the website."
+  openWeb: "Tip on the website"
+  whyOnlySome: "Why do only some creators have this button? Tips can only go to creators who joined Iwara's ${program}, so the button only appears on their videos, galleries and profiles."
+  programName: "Creator Program"
+tagPicker:
+  title: "Tags"
+  searchHint: "Search tags"
+  clearSearch: "Clear search"
+  translatedShort: "Tr"
+  originalShort: "ID"
+  showTranslated: "Show translated names"
+  showOriginal: "Show original names"
+  browseAll: "Browse all tags"
+  browseByGroup: "Browse by group"
+  back: "Back"
+  close: "Close"
+  recommended: "For you"
+  allGroups: "All groups"
+  searchTitle: "Search"
+  noMatch: "No matching tags"
+  unknownTag: "Not in dictionary"
+  exclude: "Exclude"
+  toInclude: "Switch to include"
+  toExclude: "Switch to exclude"
+  select: "Select"
+  deselect: "Deselect"
+  removeTag: "Remove ${name}"
+  modeAll: "All"
+  modeAny: "Any"
+  modeLabel: "How multiple tags match"
+  clear: "Clear"
+  cancel: "Cancel"
+  apply: "Apply"
+  done: "Done"
+  selectedCount: "${n} selected"
+  limitUsed: "${used} of ${limit} used"
+  limitReached: "Up to ${limit}"
+  alreadyListed: "Already on the list"
+  sameAs: "same as ${name}"
+  otherBlock: "Other"
+  drillInto: "${n} tags under ${name}"
+  toc: "On this page"
+  needCategory: "Pick a category"
+  home:
+    pool: "Favorites"
+    recent: "Recent"
+    used: "Used before"
+    sens: "Sensitive"
+    folderTop: "Tags in this folder"
+    hot: "Popular"
+    mine: "My favorites"
+  work:
+    characters: "Characters"
+    sequels: "Parts · Sequels"
+    others: "Other"
+  display:
+    actions: "Tag actions"
+    watch: "Watch"
+    favorite: "Favorite"
+    block: "Block"
+    copy: "Copy"
+    watchTag: "Watch videos tagged ${name}"
+    addFavorite: "Add to favorites"
+    removeFavorite: "Remove from favorites"
+    blockTag: "Block this tag"
+    copyId: "Copy original name"
+    copied: "Copied ${id}"
+  manage:
+    blockTitle: "Block tags"
+    add: "Add"
+    replaceTitle: "Replace tag"
+    replace: "Replace"
+    details: "Details"
+    unblockTag: "Unblock this tag"
+  groups(map):
+    work: "Works"
+    character: "Characters"
+    music: "Music"
+    genre: "Genres"
+    appearance: "Appearance"
+    outfit: "Outfits"
+    adult: "Adult"
+    creator: "Creators"
+    format: "Format"
+    category: "Categories"
+    other: "Other"
+  subs(map):
+    work_game: "Games"
+    work_anime_manga: "Anime · Manga"
+    work_vtuber: "VTubers"
+    work_vocal_synth: "Virtual singers"
+    work_film_tv: "Film · TV"
+    work_other: "Other"
+    character_game: "Games"
+    character_anime_manga: "Anime · Manga"
+    character_vtuber: "VTubers"
+    character_vocal_synth: "Virtual singers"
+    character_film_tv: "Film · TV"
+    character_original: "Original"
+    character_other: "Other"
+    music_song: "Songs"
+    music_artist: "Artists · Groups"
+    appearance_hair_eyes: "Hair · Eyes"
+    appearance_body: "Body"
+    appearance_species: "Species · Kemonomimi"
+    appearance_other: "Other"
+    outfit_swimwear: "Swimwear"
+    outfit_underwear: "Underwear"
+    outfit_uniform: "Uniforms"
+    outfit_traditional: "Traditional"
+    outfit_costume: "Costumes"
+    outfit_accessory: "Accessories"
+    outfit_exposure: "State of dress"
+    outfit_other: "Other"
+    act_sex: "Sex"
+    act_oral: "Oral"
+    act_anal: "Anal"
+    act_masturbation: "Masturbation"
+    act_toy: "Toys"
+    act_group: "Group"
+    act_position: "Positions"
+    act_other: "Other acts"
+    fetish_relationship: "Relationships"
+    fetish_domination: "Domination"
+    fetish_body: "Body"
+    fetish_fluid: "Fluids"
+    fetish_monster: "Monsters"
+    fetish_other: "Other fetishes"
+    genre_dance: "Dance"
+    genre_story: "Story"
+    genre_music_video: "MV · Covers"
+    genre_animation: "Art style · Animation"
+    genre_parody: "Parody"
+    genre_setting: "Settings · Holidays"
+    genre_other: "Other"
+    format_quality: "Quality"
+    format_orientation: "Aspect"
+    format_camera: "Camera · View"
+    format_vr: "VR"
+    format_tool: "Tools"
+    format_other: "Other"

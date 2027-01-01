@@ -1,18 +1,28 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+import 'package:i_iwara/app/repositories/local_media_repository.dart';
 import 'package:i_iwara/app/models/download/download_category.model.dart';
+import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/services/download_service.dart';
 import 'package:i_iwara/app/ui/widgets/empty_widget.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_alert_dialog.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_header_overlay.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_menu.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_title_pill.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/app/ui/widgets/media_query_insets_fix.dart';
-import 'package:i_iwara/app/ui/widgets/md_toast_widget.dart';
-import 'package:oktoast/oktoast.dart';
+import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
+import 'package:i_iwara/app/ui/widgets/glass/scroll_to_top_fab.dart';
 
-/// 下载分类管理页：新建 / 重命名 / 删除 / 拖拽排序。
+/// 下载分类管理页（玻璃化）：新建 / 重命名 / 删除 / 拖拽排序。
 ///
 /// 与收藏夹管理页（favorite_list_page）同构，差异：
 /// - 没有受保护的「默认」分类（未分类是虚拟桶，不在此页）。
 /// - 删除分类不删文件，仅把任务退回「未分类」。
+/// - 分类天然是「一列可拖拽的行」，没有网格 / 排序双模式，拖拽手柄常驻。
 class DownloadCategoryManagePage extends StatefulWidget {
   const DownloadCategoryManagePage({super.key});
 
@@ -24,7 +34,10 @@ class DownloadCategoryManagePage extends StatefulWidget {
 class _DownloadCategoryManagePageState
     extends State<DownloadCategoryManagePage> {
   final DownloadService _service = Get.find<DownloadService>();
-  final TextEditingController _newController = TextEditingController();
+  final ScrollController _scrollController = ScrollController();
+
+  /// 列表滚过一段距离后显示右下角「回到顶部」浮钮。
+  final ValueNotifier<bool> _showBackToTop = ValueNotifier<bool>(false);
 
   List<DownloadCategory> _categories = [];
   bool _isLoading = true;
@@ -38,17 +51,22 @@ class _DownloadCategoryManagePageState
 
   @override
   void dispose() {
-    _newController.dispose();
+    _scrollController.dispose();
+    _showBackToTop.dispose();
     super.dispose();
   }
 
+  /// 重新装载分类。
+  ///
+  /// 本页保留一份本地列表是因为拖拽排序需要「先改顺序、松手后再落库」的中间态；
+  /// 但数据来源统一是 [DownloadService.categories] 这个可观察状态，不再各自查库。
   Future<void> _fetch() async {
     setState(() => _isLoading = true);
     try {
-      final cats = await _service.getAllCategories();
+      await _service.refreshCategories();
       if (mounted) {
         setState(() {
-          _categories = cats;
+          _categories = List<DownloadCategory>.from(_service.categories);
           _isLoading = false;
         });
       }
@@ -57,34 +75,44 @@ class _DownloadCategoryManagePageState
     }
   }
 
+  void _scrollToTop() {
+    if (!_scrollController.hasClients) return;
+    _scrollController.animateTo(
+      0,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeOut,
+    );
+  }
+
+  /// 新建分类：弹窗要名字 → 建 → 重拉列表。
+  ///
+  /// 建的过程走 [_isCreating]，让 header 上那枚新建键进沙漏态——不然点完弹窗一关
+  /// 界面毫无动静，用户只能盯着列表猜有没有建上。
   Future<void> _create() async {
-    final name = _newController.text.trim();
-    if (name.isEmpty || _isCreating) return;
-    setState(() => _isCreating = true);
+    if (_isCreating) return;
     final t = slang.Translations.of(context);
+    final name = await _promptCategoryName(
+      dialogTitle: t.download.category.createShortcut,
+      hintText: t.download.category.newCategoryHint,
+      confirmLabel: t.common.confirm,
+    );
+    if (name == null || !mounted) return;
+
+    setState(() => _isCreating = true);
     try {
       final cat = await _service.createCategory(title: name);
-      if (cat != null) {
-        _newController.clear();
-        await _fetch();
-        if (mounted) {
-          showToastWidget(
-            MDToastWidget(
-              message: t.download.category.createSuccess,
-              type: MDToastType.success,
-            ),
-          );
-        }
-      } else {
-        throw Exception('create failed');
-      }
+      if (cat == null) throw Exception('create failed');
+      await _fetch();
+      if (!mounted) return;
+      showAppToast(
+        t.download.category.createSuccess,
+        type: AppToastType.success,
+      );
     } catch (e) {
       if (mounted) {
-        showToastWidget(
-          MDToastWidget(
-            message: t.download.category.createFailed,
-            type: MDToastType.error,
-          ),
+        showAppToast(
+          t.download.category.createFailed,
+          type: AppToastType.error,
         );
       }
     }
@@ -93,137 +121,99 @@ class _DownloadCategoryManagePageState
 
   Future<void> _rename(DownloadCategory category) async {
     final t = slang.Translations.of(context);
-    final controller = TextEditingController(text: category.title);
-
-    final result = await showModalBottomSheet<String>(
-      context: context,
-      isScrollControlled: true,
-      builder: (context) {
-        final mq = MediaQuery.of(context);
-        final bottomInset = mq.viewInsets.bottom;
-        final bottomSafeInset = computeBottomSafeInset(mq);
-        return Padding(
-          padding: EdgeInsets.only(bottom: bottomInset + bottomSafeInset),
-          child: Container(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  t.download.category.renameTitle,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: 16),
-                TextField(
-                  controller: controller,
-                  decoration: InputDecoration(
-                    hintText: t.download.category.renameHint,
-                  ),
-                  autofocus: true,
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    TextButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      child: Text(t.common.cancel),
-                    ),
-                    const SizedBox(width: 16),
-                    TextButton(
-                      onPressed: () {
-                        if (controller.text.trim().isEmpty) {
-                          showToastWidget(
-                            MDToastWidget(
-                              message: t.download.category.nameEmpty,
-                              type: MDToastType.error,
-                            ),
-                          );
-                          return;
-                        }
-                        Navigator.of(context).pop(controller.text.trim());
-                      },
-                      child: Text(t.common.confirm),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        );
-      },
+    final name = await _promptCategoryName(
+      dialogTitle: t.download.category.renameTitle,
+      hintText: t.download.category.renameHint,
+      confirmLabel: t.common.confirm,
+      initialValue: category.title,
     );
+    if (name == null || !mounted) return;
 
-    if (result != null && result.isNotEmpty) {
-      final ok = await _service.updateCategory(category.id, title: result);
-      if (ok) {
-        await _fetch();
-        if (mounted) {
-          showToastWidget(
-            MDToastWidget(
-              message: t.download.category.renameSuccess,
-              type: MDToastType.success,
-            ),
-          );
-        }
-      } else if (mounted) {
-        showToastWidget(
-          MDToastWidget(
-            message: t.download.category.renameFailed,
-            type: MDToastType.error,
-          ),
+    final ok = await _service.updateCategory(category.id, title: name);
+    if (ok) {
+      await _fetch();
+      if (mounted) {
+        showAppToast(
+          t.download.category.renameSuccess,
+          type: AppToastType.success,
         );
       }
+    } else if (mounted) {
+      showAppToast(t.download.category.renameFailed, type: AppToastType.error);
     }
+  }
+
+  /// 新建 / 重命名共用的输入弹窗；返回 null 表示取消或名称为空。
+  ///
+  /// 走 [showAppDialog] 而不是裸 `showDialog`——液态档只在
+  /// `GlassDialogRoute` 这一个收口点供应，裸 `showDialog` 开出来的弹窗读不到
+  /// scope，[_CategoryNameDialog] 里的 [GlassAlertDialog] / [GlassDialogAction]
+  /// 会静默落回传统档（见 `liquid_glass_material.dart` 文件头）。
+  Future<String?> _promptCategoryName({
+    required String dialogTitle,
+    required String hintText,
+    required String confirmLabel,
+    String? initialValue,
+  }) {
+    return showAppDialog<String>(
+      _CategoryNameDialog(
+        dialogTitle: dialogTitle,
+        hintText: hintText,
+        confirmLabel: confirmLabel,
+        initialValue: initialValue,
+      ),
+    );
   }
 
   Future<void> _delete(DownloadCategory category) async {
     final t = slang.Translations.of(context);
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(t.download.category.deleteTitle),
-        content: Text(
-          t.download.category.deleteConfirm(
-            title: category.title,
-            count: category.itemCount ?? 0,
+    // 同上：换成 showAppDialog 才能接上液态档。GlassAlertDialog 不是自带
+    // context 的独立 Widget（不像 [_CategoryNameDialog]），这里用 Builder
+    // 现取一份挂在弹窗路由自己子树上的 context 给 pop 用。
+    final confirmed = await showAppDialog<bool>(
+      Builder(
+        builder: (dialogContext) => GlassAlertDialog(
+          title: t.download.category.deleteTitle,
+          content: Text(
+            t.download.category.deleteConfirm(
+              title: category.title,
+              // ⛔ 不能用 `category.itemCount`：那只数下载任务，而分类升格之后
+              // 同一个桶里还装着用户手动归类的**扫描文件**，删分类时它们同样会
+              // 被退回未分类（见 [DownloadTaskRepository.deleteCategory]）。
+              // 用户是照着这个数字做决定的，少报等于骗他。
+              count: LocalMediaRepository().categoryMemberCount(category.id),
+            ),
           ),
+          actions: [
+            GlassDialogAction(
+              label: t.common.cancel,
+              emphasized: false,
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+            ),
+            GlassDialogAction(
+              label: t.common.delete,
+              emphasized: false,
+              destructive: true,
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+            ),
+          ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(t.common.cancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: Text(t.common.delete),
-          ),
-        ],
       ),
     );
 
-    if (confirmed == true) {
-      final ok = await _service.deleteCategory(category.id);
-      if (ok) {
-        await _fetch();
-        if (mounted) {
-          showToastWidget(
-            MDToastWidget(
-              message: t.download.category.deleteSuccess,
-              type: MDToastType.success,
-            ),
-          );
-        }
-      } else if (mounted) {
-        showToastWidget(
-          MDToastWidget(
-            message: t.download.category.deleteFailed,
-            type: MDToastType.error,
-          ),
+    if (confirmed != true) return;
+
+    final ok = await _service.deleteCategory(category.id);
+    if (ok) {
+      await _fetch();
+      if (mounted) {
+        showAppToast(
+          t.download.category.deleteSuccess,
+          type: AppToastType.success,
         );
       }
+    } else if (mounted) {
+      showAppToast(t.download.category.deleteFailed, type: AppToastType.error);
     }
   }
 
@@ -232,11 +222,177 @@ class _DownloadCategoryManagePageState
     await _service.updateCategoriesOrder(ids);
   }
 
+  @override
+  Widget build(BuildContext context) {
+    final t = slang.Translations.of(context);
+    final double statusBarHeight = MediaQuery.paddingOf(context).top;
+    final double headerExtent = statusBarHeight + GlassTokens.headerRowHeight;
+
+    return Scaffold(
+      body: GlassHeaderOverlay(
+        liquid: true,
+        headerExtent: headerExtent,
+        headerTop: statusBarHeight,
+        solidExtent: statusBarHeight,
+        body: NotificationListener<ScrollNotification>(
+          onNotification: (notification) {
+            if (notification.depth == 0 &&
+                notification.metrics.axis == Axis.vertical) {
+              _showBackToTop.value = notification.metrics.pixels >= 300;
+            }
+            return false;
+          },
+          child: RefreshIndicator(
+            // 指示器从玻璃 header 下方弹出
+            displacement: headerExtent,
+            onRefresh: _fetch,
+            child: _buildBody(context, t, headerExtent),
+          ),
+        ),
+        // header 行：左 返回圆钮 / 中 标题胶囊 / 右 动作胶囊
+        header: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Row(
+            children: [
+              GlassIconButton(
+                standalone: true,
+                icon: const Icon(Icons.arrow_back),
+                tooltip: t.common.back,
+                onPressed: () => AppService.tryPop(),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: GlassTitlePill(title: t.download.category.manageTitle),
+              ),
+              const SizedBox(width: 8),
+              _buildActionGroup(context),
+            ],
+          ),
+        ),
+        extra: [_buildScrollToTopFab(context)],
+      ),
+    );
+  }
+
+  /// 右侧动作胶囊：新建分类。
+  ///
+  /// 没有刷新键：分类全在本地库，只会被这一页自己的操作改动（新建 / 改名 /
+  /// 删除 / 排序都会就地重拉），留一个手动刷新纯属占位；真要重拉还有下拉刷新。
+  Widget _buildActionGroup(BuildContext context) {
+    final t = slang.Translations.of(context);
+    return GlassButtonGroup(
+      children: [
+        GlassIconButton(
+          icon: const Icon(Icons.create_new_folder_outlined),
+          tooltip: t.download.category.createShortcut,
+          loading: _isCreating,
+          onPressed: _create,
+        ),
+      ],
+    );
+  }
+
+  /// 滚过一段后出现在右下角的「回到顶部」浮钮。
+  Widget _buildScrollToTopFab(BuildContext context) {
+    return Positioned(
+      right: 16,
+      bottom: computeBottomSafeInset(MediaQuery.of(context)) + 16,
+      child: ValueListenableBuilder<bool>(
+        valueListenable: _showBackToTop,
+        builder: (context, visible, _) =>
+            ScrollToTopFab(visible: visible, onPressed: _scrollToTop),
+      ),
+    );
+  }
+
+  Widget _buildBody(
+    BuildContext context,
+    slang.Translations t,
+    double headerExtent,
+  ) {
+    final double bottomInset =
+        computeBottomSafeInset(MediaQuery.of(context)) + 16;
+
+    if (_isLoading && _categories.isEmpty) {
+      return _buildFullScreenState(
+        headerExtent: headerExtent,
+        child: const CircularProgressIndicator(),
+      );
+    }
+
+    if (_categories.isEmpty) {
+      return _buildFullScreenState(
+        headerExtent: headerExtent,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 32),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const MyEmptyWidget(),
+              const SizedBox(height: 16),
+              Text(
+                t.download.category.emptyHint,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: 16),
+              // 空态里也给一个新建入口：这时 header 上那枚键还没被用户注意到
+              FilledButton.tonalIcon(
+                onPressed: _create,
+                icon: const Icon(Icons.create_new_folder_outlined),
+                label: Text(t.download.category.createShortcut),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return ReorderableListView.builder(
+      scrollController: _scrollController,
+      padding: EdgeInsets.fromLTRB(16, headerExtent + 8, 16, bottomInset),
+      itemCount: _categories.length,
+      buildDefaultDragHandles: false,
+      onReorderItem: (oldIndex, newIndex) {
+        setState(() {
+          final c = _categories.removeAt(oldIndex);
+          _categories.insert(newIndex, c);
+        });
+        _persistOrder();
+      },
+      itemBuilder: (context, index) =>
+          _buildDraggableCard(_categories[index], index, t),
+    );
+  }
+
+  /// 全屏状态（加载 / 空）也要可下拉刷新，所以套一层可滚动视图。
+  Widget _buildFullScreenState({
+    required double headerExtent,
+    required Widget child,
+  }) {
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        controller: _scrollController,
+        physics: const AlwaysScrollableScrollPhysics(),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: Padding(
+            padding: EdgeInsets.only(top: headerExtent),
+            child: Center(child: child),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildDraggableCard(
     DownloadCategory category,
     int index,
     slang.Translations t,
   ) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Card(
       key: ValueKey(category.id),
       elevation: 2,
@@ -246,6 +402,7 @@ class _DownloadCategoryManagePageState
         padding: const EdgeInsets.all(12),
         child: Row(
           children: [
+            // 拖拽手柄
             ReorderableDragStartListener(
               index: index,
               child: MouseRegion(
@@ -261,16 +418,10 @@ class _DownloadCategoryManagePageState
               width: 48,
               height: 48,
               decoration: BoxDecoration(
-                color: Theme.of(
-                  context,
-                ).colorScheme.primaryContainer.withValues(alpha: 0.3),
+                color: colorScheme.primaryContainer.withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Icon(
-                Icons.folder,
-                color: Theme.of(context).colorScheme.primary,
-                size: 28,
-              ),
+              child: Icon(Icons.folder, color: colorScheme.primary, size: 28),
             ),
             const SizedBox(width: 16),
             Expanded(
@@ -287,145 +438,137 @@ class _DownloadCategoryManagePageState
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 4),
-                  Text(
-                    '${category.itemCount ?? 0}',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.download_outlined,
+                        size: 14,
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        '${category.itemCount ?? 0}',
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
-            PopupMenuButton<String>(
-              icon: Icon(
-                Icons.more_vert,
-                size: 20,
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
-              onSelected: (value) {
-                if (value == 'edit') {
-                  _rename(category);
-                } else if (value == 'delete') {
-                  _delete(category);
-                }
-              },
-              itemBuilder: (context) => [
-                PopupMenuItem(
-                  value: 'edit',
-                  child: Row(
-                    children: [
-                      const Icon(Icons.edit, size: 18),
-                      const SizedBox(width: 8),
-                      Text(t.common.edit),
-                    ],
-                  ),
-                ),
-                PopupMenuItem(
-                  value: 'delete',
-                  child: Row(
-                    children: [
-                      const Icon(Icons.delete, size: 18, color: Colors.red),
-                      const SizedBox(width: 8),
-                      Text(
-                        t.common.delete,
-                        style: const TextStyle(color: Colors.red),
+            // 菜单走全站统一的玻璃面板（原来是 PopupMenuButton）。
+            Builder(
+              builder: (anchorContext) => GlassPressable(
+                // 长按也能打开，且长按不抬手可以直接划到某一条上松手选中
+                // （见 GlassTapArea.opensOverlay）。
+                opensOverlay: true,
+                onTap: () async {
+                  final action = await showGlassMenu<String>(
+                    anchorContext: anchorContext,
+                    entries: [
+                      GlassMenuOption<String>(
+                        value: 'edit',
+                        icon: Icons.edit,
+                        label: t.common.edit,
+                      ),
+                      GlassMenuOption<String>(
+                        value: 'delete',
+                        icon: Icons.delete,
+                        label: t.common.delete,
+                        destructive: true,
                       ),
                     ],
+                  );
+                  if (action == 'edit') {
+                    _rename(category);
+                  } else if (action == 'delete') {
+                    _delete(category);
+                  }
+                },
+                builder: (context, pressed) => SizedBox.square(
+                  dimension: 40,
+                  child: Icon(
+                    Icons.more_vert,
+                    size: 20,
+                    color: colorScheme.onSurfaceVariant,
                   ),
                 ),
-              ],
+              ),
             ),
           ],
         ),
       ),
     );
   }
+}
+
+/// 新建 / 重命名分类的输入弹窗。
+///
+/// 独立成 StatefulWidget 是为了让 controller 的生命周期跟着弹窗本体走：
+/// `showDialog` 的 future 在 `Navigator.pop` 当下就完成了，而弹窗还要播完退场
+/// 动画才卸载——在外面 dispose controller，退场期间 TextField 重建就会撞上
+/// 「A TextEditingController was used after being disposed」。
+class _CategoryNameDialog extends StatefulWidget {
+  const _CategoryNameDialog({
+    required this.dialogTitle,
+    required this.hintText,
+    required this.confirmLabel,
+    this.initialValue,
+  });
+
+  final String dialogTitle;
+  final String hintText;
+  final String confirmLabel;
+  final String? initialValue;
+
+  @override
+  State<_CategoryNameDialog> createState() => _CategoryNameDialogState();
+}
+
+class _CategoryNameDialogState extends State<_CategoryNameDialog> {
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initialValue,
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _submit(String raw) {
+    final t = slang.Translations.of(context);
+    final value = raw.trim();
+    if (value.isEmpty) {
+      showAppToast(t.download.category.nameEmpty, type: AppToastType.error);
+      return;
+    }
+    Navigator.of(context).pop(value);
+  }
 
   @override
   Widget build(BuildContext context) {
     final t = slang.Translations.of(context);
-
-    return Scaffold(
-      appBar: AppBar(title: Text(t.download.category.manageTitle)),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: _newController,
-                    enabled: !_isCreating,
-                    decoration: InputDecoration(
-                      hintText: t.download.category.newCategoryHint,
-                      prefixIcon: const Icon(Icons.create_new_folder_outlined),
-                    ),
-                    onSubmitted: (_) => _create(),
-                  ),
-                ),
-                const SizedBox(width: 16),
-                SizedBox(
-                  width: 48,
-                  height: 48,
-                  child: _isCreating
-                      ? const Center(
-                          child: SizedBox(
-                            width: 24,
-                            height: 24,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          ),
-                        )
-                      : IconButton(
-                          icon: const Icon(Icons.add),
-                          onPressed: _create,
-                        ),
-                ),
-              ],
-            ),
-          ),
-          if (_isLoading)
-            const Expanded(child: Center(child: CircularProgressIndicator()))
-          else if (_categories.isEmpty)
-            Expanded(
-              child: Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const MyEmptyWidget(),
-                    Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Text(
-                        t.download.category.emptyHint,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            )
-          else
-            Expanded(
-              child: ReorderableListView.builder(
-                padding: const EdgeInsets.all(16),
-                itemCount: _categories.length,
-                buildDefaultDragHandles: false,
-                onReorder: (oldIndex, newIndex) {
-                  setState(() {
-                    if (oldIndex < newIndex) newIndex -= 1;
-                    final c = _categories.removeAt(oldIndex);
-                    _categories.insert(newIndex, c);
-                  });
-                  _persistOrder();
-                },
-                itemBuilder: (context, index) =>
-                    _buildDraggableCard(_categories[index], index, t),
-              ),
-            ),
-        ],
+    return GlassAlertDialog(
+      title: widget.dialogTitle,
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        decoration: InputDecoration(
+          hintText: widget.hintText,
+          border: const OutlineInputBorder(),
+        ),
+        onSubmitted: _submit,
       ),
+      actions: [
+        GlassDialogAction.pop(label: t.common.cancel, emphasized: false),
+        GlassDialogAction(
+          label: widget.confirmLabel,
+          emphasized: false,
+          onPressed: () => _submit(_controller.text),
+        ),
+      ],
     );
   }
 }

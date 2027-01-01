@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/services/gallery_service.dart';
@@ -176,6 +176,8 @@ class _LikeAvatarsWidgetState extends State<LikeAvatarsWidget> {
     return AvatarWidget(
       user: user,
       size: 40,
+      // 叠在一起的一排小头像，右下角会被下一只盖住，徽章只添乱
+      showFollowBadge: false,
       onTap: () => NaviService.navigateToAuthorProfilePage(
         user.username,
         initialUser: user,

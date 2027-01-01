@@ -1,4 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:i_iwara/app/ui/widgets/donate_creator_button.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:i_iwara/app/ui/widgets/loading_content_transition.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_bottom_sheet.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_menu.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/ui/pages/video_detail/controllers/my_video_state_controller.dart';
 import 'package:i_iwara/app/ui/pages/video_detail/widgets/detail/video_description_widget.dart';
@@ -15,13 +19,13 @@ import 'package:i_iwara/app/services/user_service.dart';
 import 'package:i_iwara/app/services/login_service.dart';
 import 'package:i_iwara/app/services/app_service.dart';
 
-import 'package:i_iwara/app/ui/widgets/md_toast_widget.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/app/ui/widgets/add_to_favorite_dialog.dart';
 import 'package:i_iwara/app/services/favorite_service.dart';
 import 'package:i_iwara/utils/common_utils.dart';
 import 'package:i_iwara/utils/logger_utils.dart' show LogUtils;
-import 'package:oktoast/oktoast.dart';
 import 'package:i_iwara/common/enums/media_enums.dart';
+import 'package:i_iwara/app/ui/widgets/watch_later_action_button.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:i_iwara/app/ui/pages/video_detail/widgets/tabs/shared_ui_constants.dart'; // 导入共享常量和组件
 import 'package:shimmer/shimmer.dart';
@@ -29,13 +33,12 @@ import 'package:i_iwara/app/utils/show_app_dialog.dart';
 
 import 'package:i_iwara/app/ui/pages/video_detail/widgets/detail/add_video_to_playlist_dialog.dart';
 import 'package:i_iwara/app/ui/pages/video_detail/widgets/detail/share_video_bottom_sheet.dart';
-import 'package:i_iwara/app/services/download_service.dart';
-import 'package:i_iwara/app/ui/pages/download/widgets/download_category_picker.dart';
-import 'package:i_iwara/app/services/download_path_service.dart';
-import 'package:i_iwara/app/models/download/download_task.model.dart';
-import 'package:i_iwara/app/models/download/download_task_ext_data.model.dart';
+import 'package:i_iwara/app/ui/pages/video_detail/widgets/player/player_icon.dart';
+import 'package:i_iwara/app/ui/pages/download/widgets/download_category_picker.dart'
+    show openDownloadCategoryManagePage;
+import 'package:i_iwara/app/ui/pages/download/media_download_launcher.dart';
+import 'package:i_iwara/app/ui/pages/download/widgets/download_picker_sheet.dart';
 import 'package:i_iwara/app/models/user.model.dart';
-import 'package:i_iwara/app/models/video.model.dart';
 import 'package:i_iwara/app/services/config_service.dart';
 import 'package:i_iwara/app/models/video_source.model.dart';
 import 'package:i_iwara/app/ui/widgets/split_button_widget.dart'
@@ -88,35 +91,46 @@ class _VideoInfoTabWidgetState extends State<VideoInfoTabWidget>
     super.build(context); // 必须调用 super.build
 
     return Obx(() {
-      if (widget.controller.pageLoadingState.value ==
-              VideoDetailPageLoadingState.loadingVideoInfo ||
-          widget.controller.pageLoadingState.value ==
-              VideoDetailPageLoadingState.init) {
-        return _buildVideoInfoLoadingSkeleton(context);
-      }
-      if (widget.controller.mainErrorWidget.value != null) {
-        return widget.controller.mainErrorWidget.value!;
-      }
-      if (widget.controller.isDesktopAppFullScreen.value) {
-        return const SizedBox.shrink();
+      Widget buildContent() {
+        if (widget.controller.pageLoadingState.value ==
+                VideoDetailPageLoadingState.loadingVideoInfo ||
+            widget.controller.pageLoadingState.value ==
+                VideoDetailPageLoadingState.init) {
+          return _buildVideoInfoLoadingSkeleton(context);
+        }
+        if (widget.controller.mainErrorWidget.value != null) {
+          return widget.controller.mainErrorWidget.value!;
+        }
+        if (widget.controller.isDesktopAppFullScreen.value) {
+          return const SizedBox.shrink();
+        }
+
+        // 不再自行包裹 GestureDetector 处理水平滑动：
+        // 之前的 onHorizontalDragEnd 会在手势竞技场中抢占 TabBarView 内置的
+        // PageView 拖动，导致详情 tab 只能"一次性甩动"切换、没有实时跟手反馈，
+        // 与评论/相关 tab 的体验割裂。交还给 TabBarView 原生处理即可保持一致。
+        return SingleChildScrollView(
+          padding: const EdgeInsets.all(UIConstants.pagePadding),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildVideoTitle(context),
+              _buildAuthorInfo(context),
+              const SizedBox(height: UIConstants.sectionSpacing),
+              _buildVideoDetailsSection(context),
+              const SafeArea(top: false, child: SizedBox.shrink()),
+            ],
+          ),
+        );
       }
 
-      // 不再自行包裹 GestureDetector 处理水平滑动：
-      // 之前的 onHorizontalDragEnd 会在手势竞技场中抢占 TabBarView 内置的
-      // PageView 拖动，导致详情 tab 只能"一次性甩动"切换、没有实时跟手反馈，
-      // 与评论/相关 tab 的体验割裂。交还给 TabBarView 原生处理即可保持一致。
-      return SingleChildScrollView(
-        padding: const EdgeInsets.all(UIConstants.pagePadding),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildVideoTitle(context),
-            _buildAuthorInfo(context),
-            const SizedBox(height: UIConstants.sectionSpacing),
-            _buildVideoDetailsSection(context),
-            const SafeArea(child: SizedBox.shrink()),
-          ],
-        ),
+      return LoadingContentTransition(
+        isLoading:
+            widget.controller.pageLoadingState.value ==
+                VideoDetailPageLoadingState.loadingVideoInfo ||
+            widget.controller.pageLoadingState.value ==
+                VideoDetailPageLoadingState.init,
+        child: buildContent(),
       );
     });
   }
@@ -349,7 +363,7 @@ class _VideoInfoTabWidgetState extends State<VideoInfoTabWidget>
                     ),
                   ),
                 ),
-                const SafeArea(child: SizedBox.shrink()),
+                const SafeArea(top: false, child: SizedBox.shrink()),
               ],
             ),
           ),
@@ -475,13 +489,17 @@ class _VideoInfoTabWidgetState extends State<VideoInfoTabWidget>
         const SizedBox(height: UIConstants.sectionSpacing),
         // 点赞头像区域
         _buildLikeAvatarsSection(context),
-        const SafeArea(child: SizedBox.shrink()),
+        const SafeArea(top: false, child: SizedBox.shrink()),
       ],
     );
   }
 
   Widget _buildVideoStatsCard(BuildContext context) {
     final t = slang.Translations.of(context);
+    // 用 colorScheme.primary，不用 Theme.of(context).primaryColor——
+    // primaryColor 是 M2 遗留字段，M3 深色主题下不跟随 colorScheme 变化，
+    // 时长标签会显示成偏黑色，糊在深色背景里看不清。
+    final primaryColor = Theme.of(context).colorScheme.primary;
     return Obx(() {
       final videoInfo = widget.controller.videoInfo.value;
       if (videoInfo == null) return const SizedBox.shrink();
@@ -525,7 +543,7 @@ class _VideoInfoTabWidgetState extends State<VideoInfoTabWidget>
                   vertical: UIConstants.tagPaddingVertical,
                 ),
                 decoration: BoxDecoration(
-                  color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
+                  color: primaryColor.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Row(
@@ -534,7 +552,7 @@ class _VideoInfoTabWidgetState extends State<VideoInfoTabWidget>
                     Icon(
                       Icons.play_circle_outline,
                       size: 14,
-                      color: Theme.of(context).primaryColor,
+                      color: primaryColor,
                     ),
                     const SizedBox(width: UIConstants.tinySpacing),
                     Text(
@@ -543,7 +561,7 @@ class _VideoInfoTabWidgetState extends State<VideoInfoTabWidget>
                       ),
                       style: TextStyle(
                         fontSize: 12,
-                        color: Theme.of(context).primaryColor,
+                        color: primaryColor,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -636,15 +654,11 @@ class _VideoInfoTabWidgetState extends State<VideoInfoTabWidget>
                     ExpandableSectionWidget(
                       title: t.oreno3d.name,
                       icon: Icons.view_in_ar,
+                      // 不加不透明背景色：外层 ExpandableSectionWidget 已是同色
+                      // Material，叠一层不透明背景会挡住其长按/点击水波纹。
                       child: Container(
                         width: double.infinity,
                         padding: const EdgeInsets.all(UIConstants.cardPadding),
-                        decoration: BoxDecoration(
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.surfaceContainerHighest,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -906,11 +920,18 @@ class _VideoInfoTabWidgetState extends State<VideoInfoTabWidget>
                     : Icons.playlist_add,
                 label: t.common.playList,
                 onTap: () => _handlePlaylistAction(context),
+                // 用 colorScheme.primary，不用 Theme.of(context).primaryColor——
+                // primaryColor 是 M2 遗留字段，M3 深色主题下它不跟随 colorScheme
+                // 翻转，选中态的图标/文字会退化成近黑色，糊在深色卡片上看不清。
                 accentColor: widget.controller.isInAnyPlaylist.value
-                    ? Theme.of(context).primaryColor
+                    ? Theme.of(context).colorScheme.primary
                     : null,
               ),
             ),
+            // ⛔ 详情页必须有「稍后再看」入口：不然一个正在看片、想存起来以后
+            // 接着看的用户，得先退回列表页去卡片上操作——对一个叫"稍后再看"的
+            // 功能来说这是最说不过去的发现性缺口。
+            WatchLaterActionButton(video: videoInfo),
             Obx(
               () => FilledActionButton(
                 icon: widget.controller.isInAnyFavorite.value
@@ -918,8 +939,9 @@ class _VideoInfoTabWidgetState extends State<VideoInfoTabWidget>
                     : Icons.bookmark_border,
                 label: t.favorite.localizeFavorite,
                 onTap: () => _handleFavoriteAction(context, videoInfo),
+                // 同上：M3 深色主题下必须走 colorScheme.primary。
                 accentColor: widget.controller.isInAnyFavorite.value
-                    ? Theme.of(context).primaryColor
+                    ? Theme.of(context).colorScheme.primary
                     : null,
               ),
             ),
@@ -928,6 +950,8 @@ class _VideoInfoTabWidgetState extends State<VideoInfoTabWidget>
               label: t.common.share,
               onTap: () => _handleShareAction(context),
             ),
+            // 作者加入了创作者计划才出现；放最后，不在时不留空位
+            DonateCreatorButton(user: videoInfo.user),
           ],
         ),
       ],
@@ -940,12 +964,10 @@ class _VideoInfoTabWidgetState extends State<VideoInfoTabWidget>
     final UserService userService = Get.find();
 
     if (!userService.isAuthenticated) {
-      showToastWidget(
-        MDToastWidget(
-          message: t.errors.pleaseLoginFirst,
-          type: MDToastType.error,
-        ),
-        position: ToastPosition.bottom,
+      showAppToast(
+        t.errors.pleaseLoginFirst,
+        type: AppToastType.error,
+        position: AppToastPosition.bottom,
       );
       LoginService.showLogin();
       return;
@@ -973,11 +995,6 @@ class _VideoInfoTabWidgetState extends State<VideoInfoTabWidget>
       // 对话框关闭后刷新收藏状态
       widget.controller.checkFavoriteAndPlaylistStatus();
     });
-  }
-
-  /// 处理下载操作
-  void _handleDownloadAction(BuildContext context) {
-    _showDownloadDialog(context);
   }
 
   /// 获取当前应该显示的清晰度
@@ -1023,13 +1040,14 @@ class _VideoInfoTabWidgetState extends State<VideoInfoTabWidget>
     bool isPrimary = false,
   }) {
     final t = slang.Translations.of(context);
-    final configService = Get.find<ConfigService>();
 
     // 声明下载图标
     const downloadIcon = Icons.download;
 
     return Obx(() {
-      final sources = widget.controller.currentVideoSourceList;
+      final sources = CommonUtils.sortVideoSourcesByQuality(
+        widget.controller.currentVideoSourceList,
+      );
       final videoInfo = widget.controller.videoInfo.value;
       final isLoading =
           widget.controller.pageLoadingState.value ==
@@ -1041,63 +1059,90 @@ class _VideoInfoTabWidgetState extends State<VideoInfoTabWidget>
       final isDisabled = videoInfo == null || sources.isEmpty || isLoading;
 
       final currentQuality = _getCurrentQuality(sources);
-      final qualityLabel = currentQuality ?? t.download.errors.unknown;
+      final qualityLabel = CommonUtils.getQualityDisplayLabel(
+        t,
+        currentQuality,
+      );
 
       // 检查是否已有下载任务
       final hasDownloadTask = widget.controller.hasAnyDownloadTask.value;
-      final accentColor = hasDownloadTask
-          ? Theme.of(context).primaryColor
-          : null;
+      // 用 colorScheme.primary，不用 Theme.of(context).primaryColor——
+      // primaryColor 是 M2 遗留字段，用 ColorScheme 建的 M3 深色主题下它不跟随
+      // colorScheme 变化，会显示成偏黑色，跟深色背景糊在一起看不清。
+      final primaryColor = Theme.of(context).colorScheme.primary;
+      final accentColor = hasDownloadTask ? primaryColor : null;
 
       return SplitFilledButton(
         label: '${t.common.download} $qualityLabel',
         icon: downloadIcon,
         isPrimary: isPrimary,
-        // 主按钮：打开下载对话框（可选清晰度 + 分类）。
-        // 下拉菜单仍保留按清晰度的「秒下」（沿用记住的默认分类）。
-        onPressed: isDisabled ? null : () => _showDownloadDialog(context),
+        // 主按钮：打开「选择下载」弹窗，预选“上次下载用的清晰度”（就是按钮上写的那个）。
+        // 「更多」菜单里的每个清晰度也打开同一张弹窗，只是预选那个被点的清晰度——
+        // 两个入口共用一张弹窗、一条下载流程，不再各走各的。
+        onPressed: isDisabled
+            ? null
+            : () => launchVideoDownload(
+                context,
+                // isDisabled 里含 videoInfo == null，走到这一支时 Dart 的流分析
+                // 已经把它提升成非空，不需要 `!`。
+                video: videoInfo,
+                sources: sources,
+                initialQuality: currentQuality,
+                preselectSource: DownloadPickerPreselectSource.lastUsed,
+                onTaskCreated: widget.controller.markVideoHasDownloadTask,
+                refreshSources: () => widget.controller.currentVideoSourceList,
+              ),
         menuItems: [
           // 置顶菜单项：查看下载列表
-          PopupMenuItem<String>(
+          GlassMenuOption<String>(
             value: '__download_list__',
-            child: Row(
-              children: [
-                Icon(
-                  Icons.download_outlined,
-                  size: 18,
-                  color: Theme.of(context).primaryColor,
-                ),
-                const SizedBox(width: UIConstants.iconTextSpacing),
-                Text(
-                  t.download.viewDownloadList,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w500,
-                    color: Theme.of(context).primaryColor,
-                  ),
-                ),
-              ],
+            icon: Icons.download_outlined,
+            label: t.download.viewDownloadList,
+          ),
+          // 管理分类快捷入口：不用先弹出选清晰度的弹窗，直达管理页
+          GlassMenuOption<String>(
+            value: '__manage_categories__',
+            icon: Icons.folder_outlined,
+            label: t.download.category.manageTitle,
+          ),
+          const GlassMenuSeparator(),
+          // 清晰度选项：配上与播放器一致的分辨率图标，不再是赤裸文字
+          //
+          // value 用空字符串兜底而不是本地化的"未知"文案——它要传给
+          // _openDownloadPicker 做清晰度匹配，得和 sheet 内
+          // `s.name?.toLowerCase() ?? ''` 的兜底值对上，否则名字为空的源会被
+          // 错误匹配成排序后的第一个（画质最高）源。
+          ...sources.map(
+            (source) => GlassMenuOption<String>(
+              value: source.name ?? '',
+              label: CommonUtils.getQualityDisplayLabel(t, source.name),
+              leading: PlayerQualityIcon(quality: source.name, size: 18),
             ),
           ),
-          // 分割线
-          const PopupMenuDivider(),
-          // 清晰度选项
-          ...sources.map((source) {
-            return PopupMenuItem<String>(
-              value: source.name ?? t.download.errors.unknown,
-              child: Text(source.name ?? t.download.errors.unknown),
-            );
-          }),
         ],
-        onMenuItemSelected: (quality) {
-          // 如果是跳转到下载列表
-          if (quality == '__download_list__') {
+        onMenuItemSelected: (value) {
+          // 这两条跟当前这条视频没关系，是纯导航——放在 videoInfo 空守卫**之前**。
+          // 压在守卫后面的话，视频信息还没加载出来时点「查看下载列表」就没反应。
+          if (value == '__download_list__') {
             NaviService.navigateToDownloadTaskListPage();
             return;
           }
-          // 保存选择的清晰度到配置
-          configService.setSetting(ConfigKey.LAST_DOWNLOAD_QUALITY, quality);
-          // 使用选择的清晰度下载
-          _handleDownloadWithQuality(context, quality);
+          if (value == '__manage_categories__') {
+            openDownloadCategoryManagePage(context);
+            return;
+          }
+          // 往下都要拿 videoInfo 才能下载。
+          if (videoInfo == null) return;
+          // 其余菜单项的 value 就是被点的清晰度名称
+          launchVideoDownload(
+            context,
+            video: videoInfo,
+            sources: sources,
+            initialQuality: value,
+            preselectSource: DownloadPickerPreselectSource.picked,
+            onTaskCreated: widget.controller.markVideoHasDownloadTask,
+            refreshSources: () => widget.controller.currentVideoSourceList,
+          );
         },
         isDisabled: isDisabled,
         accentColor: accentColor,
@@ -1105,568 +1150,18 @@ class _VideoInfoTabWidgetState extends State<VideoInfoTabWidget>
     });
   }
 
-  /// 使用指定清晰度下载（split button 下拉菜单的「秒下」入口）
-  ///
-  /// 跳过的只是清晰度选择对话框；分类选择步骤仍需保留，
-  /// 与主按钮弹出的完整下载对话框保持一致，避免用户误以为该任务已按上次分类归档。
-  Future<void> _handleDownloadWithQuality(
-    BuildContext context,
-    String? quality,
-  ) async {
-    if (quality == null) {
-      _handleDownloadAction(context);
-      return;
-    }
-
-    final sources = widget.controller.currentVideoSourceList;
-    // 使用 toLowerCase() 进行不区分大小写的比较
-    final source = sources.firstWhereOrNull(
-      (s) => (s.name?.toLowerCase() ?? '') == quality.toLowerCase(),
-    );
-
-    if (source == null) {
-      _handleDownloadAction(context);
-      return;
-    }
-
-    // 补上被跳过的分类选择步骤
-    final categoryChoice = await showDownloadCategoryDialog(context);
-    if (!categoryChoice.confirmed) {
-      LogUtils.d('用户取消了下载分类选择', 'VideoInfoTabWidget');
-      return;
-    }
-
-    if (!context.mounted) return;
-
-    // 使用该清晰度下载，跳过清晰度选择对话框
-    _downloadWithSource(context, source, categoryId: categoryChoice.categoryId);
-  }
-
-  /// 使用指定的视频源下载
-  Future<void> _downloadWithSource(
-    BuildContext context,
-    VideoSource source, {
-    String? categoryId,
-  }) async {
-    final t = slang.Translations.of(context);
-
-    if (source.download == null) {
-      LogUtils.w('所选质量没有下载链接', 'VideoInfoTabWidget');
-      showToastWidget(
-        MDToastWidget(
-          message: t.videoDetail.noDownloadUrl,
-          type: MDToastType.error,
-        ),
-        position: ToastPosition.top,
-      );
-      return;
-    }
-
-    try {
-      final videoInfo = widget.controller.videoInfo.value;
-      if (videoInfo == null) {
-        LogUtils.e('下载失败：视频信息为空', tag: 'VideoInfoTabWidget');
-        showToastWidget(
-          MDToastWidget(
-            message: t.download.errors.videoInfoNotFound,
-            type: MDToastType.error,
-          ),
-        );
-        return;
-      }
-
-      // 创建视频下载的额外信息
-      final videoExtData = VideoDownloadExtData(
-        id: videoInfo.id,
-        title: videoInfo.title,
-        thumbnail: videoInfo.thumbnailUrl,
-        authorName: videoInfo.user?.name,
-        authorUsername: videoInfo.user?.username,
-        authorAvatar: videoInfo.user?.avatar?.avatarUrl,
-        duration: videoInfo.file?.duration,
-        quality: source.name,
-      );
-      LogUtils.d('创建下载任务元数据', 'VideoInfoTabWidget');
-
-      // 检查是否存在重复任务
-      final duplicateCheck = await DownloadService.to.checkVideoTaskDuplicate(
-        videoInfo.id,
-        source.name ?? 'unknown',
-      );
-
-      // 如果存在重复任务，显示确认对话框
-      if (duplicateCheck.hasSameVideoSameQuality ||
-          duplicateCheck.hasSameVideoDifferentQuality) {
-        // 检查 context 是否仍然有效
-        if (!context.mounted) {
-          LogUtils.d('Context 已失效，取消下载操作', 'VideoInfoTabWidget');
-          return;
-        }
-
-        final shouldContinue = await _showDuplicateTaskDialog(
-          context,
-          duplicateCheck.hasSameVideoSameQuality,
-          duplicateCheck.existingQualities,
-        );
-
-        if (!shouldContinue) {
-          LogUtils.d('用户取消了重复任务下载', 'VideoInfoTabWidget');
-          return;
-        }
-      }
-
-      // 在创建下载任务之前获取保存路径
-      final savePath = await _getSavePath(
-        videoInfo.title ?? 'video',
-        source.name ?? 'unknown',
-        source.download ?? 'unknown',
-      );
-
-      if (savePath == null) {
-        LogUtils.d('用户取消了下载操作', 'VideoInfoTabWidget');
-        showToastWidget(
-          MDToastWidget(
-            message: t.common.operationCancelled,
-            type: MDToastType.info,
-          ),
-        );
-        return;
-      }
-
-      final task = DownloadTask(
-        url: source.download!,
-        savePath: savePath,
-        fileName: '${videoInfo.title ?? 'video'}_${source.name}.mp4',
-        supportsRange: true,
-        extData: DownloadTaskExtData(
-          type: DownloadTaskExtDataType.video,
-          data: videoExtData.toJson(),
-        ),
-        mediaType: 'video',
-        mediaId: videoInfo.id,
-        quality: source.name,
-      );
-      // 分类由调用方（已过一次分类选择对话框）传入
-      task.categoryId = categoryId;
-      LogUtils.d('添加下载任务: ${task.id}', 'VideoInfoTabWidget');
-
-      await DownloadService.to.addTask(task);
-
-      // 标记视频有下载任务
-      widget.controller.markVideoHasDownloadTask();
-
-      if (!mounted) return;
-      _showDownloadStartedSnackBar();
-    } catch (e) {
-      LogUtils.e('添加下载任务失败: $e', tag: 'VideoInfoTabWidget', error: e);
-      String message;
-      if (e.toString().contains(t.download.errors.downloadTaskAlreadyExists)) {
-        message = t.download.errors.downloadTaskAlreadyExists;
-      } else if (e.toString().contains(
-        t.download.errors.videoAlreadyDownloaded,
-      )) {
-        message = t.download.errors.videoAlreadyDownloaded;
-      } else {
-        message = t.download.errors.downloadFailed;
-      }
-
-      showToastWidget(
-        MDToastWidget(message: message, type: MDToastType.error),
-        position: ToastPosition.top,
-      );
-    }
-  }
-
-  /// 统一展示“开始下载”的 SnackBar，确保旧提示被清理并按时消失
-  void _showDownloadStartedSnackBar() {
-    final currentContext = context;
-    final t = slang.Translations.of(currentContext);
-
-    // 使用 showToastWidget 自定义一个类似 SnackBar 的 UI
-    showToastWidget(
-      Container(
-        margin: const EdgeInsets.all(16),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        decoration: BoxDecoration(
-          color: Theme.of(
-            currentContext,
-          ).colorScheme.inverseSurface, // 通常 SnackBar 是深色的
-          borderRadius: BorderRadius.circular(4),
-          boxShadow: const [BoxShadow(blurRadius: 8, color: Colors.black26)],
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Expanded(
-              child: Text(
-                t.videoDetail.startDownloading,
-                style: TextStyle(
-                  color: Theme.of(currentContext).colorScheme.onInverseSurface,
-                ),
-              ),
-            ),
-            const SizedBox(width: 16),
-            TextButton(
-              onPressed: () {
-                // 关闭 Toast (如果你没有引用 dismissAllToast，可以让它自然消失，或者手动调用)
-                dismissAllToast();
-                NaviService.navigateToDownloadTaskListPage();
-              },
-              child: Text(
-                t.download.viewDownloadList,
-                style: TextStyle(
-                  color: Theme.of(currentContext).colorScheme.inversePrimary,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-      position: ToastPosition.bottom,
-      duration: const Duration(seconds: 4),
-      handleTouch: true, // 关键：允许点击 Toast 内部的按钮
-      dismissOtherToast: true, // 可选：显示新的时关闭旧的
-    );
-  }
-
   /// 处理分享操作
   void _handleShareAction(BuildContext context) {
-    showModalBottomSheet(
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
+    showGlassBottomSheet(
       builder: (context) => ShareVideoBottomSheet(
         videoId: widget.controller.videoInfo.value?.id ?? '',
         videoTitle: widget.controller.videoInfo.value?.title ?? '',
         authorName: widget.controller.videoInfo.value?.user?.name ?? '',
-        previewUrl: widget.controller.videoInfo.value?.previewUrl ?? '',
+        // ⛔ 不能传 previewUrl——那是动图预览（preview.webp），分享卡片要静态封面
+        coverUrl: widget.controller.videoInfo.value?.thumbnailUrl ?? '',
       ),
       context: context,
     );
-  }
-
-  // 获取视频的下载地址
-  Future<String?> _getSavePath(
-    String title,
-    String quality,
-    String downloadUrl,
-  ) async {
-    // 使用下载路径服务
-    final downloadPathService = Get.find<DownloadPathService>();
-
-    // 创建临时视频对象用于路径生成
-    final video = Video(
-      id: widget.controller.videoInfo.value?.id ?? 'unknown',
-      title: title,
-      user: widget.controller.videoInfo.value?.user,
-    );
-
-    return await downloadPathService.getVideoDownloadPath(
-      video: video,
-      quality: quality,
-      downloadUrl: downloadUrl,
-    );
-  }
-
-  void _showDownloadDialog(BuildContext context) {
-    LogUtils.d('尝试显示下载对话框', 'VideoInfoTabWidget'); // Changed tag for clarity
-    final t = slang.Translations.of(context);
-    // 捕获页面 context：弹窗内的 context 在 pop 后会失效，重复确认框需改用它。
-    final BuildContext pageContext = context;
-    final sources = widget.controller.currentVideoSourceList;
-
-    if (sources.isEmpty) {
-      LogUtils.w('没有可用的下载源', 'VideoInfoTabWidget');
-      showToastWidget(
-        MDToastWidget(
-          message: t.download.errors.noDownloadSourceNowPleaseWaitInfoLoaded,
-          type: MDToastType.error,
-        ),
-      );
-      return;
-    }
-    final UserService userService = Get.find();
-    if (!userService.isAuthenticated) {
-      LogUtils.w('用户未登录，无法下载', 'VideoInfoTabWidget');
-      showToastWidget(
-        MDToastWidget(
-          message: t.errors.pleaseLoginFirst,
-          type: MDToastType.error,
-        ),
-      );
-      LoginService.showLogin();
-      return;
-    }
-
-    // 初始化下载分类：从配置读取上次选择（空字符串视为未分类/null）
-    final lastCategoryRaw =
-        Get.find<ConfigService>()[ConfigKey.LAST_DOWNLOAD_CATEGORY_ID]
-            as String?;
-    String? selectedCategoryId =
-        (lastCategoryRaw == null || lastCategoryRaw.isEmpty)
-        ? null
-        : lastCategoryRaw;
-
-    try {
-      showAppDialog(
-        StatefulBuilder(
-          builder: (context, setDialogState) => AlertDialog(
-            title: Text(t.common.selectQuality),
-            content: SizedBox(
-              width: double.maxFinite,
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    DownloadCategoryPicker(
-                      value: selectedCategoryId,
-                      onChanged: (value) {
-                        setDialogState(() {
-                          selectedCategoryId = value;
-                        });
-                      },
-                    ),
-                    ...sources.map((source) {
-                      return ListTile(
-                        title: Text(source.name ?? t.download.errors.unknown),
-                        onTap: () async {
-                          LogUtils.d(
-                            '选择下载质量: ${source.name}',
-                            'VideoInfoTabWidget',
-                          );
-                          AppService.tryPop();
-
-                          // 重新从 controller 获取最新的视频源列表，避免使用过期的源
-                          final latestSources =
-                              widget.controller.currentVideoSourceList;
-                          final latestSource = latestSources.firstWhereOrNull(
-                            (s) =>
-                                (s.name?.toLowerCase() ?? '') ==
-                                (source.name?.toLowerCase() ?? ''),
-                          );
-
-                          if (latestSource == null ||
-                              latestSource.download == null) {
-                            LogUtils.w('所选质量没有下载链接或源已失效', 'VideoInfoTabWidget');
-                            showToastWidget(
-                              MDToastWidget(
-                                message: t.videoDetail.noDownloadUrl,
-                                type: MDToastType.error,
-                              ),
-                              position: ToastPosition.top,
-                            );
-                            return;
-                          }
-
-                          try {
-                            final videoInfo = widget.controller.videoInfo.value;
-                            if (videoInfo == null) {
-                              LogUtils.e(
-                                '下载失败：视频信息为空',
-                                tag: 'VideoInfoTabWidget',
-                              );
-                              throw Exception(
-                                t.download.errors.videoInfoNotFound,
-                              );
-                            }
-
-                            // 创建视频下载的额外信息，使用最新获取的视频源
-                            final videoExtData = VideoDownloadExtData(
-                              id: videoInfo.id,
-                              title: videoInfo.title,
-                              thumbnail: videoInfo.thumbnailUrl,
-                              authorName: videoInfo.user?.name,
-                              authorUsername: videoInfo.user?.username,
-                              authorAvatar: videoInfo.user?.avatar?.avatarUrl,
-                              duration: videoInfo.file?.duration,
-                              quality: latestSource.name,
-                            );
-                            LogUtils.d(
-                              '创建下载任务元数据，使用最新视频源',
-                              'VideoInfoTabWidget',
-                            );
-
-                            // 检查是否存在重复任务
-                            final duplicateCheck = await DownloadService.to
-                                .checkVideoTaskDuplicate(
-                                  videoInfo.id,
-                                  latestSource.name ?? 'unknown',
-                                );
-
-                            // 如果存在重复任务，显示确认对话框
-                            if (duplicateCheck.hasSameVideoSameQuality ||
-                                duplicateCheck.hasSameVideoDifferentQuality) {
-                              // 弹窗已 pop，改用页面 context 判断有效性并弹重复确认框
-                              if (!pageContext.mounted) {
-                                LogUtils.d(
-                                  'Context 已失效，取消下载操作',
-                                  'VideoInfoTabWidget',
-                                );
-                                return;
-                              }
-
-                              final shouldContinue =
-                                  await _showDuplicateTaskDialog(
-                                    pageContext,
-                                    duplicateCheck.hasSameVideoSameQuality,
-                                    duplicateCheck.existingQualities,
-                                  );
-
-                              if (!shouldContinue) {
-                                LogUtils.d('用户取消了重复任务下载', 'VideoInfoTabWidget');
-                                return;
-                              }
-                            }
-
-                            // 在创建下载任务之前获取保存路径
-                            final savePath = await _getSavePath(
-                              videoInfo.title ?? 'video',
-                              latestSource.name ?? 'unknown',
-                              latestSource.download ?? 'unknown',
-                            );
-
-                            if (savePath == null) {
-                              LogUtils.d('用户取消了下载操作', 'VideoInfoTabWidget');
-                              showToastWidget(
-                                MDToastWidget(
-                                  message: t.common.operationCancelled,
-                                  type: MDToastType.info,
-                                ),
-                              );
-                              return;
-                            }
-
-                            final task = DownloadTask(
-                              url: latestSource.download!,
-                              savePath: savePath,
-                              fileName:
-                                  '${videoInfo.title ?? 'video'}_${latestSource.name}.mp4',
-                              supportsRange: true,
-                              extData: DownloadTaskExtData(
-                                type: DownloadTaskExtDataType.video,
-                                data: videoExtData.toJson(),
-                              ),
-                              mediaType: 'video',
-                              mediaId: videoInfo.id,
-                              quality: latestSource.name,
-                            );
-                            // 应用所选下载分类（空字符串/未选择视为未分类）
-                            task.categoryId =
-                                (selectedCategoryId?.isEmpty ?? true)
-                                ? null
-                                : selectedCategoryId;
-                            LogUtils.d(
-                              '添加下载任务: ${task.id}',
-                              'VideoInfoTabWidget',
-                            );
-
-                            await DownloadService.to.addTask(task);
-
-                            // 标记视频有下载任务
-                            widget.controller.markVideoHasDownloadTask();
-
-                            // 保存选择的清晰度到配置
-                            final configService = Get.find<ConfigService>();
-                            configService.setSetting(
-                              ConfigKey.LAST_DOWNLOAD_QUALITY,
-                              latestSource.name ?? 'unknown',
-                            );
-                            // 记住所选下载分类作为下次默认值
-                            configService.setSetting(
-                              ConfigKey.LAST_DOWNLOAD_CATEGORY_ID,
-                              selectedCategoryId ?? '',
-                            );
-
-                            if (!mounted) return;
-                            _showDownloadStartedSnackBar();
-                          } catch (e) {
-                            LogUtils.e(
-                              '添加下载任务失败: $e',
-                              tag: 'VideoInfoTabWidget',
-                              error: e,
-                            );
-                            String message;
-                            if (e.toString().contains(
-                              t.download.errors.downloadTaskAlreadyExists,
-                            )) {
-                              message =
-                                  t.download.errors.downloadTaskAlreadyExists;
-                            } else if (e.toString().contains(
-                              t.download.errors.videoAlreadyDownloaded,
-                            )) {
-                              message =
-                                  t.download.errors.videoAlreadyDownloaded;
-                            } else {
-                              message = t.download.errors.downloadFailed;
-                            }
-
-                            showToastWidget(
-                              MDToastWidget(
-                                message: message,
-                                type: MDToastType.error,
-                              ),
-                              position: ToastPosition.top,
-                            );
-                          }
-                        },
-                      );
-                    }),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-    } catch (e) {
-      LogUtils.e('显示下载对话框失败', error: e, tag: 'VideoInfoTabWidget');
-    }
-  }
-
-  /// 显示重复任务确认对话框
-  /// 返回 true 表示用户确认继续下载，false 表示取消
-  Future<bool> _showDuplicateTaskDialog(
-    BuildContext context,
-    bool hasSameQuality,
-    List<String> existingQualities,
-  ) async {
-    // 检查 context 是否仍然有效
-    if (!context.mounted) {
-      return false;
-    }
-
-    final t = slang.Translations.of(context);
-    final String message;
-    if (hasSameQuality) {
-      message = t.download.alreadyDownloadedWithQuality;
-    } else {
-      final qualitiesText = existingQualities.isNotEmpty
-          ? existingQualities.join('、')
-          : t.download.otherQualities;
-      message = t.download.alreadyDownloadedWithQualities(
-        qualities: qualitiesText,
-      );
-    }
-
-    final result = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(t.common.tips),
-        content: Text(message),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(t.common.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(t.common.confirm),
-          ),
-        ],
-      ),
-    );
-
-    return result ?? false;
   }
 
   /// 处理 Oreno3D 搜索点击事件

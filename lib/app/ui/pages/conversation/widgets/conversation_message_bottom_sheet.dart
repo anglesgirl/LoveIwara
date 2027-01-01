@@ -1,10 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/services/conversation_service.dart';
-import 'package:i_iwara/app/ui/widgets/md_toast_widget.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/common/widgets/input/input_components.dart';
 import 'package:i_iwara/i18n/strings.g.dart';
-import 'package:oktoast/oktoast.dart';
 
 class ConversationMessageBottomSheet extends StatefulWidget {
   const ConversationMessageBottomSheet({
@@ -17,11 +16,14 @@ class ConversationMessageBottomSheet extends StatefulWidget {
   final VoidCallback? onSubmit;
 
   @override
-  State<ConversationMessageBottomSheet> createState() => _ConversationMessageBottomSheetState();
+  State<ConversationMessageBottomSheet> createState() =>
+      _ConversationMessageBottomSheetState();
 }
 
-class _ConversationMessageBottomSheetState extends State<ConversationMessageBottomSheet> {
-  final ConversationService _conversationService = Get.find<ConversationService>();
+class _ConversationMessageBottomSheetState
+    extends State<ConversationMessageBottomSheet> {
+  final ConversationService _conversationService =
+      Get.find<ConversationService>();
   bool _isLoading = false;
 
   void _handleSubmit(String text) async {
@@ -48,12 +50,7 @@ class _ConversationMessageBottomSheetState extends State<ConversationMessageBott
         Navigator.pop(context);
       }
     } else {
-      showToastWidget(
-        MDToastWidget(
-          message: result.message,
-          type: MDToastType.error,
-        ),
-      );
+      showAppToast(result.message, type: AppToastType.error);
     }
   }
 
@@ -69,6 +66,9 @@ class _ConversationMessageBottomSheetState extends State<ConversationMessageBott
       showMarkdownHelp: true,
       showPreview: true,
       showRulesAgreement: false,
+      // 私信是一对一说话，不是公开留言：挂一条「正在看《…》 · 今日一言」
+      // 在对方眼里像群发的签名档。而且这里给不出任何上下文。
+      allowSignature: false,
       onSubmit: _handleSubmit,
       isLoading: _isLoading,
       titleIcon: Icons.send_outlined,

@@ -1,12 +1,15 @@
-import 'package:flutter/material.dart';
-import 'package:oktoast/oktoast.dart';
-import 'package:super_clipboard/super_clipboard.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:i_iwara/app/models/tag.model.dart';
+import 'package:i_iwara/app/services/content_block_service.dart';
 import 'package:i_iwara/app/services/tag_localization_service.dart';
 import 'package:i_iwara/app/services/oreno3d_localization_service.dart';
-import 'package:i_iwara/app/ui/widgets/md_toast_widget.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_alert_dialog.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
+import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 
 /// 标签翻译纠错 / 反馈入口（项目 issue）。
@@ -15,15 +18,11 @@ const String kTagTranslationFeedbackUrl =
 
 /// 复制文本到剪贴板并提示。
 void copyTagText(String text) {
-  final data = DataWriterItem();
-  data.add(Formats.plainText(text));
-  SystemClipboard.instance?.write([data]);
-  showToastWidget(
-    MDToastWidget(
-      message: slang.t.common.copiedToClipboard,
-      type: MDToastType.success,
-    ),
-    position: ToastPosition.bottom,
+  Clipboard.setData(ClipboardData(text: text));
+  showAppToast(
+    slang.t.common.copiedToClipboard,
+    type: AppToastType.success,
+    position: AppToastPosition.bottom,
     duration: const Duration(seconds: 1),
   );
 }
@@ -31,39 +30,66 @@ void copyTagText(String text) {
 /// 弹出标签详情：同时展示「译文」与「原始标签」，并各自提供复制按钮。
 Future<void> showTagDetailDialog(BuildContext context, Tag tag) {
   final translation = TagLocalizationService.displayName(tag.id);
-  return showDialog(
-    context: context,
-    builder: (context) {
-      final t = slang.Translations.of(context);
-      return AlertDialog(
-        title: Text(t.common.tagInfo),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _TagDetailCopyRow(
-              label: t.common.tagTranslation,
-              value: translation,
-            ),
-            const SizedBox(height: 12),
-            _TagDetailCopyRow(
-              label: t.common.tagOriginalKey,
-              value: tag.id,
-            ),
-            const SizedBox(height: 8),
-            const Divider(height: 1),
-            const SizedBox(height: 8),
-            // 翻译纠错 / 反馈引导
-            const TagTranslationFeedbackLink(),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(t.common.close),
+  return showAppDialog(
+    Builder(
+      builder: (context) {
+        final t = slang.Translations.of(context);
+        final blockService = Get.isRegistered<ContentBlockService>()
+            ? Get.find<ContentBlockService>()
+            : null;
+        Widget buildDialog() => GlassAlertDialog(
+          title: t.common.tagInfo,
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _TagDetailCopyRow(
+                label: t.common.tagTranslation,
+                value: translation,
+              ),
+              const SizedBox(height: 12),
+              _TagDetailCopyRow(label: t.common.tagOriginalKey, value: tag.id),
+              const SizedBox(height: 8),
+              const Divider(height: 1),
+              const SizedBox(height: 8),
+              // 翻译纠错 / 反馈引导
+              const TagTranslationFeedbackLink(),
+            ],
           ),
-        ],
-      );
+          actions: [
+            if (blockService != null)
+              _tagLocalBlockAction(blockService, tag.id),
+            GlassDialogAction.pop(label: t.common.close, emphasized: false),
+          ],
+        );
+        // 服务没注册时不读任何 Rx，不能套 Obx（否则报 improper use）
+        return blockService == null ? buildDialog() : Obx(buildDialog);
+      },
+    ),
+  );
+}
+
+/// 标签详情弹窗里的「本地屏蔽 / 取消屏蔽此标签」动作（写入本地内容屏蔽规则，
+/// 不碰 Iwara 账号上的标签黑名单）。点完即生效、弹窗不关，外层 Obx 让按钮跟着翻面。
+///
+/// 读了 [ContentBlockService.rules]，必须在 Obx 里调用。
+GlassDialogAction _tagLocalBlockAction(
+  ContentBlockService service,
+  String tagId,
+) {
+  final t = slang.t.settings.blockSettings;
+  final blocked = service.isTagBlocked(tagId);
+  return GlassDialogAction(
+    label: blocked ? t.unblockTag : t.blockTag,
+    emphasized: false,
+    onPressed: () async {
+      if (blocked) {
+        await service.unblockTag(tagId);
+        showAppToast(t.tagUnblocked, type: AppToastType.success);
+      } else {
+        await service.blockTags([tagId]);
+        showAppToast(t.tagBlocked, type: AppToastType.success);
+      }
     },
   );
 }
@@ -83,83 +109,75 @@ Future<void> showOreno3dTagDetailDialog(
     id: id,
     fallback: localizedName,
   );
-  return showDialog(
-    context: context,
-    builder: (context) {
-      final t = slang.Translations.of(context);
-      return AlertDialog(
-        title: Text(t.common.tagInfo),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _TagDetailCopyRow(
-              label: t.common.tagTranslation,
-              value: localizedName,
-            ),
-            const SizedBox(height: 12),
-            _TagDetailCopyRow(
-              label: t.common.tagOriginalKey,
-              value: original,
-            ),
-            const SizedBox(height: 8),
-            const Divider(height: 1),
-            const SizedBox(height: 8),
-            // 翻译纠错 / 反馈引导
-            const TagTranslationFeedbackLink(),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(t.common.close),
+  return showAppDialog(
+    Builder(
+      builder: (context) {
+        final t = slang.Translations.of(context);
+        return GlassAlertDialog(
+          title: t.common.tagInfo,
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _TagDetailCopyRow(
+                label: t.common.tagTranslation,
+                value: localizedName,
+              ),
+              const SizedBox(height: 12),
+              _TagDetailCopyRow(
+                label: t.common.tagOriginalKey,
+                value: original,
+              ),
+              const SizedBox(height: 8),
+              const Divider(height: 1),
+              const SizedBox(height: 8),
+              // 翻译纠错 / 反馈引导
+              const TagTranslationFeedbackLink(),
+            ],
           ),
-        ],
-      );
-    },
+          actions: [
+            GlassDialogAction.pop(label: t.common.close, emphasized: false),
+          ],
+        );
+      },
+    ),
   );
 }
 
 /// 弹出「标签本地化」引导说明：解释译名来源、搜索方式，并提供反馈入口。
 Future<void> showTagLocalizationGuideDialog(BuildContext context) {
-  return showDialog(
-    context: context,
-    builder: (context) {
-      final t = slang.Translations.of(context);
-      return AlertDialog(
-        title: Row(
-          children: [
-            Icon(
-              Icons.translate,
-              size: 20,
-              color: Theme.of(context).colorScheme.primary,
+  return showAppDialog(
+    Builder(
+      builder: (context) {
+        final t = slang.Translations.of(context);
+        return GlassAlertDialog(
+          title: t.common.tagLocalizationGuideTitle,
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.translate,
+                  size: 20,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  t.common.tagLocalizationGuideContent,
+                  style: const TextStyle(fontSize: 14, height: 1.5),
+                ),
+                const SizedBox(height: 12),
+                const TagTranslationFeedbackLink(),
+              ],
             ),
-            const SizedBox(width: 8),
-            Expanded(child: Text(t.common.tagLocalizationGuideTitle)),
+          ),
+          actions: [
+            GlassDialogAction.pop(label: t.common.close, emphasized: false),
           ],
-        ),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                t.common.tagLocalizationGuideContent,
-                style: const TextStyle(fontSize: 14, height: 1.5),
-              ),
-              const SizedBox(height: 12),
-              const TagTranslationFeedbackLink(),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(t.common.close),
-          ),
-        ],
-      );
-    },
+        );
+      },
+    ),
   );
 }
 
@@ -228,10 +246,7 @@ class _TagDetailCopyRow extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 2),
-              SelectableText(
-                value,
-                style: const TextStyle(fontSize: 15),
-              ),
+              SelectableText(value, style: const TextStyle(fontSize: 15)),
             ],
           ),
         ),

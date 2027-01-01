@@ -1,20 +1,19 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:i_iwara/app/ui/widgets/cached_list_image.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_selection.dart';
+import 'package:i_iwara/app/ui/widgets/media_card_action_slot.dart';
+import 'package:i_iwara/app/ui/widgets/media_card_meta.dart';
+import 'package:i_iwara/app/ui/widgets/media_card_action_state.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/services/content_block_service.dart';
 import 'package:i_iwara/app/ui/pages/popular_media_list/widgets/blocked_media_card_placeholder.dart';
-import 'package:i_iwara/app/ui/pages/popular_media_list/widgets/video_preview_modal.dart';
-import 'package:i_iwara/app/ui/widgets/avatar_widget.dart';
 import 'package:i_iwara/app/ui/widgets/base_card_list_item_widget.dart'
     show BaseTag;
-import 'package:i_iwara/app/ui/widgets/user_name_widget.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
-import 'package:i_iwara/utils/common_utils.dart';
 
 import '../../../../models/video.model.dart';
-import 'media_like_override_utils.dart';
 
 class VideoCardListItemWidget extends StatefulWidget {
   final Video video;
@@ -23,8 +22,27 @@ class VideoCardListItemWidget extends StatefulWidget {
   /// 是否处于多选模式
   final bool isMultiSelectMode;
 
-  /// 是否被选中（多选模式下使用）
+  /// 是否被选中（多选模式下使用）。
+  ///
+  /// 静态快照。给了 [selectionSource] 时这一项被忽略——那种情况下选中态由卡片
+  /// 自己订阅，见 [selectionSource]。
   final bool isSelected;
+
+  /// 选中态的**响应式来源**（选中集合本身）。
+  ///
+  /// # 为什么要有它
+  ///
+  /// 选中集合如果在调用方的 `Obx` 里被读一次（哪怕只是 `toSet()` 拷一份），就等于
+  /// 把**整个页面**登记成了它的依赖：热门页那个 `Obx` 的 builder 里装着
+  /// `TabBarView` + 6 个 keepAlive 的子 tab，于是点一下卡片会推倒 6 个 tab、
+  /// 每个 tab 里已构建的卡片全部重新 build（`SliverChildBuilderDelegate`
+  /// 每次都是新实例、`shouldRebuild` 恒真，`performRebuild()` 一个不落）。
+  ///
+  /// 给了它之后，订阅下沉到**勾选层**这一个叶子：点一下只重建各卡片那一片
+  /// 几十像素的勾选片，卡片主体一动不动。观感完全一致。
+  ///
+  /// 为 null 时退回 [isSelected] 那份静态快照，其余十几个调用点不受影响。
+  final RxSet<String>? selectionSource;
 
   /// 选中状态变化回调
   final VoidCallback? onSelect;
@@ -43,6 +61,7 @@ class VideoCardListItemWidget extends StatefulWidget {
     required this.width,
     this.isMultiSelectMode = false,
     this.isSelected = false,
+    this.selectionSource,
     this.onSelect,
     this.onOpenVideo,
     this.disableBlock = false,
@@ -53,20 +72,24 @@ class VideoCardListItemWidget extends StatefulWidget {
       _VideoCardListItemWidgetState();
 }
 
-class _VideoCardListItemWidgetState extends State<VideoCardListItemWidget> {
+class _VideoCardListItemWidgetState extends State<VideoCardListItemWidget>
+    with MediaCardActionState<VideoCardListItemWidget> {
   static const double _titleFontSize = 14;
   static const double _titleLineHeight = 1.22;
   static const double _titleHeight = _titleFontSize * _titleLineHeight * 2;
 
   bool _isHovering = false;
   bool _revealed = false;
-  bool? _likedOverride;
-  int? _likeCountOverride;
   static const Duration _hoverAnimationDuration = Duration(milliseconds: 220);
 
-  bool get _effectiveLiked => _likedOverride ?? (widget.video.liked == true);
-  int get _effectiveLikeCount =>
-      _likeCountOverride ?? (widget.video.numLikes ?? 0);
+  @override
+  Video get actionVideo => widget.video;
+  @override
+  String get actionMediaId => widget.video.id;
+  @override
+  bool get baseLiked => widget.video.liked == true;
+  @override
+  int get baseLikeCount => widget.video.numLikes ?? 0;
 
   String get _displayTitle {
     final title = widget.video.title?.trim();
@@ -74,22 +97,6 @@ class _VideoCardListItemWidgetState extends State<VideoCardListItemWidget> {
       return slang.t.common.noTitle;
     }
     return title;
-  }
-
-  @override
-  void didUpdateWidget(covariant VideoCardListItemWidget oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (shouldResetLikeOverride(
-      oldId: oldWidget.video.id,
-      newId: widget.video.id,
-      oldLiked: oldWidget.video.liked,
-      newLiked: widget.video.liked,
-      oldLikeCount: oldWidget.video.numLikes,
-      newLikeCount: widget.video.numLikes,
-    )) {
-      _likedOverride = null;
-      _likeCountOverride = null;
-    }
   }
 
   Map<String, dynamic> _buildVideoDetailExtData() {
@@ -116,28 +123,36 @@ class _VideoCardListItemWidgetState extends State<VideoCardListItemWidget> {
       await NaviService.navigateToVideoDetailPage(videoId, extData: extData);
     }
     if (!mounted) return;
-    _applyLikePatch(extData);
-  }
-
-  void _applyLikePatch(Map<String, dynamic>? extData) {
-    if (extData == null) return;
-    final liked = extData[NaviService.mediaLikePatchLikedKey];
-    final likeCount = extData[NaviService.mediaLikePatchCountKey];
-    if (liked is! bool || likeCount is! num) return;
-
-    final normalizedLikeCount = likeCount.toInt() < 0 ? 0 : likeCount.toInt();
-    if (_effectiveLiked == liked &&
-        _effectiveLikeCount == normalizedLikeCount) {
-      return;
-    }
-    setState(() {
-      _likedOverride = liked;
-      _likeCountOverride = normalizedLikeCount;
-    });
+    applyLikePatchFromExtData(extData);
   }
 
   @override
+  Future<void> openMediaDetail() =>
+      _openVideoDetail(widget.video.id, extData: _buildVideoDetailExtData());
+
+  /// 卡片整只起飞，所以 Hero 盒子里不是「整只都是封面」，圆角也是卡片自己的。
+  /// 见 [MediaCardActionState.previewHeroBoxIsAllCover]。
+  @override
+  bool get previewHeroBoxIsAllCover => false;
+
+  @override
+  double get previewHeroRadius => 14;
+
+  @override
   Widget build(BuildContext context) {
+    // 给了 onSelect 的卡片属于一个批量选择列表：接住 Cmd/Ctrl/Shift+点击（见
+    // SelectableItem；上面没有带 SelectionModel 的 SelectionPopScope 时原样返回）。
+    final onSelect = widget.onSelect;
+    final card = _buildBlockAware(context);
+    if (onSelect == null) return card;
+    return SelectableItem(
+      itemKey: widget.video.id,
+      onToggle: onSelect,
+      child: card,
+    );
+  }
+
+  Widget _buildBlockAware(BuildContext context) {
     if (widget.disableBlock ||
         widget.isMultiSelectMode ||
         !Get.isRegistered<ContentBlockService>()) {
@@ -147,22 +162,32 @@ class _VideoCardListItemWidgetState extends State<VideoCardListItemWidget> {
       final match = Get.find<ContentBlockService>().check(
         title: widget.video.title,
         authorId: widget.video.user?.id,
+        tagIds: widget.video.tags?.map((tag) => tag.id),
       );
-      if (match != null && !_revealed) {
-        // 在真实卡片之上叠加磨砂遮罩，保证与普通卡片完全等高。
-        return Stack(
-          children: [
-            IgnorePointer(child: _buildCard(context)),
-            Positioned.fill(
-              child: BlockedMediaOverlay(
-                match: match,
-                onReveal: () => setState(() => _revealed = true),
-              ),
-            ),
-          ],
-        );
+      // 未被屏蔽且未经历过揭示：直接走快路径渲染普通卡片，
+      // 避免为绝大多数正常卡片挂载 Stack + IgnorePointer + BlockedMediaOverlayFade
+      // 及其常驻的 AnimationController
+      if (match == null && !_revealed) {
+        return _buildCard(context);
       }
-      return _buildCard(context, showReblock: match != null);
+      final blocked = match != null && !_revealed;
+      // 真实卡片与磨砂遮罩同时常驻，遮罩以淡入淡出 + 缩放过渡显隐，
+      // 保证与普通卡片完全等高，同时避免揭示/重新屏蔽时的瞬间硬切。
+      return Stack(
+        children: [
+          IgnorePointer(
+            ignoring: blocked,
+            child: _buildCard(context, showReblock: match != null && !blocked),
+          ),
+          Positioned.fill(
+            child: BlockedMediaOverlayFade(
+              match: match,
+              visible: blocked,
+              onReveal: () => setState(() => _revealed = true),
+            ),
+          ),
+        ],
+      );
     });
   }
 
@@ -177,140 +202,169 @@ class _VideoCardListItemWidgetState extends State<VideoCardListItemWidget> {
     final bool enableHover = !widget.isMultiSelectMode && _isDesktopPlatform();
     final bool showHoverState = enableHover && _isHovering;
 
-    // 多选模式下的遮罩
-    final Widget? overlay = widget.isMultiSelectMode
-        ? Container(
-            color: widget.isSelected
-                ? Colors.black.withValues(alpha: 0.45)
-                : Colors.black.withValues(alpha: 0.2),
-            child: Center(
-              child: Icon(
-                widget.isSelected ? Icons.check_circle : Icons.circle_outlined,
-                color: widget.isSelected ? Colors.white : Colors.white70,
-                size: 40,
-              ),
-            ),
-          )
-        : null;
+    final cardDecoration = BoxDecoration(
+      borderRadius: radius,
+      boxShadow: [
+        BoxShadow(
+          color: theme.colorScheme.shadow.withValues(
+            alpha: showHoverState ? 0.2 : 0.08,
+          ),
+          blurRadius: showHoverState ? 18 : 8,
+          offset: Offset(0, showHoverState ? 8 : 3),
+        ),
+      ],
+    );
 
-    return RepaintBoundary(
-      child: SizedBox(
-        width: widget.width,
-        child: MouseRegion(
-          onEnter: enableHover
-              ? (_) => setState(() => _isHovering = true)
-              : null,
-          onExit: enableHover
-              ? (_) => setState(() => _isHovering = false)
-              : null,
-          child: AnimatedContainer(
-            duration: _hoverAnimationDuration,
-            curve: Curves.easeOutCubic,
-            decoration: BoxDecoration(
-              borderRadius: radius,
-              boxShadow: [
-                BoxShadow(
-                  color: theme.colorScheme.shadow.withValues(
-                    alpha: showHoverState ? 0.2 : 0.08,
+    final cardContent = Material(
+      color: Colors.transparent,
+      borderRadius: radius,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Ink(
+              decoration: BoxDecoration(
+                color: theme.colorScheme.surface,
+                borderRadius: radius,
+                border: Border.all(
+                  color: theme.colorScheme.outlineVariant.withValues(
+                    alpha: showHoverState ? 0.6 : 0.3,
                   ),
-                  blurRadius: showHoverState ? 18 : 8,
-                  offset: Offset(0, showHoverState ? 8 : 3),
+                  width: 1,
                 ),
-              ],
-            ),
-            child: Material(
-              color: Colors.transparent,
-              borderRadius: radius,
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: Material(
-                      color: Colors.transparent,
-                      borderRadius: radius,
-                      child: Ink(
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.surface,
-                          borderRadius: radius,
-                          border: Border.all(
-                            color: theme.colorScheme.outlineVariant.withValues(
-                              alpha: showHoverState ? 0.6 : 0.3,
-                            ),
-                            width: 1,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  InkWell(
-                    borderRadius: radius,
-                    onTap: widget.isMultiSelectMode && widget.onSelect != null
-                        ? widget.onSelect!
-                        : () => _openVideoDetail(
-                            widget.video.id,
-                            extData: _buildVideoDetailExtData(),
-                          ),
-                    onSecondaryTap: widget.isMultiSelectMode
-                        ? null
-                        : _showDetailsModal,
-                    onLongPress: widget.isMultiSelectMode
-                        ? null
-                        : _showDetailsModal,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _Thumbnail(
-                          video: widget.video,
-                          width: widget.width,
-                          isHovering: showHoverState,
-                          overlay: overlay,
-                          onReblock: showReblock
-                              ? () => setState(() => _revealed = false)
-                              : null,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(10, 10, 10, 9),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(
-                                height: _titleHeight,
-                                child: Align(
-                                  alignment: Alignment.topLeft,
-                                  child: Text(
-                                    _displayTitle,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    strutStyle: const StrutStyle(
-                                      fontSize: _titleFontSize,
-                                      height: _titleLineHeight,
-                                      forceStrutHeight: true,
-                                    ),
-                                    style: titleStyle,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              VideoCardMetaLine(
-                                video: widget.video,
-                                isLiked: _effectiveLiked,
-                                likeCount: _effectiveLikeCount,
-                              ),
-                              const SizedBox(height: 8),
-                              _AuthorLine(
-                                video: widget.video,
-                                isMultiSelectMode: widget.isMultiSelectMode,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
               ),
             ),
           ),
+          InkWell(
+            borderRadius: radius,
+            onTap: widget.isMultiSelectMode && widget.onSelect != null
+                ? widget.onSelect!
+                : () => _openVideoDetail(
+                    widget.video.id,
+                    extData: _buildVideoDetailExtData(),
+                  ),
+            // 长按 / 右键 → 预览弹窗（「凑近看一眼」）；三点钮 → 操作
+            // 菜单（「对它做点什么」），菜单第一条又能回到预览。分工与
+            // 理由见 media_preview_dialog.dart 文件头。
+            onSecondaryTap: widget.isMultiSelectMode ? null : openPreview,
+            onLongPress: widget.isMultiSelectMode ? null : openPreview,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _Thumbnail(
+                  video: widget.video,
+                  width: widget.width,
+                  isHovering: showHoverState,
+                  reblockVisible: showReblock,
+                  onReblock: () => setState(() => _revealed = false),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 10, 10, 9),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: _titleHeight,
+                        child: Align(
+                          alignment: Alignment.topLeft,
+                          child: Text(
+                            _displayTitle,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            strutStyle: const StrutStyle(
+                              fontSize: _titleFontSize,
+                              height: _titleLineHeight,
+                              forceStrutHeight: true,
+                            ),
+                            style: titleStyle,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      VideoCardMetaLine(
+                        video: widget.video,
+                        isLiked: effectiveLiked,
+                        likeCount: effectiveLikeCount,
+                      ),
+                      const SizedBox(height: 8),
+                      MediaCardAuthorLine(
+                        user: widget.video.user,
+                        isMultiSelectMode: widget.isMultiSelectMode,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          // 三点钮：压在整张卡片的右下角（B站同款位置）。
+          MediaCardActionSlot(
+            video: widget.video,
+            isMultiSelectMode: widget.isMultiSelectMode,
+            likedOverride: effectiveLiked,
+            onLikeChanged: applyLikeToggle,
+            onPreview: openPreview,
+            duration: _hoverAnimationDuration,
+          ),
+          // 多选态：勾选片 + 描边包住**整张卡片**（含标题与作者行），
+          // 而不是只框住缩略图——框到一半读起来像被裁断了。常驻挂载，
+          // 进出选择态两个方向都有淡入淡出。
+          Positioned.fill(child: _buildSelectionOverlay(radius)),
+        ],
+      ),
+    );
+
+    final Widget cardBody = enableHover
+        ? AnimatedContainer(
+            duration: _hoverAnimationDuration,
+            curve: Curves.easeOutCubic,
+            decoration: cardDecoration,
+            child: cardContent,
+          )
+        : Container(decoration: cardDecoration, child: cardContent);
+
+    return SizedBox(
+      width: widget.width,
+      child: MouseRegion(
+        onEnter: enableHover
+            ? (_) {
+                setState(() => _isHovering = true);
+                onCardHoverChanged(true);
+              }
+            : null,
+        onExit: enableHover
+            ? (_) {
+                setState(() => _isHovering = false);
+                onCardHoverChanged(false);
+              }
+            : null,
+        child: HeroMode(
+          enabled: previewHeroEnabled,
+          child: Hero(
+            key: previewHeroKey,
+            tag: previewHeroTag,
+            child: cardBody,
+          ),
         ),
+      ),
+    );
+  }
+
+  /// 勾选层。给了 [VideoCardListItemWidget.selectionSource] 就让**这一层**去订阅
+  /// 选中集合——点一下只重建这里，卡片主体不动。理由见那个字段的文档。
+  Widget _buildSelectionOverlay(BorderRadius radius) {
+    final source = widget.selectionSource;
+    if (source == null) {
+      return GlassSelectableOverlay(
+        selectionMode: widget.isMultiSelectMode,
+        selected: widget.isSelected,
+        borderRadius: radius,
+      );
+    }
+    return Obx(
+      () => GlassSelectableOverlay(
+        selectionMode: widget.isMultiSelectMode,
+        selected: source.contains(widget.video.id),
+        borderRadius: radius,
       ),
     );
   }
@@ -321,43 +375,6 @@ class _VideoCardListItemWidgetState extends State<VideoCardListItemWidget> {
             defaultTargetPlatform == TargetPlatform.linux ||
             defaultTargetPlatform == TargetPlatform.macOS);
   }
-
-  Future<void> _showDetailsModal() async {
-    if (!mounted) return;
-    final result = await showDialog<VideoPreviewModalResult>(
-      context: context,
-      builder: (_) => VideoPreviewDetailModal(
-        video: widget.video,
-        isLiked: _effectiveLiked,
-        likeCount: _effectiveLikeCount,
-      ),
-    );
-
-    if (!mounted || result == null) return;
-
-    switch (result.type) {
-      case VideoPreviewModalActionType.openVideo:
-        if (result.videoId?.isNotEmpty ?? false) {
-          final videoId = result.videoId!;
-          await _openVideoDetail(
-            videoId,
-            extData: videoId == widget.video.id
-                ? _buildVideoDetailExtData()
-                : null,
-          );
-        }
-        break;
-      case VideoPreviewModalActionType.openAuthor:
-        final username = (result.username ?? '').trim();
-        if (username.isNotEmpty) {
-          NaviService.navigateToAuthorProfilePage(
-            username,
-            initialUser: widget.video.user,
-          );
-        }
-        break;
-    }
-  }
 }
 
 class _Thumbnail extends StatelessWidget {
@@ -365,21 +382,24 @@ class _Thumbnail extends StatelessWidget {
   final double width;
 
   final bool isHovering;
-  final Widget? overlay;
-  final VoidCallback? onReblock;
+  final bool reblockVisible;
+  final VoidCallback onReblock;
 
   const _Thumbnail({
     required this.video,
     required this.width,
     required this.isHovering,
-    this.overlay,
-    this.onReblock,
+    required this.reblockVisible,
+    required this.onReblock,
   });
 
   @override
   Widget build(BuildContext context) {
     final t = slang.Translations.of(context);
-    const radius = BorderRadius.vertical(top: Radius.circular(14));
+    // 贴在上沿两角的标签（R18 / 统计组）要照着同一个圆角走，所以这里用共享常量。
+    const radius = BorderRadius.vertical(
+      top: Radius.circular(kMediaCardThumbnailRadius),
+    );
 
     return ClipRRect(
       borderRadius: radius,
@@ -390,8 +410,14 @@ class _Thumbnail extends StatelessWidget {
           children: [
             _buildImage(),
             ...buildTags(context, t),
-            if (overlay != null) Positioned.fill(child: overlay!),
-            if (onReblock != null) ReblockChip(onTap: onReblock!),
+            // 播放量 / 评论数聚成一组压在右上角；「重新屏蔽」占同一个槽位，
+            // 它出现时这组先收走。
+            MediaCardStatsOverlay(
+              views: video.numViews ?? 0,
+              comments: video.numComments ?? 0,
+              visible: !reblockVisible,
+            ),
+            ReblockChip(visible: reblockVisible, onTap: onReblock),
           ],
         ),
       ),
@@ -403,17 +429,12 @@ class _Thumbnail extends StatelessWidget {
   }
 
   Widget _buildThumbnailImage() {
-    return CachedNetworkImage(
+    return CachedListImage(
       imageUrl: video.thumbnailUrl,
       fit: BoxFit.cover,
       memCacheWidth: (width * 1.5).toInt(),
-      fadeInDuration: const Duration(milliseconds: 50),
-      placeholderFadeInDuration: const Duration(milliseconds: 0),
       placeholder: _buildPlaceholder,
       errorWidget: (context, url, error) => _buildErrorPlaceholder(),
-      maxWidthDiskCache: 400,
-      maxHeightDiskCache: 400,
-      fadeOutDuration: const Duration(milliseconds: 0),
     );
   }
 
@@ -570,190 +591,10 @@ class VideoCardMetaLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final resolvedIsLiked = isLiked ?? (video.liked == true);
-    final resolvedLikeCount = likeCount ?? (video.numLikes ?? 0);
-    return _buildMetaLine(
-      context,
-      isLiked: resolvedIsLiked,
-      likeCount: resolvedLikeCount < 0 ? 0 : resolvedLikeCount,
-    );
-  }
-
-  Widget _buildMetaLine(
-    BuildContext context, {
-    required bool isLiked,
-    required int likeCount,
-  }) {
-    final theme = Theme.of(context);
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final compact = constraints.maxWidth < 210;
-        final chipTextMaxWidth = ((constraints.maxWidth - 55) / 2).clamp(
-          24.0,
-          56.0,
-        );
-        final IconData likeIcon = isLiked
-            ? Icons.favorite
-            : Icons.favorite_border;
-        final Color likeColor = isLiked
-            ? Colors.pink
-            : theme.colorScheme.onSurfaceVariant;
-
-        return Wrap(
-          spacing: compact ? 5 : 6,
-          runSpacing: 5,
-          children: [
-            _StatChip(
-              icon: Icons.visibility,
-              value: CommonUtils.formatFriendlyNumber(video.numViews ?? 0),
-              color: theme.colorScheme.onSurfaceVariant,
-              maxTextWidth: chipTextMaxWidth,
-            ),
-            _StatChip(
-              icon: likeIcon,
-              value: CommonUtils.formatFriendlyNumber(likeCount),
-              color: likeColor,
-              maxTextWidth: chipTextMaxWidth,
-            ),
-            if (!compact && (video.numComments ?? 0) > 0)
-              _StatChip(
-                icon: Icons.forum,
-                value: CommonUtils.formatFriendlyNumber(video.numComments ?? 0),
-                color: theme.colorScheme.onSurfaceVariant,
-                maxTextWidth: chipTextMaxWidth,
-              ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _StatChip extends StatelessWidget {
-  final IconData icon;
-  final String value;
-  final Color color;
-  final double maxTextWidth;
-
-  const _StatChip({
-    required this.icon,
-    required this.value,
-    required this.color,
-    required this.maxTextWidth,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      constraints: BoxConstraints(maxWidth: maxTextWidth + 24),
-      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 11, color: color),
-          const SizedBox(width: 2),
-          ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: maxTextWidth),
-            child: Text(
-              value,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: color,
-                fontSize: 10.5,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _AuthorLine extends StatelessWidget {
-  final Video video;
-  final bool isMultiSelectMode;
-
-  const _AuthorLine({required this.video, required this.isMultiSelectMode});
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final createdAtText = CommonUtils.formatFriendlyTimestamp(video.createdAt);
-    final timeStyle = theme.textTheme.bodySmall?.copyWith(
-      color: theme.colorScheme.onSurfaceVariant,
-      fontSize: 11,
-    );
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final compact = constraints.maxWidth < 210;
-        if (compact) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildAuthorName(context),
-              const SizedBox(height: 4),
-              Text(
-                createdAtText,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: timeStyle,
-              ),
-            ],
-          );
-        }
-
-        return Row(
-          children: [
-            Expanded(child: _buildAuthorName(context)),
-            const SizedBox(width: 8),
-            Flexible(
-              child: Align(
-                alignment: Alignment.centerRight,
-                child: Text(
-                  createdAtText,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: timeStyle,
-                ),
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  Widget _buildAuthorName(BuildContext context) {
-    final user = video.user;
-    final avatar = AvatarWidget(user: user, size: 22);
-    final name = buildUserName(context, user, bold: true, fontSize: 12.5);
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: isMultiSelectMode
-          ? null
-          : () {
-              final username = user?.username;
-              if (username != null && username.isNotEmpty) {
-                NaviService.navigateToAuthorProfilePage(
-                  username,
-                  initialUser: user,
-                );
-              }
-            },
-      child: Row(
-        children: [
-          avatar,
-          const SizedBox(width: 6),
-          Expanded(child: name),
-        ],
-      ),
+    return MediaCardMetaRow(
+      isLiked: isLiked ?? (video.liked == true),
+      likeCount: likeCount ?? (video.numLikes ?? 0),
+      createdAt: video.createdAt,
     );
   }
 }

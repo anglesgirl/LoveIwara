@@ -1,13 +1,19 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/models/favorite/favorite_folder.model.dart';
 import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/services/favorite_service.dart';
 import 'package:i_iwara/app/ui/widgets/empty_widget.dart';
-import 'package:i_iwara/app/ui/widgets/md_toast_widget.dart';
-import 'package:oktoast/oktoast.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_picker_dialog.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:waterfall_flow/waterfall_flow.dart';
+
+/// 加载指示器与状态图标共用的固定占位尺寸——只要行内右侧图标槽位不改高度,
+/// WaterfallFlow 就不会因为「点击某项时它高度变了 2px」把后面的卡片重新排到
+/// 另一列,进而导致整片列表看起来错位。20 与状态图标 `size: 20` 对齐。
+const double _kStatusSlotSize = 20;
 
 class AddToFavoriteDialog extends StatefulWidget {
   final String itemId;
@@ -92,33 +98,24 @@ class _AddToFavoriteDialogState extends State<AddToFavoriteDialog> {
         // 如果已在文件夹中,移除后更新状态
         _itemFolders.removeWhere((f) => f.id == folder.id);
         if (mounted) {
-          showToastWidget(
-            MDToastWidget(
-              message: slang.t.favorite.removeSuccess,
-              type: MDToastType.success,
-            ),
+          showAppToast(
+            slang.t.favorite.removeSuccess,
+            type: AppToastType.success,
           );
         }
       } else {
         // 如果不在文件夹中,添加后更新状态
         _itemFolders.add(folder);
         if (mounted) {
-          showToastWidget(
-            MDToastWidget(
-              message: slang.t.favorite.addSuccess,
-              type: MDToastType.success,
-            ),
+          showAppToast(
+            slang.t.favorite.addSuccess,
+            type: AppToastType.success,
           );
         }
       }
     } catch (e) {
       if (mounted) {
-        showToastWidget(
-          MDToastWidget(
-            message: slang.t.favorite.addFailed,
-            type: MDToastType.error,
-          ),
-        );
+        showAppToast(slang.t.favorite.addFailed, type: AppToastType.error);
       }
     }
 
@@ -141,11 +138,9 @@ class _AddToFavoriteDialogState extends State<AddToFavoriteDialog> {
         _newFolderController.clear();
         await _fetchData();
         if (mounted) {
-          showToastWidget(
-            MDToastWidget(
-              message: slang.t.favorite.createFolderSuccess,
-              type: MDToastType.success,
-            ),
+          showAppToast(
+            slang.t.favorite.createFolderSuccess,
+            type: AppToastType.success,
           );
         }
       } else {
@@ -153,11 +148,9 @@ class _AddToFavoriteDialogState extends State<AddToFavoriteDialog> {
       }
     } catch (e) {
       if (mounted) {
-        showToastWidget(
-          MDToastWidget(
-            message: slang.t.favorite.createFolderFailed,
-            type: MDToastType.error,
-          ),
+        showAppToast(
+          slang.t.favorite.createFolderFailed,
+          type: AppToastType.error,
         );
       }
     }
@@ -170,206 +163,241 @@ class _AddToFavoriteDialogState extends State<AddToFavoriteDialog> {
   @override
   Widget build(BuildContext context) {
     final t = slang.Translations.of(context);
+    final colorScheme = Theme.of(context).colorScheme;
 
-    return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(
-          maxWidth: 600,
-          maxHeight: 800,
+    return GlassPickerDialog(
+      title: t.favorite.localizeFavorite,
+      titleActions: [
+        GlassIconButton(
+          standalone: true,
+          icon: const Icon(Icons.folder_open),
+          tooltip: t.favorite.myFavorites,
+          onPressed: () {
+            AppService.tryPop();
+            NaviService.navigateToLocalFavoritePage();
+          },
         ),
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: _searchController,
-                      decoration: InputDecoration(
-                        hintText: t.favorite.searchFolders,
-                        prefixIcon: const Icon(Icons.search),
-                      ),
-                      onChanged: _filterFolders,
-                    ),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.folder_open),
-                    tooltip: t.favorite.myFavorites,
-                    onPressed: () {
-                      AppService.tryPop();
-                      NaviService.navigateToLocalFavoritePage();
-                    },
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.close),
-                    onPressed: () => AppService.tryPop()
-                  ),
-                ],
+      ],
+      rows: [
+        // 搜索
+        GlassPickerRow.field(
+          child: GlassPickerField(
+            controller: _searchController,
+            hintText: t.favorite.searchFolders,
+            icon: Icons.search,
+            onChanged: _filterFolders,
+          ),
+        ),
+        // 新建：玻璃输入 + 主色圆钮
+        GlassPickerRow.field(
+          child: Row(
+            children: [
+              Expanded(
+                child: GlassPickerField(
+                  controller: _newFolderController,
+                  enabled: !_isCreating,
+                  hintText: t.favorite.newFolderName,
+                  icon: Icons.create_new_folder_outlined,
+                  onSubmitted: (_) => _createNewFolder(),
+                ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: _newFolderController,
-                      enabled: !_isCreating,
-                      decoration: InputDecoration(
-                        hintText: t.favorite.newFolderName,
+              const SizedBox(width: 10),
+              _isCreating
+                  ? const SizedBox(
+                      width: GlassPickerDialog.fieldRowHeight,
+                      height: GlassPickerDialog.fieldRowHeight,
+                      child: Center(
+                        child: SizedBox(
+                          width: 22,
+                          height: 22,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                      ),
+                    )
+                  : IconButton.filled(
+                      onPressed: _createNewFolder,
+                      icon: const Icon(Icons.add),
+                      constraints: const BoxConstraints.tightFor(
+                        width: GlassPickerDialog.fieldRowHeight,
+                        height: GlassPickerDialog.fieldRowHeight,
                       ),
                     ),
-                  ),
-                  SizedBox(
-                    width: 48,
-                    height: 48,
-                    child: _isCreating
-                        ? const Center(
-                            child: SizedBox(
-                              width: 24,
-                              height: 24,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                              ),
-                            ),
-                          )
-                        : IconButton(
-                            icon: const Icon(Icons.add),
-                            onPressed: _createNewFolder,
-                          ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 8),
-            if (_error != null)
+            ],
+          ),
+        ),
+      ],
+      bodyBuilder: (context, headerExtent, footerExtent) =>
+          _buildBody(context, t, colorScheme, headerExtent),
+    );
+  }
+
+  Widget _buildBody(
+    BuildContext context,
+    slang.Translations t,
+    ColorScheme colorScheme,
+    double headerExtent,
+  ) {
+    if (_error != null) {
+      return Padding(
+        padding: EdgeInsets.only(top: headerExtent),
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.error_outline, size: 40, color: colorScheme.error),
+              const SizedBox(height: 10),
               Padding(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Text(
                   _error!,
-                  style: const TextStyle(color: Colors.red),
-                ),
-              )
-            else if (_isLoading && _folders.isEmpty)
-              const Expanded(
-                child: Center(child: CircularProgressIndicator()),
-              )
-            else if (_filteredFolders.isEmpty)
-              const Expanded(child: MyEmptyWidget())
-            else
-              Expanded(
-                child: WaterfallFlow.builder(
-                  padding: const EdgeInsets.all(12),
-                  gridDelegate: const SliverWaterfallFlowDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 8,
-                    crossAxisSpacing: 8,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: colorScheme.onSurfaceVariant,
                   ),
-                  itemCount: _filteredFolders.length,
-                  itemBuilder: (context, index) {
-                    final folder = _filteredFolders[index];
-                    final bool isOperating = _operatingFolderId == folder.id;
-                    final bool isInFolder = _itemFolders.any((f) => f.id == folder.id);
+                ),
+              ),
+              const SizedBox(height: 12),
+              FilledButton.tonalIcon(
+                onPressed: _fetchData,
+                icon: const Icon(Icons.refresh, size: 18),
+                label: Text(slang.t.common.retry),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    if (_isLoading && _folders.isEmpty) {
+      return Padding(
+        padding: EdgeInsets.only(top: headerExtent),
+        child: const Center(child: CircularProgressIndicator()),
+      );
+    }
+    if (_filteredFolders.isEmpty) {
+      return Padding(
+        padding: EdgeInsets.only(top: headerExtent),
+        child: const Center(child: MyEmptyWidget()),
+      );
+    }
+    return WaterfallFlow.builder(
+      // headerExtent 由 GlassPickerDialog 实测下发（已含 8px 尾部留白）：
+      // 蒙层的尾巴还会往下压一小段，但走到 header 底缘时已经淡到峰值的两成
+      // 出头，首屏条目是从渐变里「溶」出来的，不是被一条硬边切开。
+      padding: EdgeInsets.fromLTRB(
+        GlassPickerDialog.hPadding,
+        headerExtent,
+        GlassPickerDialog.hPadding,
+        12,
+      ),
+      gridDelegate: const SliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        mainAxisSpacing: 8,
+        crossAxisSpacing: 8,
+      ),
+      itemCount: _filteredFolders.length,
+      itemBuilder: (context, index) {
+        final folder = _filteredFolders[index];
+        final bool isOperating = _operatingFolderId == folder.id;
+        final bool selected = _itemFolders.any((f) => f.id == folder.id);
 
-                    return Card(
-                      elevation: 2,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        side: BorderSide(
-                          color: isInFolder
-                              ? const Color(0xFF2196F3)
-                              : Colors.transparent,
-                          width: 2,
-                        ),
-                      ),
-                      child: InkWell(
-                        onTap: isOperating ? null : () => _toggleFolder(folder),
-                        borderRadius: BorderRadius.circular(12),
-                        child: Padding(
-                          padding: const EdgeInsets.all(8),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              // 标题和状态图标
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      folder.title,
-                                      maxLines: 4,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 14,
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  if (isOperating)
-                                    const SizedBox(
-                                      width: 18,
-                                      height: 18,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                      ),
-                                    )
-                                  else if (isInFolder)
-                                    const Icon(
-                                      Icons.check_circle,
-                                      color: Color(0xFF2196F3),
-                                      size: 20,
-                                    )
-                                  else
-                                    const Icon(
-                                      Icons.add_circle_outline,
-                                      color: Colors.grey,
-                                      size: 20,
-                                    ),
-                                ],
-                              ),
-                              const SizedBox(height: 4),
-                              // 项目数量标签
-                              Container(
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFF2196F3)
-                                      .withValues(alpha: 0.1),
-                                  borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(
-                                    color: const Color(0xFF2196F3)
-                                        .withValues(alpha: 0.3),
-                                    width: 1,
-                                  ),
-                                ),
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 4,
-                                ),
-                                child: Text(
-                                  '${t.favorite.items}: ${folder.itemCount ?? 0}',
-                                  style: const TextStyle(
-                                    fontSize: 12,
-                                    color: Color(0xFF2196F3),
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                              ),
-                            ],
+        return Material(
+          // 用 id 做 key,防止列表重建后 Flutter 按位置错配 Element。
+          key: ValueKey('favorite_folder_${folder.id}'),
+          color: selected
+              ? colorScheme.primaryContainer.withValues(alpha: 0.5)
+              : colorScheme.surfaceContainerHighest.withValues(alpha: 0.45),
+          borderRadius: BorderRadius.circular(16),
+          child: InkWell(
+            onTap: isOperating ? null : () => _toggleFolder(folder),
+            borderRadius: BorderRadius.circular(16),
+            child: Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: selected
+                      ? colorScheme.primary
+                      : colorScheme.outlineVariant.withValues(alpha: 0.4),
+                  width: selected ? 1.4 : 0.8,
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // 标题和状态图标
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          folder.title,
+                          maxLines: 4,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 14,
+                            height: 1.25,
+                            color: colorScheme.onSurface,
                           ),
                         ),
                       ),
-                    );
-                  },
-                ),
+                      const SizedBox(width: 8),
+                      // 固定 20x20 槽位:loading / 未选 / 已选三态同尺寸,
+                      // 才不会因高度抖动让 WaterfallFlow 重新排列后面的卡片。
+                      SizedBox(
+                        width: _kStatusSlotSize,
+                        height: _kStatusSlotSize,
+                        child: isOperating
+                            ? const Padding(
+                                padding: EdgeInsets.all(1),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : Icon(
+                                selected
+                                    ? Icons.check_circle
+                                    : Icons.add_circle_outline,
+                                color: selected
+                                    ? colorScheme.primary
+                                    : colorScheme.outline,
+                                size: _kStatusSlotSize,
+                              ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  // 项目数量标签
+                  Container(
+                    decoration: BoxDecoration(
+                      color: selected
+                          ? colorScheme.primary.withValues(alpha: 0.12)
+                          : colorScheme.surfaceContainerHigh,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
+                    child: Text(
+                      '${t.favorite.items}: ${folder.itemCount ?? 0}',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: selected
+                            ? colorScheme.primary
+                            : colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-          ],
-        ),
-      ),
+            ),
+          ),
+        );
+      },
     );
   }
 

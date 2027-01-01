@@ -1,10 +1,10 @@
 import 'package:get/get.dart';
+import 'package:i_iwara/utils/rx_ever.dart';
 import 'package:i_iwara/app/models/page_data.model.dart';
 import 'package:i_iwara/app/services/gallery_service.dart';
-import 'package:i_iwara/app/ui/widgets/md_toast_widget.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
-import 'package:oktoast/oktoast.dart';
-import 'package:loading_more_list/loading_more_list.dart';
+import 'package:i_iwara/app/ui/pages/popular_media_list/widgets/media_list_view.dart';
 
 import '../../../../models/api_result.model.dart';
 import '../../../../models/image.model.dart';
@@ -31,7 +31,7 @@ class UserzImageModelListController extends GetxController {
     super.onInit();
     _imageModelService = Get.find<GalleryService>();
 
-    worker = ever(sort, (_) {
+    worker = rxEver(sort, (_) {
       // 当sort变化后，重置分页等参数
       fetchImageModels(refresh: true);
     });
@@ -51,17 +51,22 @@ class UserzImageModelListController extends GetxController {
     isLoading(true);
     try {
       ApiResult<PageData<ImageModel>> response = await _imageModelService
-          .fetchImageModelsByParams(page: tempPage, limit: 20, params: {
-        'sort': sort.value,
-        'rating': 'all',
-        'user': userId.value,
-      });
+          .fetchImageModelsByParams(
+            page: tempPage,
+            limit: 20,
+            params: {'sort': sort.value, 'rating': 'all', 'user': userId.value},
+          );
 
       LogUtils.d(
-          '[图片搜索controller] 查询参数: userId: ${userId.value}, sort: ${sort.value}, page: $tempPage');
+        '[图片搜索controller] 查询参数: userId: ${userId.value}, sort: ${sort.value}, page: $tempPage',
+      );
 
       if (!response.isSuccess) {
-        showToastWidget(MDToastWidget(message: response.message, type: MDToastType.error), position: ToastPosition.bottom);
+        showAppToast(
+          response.message,
+          type: AppToastType.error,
+          position: AppToastPosition.bottom,
+        );
         return;
       }
       final newImageModels = response.data!.results;
@@ -80,73 +85,75 @@ class UserzImageModelListController extends GetxController {
   }
 }
 
-class UserzImageModelListRepository extends LoadingMoreBase<ImageModel> {
+class UserzImageModelListRepository
+    extends ExtendedLoadingMoreBase<ImageModel> {
   final GalleryService _imageModelService = Get.find<GalleryService>();
   final String userId;
   final String sortType; // 使用 sortType 避免命名冲突
+
+  /// 标签筛选（`tags=a,b`，服务端按「同时含有」处理）。
+  final List<String> searchTagIds;
+
+  /// 日期筛选，'' / 'YYYY' / 'YYYY-MM'。
+  final String searchDate;
+
   final Function({int? count})? onFetchFinished;
 
   UserzImageModelListRepository({
     required this.userId,
     required this.sortType,
+    this.searchTagIds = const [],
+    this.searchDate = '',
     this.onFetchFinished,
   });
 
-  int _pageIndex = 0;
-  bool _hasMore = true;
-  bool forceRefresh = false;
+  @override
+  Map<String, dynamic> buildQueryParams(int page, int limit) => {
+    'sort': sortType,
+    'rating': 'all',
+    'user': userId,
+    if (searchTagIds.isNotEmpty) 'tags': searchTagIds.join(','),
+    if (searchDate.isNotEmpty) 'date': searchDate,
+  };
 
   @override
-  bool get hasMore => _hasMore || forceRefresh;
-
-  @override
-  Future<bool> refresh([bool notifyStateChanged = false]) async {
-    _hasMore = true;
-    _pageIndex = 0;
-    forceRefresh = !notifyStateChanged;
-    final bool result = await super.refresh(notifyStateChanged);
-    forceRefresh = false;
-    return result;
+  Future<Map<String, dynamic>> fetchDataFromSource(
+    Map<String, dynamic> params,
+    int page,
+    int limit,
+  ) async {
+    final response = await _imageModelService.fetchImageModelsByParams(
+      page: page,
+      limit: limit,
+      params: params,
+    );
+    LogUtils.d(
+      '[图片列表Repository] 查询参数: userId: $userId, sort: $sortType, '
+      'tags: ${searchTagIds.join(',')}, date: $searchDate, page: $page',
+    );
+    if (!response.isSuccess || response.data == null) {
+      throw Exception(response.message);
+    }
+    return {'data': response.data!};
   }
 
   @override
-  Future<bool> loadData([bool isLoadMoreAction = false]) async {
-    bool isSuccess = false;
-    try {
-      final response = await _imageModelService.fetchImageModelsByParams(
-        page: _pageIndex,
-        limit: 20,
-        params: {
-          'sort': sortType,
-          'rating': 'all',
-          'user': userId,
-        },
-      );
+  Future<List<ImageModel>> loadPageData(int pageKey, int pageSize) async {
+    final images = await super.loadPageData(pageKey, pageSize);
+    if (pageKey == 0) onFetchFinished?.call(count: requestTotalCount);
+    return images;
+  }
 
-      LogUtils.d('[图片列表Repository] 查询参数: userId: $userId, sort: $sortType, page: $_pageIndex');
+  @override
+  List<ImageModel> extractDataList(Map<String, dynamic> response) =>
+      (response['data'] as PageData<ImageModel>).results;
 
-      if (!response.isSuccess) {
-        throw Exception(response.message);
-      }
+  @override
+  int extractTotalCount(Map<String, dynamic> response) =>
+      (response['data'] as PageData<ImageModel>).count;
 
-      final images = response.data!.results;
-
-      if (_pageIndex == 0) {
-        clear();
-        onFetchFinished?.call(count: response.data!.count);
-      }
-
-      for (final image in images) {
-        add(image);
-      }
-
-      _hasMore = images.isNotEmpty;
-      _pageIndex++;
-      isSuccess = true;
-    } catch (exception, stack) {
-      isSuccess = false;
-      LogUtils.e('加载图片列表失败', error: exception, stack: stack);
-    }
-    return isSuccess;
+  @override
+  void logError(String message, dynamic error, [StackTrace? stackTrace]) {
+    LogUtils.e('加载图片列表失败: $message', error: error, stack: stackTrace);
   }
 }

@@ -1,58 +1,66 @@
 import 'package:get/get.dart';
+import 'package:i_iwara/app/models/page_data.model.dart';
 import 'package:i_iwara/app/models/video.model.dart';
 import 'package:i_iwara/app/services/play_list_service.dart';
-import 'package:loading_more_list/loading_more_list.dart';
+import 'package:i_iwara/app/ui/pages/popular_media_list/widgets/media_list_view.dart';
+import 'package:i_iwara/app/ui/widgets/paged_search/paged_search_controller.dart';
+import 'package:i_iwara/utils/logger_utils.dart';
 
-class PlayListDetailRepository extends LoadingMoreBase<Video> {
+/// 播放列表详情的视频数据源。
+///
+/// 走 [ExtendedLoadingMoreBase] 是为了拿到 `loadPageData` / `requestTotalCount`
+/// 这套分页契约——[MediaListView] 的分页模式依赖它，普通 `LoadingMoreBase`
+/// 只能跑瀑布流。
+class PlayListDetailRepository extends ExtendedLoadingMoreBase<Video> {
   final PlayListService _playListService = Get.find<PlayListService>();
   final String playlistId;
 
-  PlayListDetailRepository({
-    required this.playlistId,
-  });
+  /// 搜索快照：浏览时加载到的每一页都喂给它，「已加载」范围的搜索就靠这些。
+  final PagedSearchController<Video> search;
 
-  int _pageIndex = 0;
-  bool _hasMore = true;
-  bool forceRefresh = false;
+  PlayListDetailRepository({required this.playlistId, required this.search});
 
   @override
-  bool get hasMore => _hasMore || forceRefresh;
-
-  @override
-  Future<bool> refresh([bool notifyStateChanged = false]) async {
-    _hasMore = true;
-    _pageIndex = 0;
-    forceRefresh = !notifyStateChanged;
-    final bool result = await super.refresh(notifyStateChanged);
-    forceRefresh = false;
-    return result;
+  void resetPagingState() {
+    super.resetPagingState();
+    search.reset();
   }
 
   @override
-  Future<bool> loadData([bool isLoadMoreAction = false]) async {
-    bool isSuccess = false;
-    try {
-      final result = await _playListService.getPlaylistVideos(
-        playlistId: playlistId,
-        page: _pageIndex,
-      );
-
-      if (result.isSuccess && result.data != null) {
-        if (_pageIndex == 0) {
-          clear();
-        }
-
-        for (final video in result.data!.results) {
-          add(video);
-        }
-
-        _hasMore = result.data!.results.isNotEmpty;
-        _pageIndex++;
-        isSuccess = true;
-      }
-    } catch (e) {
-      isSuccess = false;
+  Future<Map<String, dynamic>> fetchDataFromSource(
+    Map<String, dynamic> params,
+    int page,
+    int limit,
+  ) async {
+    final generation = currentGeneration;
+    final result = await _playListService.getPlaylistVideos(
+      playlistId: playlistId,
+      page: page,
+      limit: limit,
+      cancelToken: cancelToken,
+    );
+    if (!result.isSuccess || result.data == null) {
+      throw Exception(result.message);
     }
-    return isSuccess;
+    if (!isStaleGeneration(generation)) search.recordLoaded(result.data!);
+    return {'data': result.data!};
+  }
+
+  @override
+  List<Video> extractDataList(Map<String, dynamic> response) =>
+      (response['data'] as PageData<Video>).results;
+
+  @override
+  int extractTotalCount(Map<String, dynamic> response) =>
+      (response['data'] as PageData<Video>).count;
+
+  @override
+  void logError(String message, dynamic error, [StackTrace? stackTrace]) {
+    LogUtils.e(
+      '加载播放列表视频失败: $message',
+      error: error,
+      stack: stackTrace,
+      tag: 'PlayListDetailRepository',
+    );
   }
 }

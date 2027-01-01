@@ -48,22 +48,18 @@ personalProfile:
 
 # Tutorial Service
 tutorial:
-  specialFollowFeature: "特别关注功能"
-  specialFollowDescription: "这里显示你特别关注的作者。在视频、图库、作者详情页点击关注按钮，然后选择\"添加为特别关注\"即可。"
-  exampleAuthorInfoRow: "示例：作者信息行"
-  authorName: "作者名称"
-  followed: "已关注"
-  specialFollowInstruction: "点击\"已关注\"按钮 → 选择\"添加为特别关注\""
-  followButtonLocations: "关注按钮位置："
-  videoDetailPage: "视频详情页"
-  galleryDetailPage: "图库详情页"
-  authorDetailPage: "作者详情页"
-  afterSpecialFollow: "特别关注后，可在此快速查看作者最新内容！"
-  specialFollowManagementTip: "特别关注列表可在侧边抽屉栏-关注列表-特别关注列表页面里管理"
-  skip: 跳过
-  
+  specialFollowFeature: "特别关注"
+  specialFollowDescription: "把常看的作者设为特别关注，就能从这里一键切过去，只看他的最新内容。"
+  stepsTitle: "三步添加"
+  stepFollowAuthor: "在作者的视频、图库或主页点「关注」。"
+  stepPickSpecial: "再点一下「已关注」，在弹出的菜单里选「特别关注」。"
+  stepSwitchHere: "回到订阅页，用上方的头像选择器切到这位作者。"
+  specialFollowManagementTip: "特别关注列表可在侧边抽屉 - 关注列表 - 特别关注中管理。"
+  gotIt: "知道了"
+
 common:
   sort: 排序
+  filter: 筛选
   appName: Love Iwara
   ok: 确定
   cancel: 取消
@@ -73,8 +69,8 @@ common:
   visit: 访问
   loading: 加载中...
   scrollToTop: 滚动到顶部
-  # 隐私内容，不与展示
-  privacyHint: 隐私内容，不与展示
+  # 后台隐私遮罩上的提示语
+  privacyHint: 隐私模式已开启，内容不予展示
   latest: 最新
   likesCount: 点赞数
   viewsCount: 观看次数
@@ -107,7 +103,9 @@ common:
   success: 成功
   commentDeletedSuccessfully: 评论已删除
   commentUpdatedSuccessfully: 评论已更新
-  totalComments: '评论 ${count} 条'
+  totalComments:
+    one: '评论 ${n} 条'
+    other: '评论 ${n} 条'
   writeYourCommentHere: 在此输入评论...
   tmpNoReplies: 暂无回复
   loadMore: 加载更多
@@ -118,9 +116,15 @@ common:
   translateFailedPleaseTryAgainLater: 翻译失败，请稍后重试
   translationResult: 翻译结果
   justNow: 刚刚
-  minutesAgo: '${num}分钟前'
-  hoursAgo: '${num}小时前'
-  daysAgo: '${num}天前'
+  minutesAgo:
+    one: '${n}分钟前'
+    other: '${n}分钟前'
+  hoursAgo:
+    one: '${n}小时前'
+    other: '${n}小时前'
+  daysAgo:
+    one: '${n}天前'
+    other: '${n}天前'
   editedAt: '${num}编辑'
   editComment: 编辑评论
   commentUpdated: 评论已更新
@@ -154,12 +158,15 @@ common:
   selectedRecords: '已选择 ${num} 条记录'
   cancelSelectAll: 取消全选
   selectAll: 全选
+  invertSelection: 反选
   exitEditMode: 退出编辑模式
   areYouSureYouWantToDeleteSelectedItems: '确定要删除选中的 ${num} 条记录吗？'
   searchHistoryRecords: 搜索历史记录...
   settings: 设置
   subscriptions: 订阅
-  videoCount: '${num} 个视频'
+  videoCount:
+    one: '${n} 个视频'
+    other: '${n} 个视频'
   share: 分享
   areYouSureYouWantToShareThisPlaylist: 要分享这个播放列表吗?
   editTitle: 编辑标题
@@ -182,6 +189,8 @@ common:
   paused: 已暂停
   clear: 清除
   clearSelection: 清空选择
+  selectItemsToContinue: 选择项目以继续
+  andMoreItems(num): '还有 ${num} 项'
   batchDelete: 批量删除
   user: 用户
   post: 投稿
@@ -204,8 +213,7 @@ common:
   clearAllHistoryConfirm: 确定要清空所有历史记录吗？
   followingList: 关注列表
   followersList: 粉丝列表
-  followers: 粉丝
-  follows: 关注 
+  follows: 关注
   fans: 粉丝
   followsAndFans: 关注与粉丝
   numViews: 观看次数
@@ -213,14 +221,20 @@ common:
   publishedAt: 发布时间
   externalVideo: 站外视频
   originalText: 原文
+  translatedTag: "已翻译"
+  translationText: "译文"
+  alreadyInTargetLanguage: "已经是目标语言，无需翻译"
+  translatingShort: "翻译中"
   showOriginalText: 显示原始文本
   showProcessedText: 显示处理后文本
   preview: 预览
-  markdownSyntax: Markdown 语法
   rules: 规则
   agree: 同意
   disagree: 不同意
   agreeToRules: 同意规则
+  tapToReread: '点击重读全文'
+  rulesRequiredHint: '发表前需要先阅读并同意社区规则'
+  readAndAgree: '阅读并同意'
   # Base Input Dialog
   markdownSyntaxHelp: Markdown语法帮助
   previewContent: 预览内容
@@ -245,6 +259,7 @@ common:
   lastSeenAt: '上次在线 ${str}'
   download: 下载
   selectQuality: 选择画质
+  videoQualitySource: 原画
   selectImageQuality: 选择清晰度
   imageQualityStandard: 标清
   imageQualityOriginal: 原画
@@ -255,13 +270,17 @@ common:
   deleteRecordsInDateRangeConfirm: '确定要删除该时间范围内的 ${num} 条历史记录吗？此操作不可恢复。'
   noHistoryRecordsInRange: 该时间范围内没有历史记录
   followSuccessClickAgainToSpecialFollow: 已成功关注，再次点击以特别关注
+  specialFollowTip: 已加入特别关注，可在订阅页右上角的选择框中切换到TA，快速查看更新
   exitConfirmTip: 确定要退出吗？
   error: 错误
   taskRunning: "任务正在进行中，请稍后再试。"
   operationCancelled: "操作已取消。"
   unsavedChanges: "您有未保存的更改"
-  specialFollowsManagementTip: 拖动可重新排序 • 向左滑动可移除
+  specialFollowsManagementTip: 拖动手柄可重新排序 • 点右侧按钮可移除
   specialFollowsManagement: 特别关注管理
+  removeSpecialFollow: 移除特别关注
+  removeSpecialFollowConfirm: '确定要将 ${name} 从特别关注中移除吗？'
+  noSpecialFollows: 还没有特别关注的作者
   createTimeDesc: 创建时间倒序
   createTimeAsc: 创建时间正序
   # 分页相关
@@ -283,6 +302,7 @@ common:
   tagOriginalKey: 原始标签
   tagTranslation: 译文
   copy: 复制
+  selectCopy: 选择复制
   copiedToClipboard: 已复制到剪贴板
   showOriginalTag: 显示原始标签
   showTranslatedTag: 显示译文
@@ -290,6 +310,7 @@ common:
   tagLocalizationGuideTitle: 关于标签本地化
   tagLocalizationGuideContent: "应用会把 Iwara 的原始标签（如 mother）显示为你当前语言的译名。\n\n• 搜索标签时，输入译名或原始标签都能匹配。\n• 长按 / 右键标签可查看并复制原始标签与译文。\n• 译名由社区维护，属尽力翻译，可能存在错误。"
   likeThisVideo: 喜欢这个视频的人
+  likeThisGallery: 喜欢这个图库的人
   operation: 操作
   replies: 回复
   externalLinkWarning: 外部链接警告
@@ -297,7 +318,6 @@ common:
   continueToExternalLink: 继续访问
   cancelExternalLink: 取消
 auth:
-  tagLimit: 标签上限
   login: 登录
   logout: 退出登录
   email: 邮箱
@@ -321,8 +341,6 @@ auth:
   logoutFailed: 退出登录失败
   usernameOrEmail: 用户名或邮箱
   pleaseEnterUsernameOrEmail: 请输入用户名或邮箱
-  username: 用户名或邮箱
-  pleaseEnterUsername: 请输入用户名或邮箱
   rememberMe: "记住用户名"
   registerNoticeTitle: 前往官网注册账号
   registerNoticeDescription: "应用内已不再提供注册功能。请前往 Iwara 官网创建账号，完成后回到这里登录即可。"
@@ -426,10 +444,16 @@ authorProfile:
 favorites:
   clickToRestoreFavorite: 点击恢复最爱
   myFavorites: 我的最爱
+  batchCancelFavorite: 批量取消最爱
+  batchCancelFavoriteConfirm(count): '确定要取消选中的 ${count} 项最爱吗？取消后可以在列表中点击卡片恢复。'
+  batchCancelFavoriteSuccess(count): '已取消 ${count} 项最爱'
+  batchCancelFavoriteResult(success, failed): '已取消 ${success} 项，${failed} 项失败'
 
 galleryDetail:
+  browseInSpace: 在空间中浏览
   galleryDetail: 图库详情
   viewGalleryDetail: 查看图库详情
+  zoomReset: 重置缩放
   copyLink: 复制链接地址
   copyImage: 复制图片
   saveAs: 另存为
@@ -448,7 +472,11 @@ galleryDetail:
   relatedGalleries: 相关图库
   authorNoOtherGalleries: 作者暂无其他图库
   noRelatedGalleries: 暂无相关图库
+  scrollLeft: 向左滚动
+  scrollRight: 向右滚动
   clickLeftAndRightEdgeToSwitchImage: 点击左右边缘以切换图片
+  rotateToLandscape: 横屏全屏
+  backToPortrait: 回到竖屏
 
 playList:
   myPlayList: 我的播放列表
@@ -474,6 +502,12 @@ search:
   contentRating: 内容分级
   removeTag: 移除标签
   pleaseEnterSearchContent: 请输入搜索内容
+  exactMatch: "精确匹配"
+  exactMatchOnHint: "正按整个词精确匹配，并额外搜索中文与日文标题。点一下改回松散搜索。"
+  exactMatchOffHint: "正在松散匹配——iwara 会把词拆开。点一下改成精确匹配整个词。"
+  tagExpansion: "按标签补搜"
+  tagExpansionOnHint: "同时按标签「${tags}」和它的日文、英文名搜索——很多作品的标题里根本没有你搜的这个词。"
+  tagExpansionOffHint: "只搜你输入的原话。打开后会同时按标签「${tags}」及其各语言名搜索。"
   searchHistory: 搜索历史
   searchSuggestion: 搜索建议
   usedTimes: 使用次数
@@ -506,8 +540,14 @@ settings:
   useTraditionalPaginationModeDesc: 开启后列表将使用传统分页模式，关闭则使用瀑布流模式。重新渲染页面或重启应用后生效
   showVideoProgressBottomBarWhenToolbarHidden: 显示底部进度条
   showVideoProgressBottomBarWhenToolbarHiddenDesc: 此配置决定是否在工具栏隐藏时显示底部进度条
-  showFullscreenUpNextHint: 显示“接着看”侧边提示
-  showFullscreenUpNextHintDesc: 全屏播放时在右侧显示一个小提示条，用来快速展开“接着看”列表。
+  seekPreviewSize: 进度预览窗口大小
+  seekPreviewSizeDesc: 进度条上方那扇预览窗口的大小。它本来就会跟着播放器大小和视频比例走，这里只是再调大或调小一点
+  seekPreviewSizeSmall: 小
+  seekPreviewSizeStandard: 标准
+  seekPreviewSizeLarge: 大
+  seekPreviewSizeStandardDesc: 按播放器与视频自动推算出的大小
+  showFullscreenUpNextHint: 显示「接着看」入口
+  showFullscreenUpNextHintDesc: 在播放器右缘显示一枚把手，用来打开视频池抽屉（来源 / 播放列表 / 稍后再看）。关掉之后就没有别的入口了。
   basicSettings: 基础设置
   personalizedSettings: 个性化设置
   otherSettings: 其他设置
@@ -542,6 +582,23 @@ settings:
   testProxyFailedWithStatusCode: '代理请求失败，状态码: ${code}'
   testProxyFailedWithException: '代理请求出错: ${exception}'
   proxyConfig: 代理配置
+  proxyEditor:
+    description: "填写代理软件或服务器提供的地址和 HTTP 端口。"
+    hostLabel: "服务器地址"
+    portLabel: "端口"
+    fieldsHelp: "地址填写 IP 或域名，端口使用代理软件的 HTTP 或混合端口。粘贴完整地址会自动拆分，请勿填写订阅链接。"
+    hostRequired: "请填写服务器地址。"
+    invalidHost: "请填写 IP 或域名，例如 127.0.0.1 或 proxy.example.com。"
+    portRequired: "请填写端口。"
+    invalidPort: "端口应为 1–65535 之间的数字。"
+    useSystemProxy: "使用 ${address}"
+    saved: "已保存"
+    testConnection: "测试连接"
+    testing: "测试中…"
+    testSuccess: "此代理可以访问 Google。测试不会启用代理。"
+    testFailure: "无法通过此代理访问 Google。请确认代理软件正在运行，并检查地址和 HTTP 端口。"
+    enabled: "重启后使用已保存的代理。"
+    disabled: "使用当前网络连接。"
   thisIsHttpProxyAddress: 此处为http代理地址
   checkProxy: 检查代理
   proxyAddress: 代理地址
@@ -580,7 +637,6 @@ settings:
   updateContent: "更新内容："
   releaseDate: "发布日期"
   ignoreThisVersion: "忽略此版本"
-  minVersionUpdateRequired: "当前版本过低，请尽快更新"
   forceUpdateTip: "此版本为强制更新，请尽快更新到最新版本"
   viewChangelog: 查看更新日志
   alreadyLatestVersion: 已是最新版本
@@ -598,25 +654,100 @@ settings:
   showUnprocessedMarkdownTextDesc: 显示Markdown的原始文本
   markdown: Markdown
   activeBackgroundPrivacyMode: 隐私模式
-  activeBackgroundPrivacyModeDesc: 禁止截图、后台运行时隐藏画面...
+  activeBackgroundPrivacyModeDesc: 禁止截图与录屏，并在切到后台时隐藏画面
+  activeBackgroundPrivacyModeDescNonAndroid: 切到后台时隐藏画面（当前平台无法阻止截图）
+  activeBackgroundPrivacyModeDescScreenshotOnly: 禁止截图与录屏
   privacy: 隐私
+  appLock: 应用锁
+  appLockEnabled: 启用应用锁
+  appLockEnabledDesc: 打开应用时需要使用 PIN 或生物验证，并自动隐藏后台画面
+  appLockEnabledSummary: 已开启 · PIN 保护
+  appLockDisabledSummary: 未开启
+  appLockTimeout: 离开应用后锁定
+  appLockTimeoutDesc: 应用进入后台多久后需要重新验证
+  appLockAfterScreenOff: 锁屏后锁定
+  appLockAfterScreenOffDesc: 系统锁屏后，再次进入应用时需要重新验证
+  appLockTimeoutDisabled: 禁用
+  appLockImmediately: 立即
+  appLockSeconds: '${seconds} 秒'
+  appLockMinutes: '${minutes} 分钟'
+  appLockUseBiometrics: 使用生物验证
+  appLockUseBiometricsDesc: 使用指纹或面容识别解锁
+  appLockBiometricsUnavailable: 此设备没有可用的生物验证
+  appLockSetPin: 设置 PIN
+  appLockEnterPin: 输入 PIN
+  appLockConfirmPin: 确认 PIN
+  appLockCurrentPin: 输入当前 PIN
+  appLockNewPin: 输入新 PIN
+  appLockPinRequirements: PIN 必须为 4–8 位数字
+  appLockPinsDoNotMatch: 两次输入的 PIN 不一致
+  appLockInvalidPin: PIN 错误
+  appLockSetupFailed: 无法安全保存 PIN
+  appLockDisable: 输入 PIN 以关闭应用锁
+  appLockChangePin: 修改 PIN
+  appLockNow: 立即锁定
+  appLockUnlock: 解锁
+  appLockLockedTitle: 已锁定
+  appLockLockedDesc: 请验证身份以继续使用
+  appLockAuthenticateReason: 验证身份以解锁
+  appLockEnableBiometricsReason: 验证身份以启用生物解锁
+  appLockBiometricFailed: 未能完成生物验证
+  appLockTooManyAttempts: '尝试次数过多，请在 ${seconds} 秒后重试'
+  appLockCredentialUnavailableTitle: 无法读取应用锁凭据
+  appLockCredentialUnavailableDesc: 系统安全存储暂时不可用或凭据已损坏。应用保持锁定状态。可以先重试；若始终失败，可以重置应用锁——重置会关闭应用锁并清除已保存的 PIN。
+  appLockRetry: 重试
+  appLockReset: 重置应用锁
+  appLockResetAction: 重置
+  appLockResetConfirmTitle: 重置应用锁？
+  appLockResetConfirmDesc: 将关闭应用锁并清除已保存的 PIN 与生物验证设置。之后可以重新设置。
+  appLockRetrySucceeded: 已重新读取到凭据，请输入 PIN
+  appLockRetryFailed: 仍然无法读取凭据
   forum: 论坛
   news: 新闻
+  community: 社区
   disableForumReplyQuote: 禁用论坛回复引用
   disableForumReplyQuoteDesc: 禁用论坛回复时携带被回复楼层信息
   theaterMode: 剧院模式
-  theaterModeDesc: 开启后，播放器背景会被设置为视频封面的模糊版本
+  theaterModeDesc: "画面四周的黑边会透出当前画面的柔光，随视频变化"
   appLinks: 应用链接
   defaultBrowser: 默认浏览
   defaultBrowserDesc: 请在系统设置中打开默认链接配置项，并添加网站链接
   themeMode: 主题模式
   themeModeDesc: 此配置决定应用的主题模式
+  glassQuality: "渲染画质"
+  glassQualityAuto: "自动"
+  glassQualityAutoDesc: "根据帧耗时调整画质，折射效果可能随之变化"
+  glassQualityStandard: "流畅"
+  glassQualityPremium: "完整折射"
+  glassPreview: "预览"
+  glassOpacity: "不透明度"
+  glassBlur: "背景模糊（sigma）"
+  glassTargetNav: "导航"
+  glassTargetMenu: "菜单"
+  glassThickness: "透镜厚度"
+  glassRefractiveIndex: "折射率"
+  glassLightIntensity: "高光强度"
+  glassSaturation: "背景饱和度"
+  glassChromaticAberration: "色散强度"
+  glassShadows: "投影"
+  glassResetParameters: "恢复玻璃默认参数"
+  glassEffect: 界面材质
+  glassEffectDesc: 决定全局界面材质（顶栏胶囊、菜单、弹窗按钮、底部导航栏）
+  liquidGlassEffect: 液态玻璃
+  liquidGlassEffectDesc: 可调底色、折射与模糊，保留液态交互效果
+  plainGlassEffect: Material
+  plainGlassEffectDesc: 标准 Material 3 界面：不透明、无模糊、无阴影，性能与续航最好
+  glassEffectIntroTitle: 挑一套界面材质
+  glassEffectIntroContent: 现在顶栏、底栏和菜单用的是液态玻璃（真实的模糊与折射）。如果设备上觉得卡或更喜欢简洁，可以现在换成 Material（不透明、无模糊、无阴影）。
+  glassEffectIntroHint: 以后随时可以在「设置 → 主题设置 → 界面材质」里改。
+  glassEffectIntroDone: 就这样
   dynamicColor: 动态颜色
   dynamicColorDesc: 此配置决定应用是否使用动态颜色
   useDynamicColor: 使用动态颜色
   useDynamicColorDesc: 此配置决定应用是否使用动态颜色
   presetColors: 预设颜色
   customColors: 自定义颜色
+  customColorsDisabledByDynamicColor: 已开启动态颜色，预设/自定义颜色暂不可用，请先关闭动态颜色
   pickColor: 选择颜色
   cancel: 取消
   confirm: 确认
@@ -624,12 +755,220 @@ settings:
   recordAndRestorePlaybackProgress: 记录和恢复播放进度
   autoPlayVideoOnFirstEnter: 首次进入页面自动播放视频
   autoPlayVideoOnFirstEnterDesc: 此设置决定首次进入视频页面时是否自动开始播放视频。
+  autoEnterFullscreen: 自动进入全屏
+  autoEnterFullscreenDesc: 播放器在什么时候自己进入全屏。私密/已删除视频、外站视频以及画中画期间始终不会进入
+  autoEnterFullscreenOff: 关闭
+  autoEnterFullscreenOffDesc: 不自动进入全屏
+  autoEnterFullscreenOnPlaybackStart: 播放时再进入
+  autoEnterFullscreenOnPlaybackStartDesc: 播放真正开始的那一刻进入全屏
+  autoEnterFullscreenOnDetailPageEnter: 进入详情页便进入
+  autoEnterFullscreenOnDetailPageEnterDesc: 打开视频页面就进入全屏，不等播放开始
+  autoEnterFullscreenKind: 全屏类型
+  autoEnterFullscreenKindDesc: 自动进入哪一种全屏。仅桌面端
+  autoEnterFullscreenKindSystem: 系统全屏
+  autoEnterFullscreenKindSystemDesc: 让窗口管理器把窗口变成全屏
+  autoEnterFullscreenKindApp: 应用全屏
+  autoEnterFullscreenKindAppDesc: 窗口大小不变，整只应用变成播放器
+  autoEnterPipOnLeave: "回桌面自动进小窗"
+  autoEnterPipOnLeaveDesc: "在视频详情页或全屏播放时，回到桌面或切到别的应用会自动缩成小窗。暂停时不会；开着应用锁或后台隐私模式时也不会"
   signature: 小尾巴
   enableSignature: 小尾巴启用
   enableSignatureDesc: 此配置决定回复时是否自动添加小尾巴
   enterSignature: 输入小尾巴
   editSignature: 编辑小尾巴
   signatureContent: 小尾巴内容
+  signaturePreview: '效果预览'
+  signatureSampleBody: '这里是你写的正文'
+  signatureRegenerate: '换一句'
+  signatureNotSet: '还没设置'
+  signatureRuleHint: "小尾巴会跟在正文后面，中间自动隔一条分隔线——分隔线由应用生成，你只需要写下面这句话。"
+  signatureInsertVariable: "插入变量"
+  varDate: "日期"
+  varTime: "时间"
+  varDatetime: "日期时间"
+  varWeekday: "星期"
+  varPlatform: "平台"
+  varPick: "随机一句"
+  varTitle: "标题"
+  varAuthor: "作者"
+  varTags: "标签"
+  varSection: "所在分区"
+  varReplyTo: "回复对象"
+  varPlaytime: "播放进度"
+  signatureContextGroup: "上下文变量"
+  signatureContextHint: "值来自你发这条内容时所在的页面：视频页给得出标题、作者、标签和播放进度，论坛给得出分区和楼层。右边是示范值，填不出的那一段发出去时会自己消失。"
+  signatureContextValue: "看页面而定"
+  varFloor: "楼层"
+  varDuration: "视频时长"
+  signatureRecipesHint: "不知道写什么？点一条直接用，再照着改。下面显示的就是它发出去的样子。"
+  recipeWatchingName: "正在看什么"
+  recipeWatchingTemplate: "正在看《%title%》 · %date%"
+  recipeTimestampName: "看到这里"
+  recipeTimestampTemplate: "看到 %playtime% / %duration%"
+  recipeHitokotoName: "今日一言"
+  recipeHitokotoTemplate: "今日一言：%hitokoto%"
+  recipeAiName: "让 AI 现写"
+  recipeAiTemplate: "%ai_hitokoto%"
+  recipeReplyName: "回复时报个到"
+  recipeReplyTemplate: "回 %reply_to% · 发自 %platform%"
+  recipeMoodName: "随机换着说"
+  recipeMoodTemplate: "今天心情：%pick:好|一般|不想说%"
+  signatureRecipesTitle: "案例"
+  signatureRecipesMore: "更多案例"
+  signatureSceneVideo: "在视频页"
+  signatureSceneForum: "在论坛"
+  signatureSceneAuthor: "在作者页"
+  signatureSceneNone: "没有上下文"
+  signatureSceneFromHistory: "示范内容取自你最近看过的那条。真发送时用的是你当时所在的页面。"
+  signatureSceneFromDemo: "还没有浏览记录，先拿一条示范内容顶着。真发送时用的是你当时所在的页面。"
+  signatureDemoVideoTitle: "月光下的旋转"
+  signatureDemoAuthor: "Hoshino"
+  signatureDemoTags: "mmd 4k 60fps"
+  signatureDemoThreadTitle: "求一个画质设置的建议"
+  signatureDemoSection: "综合讨论"
+  signatureDemoQuote: "慢慢来，比较快。"
+  signatureDemoAiQuote: "三分半那个转身，值回票价。"
+  signatureRecipeGroupWatching: "看视频时"
+  signatureRecipeGroupReplying: "回复别人时"
+  signatureRecipeGroupForum: "逛论坛时"
+  signatureRecipeGroupDaily: "每天换一句"
+  signatureRecipeGroupAi: "交给 AI 写"
+  recipeAuthorTagsName: "作者和标签"
+  recipeAuthorTagsTemplate: "%author% · %tags%"
+  recipeFloorName: "回某一楼"
+  recipeFloorTemplate: "%floor% 楼路过 · 回 %reply_to%"
+  recipeSectionName: "说清在哪个版块"
+  recipeSectionTemplate: "来自「%section%」"
+  recipeDailyName: "日期加一言"
+  recipeDailyTemplate: "%date% %weekday% · %hitokoto%"
+  signatureSources: "数据源"
+  signatureAutoTranslate: "翻译成我的语言"
+  signatureAutoTranslateDesc: "一言这类数据源目前只有中文。开着的话，取回来的话会在发出去之前先翻译一遍。"
+  signatureWizardTitle: "接一个数据源"
+  signatureWizardUrlTitle: "接口地址"
+  signatureWizardUrlHint: "填一个打开后会返回一句话的网址。点下面的按钮会真的请求一次，看看它返回什么。"
+  signatureWizardFetch: "请求一次"
+  signatureWizardSkipTest: "跳过，只改名字"
+  signatureWizardPickTitle: "挑一段内容"
+  signatureWizardPickHint: "这是刚才那个接口返回的东西。点中哪一条，小尾巴里就显示哪一条。"
+  signatureWizardPickPlainHint: "这个接口直接返回了一段文本，整段就是要显示的内容。"
+  signatureWizardWholeBody: "整段内容"
+  signatureWizardNameTitle: "起个名字"
+  signatureWizardNameHint: "名字只是方便你自己认。下面那个引用名，才是小尾巴里用来指向它的词。"
+  signatureWizardNext: "下一步"
+  signatureWizardDone: "完成"
+  signatureWizardStripHtml: "去掉 HTML 标签"
+  signatureWizardAdvanced: "高级：用正则提取"
+  signatureWizardExtractHint: "正则表达式，取第一个捕获组"
+  signatureWizardExtractMissed: "这条规则没匹配上，先按原样用了"
+  signatureWizardChooseTitle: "挑一个"
+  signatureWizardChooseHint: "点现成的那几条就用上了。也可以填自己的接口地址。"
+  signatureWizardCustomSource: "自己填接口地址"
+  signatureWizardWithOrigin: "带上出处"
+  signatureWizardRandomItem: "每次随机取一条"
+  signatureWizardSuffixTitle: "再接一段"
+  signatureWizardSuffixNone: "不接"
+  signatureOptFlavor: "内容"
+  signatureOptFlavorAny: "不限"
+  signatureOptFlavorOtaku: "二次元"
+  signatureOptFlavorLiterary: "文学诗词"
+  signatureOptFlavorMeme: "网络流行"
+  signatureOptLength: "长度"
+  signatureOptLengthAny: "不限"
+  signatureOptLengthShort: "只要短句"
+  signatureRestoreDefault: "恢复默认"
+  signatureSourceHitokoto: "一言"
+  signatureAiSourceName: "AI 一言"
+  signatureEditTextHint: "这是这条评论里已经写好的小尾巴——一言、日期这会儿都只是普通文字，随便改。清空就是不要小尾巴了。"
+  signatureResolving: "正在生成${name}…"
+  signaturePendingValue: "（发送时生成）"
+  signatureAiHint: "由 AI 现写的一句话，每条评论都是新的，用的是你配好的 AI 供应商。点开能看到它拿得到哪些信息，并告诉它写什么。"
+  signatureAiUnavailable: "还没配 AI 供应商，所以它暂时不会出现在变量面板里。"
+  signaturePromptReset: "恢复默认"
+  signaturePromptTry: "试一下"
+  signaturePromptEdited: "改过"
+  signatureAiSheetTitle: "AI 一言怎么写"
+  signatureAiSeeTitle: "AI 看得到什么"
+  signatureAiFactUnavailable: "这里给不出"
+  signatureAiFactTapHint: "点一项就把它插进下面的要求里。"
+  signatureAiReadReply: "让它读对方的原话"
+  signatureAiReadReplyDesc: "回复别人时，把对方那条评论的正文也给它看。默认关：那是别人写的字。"
+  signatureAiCannotSee: "看不到：${items}"
+  signatureAiCannotSeeDraft: "你正在写的正文"
+  signatureAiCannotSeeReply: "对方的原话"
+  signatureAiCannotSeeAccount: "你的账号信息"
+  signatureAiPrivacy: "看得到的这些只会发给你在 AI 设置里配的供应商。"
+  signatureAiWhatTitle: "你想让它写什么"
+  signatureAiWhatHint: "用你自己的语言写一两句就行。点上面的标签能插进来，这个场合给不出的会自己消失。"
+  signatureAiWhatPreview: "按「${scene}」代入后"
+  signatureAiDefaultInstruction: "用一句话接着我在看的东西随口感慨一下，别复述标题。"
+  signatureAiFormatTitle: "格式"
+  signatureAiFormatFixed: "只写一行 · 不带引号 · 不带署名"
+  signatureAiLength: "长短"
+  signatureAiLengthShort: "短 · 约 15 字"
+  signatureAiLengthMedium: "中 · 约 30 字"
+  signatureAiLengthLong: "长 · 约 60 字"
+  signatureAiLanguage: "语言"
+  signatureAiLanguageUi: "跟界面"
+  signatureAiLanguageDraft: "跟正文"
+  signatureAiLanguageDraftHint: "看你这条评论写的是哪种文字就用哪种。正文本身不会发给 AI；看不出来时跟界面。"
+  signatureAiAllowEmoji: "允许 emoji"
+  signatureAiRecipesTitle: "玩法"
+  signatureAiRecipesHint: "点一张就换成它的要求，再照着改。下面那句是写好的示例，想看真的就点「试一下」。"
+  signatureAiExample: "示例"
+  signatureAiRecipeNeedsReply: "要先打开上面的「让它读对方的原话」"
+  signatureAiTryTitle: "试一下"
+  signatureAiTryEmpty: "还没试过。会按「${scene}」的上下文写一句。"
+  signatureAiTryNeedsProvider: "配好 AI 供应商之后才能试。"
+  signatureAiWireTitle: "这次 AI 实际收到的"
+  signatureAiWireSystem: "系统提示词（由上面的格式生成）"
+  signatureAiWireUser: "用户消息（看得到的 + 你的要求）"
+  signatureDemoReplyText: "这次的运镜比上一部顺多了，灯光是不是也换过了？"
+  aiRecipeFeelName: "一句看后感"
+  aiRecipeFeelInstruction: "写一句像刚看完《%title%》随口冒出来的感慨，别复述标题。"
+  aiRecipeFeelExample: "看完才发现，原来夏天也能拍得这么安静。"
+  aiRecipeRoastName: "毒舌吐槽标题"
+  aiRecipeRoastInstruction: "毒舌吐槽一下《%title%》这个标题，损一点但别真的刻薄。"
+  aiRecipeRoastExample: "标题起得比内容本身大胆多了。"
+  aiRecipePraiseName: "彩虹屁夸作者"
+  aiRecipePraiseInstruction: "用一句彩虹屁夸夸 %author%，夸得具体一点，别直接喊名字。"
+  aiRecipePraiseExample: "这手速和审美，看起来都不像地球人。"
+  aiRecipeHaikuName: "五七五俳句"
+  aiRecipeHaikuInstruction: "照着《%title%》写一句五七五节奏的俳句，三段之间用「/」隔开。"
+  aiRecipeHaikuExample: "风扇转不停 / 屏幕的光落在脸上 / 夜又深一寸"
+  aiRecipeChuuniName: "中二台词"
+  aiRecipeChuuniInstruction: "写一句中二动漫角色会喊出来的台词，和 %tags% 沾点边。"
+  aiRecipeChuuniExample: "这份热度，我全部接下了。"
+  aiRecipeAcrosticName: "标签藏头"
+  aiRecipeAcrosticInstruction: "把 %tags% 里的词依次藏进句子里，写成一句通顺的话。"
+  aiRecipeAcrosticExample: "梦里都是这个调调，4K 也装不下这份心动。"
+  aiRecipeGreetName: "按时段问候"
+  aiRecipeGreetInstruction: "现在是 %time%，按这个时段打个招呼，再顺口感慨一句。"
+  aiRecipeGreetExample: "凌晨两点还在刷，看来今晚又不打算睡了。"
+  aiRecipeEchoName: "接对方的梗"
+  aiRecipeEchoInstruction: "接住 %reply_to% 刚才说的话，顺着往下补一句梗。"
+  aiRecipeEchoExample: "你说得对，但我已经循环第三遍了。"
+  signatureVariablesGroup: "内置变量"
+  signatureNeedsNetwork: "需要联网"
+  signatureBuiltinSource: "内置"
+  signatureSourceIdReserved: "这个名字被内置变量占了"
+  signatureSourcesTitle: "自定义数据源"
+  signatureSourcesHint: "填一个会返回一句话的接口地址，就能把它接进小尾巴。"
+  signatureSourcesEmpty: "还没有数据源"
+  signatureAddSource: "添加"
+  signatureEditSource: "编辑数据源"
+  signatureSourceName: "名称"
+  signatureSourceId: "引用名"
+  signatureSourceIdHint: "小尾巴里用这个名字引用它"
+  signatureSourceUrl: "接口地址"
+  signatureSourcePath: "取值路径"
+  signatureSourcePathHint: "留空表示整个返回内容就是那句话；填 data.text 表示取 JSON 里的那个字段。"
+  signatureSourceTest: "测试"
+  signatureSourceTestOk: "取到了"
+  signatureSourceTestFailed: "什么也没取到"
+  signatureSourceIdInvalid: "引用名只能用小写字母、数字和下划线"
+  signatureSourceIdDuplicate: "这个引用名已经被用了"
+  signatureSourceUrlRequired: "请填接口地址"
   exportConfig: "导出应用配置"
   exportConfigDesc: "将设置与历史记录（浏览历史、播放进度、收藏等）导出为文件，可用于备份或同步到其他设备。不包含下载任务。"
   importConfig: "导入应用配置"
@@ -659,7 +998,9 @@ settings:
   fullscreenOrientationLeftLandscape: 左侧横屏
   fullscreenOrientationRightLandscape: 右侧横屏
   screenFit: 画面尺寸
-  screenFitDesc: 仅对当前播放器生效，不会保存为默认设置。
+  screenFitDesc: 选择视频画面在播放区域内的显示方式。
+  rememberScreenFit: 记住画面尺寸
+  rememberScreenFitDesc: 开启后，之后打开的视频会沿用当前选择。
   screenFitFit: 适应
   screenFitFitDesc: 保持比例完整显示画面
   screenFitStretch: 拉伸
@@ -669,6 +1010,9 @@ settings:
   screenFitRatioDesc: 强制按该比例拉伸显示，画面可能变形
   jumpLink: 跳转链接
   language: 语言
+  languageNativeName: 简体中文
+  followSystemLanguage: 跟随系统
+  languageChangedMessage: 语言切换成功，部分功能需重启应用生效
   languageChanged: 语言设置已更改，请重启应用以生效。
   keybinding:
     title: 键盘快捷键
@@ -685,7 +1029,15 @@ settings:
     pressNewShortcut: 请按下新的快捷键…
     recordingCancelHint: 按 Esc 取消
     mouseHint: 也可绑定鼠标侧键（后退 / 前进）或中键
+    mouseNotSupportedInScope: 此区域不处理鼠标按键，请改用键盘
+    capabilityKeyboardOnly: 本区域只接受键盘按键
+    capabilityKeyboardAndMouse: 本区域接受键盘按键，以及鼠标中键 / 侧键
+    capabilityKeyboardAndMouseMobile: 本区域接受键盘按键，以及鼠标中键 / 前进键（后退键已被系统用作返回，无法绑定）
+    rejectMultipleButtons: 请一次只按一个鼠标键
+    rejectPlatformBack: 该按键已被系统用作「返回」，绑定后会返回两次
+    detectedLabel: 检测到
     reservedKey: 该按键为系统保留，无法绑定
+    reservedForGlobalBack: 该按键是「${action}」的快捷键，本区域保留给它，否则在这里就退不出去了
     conflictTitle: 快捷键冲突
     conflictMessage: 该组合已绑定到「${action}」，继续将解除其原有绑定。
     conflictContinue: 仍然绑定
@@ -708,6 +1060,10 @@ settings:
     actionGalleryZoomIn: 放大
     actionGalleryZoomOut: 缩小
     actionGalleryResetZoom: 重置缩放
+    actionGalleryPlayPause: 播放 / 暂停
+    actionGallerySeekBackward: 快退
+    actionGallerySeekForward: 快进
+    actionGalleryToggleMute: 静音切换
     actionPlayPause: 播放 / 暂停
     actionSpeedUp: 加快倍速
     actionSpeedDown: 减慢倍速
@@ -743,15 +1099,13 @@ settings:
   # 音视频配置相关
   audioVideoConfig: 音视频配置
   expandBuffer: 扩大缓冲区
-  expandBufferInfo: 开启后缓冲区增大，加载时间变长但播放更流畅
+  expandBufferInfo: 开启后预读更多视频，网络不稳时更少卡顿，但会多占用内存
   videoSyncMode: 视频同步模式
   videoSyncModeSubtitle: 音视频同步策略
   hardwareDecodingMode: 硬解模式
   hardwareDecodingModeSubtitle: 硬件解码设置
   enableHardwareAcceleration: 启用硬件加速
   enableHardwareAccelerationInfo: 开启硬件加速可以提高解码性能，但某些设备可能不兼容
-  useOpenSLESAudioOutput: 使用OpenSLES音频输出
-  useOpenSLESAudioOutputInfo: 使用低延迟音频输出，可能提高音频性能
   # 视频同步选项
   videoSyncAudio: 音频同步
   videoSyncDisplayResample: 显示重采样
@@ -774,7 +1128,7 @@ settings:
   # 内容屏蔽
   blockSettings:
     title: 内容屏蔽
-    subtitle: 当视频或图库的标题命中关键词或正则，或来自被屏蔽的用户时，自动隐藏。所有匹配都在本地完成，不会上传。
+    subtitle: 当视频或图库的标题命中关键词或正则、带有被屏蔽的标签，或来自被屏蔽的用户时，自动隐藏。所有匹配都在本地完成，不会上传。
     blocked: 已屏蔽
     reveal: 显示
     reblock: 重新屏蔽
@@ -783,6 +1137,7 @@ settings:
     reasonKeyword: '标题包含「${value}」'
     reasonRegex: '标题匹配正则「${value}」'
     reasonUser: 来自已屏蔽的用户
+    reasonTag: '带有标签「${value}」'
     addRule: 添加规则
     editRule: 编辑规则
     deleteRule: 删除规则
@@ -790,6 +1145,7 @@ settings:
     keyword: 关键词
     regex: 正则
     userId: 用户
+    tag: 标签
     value: 要匹配的内容
     caseSensitive: 区分大小写
     regexHint: 例如 预告|花絮
@@ -801,6 +1157,12 @@ settings:
     blockUserConfirm: '确定屏蔽「${name}」吗？TA 的视频和图库会在列表和搜索中被隐藏。'
     userBlocked: 已屏蔽该用户
     userUnblocked: 已取消屏蔽
+    selectTags: 选择标签
+    tagRequired: 请至少选择一个标签
+    blockTag: 本地屏蔽此标签
+    unblockTag: 取消屏蔽此标签
+    tagBlocked: 已屏蔽该标签
+    tagUnblocked: 已取消屏蔽该标签
     exportRules: 导出
     importRules: 导入
     importExport: 导入 / 导出
@@ -820,8 +1182,8 @@ settings:
     regexEx3Desc: 匹配以「合集」结尾的标题
     regexEx4Pattern: 第.话
     regexEx4Desc: 「.」代表任意一个字，可匹配「第1话」「第X话」
-    regexEx5Pattern: '\d{4}'
-    regexEx5Desc: 「\d」是数字，{4} 表示连续 4 位，可匹配年份等
+    regexEx5Pattern: '\\d{4}'
+    regexEx5Desc: '「\\d」是数字，{4} 表示连续 4 位，可匹配年份等'
     regexEx1Sample: "新作预告抢先看"
     regexEx2Sample: "【合集】夏日特辑"
     regexEx3Sample: "夏日泳装合集"
@@ -885,6 +1247,8 @@ settings:
     storagePermissionNotGranted: 需要存储权限
     storagePermissionGrantSuccess: 存储权限授权成功
     storagePermissionGrantFailedButSomeFeaturesMayBeLimited: 存储权限授权失败，部分功能可能受限
+    storagePermissionRationale: "为了把文件下载到你选择的位置，应用需要存储权限。\n\nAndroid 11 及以上需要授予「所有文件访问权限」才能写入公共目录；不授予的话，文件会保存到应用专用目录。"
+    storagePermissionRationaleLegacy: "为了把文件下载到你选择的位置，应用需要存储权限。\n\n不授予的话，文件会保存到应用专用目录。"
     grantStoragePermission: 授权存储权限
     customDownloadPath: 自定义下载位置
     customDownloadPathDescription: 启用后可以为下载的文件选择自定义保存位置
@@ -916,6 +1280,8 @@ settings:
     warningPublicDirectory: 警告：选择的是公共目录，可能无法访问。建议选择应用专用目录。
     downloadPathUpdated: 下载路径已更新
     selectPathFailed: 选择路径失败
+    pickerAlreadyActive: 目录选择器已在运行
+    unsupportedStorageVolume: 不支持的存储位置，请选择设备存储或 SD 卡中的目录
     recommendedPathSet: 已设置为推荐路径
     setRecommendedPathFailed: 设置推荐路径失败
     templateResetToDefault: 已重置为默认模板
@@ -926,6 +1292,8 @@ settings:
     testDownloadPathAndPermissions: 测试下载路径和权限配置是否正常工作
     testResults: 测试结果
     testCompleted: 测试完成
+    testMultisegmentDomain: 值域校验（多段 / 超段 / 逃逸形状）
+    testMultisegmentPaths: 多段结构渲染（issue #126）
     testPassed: 项通过
     testFailed: 测试失败
     testStoragePermissionCheck: 存储权限检查
@@ -1004,6 +1372,8 @@ settings:
     setPathFailed: 设置路径失败
     # 文件命名模板变量
     variableTitle: 标题
+    variableTitletext: 纯文本标题（过滤特殊符号，适用于外置存储）
+    variableAuthorcache: 作者首见名（作者改名不漂移）
     variableAuthor: 作者名称
     variableUsername: 作者用户名
     variableQuality: 视频质量
@@ -1019,6 +1389,55 @@ settings:
     suchAsTitleQuality: '例如: %title_%quality'
     suchAsTitleId: '例如: %title_%id'
     suchAsTitleFilename: '例如: %title_%filename'
+    # [保存结构与命名]（issue #126 下载子文件夹归档）
+    structureSection: 保存结构与命名
+    structureSectionDescription: 下载的文件按下方所选方式自动归入子文件夹。只影响之后的新下载，已经下载的不动。
+    structureNoticeTitle: 新功能：可按作者自动归档
+    structureNoticeBody: 在下方选择即可 · 只影响新下载的文件，已经下载的不动。
+    presetFlat: 平铺
+    presetFlatDesc: 全部文件直接放在下载根目录
+    presetAuthor: 按作者
+    presetAuthorBadge: 推荐
+    presetAuthorDesc: 每个作者一个文件夹 · 改名不漂移
+    presetDate: 按日期
+    presetDateDesc: 按下载日期归档
+    presetCustomActive: 当前生效
+    structurePreviewLabel: 效果预览
+    structurePreviewNote: 彩色段 = 组织层级，随所选方式即时变化。
+    pathTooLongWarning: 相对路径超过 200 字符，部分设备可能无法保存
+    pathTemplateEditorEntry: 自定义路径模板
+    pathTemplateEditorEntryDesc: 自己决定文件夹怎么分
+    pathTemplateEditor:
+      title: 路径模板
+      subtitle: 给下载的文件自动分文件夹
+      tabVideo: 视频
+      tabGallery: 图库
+      tabImage: 单张图片
+      previewLabel: 预览 · 清洗后的真实落盘结果
+      galleryPreviewLabel: 预览 · 图库模板 = 文件夹名（内部图片按 ID 命名）
+      addFolder: 添加一层文件夹
+      folderCapReached: 已达文件夹层数上限
+      folderSegmentHint: '%authorcache、变量或固定文本'
+      fileSegmentHint: '如 %title_%quality'
+      videoCapNote: 扩展名（.mp4）会自动添加 · 段内输入 / 自动拆为两层 · 最多 ${max} 层文件夹
+      imageCapNote: 原扩展名会自动添加 · 段内输入 / 自动拆为两层 · 最多 ${max} 层文件夹
+      galleryCapNote: 图库模板全部为文件夹段，最多 ${max} 层 · 内部图片沿用 图片ID.扩展名
+      trayHint: 点按插入到当前焦点段 · 长按查看说明
+      emptySegment: 空段
+      emptySegmentSaveBlocked: 无法保存：存在空段，请删除或填入内容
+      tooManySegmentsSaveBlocked: '无法保存：路径段数超过上限（最多 4 段），请合并或删减'
+      templateInvalidSaveBlocked: '无法保存：模板含非法字符或格式无效'
+      variableInserted: '变量已插入'
+      savedToast: 已保存 · 只影响之后的新下载
+      trayCategoryContent: 内容
+      trayCategoryAuthor: 作者
+      trayCategoryTime: 时间
+      chipTitletext: 纯文本标题
+      chipAuthorcache: 作者名·固定
+      chipDate: 日期
+      chipTime: 时间
+      chipDatetime: 日期时间
+      chipCount: 序号
 favoriteTags:
   title: 收藏标签
   emptyIwara: 还没有收藏的 Iwara 标签
@@ -1027,7 +1446,9 @@ favoriteTags:
   quickPickHint: 收藏的条目会出现在搜索的快速选择中。
   pickerTitle: 选择 Oreno3D
   searchHint: 按名称或原文搜索
-  worksCount: '${count} 作品'
+  worksCount:
+    one: '${n} 作品'
+    other: '${n} 作品'
   browseEntry: 浏览 原作 / 角色 / 标签
   favoritesSection: 收藏
   addFavorite: 添加
@@ -1040,14 +1461,7 @@ oreno3d:
   tags: 标签
   characters: 角色
   origin: 原作
-  thirdPartyTagsExplanation: >-
-    此处显示的**标签**、**角色**和**原作**信息来自第三方站点 **Oreno3D**，仅供参考。
-
-
-    由于此信息来源只有日文，目前缺乏国际化适配。
-
-
-    如果你有兴趣参与国际化建设，欢迎访问相关仓库贡献你的力量！
+  thirdPartyTagsExplanation: "此处显示的**标签**、**角色**和**原作**信息来自第三方站点 **Oreno3D**，仅供参考。\n\n由于此信息来源只有日文，目前缺乏国际化适配。\n\n如果你有兴趣参与国际化建设，欢迎访问相关仓库贡献你的力量！"
   sortTypes:
     hot: 热门
     favorites: 高评价
@@ -1108,12 +1522,22 @@ subscriptions:
 
 videoDetail:
   pipMode: 画中画模式
+  pipUnsupported: "设备不支持画中画"
+  pipEnterFailed: "进入画中画失败"
+  pipEnterOnLeaveHint: "系统暂时没让小窗弹出，回到桌面即可进入小窗"
   resumeFromLastPosition: '从上次播放位置继续播放: ${position}'
+  resumedFromHistoryTip: '已从 ${position} 继续播放'
+  restartFromBeginning: 从头播放
+  dismissResumeTip: 知道了
   localInfo:
     videoInfo: 视频信息
     currentQuality: 当前清晰度
     duration: 时长
     resolution: 分辨率
+    frameRate: "帧率"
+    frameRateValue: "${fps} 帧/秒"
+    frameRateInterpolated: "${fps} 帧/秒（补帧版，原片 ${from} 帧/秒）"
+    frameRateHasInterpolated: "${fps} 帧/秒（原片，已有 ${to} 帧/秒补帧版）"
     fileInfo: 文件信息
     fileName: 文件名
     fileSize: 文件大小
@@ -1127,6 +1551,9 @@ videoDetail:
   thisIsAPrivateVideo: 这是一个私密视频
   getVideoInfoFailed: '获取视频信息失败，请稍后再试'
   noVideoSourceFound: 未找到对应的视频源
+  sourceFileMissingOnServer: '视频文件在 Iwara 服务器上不存在（HTTP 404），网页端同样播放不了。可能是服务器故障，请稍后再试。'
+  qualityFileMissingOnServer: '「${quality}」这一档的视频文件在服务器上不存在（HTTP 404），可以在清晰度菜单里换一档。'
+  playbackRetryExhausted: '视频连续多次打不开，已停止自动重试。可以稍后点重试。'
   tagCopiedToClipboard: '标签 "${tagId}" 已复制到剪贴板'
   errorLoadingVideo: 在加载视频时出现了错误
   play: 播放
@@ -1147,6 +1574,7 @@ videoDetail:
   volumeMuted: 音量已静音
   restoreDefaultZoom: 还原
   gestureGuide:
+    sampleVideo: 示例视频
     title: 手势与交互指引
     viewGuide: 查看手势与交互指引
     firstTimeIntro: 花几秒了解播放器手势，之后可随时在播放器设置里再次查看。
@@ -1168,6 +1596,80 @@ videoDetail:
     dTrackpadRotate: '触控板旋转：旋转画面'
     dCtrlWheel: 'Ctrl + 滚轮：以光标为中心缩放'
     dShiftWheel: 'Shift + 滚轮：以光标为中心旋转'
+    quest:
+      title: "熟悉你的 Quest 操作"
+      intro: "看看手柄上的哪个键会做什么，再回到你的空间里试一试。"
+      videoTab: "空间视频"
+      galleryTab: "空间图库"
+      scopeNote: "适用于 Quest 空间中的幕布与窗口。可随时从播放器设置重新打开。"
+      catalog: "选择一个操作"
+      lessonCount: "${current} / ${total}"
+      previous: "上一个"
+      next: "下一个操作"
+      replay: "重播示范"
+      pauseDemo: "暂停示范"
+      resumeDemo: "继续示范"
+      looping: "操作示范"
+      still: "静态示意"
+      done: "知道了，继续"
+      leftController: "左手"
+      rightController: "右手"
+      trigger: "食指扳机"
+      grip: "侧握键"
+      bothGrips: "双手侧握键"
+      stick: "摇杆"
+      handTracking: "手势追踪"
+      ready: "准备"
+      press: "按下"
+      hold: "保持"
+      release: "松开"
+      result: "查看效果"
+      pinch: "捏合"
+      selectTitle: "用射线点选"
+      selectBody: "将射线对准按钮，轻扣并松开食指扳机即可选择。控制面板上的播放、设置和滑块都可以这样操作。"
+      selectHint: "食指扳机在圆盘背面；手柄内侧的侧握键用于抓取窗口。"
+      panelTitle: "唤出或收起面板"
+      panelBody: "将射线移到控制面板外，轻扣并松开食指扳机，切换面板的显示状态。用手时，在面板外轻捏一下也可以。"
+      panelHint: "短按后松开即可。按住拖动是在操作画面或窗口，不会切换面板。"
+      playTitle: "播放与暂停"
+      playBody: "射线离开控制面板后，按右手 A 或左手 X，切换视频播放与暂停。也可以直接点控制面板上的播放按钮。"
+      playHint: "这是默认快捷键，可在空间播放器设置中关闭。射线停在面板上时，按键优先操作面板。"
+      seekTitle: "用摇杆调整进度"
+      seekBody: "任一摇杆向左或向右轻拨一次，后退或快进 5 秒。持续推住会逐渐加速，预览目标时间，松开摇杆后才跳转。"
+      seekHint: "操作这只摇杆时，让它的射线离开控制面板；指向面板时摇杆会滚动面板。"
+      browseTitle: "用摇杆翻阅图库"
+      browseBody: "任一摇杆向左或向右拨动，查看上一项或下一项，按住可连续翻阅。也可以用射线点选胶片条中的缩略图。"
+      browseHint: "图库中的视频也按“项”翻阅。射线指向控制面板时，摇杆用于滚动面板。"
+      swipeTitle: "按住画面，横拖翻页"
+      swipeBody: "对准大图，按住食指扳机向左拖动，出现翻页提示后松开，进入下一项；向右拖则返回上一项。捏合拖动也可以。"
+      swipeHint: "图片在 1× 时才能横拖翻页，图库里的视频也支持。拖动时舞台保持原位，松开才换图。"
+      zoomTitle: "放大图片细节"
+      zoomBody: "对准图片中想看的位置，按住食指扳机，再向上推摇杆放大，向下推缩小。缩放以射线按下的位置为中心。"
+      zoomHint: "只放大图片内容，窗口大小不变。未按住图片时，摇杆上下调整的是观看距离。"
+      panTitle: "移动细节与还原"
+      panBody: "图片放大后，按住食指扳机拖动可查看其他部分。双击图片可在 2.5× 放大和还原之间切换，手势追踪下也可快速捏合两次。"
+      panHint: "放大状态下，拖动用于平移；还原到 1× 后，横拖才会翻页。"
+      slideshowTitle: "自动播放图库"
+      slideshowBody: "看图片时，按 A / X 开始或暂停幻灯片；在控制面板中选择 3、5、10 或 20 秒的间隔，也可切换标准画质或原图。"
+      slideshowHint: "遇到图库中的视频时，A / X 控制这段视频的播放与暂停。快捷键需在设置中保持开启。"
+      moveTitle: "抓起并移动幕布"
+      moveBody: "按住手柄内侧的侧握键，移动手柄，把幕布放到舒服的位置，再松开。观看时不必瞄准幕布即可抓起它。"
+      moveHint: "瞄准应用窗口或控制面板时，会优先抓取那块窗口。全景视频用抓握调整朝向。"
+      scaleTitle: "双手改变幕布大小"
+      scaleBody: "同时按住两只手柄的侧握键，双手拉开放大，靠拢缩小。手势追踪时，也可双手同时捏住后拉开或靠拢。"
+      scaleHint: "适用于平面或弧形幕布，图库舞台也支持。让射线离开控制面板；这会改变整块幕布的大小。"
+      distanceTitle: "调整观看距离"
+      distanceBody: "摇杆向上推远，向下拉近。抓着某块窗口时，摇杆上下会调整那块窗口的距离。音量请在控制面板中调节。"
+      distanceHint: "射线要离开控制面板。图库中按住图片再推摇杆会改为缩放细节；全景视频调整的是观看视野。"
+      resizeTitle: "拖动窗边与窗角"
+      resizeBody: "射线靠近窗边时会亮起边框。对准边缘，按住扳机或捏合可移动窗口；对准角落，按住拖动可改变大小。"
+      resizeHint: "应用窗口、控制面板和幕布使用同一套操作。应用窗口可调整宽高，幕布保持画面比例。"
+      navigationTitle: "返回与空间设置"
+      navigationBody: "B / Y 每次返回一层：先关浮层或返回面板主页，再收起面板，最后回到应用。左手 Menu 键可直接唤出空间设置。"
+      navigationHint: "右手 Meta 键由系统处理。使用系统回正可把视线前方重新设为中心，保留幕布大小和距离。"
+      handsTitle: "放下手柄，用手操作"
+      handsBody: "开启手势追踪后，用系统射线瞄准按钮，食指与拇指捏合并松开即可选择。播放、进度和图库翻页都可通过控制面板操作。"
+      handsHint: "轻捏面板外可切换面板显隐；捏住窗边可移动，捏住窗角可缩放，双手捏住拉开可放大幕布。"
   home: 主页
   videoPlayer: 视频播放器
   videoPlayerInfo: 播放器信息
@@ -1209,7 +1711,7 @@ videoDetail:
     fetchingVideoSources: 正在获取视频源...
     loadingVideo: 正在加载视频...
     applyingSolution: 正在应用此分辨率...
-    addingListeners: 正在添加监听器...
+    addingListeners: 正在连接视频服务器...
     successFecthVideoDurationInfo: 成功获取视频资源，开始加载视频...
     successFecthVideoHeightInfo: 加载完成
   # 投屏
@@ -1248,6 +1750,23 @@ videoDetail:
       connectedTo: '已连接到: ${deviceName}'
       notConnected: 未连接设备
       stopCasting: 停止投屏
+      searchFinished: '搜索完成，找到 ${count} 台设备'
+      protocolDlna: 'DLNA'
+      protocolGoogleCast: 'Google Cast'
+      addByIp: '手动添加'
+      addByIpTitle: '手动添加设备'
+      addByIpDesc: '输入电视或盒子的 IP 地址。一般在电视的「设置 → 网络 → 网络状态」里能看到。'
+      addByIpHint: '例如 192.168.1.20'
+      addByIpAction: '查找'
+      addByIpInvalid: '地址格式不对，请输入类似 192.168.1.20 的 IPv4 地址'
+      addByIpNotFound: '在 ${host} 上没有找到投屏设备'
+      troubleshootTitle: '找不到你的设备？'
+      troubleshoot: '· 手机（电脑）和电视要连同一个 Wi-Fi；访客网络、路由器开了「AP 隔离」都会搜不到\n· 开着 VPN／代理软件时可能搜不到，先关掉再试\n· 支持 DLNA 和 Google Cast（Chromecast）；不支持 Apple TV（AirPlay）和部分品牌的私有投屏协议，电视需打开 DLNA／多屏互动功能\n· 仍然没有？点「手动添加」输入电视的 IP'
+      failure:
+        unreachable: '连不上设备，请确认在同一个 Wi-Fi，并暂时关闭 VPN'
+        timeout: '设备没有响应'
+        mediaRejected: '设备无法播放这个视频（格式不支持或地址打不开）'
+        deviceRejected: '设备拒绝了投屏指令'
   # 点赞头像组件
   likeAvatars:
     dialogTitle: 谁在偷偷喜欢
@@ -1293,7 +1812,6 @@ markdown:
   iwaraSpecialMarkdownSyntax: Iwara 专用语法
   internalLink: 站内链接
   supportAutoConvertLinkBelow: '支持自动转换以下类型的链接：'
-  convertLinkExample: '🎬 视频链接\n🖼️ 图片链接\n👤 用户链接\n📌 论坛链接\n🎵 播放列表链接\n💬 投稿链接'
   mentionUser: 提及用户
   mentionUserDescription: '输入@后跟用户名，将自动转换为用户链接'
   markdownBasicSyntax: Markdown 基本语法
@@ -1321,6 +1839,9 @@ markdown:
   syntax: 语法
 
 forum:
+  attachQuote: '携带引用'
+  replyToFloor: '回复 #${floor} @${username}'
+  removeQuote: '移除引用'
   recent: 最近
   category: 分类
   lastReply: 最后回复
@@ -1390,6 +1911,8 @@ forum:
     other: 其他未分类的内容
   reply: 回复
   pendingReview: 审核中
+  floorNotFound: '该楼层不存在或已被删除'
+  floorNotLoadedYet: '该楼层在更早的位置，继续向上加载后才能跳转'
   editedAt: 编辑时间
   copySuccess: 已复制到剪贴板
   copySuccessForMessage: '已复制到剪贴板: ${str}'
@@ -1444,6 +1967,8 @@ notifications:
   kApprovedPost: 投稿审核通过
   kApprovedForumPost: 论坛发言审核通过
   kRejectedContent: 内容审核被拒绝
+  kWarning: "收到站点警告"
+  kWarningHint: "站方对你的账号发出了警告，请留意社区规范。详情请在网页端查看。"
   kUnknownType: 未知通知类型
 
 conversation:
@@ -1467,6 +1992,7 @@ conversation:
   deleteThisMessage: 删除此消息
   deleteThisMessageSubtitle: 此操作不可撤销
   writeMessageHere: 在此处输入消息
+  lastMessageFromMe: "我："
   sendMessage: 发送消息
 
 splash:
@@ -1528,6 +2054,10 @@ download:
     deleteTaskError: '任务删除失败'
     taskNotFound: '任务未找到'
     canNotRefreshVideoTask: '无法刷新视频任务'
+    videoRemovedCanNotRefresh: '视频已被删除或不存在，无法重新获取下载链接'
+    videoInaccessibleCanNotRefresh: '视频无法访问，可能已设为私密或需要重新登录'
+    videoQualityGone: '该清晰度已不再提供，请重新添加下载'
+    refreshLinkNetworkFailed: '网络异常，暂时无法重新获取下载链接，请稍后重试'
     taskAlreadyProcessing: '任务已处理中'
     failedToLoadTasks: '加载任务失败'
     partialDownloadFailedWithMessage: '部分下载失败: ${message}'
@@ -1537,6 +2067,14 @@ download:
   downloadList: 下载列表
   viewDownloadList: 查看下载列表
   download: 下载
+  selectDownloadTitle: 选择下载
+  qualitySectionLabel: 清晰度
+  categorySectionLabel: 分类
+  saveToPreviewLabel: 将保存到
+  saveToPreviewSuggested: '建议文件名：${name}（可在系统对话框修改）'
+  saveToPreviewChange: 更改…
+  lastUsedBadge: 上次选择
+  pickedBadge: 已选中
   forceDeleteTask: 强制删除任务
   startDownloading: 开始下载...
   clearAllFailedTasks: 清除全部失败任务
@@ -1589,12 +2127,74 @@ download:
   allStatus: 所有状态
   typeLabel: '类型: ${label}'
   allTypes: 所有类型
+  taskType: 类型
   video: 视频
   gallery: 图库
   other: 其他
   clearFilters: 清除筛选
   pauseAll: 全部暂停
   resumeAll: 全部开始
+  remainingTime: "剩 ${time}"
+  timeline:
+    today: "今天"
+    yesterday: "昨天"
+    thisWeek: "本周"
+    thisMonth: "本月"
+  errorTypes:
+    network: 网络异常，可重试
+    serverRejected: 服务器拒绝，可能需要重新登录
+    notFound: 资源已失效或被删除
+    diskFull: 存储空间不足
+    fileInUse: 文件被其他程序占用
+    permission: 没有写入权限
+    cancelled: 已取消
+    unknown: 未知错误
+  errorDetailCopied: 已复制错误详情
+  errorDetailCopyHint: 长按复制错误详情
+  restoredPaused:
+    banner: '上次退出时有 ${num} 个任务未完成，已暂停'
+    resume: 全部继续
+    dismiss: 忽略
+  actions:
+    open: 打开
+    play: 播放
+    openWith: 用其他应用打开
+    redownload: 重新下载
+    relocate: 移动文件到…
+    categorize: 归类到…
+    viewOnline: 查看在线页面
+    delete: 删除…
+    redownloadStarted: '已开始重新下载 ${count} 项'
+    redownloadNone: 没有可重新下载的项目
+    deleteTitle: '删除 ${count} 项下载？'
+    deleteSummary: '共 ${count} 项 · ${size}'
+    deleteSummaryNoSize: '共 ${count} 项'
+    deleteGalleryNote: '其中 ${count} 个图库的大小未计入'
+    deleteFiles: 同时删除磁盘文件
+    deleteFilesDesc: 关闭后只移除列表记录，文件留在原处
+    deleteFilesAllMissing: 文件已经不在了，只会移除记录
+    deleteDone: '已删除 ${count} 项'
+    deletePartial: '${failed} 项的文件删不掉（可能正被占用），记录已保留'
+    removeRecordAnyway: 仍移除记录
+    fileMissing: 文件已不在
+    filePending: 暂时找不到文件，可能还能找回
+    statusActive: 进行中
+    statusCompleted: 已完成
+    needsAttention: 需处理
+    needsAttentionCount: '需处理 · ${count}'
+    organize: 整理
+    checkIntegrity: 检查文件完整性…
+    migrateToCurrent: 迁移到当前下载目录…
+    migrateNone: 所有已下载内容都在当前下载目录里
+  notice:
+    failed: '${count} 个任务下载失败'
+    retryAll: 全部重试
+    view: 查看
+    missing: '${count} 项已下载内容的文件不见了'
+    handle: 处理…
+    outside: '旧下载目录里还有 ${count} 项'
+    migrate: 迁移
+    dismiss: 忽略
   emptyTaskList: 暂无下载任务
   noMatchingTasks: 没有匹配的任务
   deleteByDate:
@@ -1615,11 +2215,147 @@ download:
     deleting: 正在删除 ${done}/${total}…
     resultSuccess: 已删除 ${count} 个任务
     resultPartial: 已删除 ${deleted} 个任务，跳过 ${skipped} 个（被占用）
+  relocation:
+    moveFiles: 移动文件
+    moveFilesEllipsis: 移动文件…
+    chooseDestination: 把文件移动到
+    currentDownloadDir: 当前下载目录
+    otherFolder: 选择其他文件夹…
+    pickerUnsupported: 此设备不能选择文件夹，下载内容只能留在应用自己的目录里。
+    planning: 正在检查文件…
+    confirmTitle: 移动文件？
+    confirmNote: 会真的在磁盘上移动文件，观看进度、VR 设置和收藏会跟着一起走。
+    nothingToMove: 所选内容都不能移动，每一项的原因见下方。
+    move: 移动
+    moving: '正在移动 ${done}/${total}'
+    stop: 停止
+    stopping: 当前这一项完成后停止…
+    resultTitle: 移动完成
+    resultMoved: '已移动 ${count} 项'
+    cancelled: 已停止。已移动的项目都是完整的。
+    alreadyRunning: 已有一个移动任务在进行
+    destination: 目标位置
+    statMove: 将移动
+    statSkip: 跳过
+    statRenamed: 改名
+    statMoved: 已移动
+    statFailed: 未移动
+    statLeftover: 残留
+    sectionMove: 将移动
+    sectionSkip: 将跳过
+    sectionMoved: 已移动
+    sectionFailed: 未移动（仍在原处）
+    sectionLeftover: 没删干净的旧文件夹
+    leftoverHint: 新位置的那份是完整的，这些残留可以放心删除。
+    from: 从
+    to: 到
+    renamedBadge: '目标处已有同名项，将另存为「${name}」'
+    showPaths: 显示路径
+    hidePaths: 收起路径
+    revealInFolder: 在文件夹中显示
+    copyPath: 复制路径
+    pathCopied: 已复制路径
+    stateDownloading: '下载中 ${percent}%'
+    statePending: 等待下载
+    statePaused: '已暂停于 ${percent}%'
+    stateFailed: 下载失败
+    skipAlreadyThere: 已经在这个文件夹里
+    skipInsideSource: 目标文件夹就在这个图库自己的文件夹里面
+    reasonBusy: 正在进行其他操作（删除或移动）
+    reasonSourceLocked: 文件正被占用（如正在播放），旧位置删不掉，本项已撤回，什么都没改。
+    reasonNoSpace: 目标位置空间不足，剩下的已全部停止。
+    reasonVerifyFailed: 复制出的文件与原文件大小不一致，复制件已丢弃。
+    reasonIoError: 读写文件出错，什么都没改。
+    systemMessage: '系统信息：${message}'
+    outsideTitle: '有 ${count} 项已下载内容不在这个目录里'
+    outsideSubtitle: 它们在原位置照样能播放。移到这里可以把内容集中在一处。
+    moveHere: 移到这里
+    missingTitle: 找不到文件
+    recordedLocation: 记录的位置
+    legendExists: 仍然存在
+    legendMissing: 已不存在
+    diagVolume: '存储「${volume}」当前不可用，存储卡或移动硬盘可能没有连接。'
+    diagVolumeShort: '存储「${volume}」未连接'
+    diagContainer: 应用更新后，系统挪了应用的存储位置。文件还在这里：
+    diagContainerShort: 应用更新后存储位置变了
+    diagNoAccess: 应用没有读取这个位置的权限。授予「所有文件访问」后再检查一次。
+    diagNoAccessShort: 没有读取该位置的权限
+    diagFolder: '文件夹「${folder}」已经不存在了。'
+    diagFolderShort: '文件夹「${folder}」已不存在'
+    diagFile: '文件夹还在，但里面没有「${name}」。'
+    diagFileShort: 原文件夹里没有它
+    diagCandidates: 在那个文件夹里找到了像是它的（可能被改了名）：
+    diagNoCandidates: 那个文件夹里没有大小相同的文件。
+    useThis: 就是它
+    fixPath: 修复路径
+    checkAgain: 再检查一次
+    grantPermission: 授予权限
+    locate: 去其他文件夹找…
+    deleteRecord: 删除记录
+    locateNotFound: 那个文件夹里没有这项下载的文件
+    located: 已找到，记录已指向新位置
+    stillMissing: 仍然找不到
+    downloadedOn: '下载于 ${date}'
+    galleryImages: '${count} 张图'
+    unfinishedDownloading: '下载中 ${percent}%：先暂停，已下的部分一起搬，搬完自动继续'
+    unfinishedPending: '等待下载：搬完重新排队'
+    unfinishedPaused: '已暂停于 ${percent}%：已下的部分一起搬，搬完仍保持暂停'
+    unfinishedFailed: '下载失败：已下的部分一起搬'
+    noDataYet: '还没有下载任何内容，只改保存位置'
+    missingGroup: '找不到文件的 ${count} 项'
+    missingSkip: '不处理'
+    missingRedownload: '重新下载到目标位置'
+    missingRemove: '移除记录'
+    missingRemoveVolumeNote: '其中 ${count} 项所在的存储未连接，不会被移除'
+    failedGroup: '下载失败的 ${count} 项'
+    failedMoveOnly: '只移动'
+    failedMoveAndRetry: '移动后重新下载'
+    failedRemove: '移除任务'
+    failedRemoveNote: '会一并删除已下载的半截文件'
+    execute: '执行'
+    actionWillRedownload: '将重新下载到目标位置'
+    actionWillRemove: '将移除这条记录'
+    actionWillKeep: '存储未连接，保留不移除'
+    actionWillRetry: '移动后重新下载'
+    actionWillRemoveTask: '将移除任务'
+    statRedownload: '重新下载'
+    statRemoved: '已移除'
+    sectionRedownloaded: '已开始重新下载'
+    sectionRedownloadFailed: '没能开始重新下载'
+    redownloadFailedHint: '多半是下载链接已失效（作品被删或设为私密），可以稍后在下载列表里重试。'
+    sectionRemoved: '已移除'
+    sectionKept: '保留（存储未连接）'
+    redownload: '重新下载'
+    redownloadStarted: '已开始重新下载'
+    redownloadNotStarted: '没能开始重新下载'
+    diagFileShortWithCandidates: '原文件夹里有大小相同的文件，可能被改了名'
+    cleanupMenu: '清理失效记录…'
+    cleanupScanning: '正在检查 ${done}/${total}'
+    cleanupTitle: '清理失效记录'
+    cleanupNone: '检查了 ${count} 项已完成的下载，文件都在。'
+    statChecked: '已检查'
+    statMissing: '找不到'
+    statKeep: '建议保留'
+    cleanupGroupGone: '文件已不在'
+    cleanupGroupRecoverable: '可能还能找回'
+    cleanupRecoverableHint: '存储未连接、没有权限、或可能被改了名，默认不选。点开单项可查看详情并找回。'
+    selectAll: '全选'
+    selectNone: '全不选'
+    removeSelected: '移除所选（${count}）'
+    redownloadSelected: '重新下载所选（${count}）'
+    processing: '正在处理 ${done}/${total}'
+    cleanupRemoved: '已移除 ${count} 条记录'
+    cleanupRedownloaded: '已开始重新下载 ${count} 项'
+    tapForDetail: '查看详情'
+    deleteRecordFailed: '删除记录失败，请稍后再试'
+    sectionNotAttempted: '未处理（已停止，原样未动）'
+    unexpectedError: '中途出错停止：${message}。已移动的项目都是完整的。'
   category:
     manageTitle: 管理分类
     label: 分类
     uncategorized: 未分类
     manage: 管理
+    createShortcut: 新建
     newCategoryHint: 新分类名称
     createSuccess: 分类已创建
     createFailed: 创建分类失败
@@ -1635,9 +2371,84 @@ download:
     renameSuccess: 已重命名
     renameFailed: 重命名失败
     deleteTitle: 删除分类
-    deleteConfirm: '删除分类「${title}」？该分类下的 ${count} 个下载将移到「未分类」，文件不会被删除。'
+    deleteConfirm: '删除分类「${title}」？该分类下的 ${count} 项内容将移到「未分类」，文件不会被删除。'
     deleteSuccess: 分类已删除
     deleteFailed: 删除分类失败
+  location:
+    sectionTitle: 保存位置
+    behaviorSection: 下载行为
+    namingSection: 文件命名
+    advancedSection: 高级
+    advancedSubtitle: 写入诊断等工具
+    volumeInternal: 内部存储
+    volumeSdCard: SD 卡
+    volumeExternalDrive: 外置盘
+    appSpace: 应用专属空间
+    downloadsFolder: 下载
+    askEveryTime: 每次询问
+    askEveryTimeDesc: '每次下载时选择保存位置；批量下载存到 ${location}'
+    firstDownloadNotice: '已开始下载，文件存到「${location}」，可在下载设置中更改'
+    freeSpace: '剩余 ${size}'
+    statusWritable: 可写
+    statusNeedsPermission: 需要授权
+    statusFallback: 已临时回退
+    statusLowSpace: 空间不足
+    statusChecking: 检查中
+    grant: 授权
+    fix: 修复
+    changeLocation: 更改位置
+    openInFileManager: 在文件管理器中打开
+    moreActions: 更多
+    copyPath: 复制路径
+    pathCopied: 已复制路径
+    manualInput: 手动输入路径（高级）
+    restoreDefault: 恢复默认
+    runDiagnostics: 运行诊断
+    restoredDefault: 已恢复默认位置
+    sheetTitle: 选择下载位置
+    chooseOtherFolder: 选择其他文件夹…
+    chooseOtherFolderDesc: 用系统文件选择器挑一个
+    optionRecommendedDesc: 推荐 · 无需授权
+    optionRecommendedLegacyDesc: 推荐 · 需要存储权限
+    optionAppPrivateDesc: 卸载时删除 · 相册看不到
+    optionRemovableDesc: 需要「所有文件访问」
+    optionDesktopDownloadsDesc: 推荐 · 系统的下载文件夹
+    optionAskEveryTimeDesc: 每次下载时挑一个文件夹
+    current: 当前
+    fallbackBanner: 上次下载临时存到了应用空间，因为选定的文件夹暂时不能用。
+    fallbackReasonPermission: 缺少存储权限
+    fallbackReasonVolumeMissing: 存储设备没有连接
+    fallbackReasonCannotCreate: 文件夹建不出来
+    fallbackReasonNotWritable: 文件夹没法写入
+    fallbackDetail: '已临时回退：${reason}'
+    errorUnresolvable: 这个位置来自云盘或其他 App，没法直接写入。请选择手机存储或 SD 卡里的文件夹。
+    errorNotWritable: 这个文件夹没法写入（只读、被系统保护或已断开），位置没有改动。
+    errorVolumeMissing: 找不到这个存储设备（已拔出或没有连接），位置没有改动。
+    permissionTitle: 需要授权
+    permissionAllFiles: 要写到这个文件夹需开启「所有文件访问」，不想开可改用「下载 › LoveIwara」。
+    permissionLegacy: 要写到这个文件夹需要存储权限，不想开可改用应用专属空间。
+    useDownloadsInstead: 改用 下载 › LoveIwara
+    useAppSpaceInstead: 改用应用专属空间
+    goToSettings: 去授权
+    permissionDenied: 没有拿到权限，位置没有改动。
+    checking: 正在检查这个位置…
+    confirmTitle: 改用这个位置？
+    confirmFree: '剩余空间 ${size}'
+    confirmOutside: '有 ${count} 项已下载内容还在旧位置'
+    confirmOutsideDesc: 以后的下载会存到新位置。已经下载的内容要怎么办？
+    moveThem: 搬过去
+    keepThem: 保留在原处
+    decideLater: 以后再说
+    useThisLocation: 使用这个位置
+    locationChanged: 下载位置已更改
+    manualTitle: 手动输入路径
+    manualLabel: 文件夹路径
+    manualHint: '例如 /storage/emulated/0/Download/LoveIwara'
+    manualSubmit: 检查并使用
+    manualEmpty: 请输入路径
+    manualNotAbsolute: 请输入完整的绝对路径
+    fixStillFailing: 这个位置仍然不能用，请换一个。
+    fixed: 位置已恢复正常
   maxConcurrentDownloads: 最大同时下载数
   maxConcurrentDownloadsDesc: '同时进行下载的任务数量（1-5）'
   downloadCompletedWithName: '下载完成: ${fileName}'
@@ -1682,8 +2493,18 @@ downloadNotifications:
   failedBody: '${name} 下载失败'
   completedToast: '${name} 已下载完成'
   failedToast: '${name} 下载失败'
+  # 完成回执带相对目录（issue #126）：静默偏差一律显式化
+  savedToFolder: '已保存到 ${dir}'
+  savedAsRenamed: '已保存为 ${name}（原位置已有同名文件）'
+  savedToAppFolder: '已保存到应用目录 — 无法写入 ${target}（${reason}）'
+  viewFolder: 查看文件夹
+  fixInSettings: 去设置修复
   channelName: 下载状态
   channelDescription: 下载完成与失败的通知
+  progressChannelName: '下载进度'
+  progressChannelDescription: '有下载在进行时常驻显示，保证熄屏或切到其他应用时下载不中断'
+  ongoingTitle: '正在下载 ${count} 项'
+  ongoingQueued: '${count} 项等待中'
 favorite:
   errors:
     addFailed: 追加失败
@@ -1723,6 +2544,11 @@ favorite:
   editFolderSuccess: 文件夹更新成功
   editFolderFailed: 文件夹更新失败
   searchTags: 搜索标签
+  noTagsInFolder: 本收藏夹内的作品还没有标签
+  tagFilterMatchAll: 仅显示同时包含全部所选标签的作品
+  clearSelectedTags: 清除已选标签
+  selectedTagCount: "已选 ${count} 个"
+  noMatchingTags: 没有匹配的标签
 
 translation:
   currentService: 当前服务
@@ -1925,6 +2751,12 @@ mediaPlayer:
   checkNetworkConnection: "请检查网络连接后重试"
   appMayLackMediaPermission: "应用可能缺少必要的媒体播放权限"
   tryOtherVideoPlayer: "请尝试使用其他视频播放器"
+  unrecognizedVideoFormat: "无法识别的视频文件"
+  unrecognizedVideoFormatSuggestion: "可能是链接已失效，或返回的根本不是视频。请重试，或用其他应用打开。"
+  accessDenied: "服务器拒绝了这次访问（403）"
+  accessDeniedSuggestion: "播放链接多半已经过期。点「重试」重新取一次，或用其他应用打开。"
+  mute: "静音"
+  unmute: "取消静音"
   video: "视频"
   # CDN 服务器选择
   serverSelector: CDN 服务器选择
@@ -1951,6 +2783,7 @@ mediaPlayer:
   localVideoPathEmpty: "本地视频路径为空"
   localVideoFileNotExists: "本地视频文件不存在: ${path}"
   unableToPlayLocalVideo: "无法播放本地视频: ${error}"
+  unableToPlayNasVideo: "无法播放 NAS 上的视频：${error}"
   # 文件拖放
   dropVideoFileHere: "拖放视频文件到此处播放"
   supportedFormats: "支持格式: MP4, MKV, AVI, MOV, WEBM 等"
@@ -1968,6 +2801,20 @@ mediaPlayer:
   playbackFailureDiagnosticsHint: "多次播放失败，建议前往 设置 > 诊断与反馈 导出日志反馈"
   openSettingsAction: "查看"
 
+  # 播放器提示条与问题清单
+  notice:
+    semanticsPrefix: "播放提示：${message}"
+    networkUnstable: "请检查网络，播放可能卡顿"
+    audioTrackUnavailable: "无法播放声音，画面继续播放"
+    hardwareDecodeFellBack: "已切换为软件解码，可能更耗电"
+    videoDecodeProblem: "可尝试切换清晰度，画面可能花屏"
+    repeatedPlaybackProblems: "导出日志反馈：播放多次出错"
+    issuesSheetTitle: "播放问题"
+    issueOccurrences: "出现 ${count} 次"
+    issueAtPosition: "位于 ${position}"
+    noIssuesRecorded: "暂无问题记录"
+    exportLogsAction: "导出日志"
+
 diagnostics:
   infoSectionTitle: "诊断信息"
   appVersionLabel: "应用版本"
@@ -1977,7 +2824,12 @@ diagnostics:
   secureStorageHealthy: "可用"
   secureStorageRecovered: "已自愈重置（历史数据已清除）"
   secureStorageUnavailable: "不可用（登录态使用降级加密保存）"
+  secureStoragePlatformOptOut: "按平台策略使用本地加密（macOS 不使用系统钥匙串）"
   secureStorageDualWrite: "（双写保护已启用）"
+  schemaHealthLabel: "数据库结构"
+  schemaHealthOk: "正常"
+  schemaHealthRepairedNow: "本次启动被安全网补建（迁移未生效）"
+  schemaHealthRepairedBefore: "曾被安全网补建"
   logPolicySectionTitle: "日志策略"
   configServiceUnavailable: "配置服务未初始化，无法调整日志策略"
   enableLoggingTitle: "启用日志记录"
@@ -2124,6 +2976,8 @@ log:
   logSizeLimitSetSuccess: '日志大小上限已设置为 ${size}'
 
 emoji:
+  recentlyUsed: '最近用过'
+  insertedCount: '已插入 ${count} 个'
   name: 表情
   size: 大小
   small: 小
@@ -2192,6 +3046,9 @@ displaySettings:
   navigationOrderSettings: 导航排序设置
   customNavigationOrder: 自定义导航顺序
   customNavigationOrderDesc: 调整底部导航栏和侧边栏中页面的显示顺序
+  mediaCardSettings: '媒体卡片'
+  followingMarkTitle: '标记已关注的作者'
+  followingMarkDesc: '关注的人头像右下角带一枚对勾，特别关注是星星；订阅页只显示星星，作者页不标作者本人'
 
 # 布局设置
 layoutSettings:
@@ -2244,6 +3101,17 @@ layoutSettings:
   save: 保存
 
 # 导航排序设置
+bottomNav:
+  # ⛔ 底栏/侧栏专用的**短**标签，不要复用 common.* ——那些字样全站到处在用，
+  # 改一处会波及无关页面。这里只服务导航栏那一格的宽度上限（见
+  # glass_floating_tab_bar.dart 的 _labelMaxWidth / _BarMetrics）：
+  # 320dp 屏 5 格时每格标签只有约 35.6dp，上限是 3 个汉字 / 6 个拉丁字符。
+  video: 视频
+  gallery: 图库
+  subscription: 订阅
+  community: 社区
+  localMedia: 本机
+
 navigationOrderSettings:
   title: 导航排序设置
   customNavigationOrder: 自定义导航顺序
@@ -2262,7 +3130,7 @@ navigationOrderSettings:
   show: 显示
   hide: 隐藏
   hidden: 已隐藏
-  hideHint: 点击眼睛图标可显示或隐藏论坛和新闻
+  hideHint: 点击眼睛图标可显示或隐藏社区和本机文件
   # 导航项描述
   videoDescription: 浏览热门视频内容
   galleryDescription: 浏览图片和画廊
@@ -2270,6 +3138,8 @@ navigationOrderSettings:
   forumDescription: 参与社区讨论
 
   newsDescription: 浏览官方新闻、文章和公告广播
+  communityDescription: 论坛讨论与官方新闻、文章、公告广播
+  localMediaDescription: 浏览这台设备上的视频和图片
 
 news:
   title: 新闻
@@ -2372,6 +3242,8 @@ searchFilter:
     latest: "最新"
     views: "观看次数"
     likes: "点赞数"
+  # 筛选抽屉
+  drawerSubtitle: "改动即时生效"
 
 firstTimeSetup:
   welcome:
@@ -2395,6 +3267,10 @@ firstTimeSetup:
     title: "播放器设置"
     subtitle: "配置播放控制偏好"
     description: "你可以在此快速设置常用的播放体验"
+  spatial:
+    title: "空间播放"
+    subtitle: "头显上的播放与浏览"
+    description: "在头显上，视频和图库都会放到空间里呈现，而不是画在这块悬浮面板上"
   completion:
     title: "完成设置"
     subtitle: "即将开始您的精彩之旅"
@@ -2405,6 +3281,9 @@ firstTimeSetup:
     checkboxSubtitle: "不同意将无法使用本应用"
   common:
     settingsChangeableTip: "这些设置都可以在应用设置中随时修改"
+    previousStep: "上一步"
+    nextStep: "下一步"
+    finishSetup: "完成设置"
     agreeAgreementSnackbar: "请先同意用户协议和社区规则"
 
 proxyHelper:
@@ -2487,6 +3366,8 @@ anime4k:
     mode_a_fast_darken: "Mode A (Fast) + 线条加深"
     mode_a_hq_thin: "Mode A (HQ) + 线条细化"
   performanceTip: "💡 提示：根据设备性能选择合适的预设，低端设备建议选择轻量级预设。"
+  compatibilityTip: "⚠️ 部分移动端 GPU（如麒麟 980 / Mali-G76）无法渲染任何自定义着色器。若开启后出现「有声音但画面全黑」，请在此关闭 Anime4K。"
+  autoDisabledOnRenderFailure: "当前设备 GPU 无法渲染 Anime4K 着色器，已自动关闭。"
 
 siteMode:
   title: 站点模式
@@ -2538,11 +3419,26 @@ defaultBlacklistReminder:
   goManage: 去管理
   dismiss: 暂不处理
 
+# 「隐藏敏感内容」开关（账号设置，与标签黑名单无关）
+hideSensitiveReminder:
+  contentFilter: "内容过滤"
+  desc: "开启后，所有带敏感标签的视频和图片都不会出现在搜索和列表里。这和标签黑名单无关：即使黑名单里没有这些标签，也照样看不到。与 iwara 网站的账号设置同步。"
+  blacklistHint: "只隐藏你自己加进去的标签"
+  turnedOff: "已关闭「隐藏敏感内容」，刷新列表后生效"
+  turnedOn: "已开启「隐藏敏感内容」"
+  updateFailed: "更新「隐藏敏感内容」失败：${error}"
+  reminderTitle: "「隐藏敏感内容」是开着的"
+  reminderContent: "你的 iwara 账号开着「隐藏敏感内容」，它会把所有带敏感标签的视频和图片从搜索和列表里整个藏起来。这和标签黑名单是两回事：就算黑名单里没有这些标签，开着它也照样搜不到、看不到。\n\n只提醒这一次，之后可以在标签黑名单页或个人资料页随时开关。"
+  keepOn: "保持开启"
+  goSettings: "去设置"
+  turnOff: "关闭它"
+
 # 色觉辅助（色盲滤镜）
 colorVisionAssist:
   title: "色觉辅助"
   description: "为色觉障碍用户矫正视频画面色彩，可与 Anime4K 同时开启"
   galleryDescription: "为色觉障碍用户矫正图库图片色彩（与播放器开关相互独立）"
+  galleryDescriptionSpatial: "为色觉障碍用户矫正图库图片色彩。仅作用于这块面板里的 2D 大图页——空间幕布上的画面由原生渲染，不套这个滤镜"
   disable: "关闭"
   disableDescription: "不进行色彩矫正"
   protanopia: "红色觉辅助"
@@ -2553,3 +3449,976 @@ colorVisionAssist:
   tritanopiaDescription: "适用于蓝色觉异常（难以分辨蓝色与黄色）"
   appliedToast: "已应用${filterName}，画面即时生效"
   disabledToast: "已关闭色觉辅助滤镜"
+externalPlayer:
+  title: "用其他应用打开"
+  description: "把当前视频交给本机的其它播放器，例如 VR 头显上的 Skybox、Pigasus，手机上的 MX Player、VLC"
+  openWithOtherApp: "选择其他应用打开"
+  openWithOtherAppDescription: "弹出系统选择器，挑一个播放器接手"
+  openWithSystemPlayer: "用系统默认播放器打开"
+  openWithSystemPlayerDescription: "交给系统关联的默认视频程序"
+  copyLink: "复制视频链接"
+  copyLinkDescription: "给只能粘贴链接的播放器用，例如 Skybox、DeoVR"
+  linkCopied: "视频链接已复制"
+  sourceLocal: "本地文件"
+  sourceOnline: "在线直链"
+  sourceOnlineWithQuality: '在线直链 · ${quality}'
+  onlineLinkExpiryHint: "在线直链有时效，外部播放器可能播到一半失效；先下载再转交最稳"
+  vrPlayerHint: "VR 播放器没出现在选择器里的话，用「复制视频链接」再到播放器内粘贴打开"
+  noHandler: "没有找到能打开视频的应用"
+  handoffFailed: '转交失败：${message}'
+  handoffFailedUnknown: "转交失败"
+  sourceUnavailable: "拿不到当前视频的地址，请稍后重试"
+  localFileMissing: "本地文件不存在，可能已被删除"
+  handedOff: "已交给外部播放器"
+  desktopSectionTitle: "外部播放器"
+  managePlayers: "管理外部播放器"
+  # 说明按平台分档：三个平台要选的东西根本不是一回事，举的例子也只在各自平台上存在
+  managePlayersDescWindows: "HereSphere、DeoVR、Whirligig 这类 PCVR 播放器不是系统默认关联程序，指定它们的 .exe 之后，就能从播放器里把当前视频直接转交过去"
+  managePlayersDescMac: "指定 IINA、VLC、mpv 这类播放器的应用程序，之后就能从播放器里把当前视频直接转交过去"
+  managePlayersDescLinux: "指定 mpv、VLC、Celluloid 这类播放器的可执行文件，之后就能从播放器里把当前视频直接转交过去"
+  pickExecutableHintWindows: "选播放器安装目录里的 .exe 主程序，例如 HereSphere.exe、vlc.exe。桌面快捷方式（.lnk）不行"
+  pickExecutableHintMac: "在「应用程序」里选播放器的 .app，例如 IINA.app；里面真正的可执行文件会自动定位"
+  pickExecutableHintLinux: "选播放器的可执行文件，例如 /usr/bin/mpv；用 which mpv 就能查到它在哪儿"
+  emptyStateGuide: '配好之后，播放页的「用其他应用打开」里会直接多出对应的条目。常见的有：${examples}'
+  detectNothingFoundGuide: "没探测到已安装的播放器。装在自定义目录、或者是免安装的绿色版都探不到，用「添加播放器」手动指定即可"
+  detectNothingNew: "没有发现新的播放器，装了的都已经在列表里了"
+  detectFailed: "探测失败，可以改用「添加播放器」手动指定"
+  advancedOptions: "高级选项"
+  playerNameHint: "留空就用文件名"
+  executablePathRequired: "请先选择播放器的可执行文件"
+  playerCount: '已配置 ${count} 个'
+  noPlayerConfigured: "还没有配置任何外部播放器"
+  autoDetect: "自动探测"
+  detecting: "探测中…"
+  detectFound: '探测到 ${count} 个播放器'
+  detectNothingFound: "没有探测到新的播放器，可以手动添加"
+  autoDetectedTag: "自动探测"
+  addPlayer: "添加播放器"
+  editPlayer: "编辑播放器"
+  playerName: "名称"
+  executablePath: "可执行文件"
+  browse: "浏览"
+  argumentTemplate: "启动参数"
+  argumentTemplateHint: "用 {input} 代表视频路径或链接；留空就是把它当唯一参数传给播放器"
+  nameAndPathRequired: "名称和可执行文件都不能为空"
+  testLaunch: "测试启动"
+  testLaunched: "播放器已启动"
+  testFailed: "启动失败，请检查可执行文件路径"
+  executableMissing: "可执行文件不存在"
+  openWithNamed: '用 ${name} 打开'
+  managePlayersEntry: "管理外部播放器…"
+watchLater:
+  title: 稍后再看
+  addToWatchLater: 稍后再看
+  removeFromWatchLater: 移出稍后再看
+  addedToWatchLater: 已添加至稍后再看
+  alreadyInWatchLater: 已经在稍后再看里了
+  removedFromWatchLater: 已移出稍后再看
+  removedCount: 已移出 ${count} 条
+  viewWatchLaterList: 查看列表
+  addFailed: 加入稍后再看失败
+  invalidItem: 已失效
+  clearWatched: 清除已看完
+  watchedCleared: 已清除 ${count} 条看完的内容
+  noWatchedToClear: 没有已看完的内容
+  emptyVideo: 还没有加入稍后再看的视频
+  emptyGallery: 还没有加入稍后再看的图库
+  filterAll: 全部
+  filterUnwatched: 未看完
+  sortRecentlyAdded: 最近添加
+  sortEarliestAdded: 最早添加
+  watched: 已看完
+  playlistLoadFailed: 播放列表加载失败
+  noPlaylists: 还没有播放列表
+  undo: 撤销
+  clearWatchedConfirm: 要清除这个分类下所有已看完的内容吗？此操作不可撤销。
+  emptyUnwatchedVideo: 没有未看完的视频
+  emptyUnwatchedGallery: 没有未看完的图库
+  queueLoadFailed: 加载失败，点击重试
+mediaMenu:
+  like: 点赞
+  unlike: 取消点赞
+  viewAuthor: 查看作者主页
+  inFolders: ${count} 个收藏夹
+  inPlaylists: ${count} 个播放列表
+  downloaded: 已下载
+mediaPreview:
+  preview: 预览
+  openDetail: 打开
+  moreActions: 更多操作
+  previousImage: 上一张
+  nextImage: 下一张
+playbackQueue:
+  galleryImageCount: '${count} 张'
+  upNext: 接着看
+  sourceTab: 来源
+  emptyQueue: 这个池里没有可播的视频
+  emptyGalleryQueue: 这个池里没有可看的图库
+  nowPlaying: 正在播放
+  myPlaylists: 我的播放列表
+  authorPlaylists: 作者的播放列表
+  openQueue: 接着看
+  continueInQueue: 在当前视频池内续播
+  continueInQueueSubtitle: 一条播完自动播池里的下一条；开启后「播放结束重播」不再生效
+  repeatDisabledByQueue: 已开启「池内续播」，重播不再生效
+  playNext: 下一个
+  queueEnded: 已经是这个池里的最后一条了
+  playNextHint: 点击播放下一条，长按打开「接着看」
+  authorVideos: 作者的视频
+  authorGalleries: 作者的图库
+  favoriteFolders: 收藏夹
+  localFiles: 本机文件
+  currentFolder: 当前文件所在文件夹
+  playThisFolder: 查看本目录下的视频池
+  browseThisFolder: 查看本目录下的图库池
+  downloads: 已下载
+  otherPlaylists: 他人的播放列表
+  nothingHere: 暂无内容
+
+vrFormat:
+  playInSpace: 在空间播放器中播放
+  handingOff: 正在交给空间…
+  title: 播放模式
+  spatialSectionTitle: 空间播放
+  spatialSectionDesc: 头显上的视频不画在这块面板里，而是交给空间播放器呈现在幕布上。
+  spatialPanelEntry: 空间控制面板
+  spatialPanelEntryDesc: 幕布的远近、大小、曲率、背景环境，以及倍速、循环、面板自动隐藏，都在空间控制面板里调。
+  spatialGuideEntry: 头显操作指引
+  spatialGuideEntryDesc: 手柄按键、抓取挪动幕布、摇杆快进与翻页
+  spatialFlatOmitted: 触屏手势、画质增强与音视频参数只对 2D 播放器生效；空间播放器用的是另一套引擎，因此不在这里列出。
+  spatialGallerySectionTitle: 空间画廊
+  spatialGalleryPanelDesc: 幻灯片间隔、短片单条循环、幕布曲率都在空间控制面板里调。
+  autoEnterGallery: 点开图库图片自动进入空间画廊
+  autoEnterGalleryDesc: 在 Quest 上，点一张图就把整本图库放到空间里的幕布上浏览：缩略图胶片、幻灯片、摇杆翻页，而不是在这块面板里开大图页。
+  panelSettings: 面板与背景
+  panelSettingsDesc: 这块应用面板放多远，背后透出多少真实房间
+  panelDistance: 面板距离
+  panelDistanceValue: '${meters} 米'
+  panelResetPlacement: 重置位置
+  panelResetBackground: 恢复默认
+  panelBackground: 背景不透明度
+  panelBackgroundHint: '0%：纯黑环境，只剩画面 · 100%：环境光下的真实房间'
+  panelUnavailable: 面板此刻不在场，稍后再试
+  desc: 选择这个视频的画面按什么几何来放。网站不提供这个信息，自动识别只给一个默认档，最终以你的选择为准。
+  sectionFlat: 平面
+  sectionStereo: 平面立体
+  sectionPanorama: VR 全景
+  flat: 普通视频
+  flatDesc: 不做任何处理，按原样播放
+  flatSideBySide: 左右 3D
+  flatSideBySideDesc: 一帧里左右各一只眼，只显示左眼并还原比例
+  flatTopBottom: 上下 3D
+  flatTopBottomDesc: 一帧里上下各一只眼，只显示上半幅并还原比例
+  vr180SideBySide: VR180 左右
+  vr180SideBySideDesc: 半球全景 + 左右双眼，最常见的 VR 片源
+  vr180Mono: VR180 单目
+  vr180MonoDesc: 半球全景，整帧只有一只眼
+  vr360Mono: VR360 单目
+  vr360MonoDesc: 环绕一圈的全景，整帧只有一只眼
+  vr360TopBottom: VR360 上下
+  vr360TopBottomDesc: 环绕一圈的全景 + 上下双眼
+  resetView: 重置视角
+  resetViewDesc: 把环视方向和视野角复位到正前方
+  resetToAuto: 恢复自动识别
+  resetToAutoDesc: 忘掉这个视频的手动选择，交回给自动判断
+  manualBadge: 已手动指定
+  panoramaHint: 拖动画面即可环视，捏合改变视野
+  gyroControl: "重力感应控制视角"
+  gyroControlDesc: "VR 全景播放时转动手机即可环视，拖动画面仍可微调"
+  gyroPromptTitle: "开启重力感应？"
+  gyroPromptBody: "是否开启重力感应，获得更好的 VR 模拟体验？此功能可以在设置中关闭。"
+  gyroPromptEnable: "开启"
+  gyroPromptDecline: "不用了"
+  panoramaGestureNotice: 环视时画面区的拖动用于转头，快进请用进度条
+  shaderUnsupported: 本机不支持实时环视，已退回单眼显示
+  handoffTooltip: 换个方式播放
+  suggestedBadge: 建议
+  suggestedEntryDesc: '可能是 ${format}，点这里切过去'
+  suggestionTitle: '这可能是 VR 视频（${format}）'
+  suggestionTitleShort: 这可能是 VR 视频
+  suggestionAction: 以 VR 播放
+  suggestionDismiss: 不再提示
+localMedia:
+  # 目录浏览（本机文件 tab）。「常用目录」= 用户置顶的文件夹。
+  browse:
+    pinnedSection: 常用目录
+    sourcesSection: 文件夹
+    pin: 设为常用
+    unpin: 取消常用
+    pinned: 已设为常用目录
+    unpinned: 已取消常用
+    folderCount: "${count} 个文件夹"
+    videoCount: "${count} 个视频"
+    imageCount: "${count} 张图片"
+    emptyFolder: 这个文件夹是空的
+    videosSection: 视频
+    imagesSection: 图片
+    galleriesSection: 图库
+    filterAll: 全部
+    searchInFolder: 在这个文件夹里搜索
+    searchHint: 按名称搜索
+    clearSearch: 清除搜索
+    searchNoResult: '没有匹配「${query}」的内容'
+    viewAllFolders: "查看全部 ${count} 个文件夹"
+    viewAllVideos: "查看全部 ${count} 个视频"
+    viewAllImages: "查看全部 ${count} 张图片"
+    viewAllGalleries: "查看全部 ${count} 个图库"
+    location: 位置
+    sourceMissing: 这个来源已经不在了
+    notScannedYet: 还没扫描过这个文件夹
+    scanning: 正在读取这个文件夹…
+    deleteFileTitle: 删除这个文件？
+    deleteFileBody: '「${name}」会从这台设备上真的被删掉，不能撤销。'
+    hideFolder: 隐藏此文件夹
+    unhideFolder: 取消隐藏
+    showHiddenFolders: 显示隐藏的文件夹
+    includeDotFolders: "扫描 . 开头的文件夹"
+    dotFoldersIncluded: "开始扫描 . 开头的文件夹"
+    dotFoldersExcluded: "不再扫描 . 开头的文件夹"
+    showDotFolders: "显示 . 开头的文件夹"
+    dotFoldersSkipped: "这里还有 ${count} 个以 . 开头的文件夹没有扫描"
+    scanDotFoldersAction: "为此来源开启"
+    otherAppsPrivateNotice: "Android 11 起，系统不允许任何应用读取其他应用在 Android/data、Android/obb 里的文件，本应用也无法绕过。请在原应用里把视频下载或导出到 Download 等公共目录，再把那个文件夹添加进来。边看边缓存的数据通常是分片，即使读到也无法播放。"
+    folderHidden: 已隐藏，扫描也会跳过它
+    folderUnhidden: 已取消隐藏
+    hiddenFolderBadge: 已隐藏
+    deleteFolder: 删除文件夹
+    deleteFolderTitle: 删除这个文件夹？
+    deleteFolderBody: '「${name}」连同里面的所有内容都会从这台设备上真的被删掉，不能撤销。'
+    deleteFolderIncludesOthers: 里面的其它文件也会一并删掉
+    folderDeleted: 已删除文件夹
+    deleteFolderFailed: 删除失败，可能没有权限，或里面的文件正被占用
+    deleteGalleryTitle: 删除这个图库？
+    deleteGalleryBody: '「${name}」的下载记录和本地图片文件都会被删除，不能撤销。'
+    galleryResourceMissing: 本地资源已不存在，已清理该记录
+    viewDownloadDetail: 查看下载详情
+    viewOnlineGallery: 在网页中查看
+    pickFolderTitle: 选择文件夹
+    useThisFolder: 使用这个文件夹
+    noSubfolders: 这里没有子文件夹
+    storageRoot: 设备存储
+    homeFolder: 个人文件夹
+    filesystemRoot: 根目录
+    folderUnreadable: 这个文件夹读不动
+    setCover: 设置封面
+    setAsFolderCover: 设为文件夹封面
+    folderCoverSet: 已设为文件夹封面
+    setFolderCoverPick: 设为封面…
+    restoreAutoCover: 恢复自动封面
+    autoCoverRestored: 已恢复自动封面
+    rescanFolder: 重新扫描此目录
+    coverPickerTitle: 挑一帧做封面
+    folderCoverPickerTitle: 选择封面
+    coverPickerEmpty: 这个目录里还没有可用的图片。视频的缩略图可能还在后台生成，稍后再来看看。
+    coverSaved: 封面已更新
+    coverSaveFailed: 封面保存失败
+    coverUnavailable: 这个文件读不出画面
+    deleted: 已删除
+    deleteFailed: 删除失败，文件可能正被占用或没有权限
+    openFolder: 打开
+    favorite: 精选
+    unfavorite: 取消精选
+    favorited: 已加入精选
+    unfavorited: 已取消精选
+    sortBy: 排序方式
+    sortAscending: 升序
+    sortDescending: 降序
+    sortFieldName: 文件名
+    sortFieldModified: 修改日期
+    sortFieldDuration: 时长
+    sortFieldSize: 文件大小
+    sortFieldResolution: 分辨率
+    sortFieldFileType: 文件类型
+    sortFieldFps: 帧率
+    sortFieldFavorited: 精选时间
+    emptyAllVideos: 还没有扫描到视频。到「文件目录」里添加一个文件夹试试。
+    emptyAllImages: 还没有扫描到图片。到「文件目录」里添加一个文件夹试试。
+    emptyFavorites: 还没有精选。在视频的「⋮」菜单里可以把它加进来。
+    emptyPinned: 还没有常用目录。在「文件目录」里长按一个文件夹，选「设为常用」。
+    emptyDownloadedVideos: 还没有下载完成的视频。
+    emptyDownloadedGalleries: 还没有下载完成的图库。
+    folderInfo: 文件夹信息
+    folderInfoName: 名称
+    folderInfoPath: 路径
+    folderInfoSource: 所属来源
+    folderInfoContents: 内容
+    folderInfoSize: 占用空间
+    folderInfoScannedAt: 最近扫描
+    folderInfoNeverScanned: 还没扫描过
+    folderInfoNoPath: 这个来源没有可打开的目录
+    copyPath: 复制路径
+    pathCopied: 路径已复制
+  tabFolders: 文件目录
+  tabFavoriteVideos: 精选视频
+  tabAllVideos: 所有视频
+  tabAllImages: 所有图片
+  tabDownloadedVideos: 下载完成视频
+  tabDownloadedGalleries: 下载完成图库
+  title: 本机文件
+  sourceOnline: Iwara 线上
+  manageSources: 管理来源
+  moveToCategory: 移到分类
+  manageCategories: 管理分类
+  suggestedFolders: 检测到含视频的文件夹
+  sortRecentlyAdded: 最近添加
+  sortRecentlyPlayed: 最近播放
+  sortName: 名称
+  sortDuration: 时长
+  sortSize: 大小
+  sortFolder: 文件夹
+  sortRecentlyModified: 最近修改
+  sortCount: 数量
+  folderCardItemCount: "${count} 张"
+  downloadsSource: 已下载
+  builtInSourceHint: 「已下载」由下载模块自动维护
+  filterByCategory: 按分类筛选
+  longPressToCategorize: 长按可移到分类
+  uncategorized: 未分类
+  setCategoryFailed: 设置分类失败
+  categoryUpdated: 已更新分类
+  addFolder: 添加文件夹
+  addDeviceVideos: 扫描设备视频
+  mediaStoreSourceName: 设备视频
+  scanQueued: "排队等待扫描"
+  itemInfo: "文件信息"
+  revealInFolder: "在文件夹中显示"
+  rescanAll: "全部重新扫描"
+  rescanAllStarted: "开始重新扫描 ${count} 个来源"
+  searchLibrary: "搜索"
+  searchIncludeSubfolders: "含子文件夹"
+  searchThisFolderOnly: "仅此文件夹"
+  searchResultCount: "找到 ${count} 项"
+  savedServers: "已保存的 NAS"
+  newServer: "连接新的 NAS"
+  itemInfoLabels:
+    size: "大小"
+    resolution: "分辨率"
+    duration: "时长"
+    modified: "修改时间"
+    lastPlayed: "上次播放"
+    neverPlayed: "还没看过"
+    completed: "已看完"
+  addSource: "添加来源"
+  addSourceKinds: "文件夹 · NAS"
+  openSettings: "去设置开启"
+  removeSourceLoses: "下面这些会一起清掉，重新添加也找不回来：${items}"
+  loseProgress: "${count} 条观看进度"
+  loseFavorites: "${count} 个精选"
+  losePinned: "${count} 个常用目录"
+  loseHidden: "${count} 个隐藏设置"
+  loseCovers: "${count} 张手选封面"
+  renameSource: "重命名"
+  renameSourceTitle: "重命名来源"
+  renameSourceLabel: "名称"
+  renamed: "已重命名"
+  nasAggregateHint: "NAS 上的内容只收录打开过的文件夹。没打开过的文件夹，里面的视频和图片不会出现在这里。"
+  rescanDone: "「${name}」已更新"
+  unknownSourceHint: 这个来源需要更新版本的应用才能使用
+  missing:
+    title: "找不到这个文件"
+    rescanFolder: "重新扫描文件夹"
+    relistNas: "重新列这个文件夹"
+    removeFromList: "从列表移除"
+    removed: "已从列表移除，磁盘上的文件没有改动"
+    found: "找到了"
+    nasGone: "NAS 上已经找不到「${name}」：可能被删除、移动或改了名。重新列一遍这个文件夹，就能看到它现在的样子。"
+  webdav:
+    addNas: "连接 NAS（WebDAV）"
+    connectTitle: "连接 NAS"
+    editTitle: "重新登录 NAS"
+    hint: "在 NAS 管理页开启 WebDAV 服务后，填入它的地址和账号。"
+    address: "地址"
+    addressHint: "例如 192.168.1.10:5005"
+    username: "用户名"
+    password: "密码"
+    displayName: "名称（可选）"
+    connect: "连接"
+    invalidAddress: "地址格式不对"
+    errorAuth: "用户名或密码不对"
+    errorUnreachable: "连不上服务器：检查地址和端口，以及设备和 NAS 是否在同一网络"
+    errorNotWebdav: "这个地址不是 WebDAV 服务"
+    errorGeneric: "连接失败（${code}）"
+    errorCredUnreadable: "读取已保存的密码失败，请稍后重试"
+    certTitle: "信任这个服务器？"
+    certBody: "服务器的证书不受系统信任（NAS 自签证书常见这种情况）。请确认下面的指纹与 NAS 管理页显示的一致："
+    certChangedBody: "这个服务器的证书和上次信任的不一样。如果你没有更换过 NAS 的证书，可能有人在冒充它，请不要继续。"
+    trust: "信任"
+    pickRootTitle: "选择要添加的文件夹"
+    serverRoot: "根目录"
+    alreadyAdded: "这个 NAS 文件夹已经添加过了"
+    relogin: "重新登录"
+    stateAuthFailed: "需要重新登录"
+    stateCertUntrusted: "服务器证书已变化"
+    stateUnreachable: "连不上 NAS"
+    stateCredUnreadable: "读取密码失败"
+    connected: "已连接"
+    errorForbidden: "这个账号没有 WebDAV 访问权限：请在 NAS 的 WebDAV 设置里给它开权限"
+    errorTls: "安全连接失败：检查地址开头的 http:// 或 https:// 与 NAS 设置是否一致"
+    errorTryHttps: "如果 NAS 只开了 HTTPS，请在地址前加上 https://"
+    previousStep: "上一步"
+    bannerUnreachable: "连不上 NAS，下面是上次看到的内容"
+    bannerAuthFailed: "登录已失效，重新登录后才能看到最新内容"
+    bannerCertUntrusted: "NAS 的证书变了，确认之后才能继续"
+    bannerCredUnreadable: "读取保存的密码失败，重新登录一次即可"
+  mediaStoreUnavailable: 设备媒体索引仅在 Android 上可用
+  mediaStorePermissionDenied: 未授予视频访问权限
+  mediaStorePermissionNeeded: 需要授权才能读取设备视频
+  mediaStoreGrantAction: 授权
+  rescan: 重新扫描
+  scanning: "扫描中… 已发现 ${count} 个"
+  scanFailed: "扫描失败：${reason}"
+  scanTruncated: "这个文件夹太大了，只收了前 ${count} 个文件。"
+  sourceOverlaps: "已被文件夹「${name}」覆盖"
+  addedAsPinnedFolder: "「${name}」在「${source}」里面，已加到常用目录"
+  alreadyPinnedFolder: "「${name}」已经在常用目录里了"
+  sourceAlreadyAdded: "已经添加过「${name}」"
+  sourceContainsExisting: "里面已经有添加过的文件夹「${name}」，暂时不能再添加它的上层文件夹"
+  addSourceFailed: 添加文件夹失败
+  fileMissing: 这个文件已经不在磁盘上了
+  permissionDenied: "未授予文件访问权限，添加文件夹前需要先开启"
+  noVideosFound: 这个文件夹里没有视频
+  emptyTitle: "添加文件夹或连接 NAS，看你已有的视频"
+  emptyPrivacyNote: 只在本机读取，不上传任何东西。
+  removeSourceTitle: "移除「${name}」？"
+  removeSourceBody: "文件本身一个不动，只是把它从本地库里移出去。"
+  remove: 移除
+  removeFolder: "移除来源"
+  removeFolderSelectTitle: "选择要移除的来源"
+  longPressToRemove: 长按可移除这个文件夹
+  clearProgress: 清除本机观看记录
+  clearProgressCount: "共 ${count} 条"
+  clearProgressEmpty: 还没有任何本机观看记录
+  clearProgressTitle: 清除本机观看记录？
+  clearProgressBody: 只删观看进度和「已看完」标记，磁盘上的文件和已添加的文件夹一个不动。
+  clearProgressDone: "已清除 ${count} 条本机观看记录"
+  clearAction: 清除
+  iosManualRescanNotice: iOS 不会自动发现新文件，添加或删除文件后需要手动重新扫描。
+historyPage:
+  removeFromHistory: "从历史中删除"
+  removed: "已从历史中删除"
+  watchedTo: "看到 ${time}"
+  finished: "已看完"
+  clearTabTitle: "清空「${tab}」"
+  clearTabConfirm: "将删除「${tab}」中的全部历史记录，以及对应视频的观看进度。此操作无法撤销。"
+  rangeByLastViewed: "按最后浏览时间筛选"
+
+ai:
+  title: "AI"
+  providers: "供应商"
+  providersHint: "添加一个或多个 AI 供应商，再为每项功能指定用哪一个。"
+  addProvider: "添加供应商"
+  noProviders: "还没有供应商。添加一个之后，翻译、搜索和小尾巴才能用上 AI。"
+  pickPreset: "选择供应商"
+  providerNameLabel: "名称"
+  apiKey: "API 密钥"
+  baseUrl: "端点地址"
+  model: "模型"
+  modelPick: "选择模型"
+  modelEmpty: "没拉到模型列表，直接填模型名也可以"
+  advanced: "高级"
+  reasoning: "推理模型"
+  streaming: "流式输出"
+  structuredOutput: "结构化输出"
+  structuredOutputHint: "AI 搜索要用它。不少中转端点并不支持，搜索老是失败就关掉。"
+  temperature: "温度"
+  maxTokens: "输出上限（token）"
+  maxTokensAuto: "自动（模型上限）"
+  test: "测试"
+  testOk: "连接正常"
+  deleteProvider: "删除供应商"
+  usedBy: "正在用于"
+  taskBindings: "功能分配"
+  taskBindingsHint: "每项功能可以指定不同的供应商。"
+  taskTranslate: "翻译"
+  taskSearch: "AI 搜索"
+  taskSignature: "小尾巴"
+  taskAuto: "自动"
+  usage: "用量"
+  usageCalls: "调用"
+  usageTokens: "token"
+  usageFailures: "失败"
+  usageReset: "清空统计"
+  usageEmpty: "还没有调用记录"
+  openSettings: "前往 AI 设置"
+  notConfigured: "未配置"
+  searchTitle: "AI 搜索"
+  searchHint: "用一句话描述你想找什么，AI 会替你填好搜索词和筛选条件。"
+  searchPlaceholder: "例如：播放量过万的最新 MMD"
+  searchApply: "用这些条件搜索"
+  searchEmpty: "没能从这句话里解析出搜索条件，换个说法试试"
+  searchFilters: "筛选条件"
+  searchSwitchSegment: "切换到「${segment}」"
+  searchGenerating: "正在理解…"
+  searchRetrying: "上一次失败了，正在重试…"
+  searchRetryReason: "失败原因：${reason}"
+  searchStageWaiting: "已发出请求，等待回应…"
+  searchStageThinkingNext: "正在继续思考…"
+  searchStageReasoning: "正在推理…"
+  searchStageTool: "正在试搜…"
+  searchStageDrafting: "正在写答案 · 已 ${chars} 字"
+  searchStageParsing: "正在整理结果…"
+  searchThinking: "思考过程"
+  searchKeywordNeedsQuotes: "这个关键词没加引号，iwara 会把它拆碎了松散匹配——按这个排序，第一页多半与它无关。给它加上英文双引号，或者改成按相关度排序。"
+  searchToolProbing: "试搜 ${query}"
+  searchToolFound: "约 ${count} 条 · ${titles}"
+  searchToolFailed: "试搜失败：${reason}"
+  searchToolFilterCount: "${count} 个筛选"
+  searchToolExpanded: "按 ${tags} 补搜"
+  searchToolLookupTags: "查标签 ${terms}"
+  searchToolTagMissing: "词库里没有"
+  searchToolFindUser: "查作者 ${name}"
+  searchToolUsersFound: "${count} 位 · ${users}"
+  searchPlanTitle: "搜索方案"
+  searchPlanEstimate: "约 ${count} 条"
+  searchToolCount: "查了 ${count} 次"
+  searchWillExpandTags: "会自动按标签补搜"
+  searchTraceReasoning: "推理"
+  searchFiltersDropped: "已移除 ${count} 条本板块没有的筛选。"
+  revealKey: "显示"
+  hideKey: "隐藏"
+  connection: "连接"
+  providerEnabled: "启用"
+  providerEnabledHint: "关掉之后配置还在，只是不再用这一家。"
+  providerModelCount: "${count} 个模型"
+  noModels: "没有模型"
+  noModelsHint: "还没有模型。从服务端拉一张列表，或者直接填模型名。"
+  missingApiKey: "缺少密钥"
+  providerGone: "这家供应商已经不在了。"
+  deleteProviderConfirm: "删除这家供应商？它下面的模型和功能分配会一起没有。"
+  getApiKey: "去拿一个密钥"
+  providerDocs: "文档"
+  models: "模型"
+  fetchModels: "从服务端拉取"
+  fetchModelsHint: "从这个端点真有的模型里挑，不用猜名字。"
+  addModel: "手填模型名"
+  deleteModel: "移除模型"
+  modelUnknown: "目录里没有这条，能力未知"
+  serverDefaultModel: "服务端默认模型"
+  resetToDefault: "重置为默认"
+  contextWindow: "上下文 ${tokens}"
+  capFunctionCall: "函数调用"
+  capReasoning: "推理"
+  capStructuredOutput: "JSON 输出"
+  capVision: "看图"
+  capFileInput: "读文件"
+  triOn: "开"
+  triOff: "关"
+  triAutoOn: "自动（开）"
+  triAutoOff: "自动（关）"
+  triAutoUnknown: "自动（未知）"
+  endpointPreview: "实际会请求 ${url}"
+  endpointTrailingSlash: "结尾这个斜杠会让路径里多出一个 //。"
+  endpointMissingVersion: "没有版本段——多数 OpenAI 兼容端点要带 /v1。"
+  modelOverrideHint: "下面每一项都可以不填。不动它就跟着模型自己的能力和内置目录走。"
+  followCatalog: "跟随目录：${value}"
+  userOverride: "你改过了"
+  sendTemperature: "下发 temperature"
+  sendTemperatureHint: "有的端点收到这个参数会直接拒绝请求。"
+  maxTokensFromCatalog: "目录里写的是 ${tokens}"
+  contextWindowLabel: "上下文长度"
+  contextWindowUnknown: "目录里没记，按模型文档填"
+  maxTokensHint: "留空＝跟随目录。填 0 ＝ 根本不发这个参数，由服务端用该模型自己的上限。"
+  catalogVersion: "供应商目录 ${version}"
+  catalogMissing: "供应商目录还没就绪。"
+  searchModel: "搜索模型"
+  searchProvider: "搜索供应商"
+  customProvider: "自定义（OpenAI 兼容端点）"
+  customProviderHint: "列表里没有的中转或自建网关走这条。"
+  wizardNext: "下一步"
+  wizardApiKeyTitle: "填密钥"
+  wizardModelsTitle: "选模型"
+  wizardVerifyTitle: "验证"
+  wizardModelsHint: "这些是端点自己报上来的，挑你想用的。"
+  wizardModelsFallbackHint: "没拉到列表，这些是这一家常见的模型。"
+  wizardNoModels: "拿不到列表。跳过这一步，回头手填模型名也行——模型名留空同样能用，服务端会挑它的默认模型。"
+  wizardVerifyHint: "真发一次请求。列表里有的模型不一定能用，而这家端点认不认 JSON schema，也只有发一次才知道。"
+  wizardCheckChat: "发一条测试消息"
+  wizardCheckSchema: "探测 JSON 输出支持"
+  wizardCheckSchemaWarn: "这家端点会忽略 JSON schema。AI 搜索仍然能用（走提示词契约那条路），只是慢一点。"
+  unsavedBadge: "有未保存的修改"
+  unsavedTitle: "未保存的修改"
+  unsavedBody: "这一页有改动还没保存，现在离开就会丢掉。"
+  saveAndLeave: "保存并离开"
+  discardChanges: "放弃修改"
+  savedToast: "已保存"
+
+followSearch:
+  scopeLoaded: "已加载"
+  scopeAll: "整个列表"
+  hint: "搜索昵称或 @用户名"
+  loaded: "已加载数据"
+  all: "全量搜索"
+  loadedCount: "已加载 ${count} / ${total}"
+  noLoadedMatches: "已加载数据中没有匹配结果，可尝试全量搜索。"
+  noAllMatches: "完整列表中没有匹配结果。"
+  noLocalMatches: "没有匹配的特别关注。"
+  probing: "正在探测接口支持的最大分页大小…"
+  complete: "全量数据已就绪：${count} 位用户 · 每页 ${size} 条 · 共 ${rounds} 轮请求"
+  incomplete: "全量数据尚未加载完整，仍可搜索已加载结果。"
+  progress: "${current} / ${total} 位用户 · 每页 ${size} 条 · 请求 ${done} / 约 ${rounds} 轮 · 预计还需 ${time}"
+  longWait: "列表较大时可能需要等待很久。预估已增加等待余量，并会根据实际请求速度更新。"
+  failed: "加载未完成，可搜索已加载结果或重试。"
+  cancelled: "已取消加载，已获取的数据会保留。"
+  seconds: "${value} 秒"
+  minutes: "${value} 分钟"
+  continueSearch: "继续加载"
+pagedSearch:
+  mediaHint: "搜索标题或作者"
+  authorWorksHint: "搜索该作者的作品"
+  nameHint: "搜索名称"
+  noMatches: "没有匹配的结果。"
+  scopeLoaded: "已加载"
+  scopeAll: "整个列表"
+  all: "全量搜索"
+  loadedCount: "已加载 ${count} / ${total}"
+  noLoadedMatches: "已加载数据中没有匹配结果，可尝试全量搜索。"
+  noAllMatches: "完整列表中没有匹配结果。"
+  probing: "正在探测接口支持的最大分页大小…"
+  complete: "全量数据已就绪：${count} 项 · 每页 ${size} 条 · 共 ${rounds} 轮请求"
+  incomplete: "全量数据尚未加载完整，仍可搜索已加载结果。"
+  progress: "${current} / ${total} 项 · 每页 ${size} 条 · 请求 ${done} / 约 ${rounds} 轮 · 预计还需 ${time}"
+  longWait: "列表较大时可能需要等待很久。预估已增加等待余量，并会根据实际请求速度更新。"
+  failed: "加载未完成，可搜索已加载结果或重试。"
+  cancelled: "已取消加载，已获取的数据会保留。"
+  seconds: "${value} 秒"
+  minutes: "${value} 分钟"
+  continueSearch: "继续加载"
+poll:
+  title: "投票"
+  chooseThenVote: "选一个选项，再点「投票」"
+  vote: "投票"
+  voteIrreversible: "投出后不能修改"
+  youVoted: "你已投票"
+  totalVotes: "共 ${count} 票"
+  loginToVote: "登录后投票"
+  notFound: "这个投票已被删除"
+  loadFailed: "投票加载失败"
+  alreadyVoted: "你已经投过这个投票了"
+  voteFailed: "投票没有提交成功"
+  copyLink: "复制投票链接"
+  translateFailed: "投票翻译失败"
+frameInterp:
+  title: "补帧任务"
+  action: "补帧（生成 2 倍帧率版本）"
+  playInterpolated: "播放补帧版本"
+  playOriginal: "播放原视频"
+  deleteInterpolated: "同时删除补帧版本"
+  deleteInterpolatedDesc: "补帧后的视频文件和它的任务记录一起删除"
+  deleteInterpolatedOnly: "删除补帧版本"
+  deleteInterpolatedOnlyTitle: "删除补帧版本？"
+  deleteInterpolatedOnlyBody: "只删除补帧后的视频文件和它的任务记录，原视频保留不动。之后还可以重新补帧。"
+  interpolatedDeleted: "已删除补帧版本"
+  deleteInterpolatedFailed: "补帧版本没有删掉，文件可能正被占用或没有权限"
+  viewTasks: "查看补帧任务"
+  badge: "补帧"
+  fpsBadge: "${fps}帧"
+  specLine: "${width}×${height} · ${from} → ${to} 帧/秒"
+  runningDetail: "${percent}% · ${speed} 帧/秒"
+  preparing: "准备中…"
+  outputMissing: "补帧文件已不存在"
+  empty: "还没有补帧任务"
+  emptyHint: "在「本机文件」或「下载列表」里对视频选择「补帧」。"
+  clearFinished: "清除已结束的记录"
+  status:
+    pending: "排队中"
+    running: "处理中"
+    completed: "已完成"
+    failed: "失败"
+    cancelled: "已取消"
+  actions:
+    play: "播放"
+    cancel: "取消"
+    retry: "重试"
+    delete: "删除记录"
+    revealInFolder: "在文件夹中显示"
+  confirm:
+    cancelTitle: "取消这个任务？"
+    cancelContent: "已处理的进度会丢失，之后可以从头重试。"
+    deleteTitle: "删除这条记录？"
+    deleteContent: "原视频不受影响。"
+    deleteOutput: "同时删除补帧文件"
+    clearTitle: "清除已结束的记录？"
+    clearContent: "补帧文件保留在磁盘上，只移除记录。"
+    enqueueTitle: "加入补帧？"
+    enqueueAction: "开始补帧"
+    fpsUnit: "帧/秒"
+    saveNote: "另存为新文件，原视频保留不动"
+    resetTitle: "暂不支持断点续传，以下情况会从头开始："
+    resetBackground: "切到其他应用或锁屏"
+    resetClosed: "关闭应用，或应用被系统清理"
+  toast:
+    queued: "已加入补帧队列"
+    completed: "补帧完成：${title}"
+    failed: "补帧失败：${title}"
+  reject:
+    sourceMissing: "视频文件已不存在"
+    alreadyInterpolated: "这已经是补帧后的视频"
+    alreadyQueued: "该视频已在补帧队列中"
+    alreadyDone: "该视频已有补帧版本"
+    hdr: "暂不支持 HDR 视频"
+    resolutionTooLarge: "分辨率过高，无法补帧"
+    unreadable: "无法读取该视频"
+    noGpu: "未检测到可用的显卡（需要支持 Vulkan）"
+  error:
+    unknown: "出了点问题"
+    openInput: "无法打开视频"
+    noVideo: "文件里没有视频轨"
+    decoder: "视频解码失败"
+    hdrUnsupported: "暂不支持 HDR 视频"
+    noGpu: "未检测到可用的显卡"
+    model: "补帧模型加载失败，可尝试重新安装组件"
+    encoder: "没有可用的视频编码器"
+    openOutput: "无法创建输出文件"
+    write: "写入失败，可能是磁盘空间不足"
+    interpolate: "处理失败，可能是显存不足"
+    componentUnavailable: "补帧组件不可用"
+    interrupted: "应用关闭导致任务中断"
+    finalizeFailed: "成品文件保存失败"
+    sourceMissing: "视频文件已不存在"
+    backgrounded: "应用切到了后台，回到前台后会自动重新开始"
+    remoteUnreachable: "连不上处理补帧的电脑"
+    remoteUnauthorized: "电脑已撤销配对，请重新配对"
+    remoteRejected: "电脑没能处理这个视频"
+    remoteCancelled: "在电脑上被取消了"
+  notification:
+    title: "正在补帧"
+    titleWithQueue: "正在补帧 · ${count} 个排队"
+    waiting: "等待开始"
+  component:
+    unsupported: "此设备暂不支持补帧"
+  remote:
+    entry: "交给电脑补帧"
+    title: "局域网补帧"
+    preferRemote: "补帧交给电脑"
+    unpair: "取消配对"
+    unpairConfirm: "取消与「${name}」的配对？之后的补帧会在本机处理。"
+    myComputer: "我的电脑"
+    address: "地址"
+    nearby: "附近的电脑"
+    manualAdd: "手动输入地址"
+    addressHint: "例如 192.168.1.5:47821"
+    addressInvalid: "地址格式不对"
+    probeFailed: "这个地址上没有找到补帧服务"
+    pairTooMany: "试错次数太多，请稍等片刻，用电脑上新的配对码再试"
+    pairUnreachable: "连不上这台电脑"
+    pairError: "配对失败"
+    hostTitle: "局域网补帧服务"
+    hostStartFailed: "服务没能启动：${error}"
+    pairingCode: "配对码"
+    firewallHint: "手机搜不到这台电脑时，检查系统防火墙是否放行了本应用，或在手机上手动输入上面的地址。"
+    pairedDevices: "已配对的手机"
+    revoke: "撤销"
+    revokeConfirm: "撤销后「${name}」不能再把补帧交给这台电脑，需要重新配对。"
+    thisDevice: "本机"
+    online: "在线"
+    offline: "连不上"
+    troubleshoot: "搜不到电脑？"
+    checkSameWifi: "手机和电脑连同一个 Wi-Fi"
+    checkVpn: "关掉手机上的 VPN 或代理"
+    checkFirewall: "电脑防火墙放行本应用"
+    checkRouter: "路由器没开 AP 隔离，不是访客网络"
+    pairedAt: "配对于 ${time}"
+    copyAddress: "复制地址"
+    firstUseHostTitle: "让手机也能用这台电脑补帧？"
+    firstUseHostBody: "打开「局域网补帧服务」后，同一 Wi-Fi 下的手机可以把补帧交给这台电脑来算，比在手机上快得多。之后可以在「设置 › 局域网补帧」里随时关掉。"
+    firstUseHostAction: "打开服务"
+    firstUseNotNow: "暂不"
+    firstUseClientTitle: "交给电脑补帧？"
+    firstUseClientBody: "在手机上补帧很慢，一段视频可能要算很久。如果同一 Wi-Fi 下有一台装了本应用的电脑，可以让它来算。"
+    firstUseClientLocal: "在手机上补帧"
+    firstUseClientConnect: "连接电脑"
+    checkDesktopService: "在电脑上打开本应用，进入「设置 › 局域网补帧」，打开「局域网补帧服务」"
+    hostHelpTitle: "这个页面是做什么的？"
+    hostHelpWhat: "让同一个 Wi-Fi 下的手机把补帧任务交给这台电脑：电脑算得快，手机不发烫也不耗电。"
+    hostHelpStep1: "在这里打开「局域网补帧服务」"
+    hostHelpStep2: "在手机上进入「设置 › 局域网补帧」，点这台电脑，输入这里显示的配对码"
+    hostHelpStep3: "之后手机发起的补帧会在这台电脑上跑，完成后手机自动取回成品"
+    hostHelpKeepOpen: "处理期间让本应用保持运行；手机和电脑要连同一个 Wi-Fi"
+    fromDevice: "来自 ${name}"
+    uploading: "正在传到电脑 · ${percent}%"
+    queued: "在电脑上排队 · 前面还有 ${count} 个"
+    remotePreparing: "电脑准备中…"
+    processing: "电脑处理中 · ${percent}% · ${speed} 帧/秒"
+    downloading: "正在取回 · ${percent}%"
+tagsPromo:
+  line: "标签太少？管理标签麻烦？推荐作者试试我们的网页插件"
+  title: "让作者更方便地打标签"
+  tagline: "给创作者的 Iwara 网页端增强 · 电脑浏览器使用"
+  intro: "把它推荐给作者，作者给作品挑标签、整理标签都会省事很多。"
+  fTags: "多语言标签选择"
+  fPublish: "分步发布"
+  fDrafts: "草稿与模板"
+  fWall: "作品管理墙"
+  open: "查看插件"
+userRole:
+  user: "普通用户"
+  current: "当前身份"
+  limitedCan: "可以发评论、论坛帖和回复，也能上传作品"
+  limitedReview: "发出的内容要先经版主审核：几分钟到几天不等"
+  limitedPromote: "升级看的是评论和论坛回复：通过审核的够多后自动升为普通用户，不是靠上传视频或图库"
+  limitedBanned: "曾被封禁的账号会降到这里，且不会自动升级"
+  restrictedBasic: "只能使用网站最基础的功能"
+  restrictedNoInteract: "不能与其他用户有任何互动"
+  restrictedWho: "用于被封禁的账号或特殊情况"
+  admin: "管理员"
+  adminDesc: "可以使用网站的全部功能。"
+  officer: "管理官"
+  officerDesc: "可以管理网站页面和规则等后台功能，并拥有最高级别的处理权限。"
+  moderator: "版主"
+  moderatorDesc: "负责基础的社区管理：封禁用户、编辑或删除用户发布的内容。"
+  janitor: "社区助理"
+  janitorDesc: "可以访问一般人看不到的页面（如私密视频、管理面板），并能发出警告；同时享有高级会员的全部权益。"
+  limited: "受限用户"
+  restricted: "限制用户"
+donate:
+  button: "打赏"
+  title: "支持 ${name}"
+  lead: "Iwara 上的打赏用站内货币 Wura 完成，需要到网页端操作。"
+  step1Title: "准备 Wura"
+  step1: "在 Iwara 商店购买 Wura 兑换券，兑换码会发到邮箱"
+  step2Title: "兑换到钱包"
+  step2: "在网页端兑换兑换码，余额会出现在你的钱包里"
+  step3Title: "在主页上打赏"
+  step3: "打开 ${name} 的主页，点「捐」，填好数量和留言即可"
+  whatIsWura: "什么是 Wura？"
+  loadFailed: "说明没加载出来，可以先去网页端看看"
+  openWeb: "去网页端打赏"
+  whyOnlySome: "为什么有的作者有这个按钮，有的没有？只有加入了 Iwara「${program}」的作者才能收打赏，所以按钮只出现在他们的视频、图库和主页上。"
+  programName: "创作者计划"
+tagPicker:
+  title: "标签"
+  searchHint: "搜索标签"
+  clearSearch: "清空搜索"
+  translatedShort: "译"
+  originalShort: "原"
+  showTranslated: "显示译名"
+  showOriginal: "显示原名"
+  browseAll: "浏览全部标签"
+  browseByGroup: "按分组浏览"
+  back: "返回"
+  close: "关闭"
+  recommended: "推荐"
+  allGroups: "全部分组"
+  searchTitle: "搜索"
+  noMatch: "没有匹配的标签"
+  unknownTag: "未收录"
+  exclude: "排除"
+  toInclude: "改为包含"
+  toExclude: "改为排除"
+  select: "选中"
+  deselect: "取消选中"
+  removeTag: "移除 ${name}"
+  modeAll: "全部"
+  modeAny: "任一"
+  modeLabel: "多个标签的匹配方式"
+  clear: "清空"
+  cancel: "取消"
+  apply: "应用"
+  done: "完成"
+  selectedCount: "已选 ${n} 个"
+  limitUsed: "已用 ${used} / ${limit}"
+  limitReached: "最多 ${limit} 个"
+  alreadyListed: "已在名单里"
+  sameAs: "同 ${name}"
+  otherBlock: "其他"
+  drillInto: "${name} 下的 ${n} 个标签"
+  toc: "本页目录"
+  needCategory: "选一个分类"
+  home:
+    pool: "常用"
+    recent: "最近"
+    used: "用过"
+    sens: "敏感"
+    folderTop: "夹内标签"
+    hot: "热门"
+    mine: "我的常用"
+  work:
+    characters: "角色"
+    sequels: "分部 · 续作"
+    others: "其他"
+  display:
+    actions: "标签操作"
+    watch: "看视频"
+    favorite: "常用"
+    block: "屏蔽"
+    copy: "复制"
+    watchTag: "看「${name}」的视频"
+    addFavorite: "加入常用"
+    removeFavorite: "移出常用"
+    blockTag: "屏蔽这个标签"
+    copyId: "复制原名"
+    copied: "已复制 ${id}"
+  manage:
+    blockTitle: "屏蔽标签"
+    add: "加入"
+    replaceTitle: "换一个标签"
+    replace: "替换"
+    details: "详情"
+    unblockTag: "取消屏蔽这个标签"
+  groups(map):
+    work: "作品"
+    character: "角色"
+    music: "音乐"
+    genre: "题材"
+    appearance: "外观"
+    outfit: "服装"
+    adult: "成人"
+    creator: "作者"
+    format: "规格"
+    category: "分类"
+    other: "其他"
+  subs(map):
+    work_game: "游戏"
+    work_anime_manga: "动漫"
+    work_vtuber: "VTuber"
+    work_vocal_synth: "虚拟歌手"
+    work_film_tv: "影视"
+    work_other: "其他"
+    character_game: "游戏"
+    character_anime_manga: "动漫"
+    character_vtuber: "VTuber"
+    character_vocal_synth: "虚拟歌手"
+    character_film_tv: "影视"
+    character_original: "原创"
+    character_other: "其他"
+    music_song: "歌曲"
+    music_artist: "歌手 · 组合"
+    appearance_hair_eyes: "发色 · 瞳色"
+    appearance_body: "身材"
+    appearance_species: "种族 · 兽耳"
+    appearance_other: "其他"
+    outfit_swimwear: "泳装"
+    outfit_underwear: "内衣"
+    outfit_uniform: "制服"
+    outfit_traditional: "传统服饰"
+    outfit_costume: "角色服"
+    outfit_accessory: "配饰"
+    outfit_exposure: "着装状态"
+    outfit_other: "其他"
+    act_sex: "性爱"
+    act_oral: "口"
+    act_anal: "后庭"
+    act_masturbation: "自慰"
+    act_toy: "道具"
+    act_group: "多人"
+    act_position: "体位"
+    act_other: "其他行为"
+    fetish_relationship: "关系"
+    fetish_domination: "支配"
+    fetish_body: "身体"
+    fetish_fluid: "体液"
+    fetish_monster: "异种"
+    fetish_other: "其他癖好"
+    genre_dance: "舞蹈"
+    genre_story: "剧情"
+    genre_music_video: "MV · 翻跳"
+    genre_animation: "画风 · 动画"
+    genre_parody: "恶搞"
+    genre_setting: "场景 · 节日"
+    genre_other: "其他"
+    format_quality: "画质"
+    format_orientation: "画幅"
+    format_camera: "镜头 · 视角"
+    format_vr: "VR"
+    format_tool: "工具"
+    format_other: "其他"

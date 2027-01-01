@@ -1,22 +1,68 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart'; // 新增
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:i_iwara/app/services/app_service.dart';
-import '../../../../../../utils/proxy/proxy_util.dart';
+import 'package:i_iwara/app/services/xr_immersive_service.dart';
 import '../../../../../routes/app_router.dart';
-import '../../../settings/widgets/player_settings_widget.dart';
-import 'video_gesture_guide.dart';
+import 'player_settings_drawer.dart';
+import 'player_icon.dart';
 import 'toolbar_fade_visibility.dart';
-import '../../../settings/widgets/proxy_setting_widget.dart';
 import '../../controllers/my_video_state_controller.dart';
 import '../../../../../../i18n/strings.g.dart' as slang;
-import 'package:floating/floating.dart';
 import 'package:battery_plus/battery_plus.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:network_info_plus/network_info_plus.dart';
 import 'package:i_iwara/app/services/config_service.dart';
+import 'package:i_iwara/common/enums/media_enums.dart';
 import '../../../../../../common/anime4k_presets.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_menu.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
+import 'vr/vr_format_menu.dart';
+
+/// 顶部工具栏高度（窗口态）。设计常量，不是测量值，但必须只存在这一份 ——
+/// 任何要相对工具栏定位的图层都从这里取，否则改一处漏一处。
+const double kPlayerTopToolbarHeight = 48.0;
+
+/// 顶部工具栏高度（全屏态）。
+const double kPlayerTopToolbarHeightFullscreen = 60.0;
+
+/// 工具栏本体从播放器栈的 y=0 起画、高度就是本值，所以它的下边缘在 Stack 坐标
+/// 系里恰好等于本值（状态栏那一条由 [PlayerTopScrimStrip] 在栈**外面**补）。
+double playerTopToolbarHeight(bool isFullScreen) =>
+    isFullScreen ? kPlayerTopToolbarHeightFullscreen : kPlayerTopToolbarHeight;
+
+/// 顶部遮罩最深处那档黑。[TopToolbar] 与 [PlayerTopScrimStrip] 是同一层遮罩的
+/// 两半，必须共用这一个值，否则接缝处会出现一道台阶。
+const int kPlayerTopScrimAlpha = 179;
+
+/// 状态栏那一条的遮罩 —— 顶部遮罩的**上半截**。
+///
+/// ⛔ 它不能由 [TopToolbar] 自己画（试过，画不到）。工具栏住在播放器栈那只
+/// `Stack` 里，而栈的坐标原点已经在状态栏**下面**（外层 `Container` 带
+/// `padding.top = 状态栏`）；负坐标那一段会被 `Stack` 默认的 `Clip.hardEdge`
+/// 整只裁掉。
+///
+/// 2026-08-30 真机取证（OnePlus Pad，剧院模式开）：状态栏那条是 (13,10,18)，
+/// 紧挨着的工具栏顶是 (4,3,5)，中间一条清清楚楚的接缝——用户报的「状态栏位置
+/// 看不到阴影」就是它。剧院模式下那一条是**亮的模糊封面**，接缝尤其显眼。
+///
+/// 所以这一半画在播放器栈**外面**、与剧院背景同级，跟着工具栏同一条动画淡入
+/// 淡出。
+class PlayerTopScrimStrip extends StatelessWidget {
+  const PlayerTopScrimStrip({super.key, required this.animation});
+
+  final AnimationController animation;
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: ToolbarFadeVisibility(
+        animation: animation,
+        child: ColoredBox(color: Colors.black.withAlpha(kPlayerTopScrimAlpha)),
+      ),
+    );
+  }
+}
 
 class TopToolbar extends StatefulWidget {
   final MyVideoStateController myVideoStateController;
@@ -34,7 +80,6 @@ class TopToolbar extends StatefulWidget {
 
 class _TopToolbarState extends State<TopToolbar> {
   Timer? _timeTimer;
-  Timer? _wifiSignalTimer;
   DateTime _currentTime = DateTime.now();
 
   final Battery _battery = Battery();
@@ -60,12 +105,14 @@ class _TopToolbarState extends State<TopToolbar> {
     _initializeTime();
     _initializeBattery();
     _initializeConnectivity();
+    // 沉浸空间的可用性只随「进/出沉浸空间」变化，进播放器时刷一次就够。
+    // 非 XR 设备上这条会因为通道未注册而直接返回 false，不会有额外开销。
+    Get.find<XrImmersiveService>().refreshAvailability();
   }
 
   @override
   void dispose() {
     _timeTimer?.cancel();
-    _wifiSignalTimer?.cancel();
     _batterySubscription?.cancel();
     _connectivitySubscription?.cancel();
     super.dispose();
@@ -73,13 +120,15 @@ class _TopToolbarState extends State<TopToolbar> {
 
   void _initializeTime() {
     _currentTime = DateTime.now();
-    // 每秒更新一次时间
+    // 每秒看一眼，但只在「分钟」变了的时候才重建：显示的是 HH:mm，而这里的
+    // setState 重建的是整条顶栏（十来个按钮），顶栏淡出后子树也还挂着。
     _timeTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (mounted) {
-        setState(() {
-          _currentTime = DateTime.now();
-        });
+      if (!mounted) return;
+      final now = DateTime.now();
+      if (now.minute == _currentTime.minute && now.hour == _currentTime.hour) {
+        return;
       }
+      setState(() => _currentTime = now);
     });
   }
 
@@ -124,19 +173,10 @@ class _TopToolbarState extends State<TopToolbar> {
         }
       });
 
-      // 定期更新 WiFi 信号强度（如果是 WiFi）
-      _wifiSignalTimer?.cancel();
-      _wifiSignalTimer = Timer.periodic(const Duration(seconds: 5), (
-        timer,
-      ) async {
-        if (!mounted) {
-          timer.cancel();
-          return;
-        }
-        if (_connectivityResult == ConnectivityResult.wifi) {
-          await _updateWifiSignalStrength();
-        }
-      });
+      // 这里原来有一只 5 秒一跳的定时器去「刷新 WiFi 信号强度」，可
+      // [_updateWifiSignalStrength] 拿不到真实数值，每次只是把它重新设成 null 再
+      // setState——连着 WiFi 看视频时，每 5 秒白白重建一次整条顶栏。等真有信号
+      // 强度的来源了再把轮询加回来。
     } catch (_) {
       // 忽略异常，保持默认 none 状态
     }
@@ -156,12 +196,10 @@ class _TopToolbarState extends State<TopToolbar> {
 
         // 由于 network_info_plus 不直接提供信号强度，我们这里先设置为 null
         // 如果需要真实的信号强度，可能需要使用平台特定的代码
-        if (mounted) {
-          setState(() {
-            // 暂时设置为 null，表示不支持
-            // 如果有实际的信号强度 API，在这里设置
-            _wifiSignalStrength = null;
-          });
+        // 暂时恒为 null（表示不支持）；值没变就不 setState。
+        // 如果有实际的信号强度 API，在这里设置。
+        if (mounted && _wifiSignalStrength != null) {
+          setState(() => _wifiSignalStrength = null);
         }
       }
     } catch (_) {
@@ -210,83 +248,37 @@ class _TopToolbarState extends State<TopToolbar> {
     return '$hour:$minute';
   }
 
-  // --- SVG 构建逻辑开始 ---
-
   /// 根据时间段获取时间图标
   Widget _buildTimeIcon(DateTime time) {
     final hour = time.hour;
 
-    IconData iconData;
+    PlayerSymbol iconData;
     if (hour >= 6 && hour < 11) {
       // Morning
-      iconData = Icons.wb_twilight;
+      iconData = PlayerSymbol.sunrise;
     } else if (hour >= 11 && hour < 17) {
       // Day
-      iconData = Icons.wb_sunny_outlined;
+      iconData = PlayerSymbol.sun;
     } else if (hour >= 17 && hour < 19) {
       // Evening
-      iconData = Icons.wb_twilight;
+      iconData = PlayerSymbol.sunrise;
     } else {
       // Night
-      iconData = Icons.nights_stay_outlined;
+      iconData = PlayerSymbol.moon;
     }
 
-    return Icon(iconData, color: Colors.white, size: 16);
+    return PlayerIcon(iconData, color: Colors.white, size: 16);
   }
 
-  /// 动态构建电池 SVG
-  Widget _buildBatterySvg(int level, BatteryState state) {
-    // 确定颜色
-    Color batteryColor = Colors.white;
-    bool isCharging =
+  Widget _buildBatteryIcon(int level, BatteryState state) {
+    final isCharging =
         state == BatteryState.charging || state == BatteryState.full;
-
-    if (isCharging) {
-      batteryColor = const Color(0xFF4CAF50); // 充电中显示绿色
-    } else if (level <= 20) {
-      batteryColor = const Color(0xFFF44336); // 低电量显示红色
-    }
-
-    // 将 Color 转换为 Hex String for SVG
-    final int argb =
-        (batteryColor.a * 255).toInt() << 24 |
-        (batteryColor.r * 255).toInt() << 16 |
-        (batteryColor.g * 255).toInt() << 8 |
-        (batteryColor.b * 255).toInt();
-    String colorHex = '#${argb.toRadixString(16).padLeft(8, '0').substring(2)}';
-
-    // 计算内部矩形的宽度
-    // 电池外框从 x=5 到 x=19，宽度为 14
-    // 考虑到 stroke-width=1.5，实际内部可用区域从 x=6.5 到 x=17.5，宽度为 11
-    // 填充矩形从 x=6.5 开始，最大宽度为 11
-    const double maxFillWidth = 11.0;
-    double fillWidth = (level / 100.0) * maxFillWidth;
-    if (fillWidth < 0) fillWidth = 0;
-    if (fillWidth > maxFillWidth) fillWidth = maxFillWidth;
-
-    // SVG 字符串
-    String svgString =
-        '''
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- 电池外框 -->
-        <path d="M17 6H7C5.89543 6 5 6.89543 5 8V16C5 17.1046 5.89543 18 7 18H17C18.1046 18 19 17.1046 19 16V8C19 6.89543 18.1046 6 17 6Z" stroke="$colorHex" stroke-width="1.5"/>
-        <!-- 电池正极头 -->
-        <path d="M20 10V14" stroke="$colorHex" stroke-width="1.5" stroke-linecap="round"/>
-        
-        <!-- 电量填充 -->
-        <rect x="6.5" y="7.5" width="$fillWidth" height="9" rx="0.5" fill="$colorHex"/>
-        
-        ${isCharging ?
-              // 充电闪电图标 (居中覆盖)
-              '''<path d="M11 15L13.5 10H10.5L13 7" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="white"/>''' : ''}
-      </svg>
-    ''';
-
-    return SvgPicture.string(
-      svgString,
-      width: 24,
-      height: 14, // 稍微压扁一点适应工具栏，或者保持比例
-    );
+    final color = isCharging
+        ? const Color(0xFF4CAF50)
+        : level <= 20
+        ? const Color(0xFFF44336)
+        : Colors.white;
+    return PlayerBatteryIcon(level: level, charging: isCharging, color: color);
   }
 
   /// 判断是否应该显示网络状态
@@ -298,109 +290,34 @@ class _TopToolbarState extends State<TopToolbar> {
         _connectivityResult == ConnectivityResult.none;
   }
 
-  /// 网络状态图标（不显示文本）
+  /// 与播放控制共用圆角符号，状态槽位仍保持 20 × 16。
   Widget _buildNetworkStatus() {
-    // 根据网络类型返回对应的 SVG 图标
-    switch (_connectivityResult) {
-      case ConnectivityResult.wifi:
-        return _buildWifiIcon();
-      case ConnectivityResult.mobile:
-        return _buildMobileNetworkIcon();
-      case ConnectivityResult.ethernet:
-        return _buildEthernetIcon();
-      case ConnectivityResult.none:
-        // 无网络显示红色的断网图标
-        return _buildNoNetworkIcon();
-      // 其他类型（vpn, bluetooth, other）不显示
-      default:
-        return const SizedBox.shrink();
-    }
+    final symbol = switch (_connectivityResult) {
+      ConnectivityResult.wifi => PlayerSymbol.wifi,
+      ConnectivityResult.mobile => PlayerSymbol.cellular,
+      ConnectivityResult.ethernet => PlayerSymbol.ethernet,
+      ConnectivityResult.none => PlayerSymbol.wifiOff,
+      _ => null,
+    };
+    if (symbol == null) return const SizedBox.shrink();
+    return SizedBox(
+      width: 20,
+      height: 16,
+      child: PlayerIcon(
+        symbol,
+        size: 16,
+        color: _connectivityResult == ConnectivityResult.none
+            ? const Color(0xFFF44336)
+            : Colors.white,
+      ),
+    );
   }
-
-  /// WiFi 图标（带信号强度）
-  Widget _buildWifiIcon() {
-    // WiFi 图标 - 简洁的扇形信号设计
-    // 由于 network_info_plus 不提供信号强度，我们显示满信号的 WiFi 图标
-    const String svgString = '''
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- WiFi 信号波纹 - 3层 -->
-        <path d="M12 18C12.5523 18 13 17.5523 13 17C13 16.4477 12.5523 16 12 16C11.4477 16 11 16.4477 11 17C11 17.5523 11.4477 18 12 18Z" fill="white"/>
-        <path d="M9.17 14.83C9.95639 14.0436 11.0217 13.5977 12.135 13.5977C13.2483 13.5977 14.3136 14.0436 15.1 14.83" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M6.34 12C7.90609 10.4339 10.0261 9.55664 12.235 9.55664C14.4439 9.55664 16.5639 10.4339 18.13 12" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M3.51 9.17C5.85609 6.82391 9.08174 5.50391 12.455 5.50391C15.8283 5.50391 19.0539 6.82391 21.4 9.17" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-      </svg>
-    ''';
-
-    return SvgPicture.string(svgString, width: 20, height: 16);
-  }
-
-  /// 移动网络图标（统一样式）
-  Widget _buildMobileNetworkIcon() {
-    // 移动网络信号塔图标
-    const String svgString = '''
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- 信号塔主体 -->
-        <path d="M12 4L9 9H15L12 4Z" fill="white"/>
-        <rect x="11" y="9" width="2" height="11" fill="white"/>
-        <!-- 左侧信号波 -->
-        <path d="M7 11C8.5 11 9 12 9 13" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
-        <path d="M5 9C7.5 9 8.5 11 8.5 13" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
-        <!-- 右侧信号波 -->
-        <path d="M17 11C15.5 11 15 12 15 13" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
-        <path d="M19 9C16.5 9 15.5 11 15.5 13" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
-        <!-- 底座 -->
-        <rect x="9" y="20" width="6" height="1.5" rx="0.5" fill="white"/>
-      </svg>
-    ''';
-
-    return SvgPicture.string(svgString, width: 20, height: 16);
-  }
-
-  /// 宽带（以太网）图标
-  Widget _buildEthernetIcon() {
-    // 以太网接口图标
-    const String svgString = '''
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- 网线接口外框 -->
-        <rect x="4" y="8" width="16" height="10" rx="1.5" stroke="white" stroke-width="1.5"/>
-        <!-- 接口卡槽 -->
-        <rect x="7" y="11" width="2" height="4" rx="0.5" fill="white"/>
-        <rect x="11" y="11" width="2" height="4" rx="0.5" fill="white"/>
-        <rect x="15" y="11" width="2" height="4" rx="0.5" fill="white"/>
-        <!-- 网线 -->
-        <path d="M10 8V5H14V8" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M10 5H14" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-      </svg>
-    ''';
-
-    return SvgPicture.string(svgString, width: 20, height: 16);
-  }
-
-  /// 无网络图标
-  Widget _buildNoNetworkIcon() {
-    // 断网图标 - WiFi + 斜线
-    const String svgString = '''
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- WiFi 信号（半透明） -->
-        <path d="M12 18C12.5523 18 13 17.5523 13 17C13 16.4477 12.5523 16 12 16C11.4477 16 11 16.4477 11 17C11 17.5523 11.4477 18 12 18Z" fill="#F44336" opacity="0.5"/>
-        <path d="M9.17 14.83C9.95639 14.0436 11.0217 13.5977 12.135 13.5977C13.2483 13.5977 14.3136 14.0436 15.1 14.83" stroke="#F44336" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
-        <path d="M6.34 12C7.90609 10.4339 10.0261 9.55664 12.235 9.55664C14.4439 9.55664 16.5639 10.4339 18.13 12" stroke="#F44336" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
-        <!-- 斜线表示断网 -->
-        <line x1="4" y1="20" x2="20" y2="4" stroke="#F44336" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    ''';
-
-    return SvgPicture.string(svgString, width: 20, height: 16);
-  }
-
-  // --- SVG 构建逻辑结束 ---
 
   @override
   Widget build(BuildContext context) {
     final t = slang.Translations.of(context);
-    final double statusBarHeight = MediaQuery.of(context).padding.top;
     final bool isFullScreen = widget.currentScreenIsFullScreen;
-    final double toolbarHeight = isFullScreen ? 60.0 : 48.0;
+    final double toolbarHeight = playerTopToolbarHeight(isFullScreen);
     final double iconSize = isFullScreen ? 24.0 : 20.0;
     final double fontSize = isFullScreen ? 18.0 : 14.0;
 
@@ -411,11 +328,14 @@ class _TopToolbarState extends State<TopToolbar> {
         onEnter: (_) => widget.myVideoStateController.setToolbarHovering(true),
         onExit: (_) => widget.myVideoStateController.setToolbarHovering(false),
         child: Container(
-          height: toolbarHeight + statusBarHeight,
-          padding: EdgeInsets.only(top: statusBarHeight),
+          // 只画自己这一段：状态栏那一条在栈外面（[PlayerTopScrimStrip]）。
+          height: toolbarHeight,
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [Colors.black.withAlpha(179), Colors.transparent],
+              colors: [
+                Colors.black.withAlpha(kPlayerTopScrimAlpha),
+                Colors.transparent,
+              ],
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
             ),
@@ -427,704 +347,406 @@ class _TopToolbarState extends State<TopToolbar> {
               ),
             ],
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              // 左侧部分
-              Expanded(
+          // ⛔ 竖屏手机（360dp 宽）上这排钮原本摆不下：默认 IconButton 是
+          // 48dp 的方框套 20dp 图标，一边空着 14dp，左二右五共七枚就吃掉
+          // 336dp，标题只剩 24dp——真机上被压成「R⋯」。所以窄屏换成贴合
+          // 图标的紧凑框：命中区仍是整枚方框，只是不再摊那圈空白。
+          //
+          // 收在 IconButtonTheme 里而不是逐枚传参，是因为这排钮里有
+          // [PlaybackHandoffButton]、Anime4K 这些自带 IconButton 的独立
+          // 组件——逐枚改必然漏，主题一挂就全跟着走。
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final compact = constraints.maxWidth < 480;
+              final double box = compact ? 36 : 48;
+              return IconButtonTheme(
+                data: IconButtonThemeData(
+                  style: IconButton.styleFrom(
+                    minimumSize: Size.square(box),
+                    // 图标之外只留下必要的呼吸位；48dp 那档仍走 Material 默认。
+                    padding: EdgeInsets.all((box - iconSize) / 2),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                ),
                 child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    IconButton(
-                      tooltip: t.common.back,
-                      icon: Icon(
-                        Icons.arrow_back,
-                        color: Colors.white,
-                        size: iconSize,
-                      ),
-                      onPressed: () {
-                        if (isFullScreen) {
-                          widget.myVideoStateController.exitFullscreen();
-                        } else if (widget
-                            .myVideoStateController
-                            .isDesktopAppFullScreen
-                            .value) {
-                          // 应用内全屏下，返回键先退出应用内全屏，而不是关闭页面
-                          widget
+                    // 左侧部分
+                    Expanded(
+                      child: Row(
+                        children: [
+                          IconButton(
+                            tooltip: t.common.back,
+                            icon: PlayerIcon(
+                              PlayerSymbol.back,
+                              color: Colors.white,
+                              size: iconSize,
+                            ),
+                            onPressed: () {
+                              if (isFullScreen) {
+                                widget.myVideoStateController.exitFullscreen();
+                              } else if (widget
                                   .myVideoStateController
                                   .isDesktopAppFullScreen
-                                  .value =
-                              false;
-                          Get.find<AppService>().showSystemUI();
-                        } else {
-                          AppService.tryPop();
-                        }
-                      },
-                    ),
-                    if (!isFullScreen &&
-                        !widget
-                            .myVideoStateController
-                            .isDesktopAppFullScreen
-                            .value)
-                      IconButton(
-                        tooltip: t.videoDetail.home,
-                        icon: Icon(
-                          Icons.home,
-                          color: Colors.white,
-                          size: iconSize,
-                        ),
-                        onPressed: () {
-                          appRouter.go('/');
-                        },
-                      ),
-                    Expanded(
-                      child: Obx(
-                        () => Text(
-                          widget
-                                  .myVideoStateController
-                                  .videoInfo
-                                  .value
-                                  ?.title ??
-                              t.videoDetail.videoPlayer,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: fontSize,
+                                  .value) {
+                                // 应用内全屏下，返回键先退出应用内全屏，而不是关闭页面
+                                widget
+                                        .myVideoStateController
+                                        .isDesktopAppFullScreen
+                                        .value =
+                                    false;
+                                Get.find<AppService>().showSystemUI();
+                              } else {
+                                AppService.tryPop();
+                              }
+                            },
                           ),
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              // 中间:[状态信息]全屏模式下显示时间、电量、网络状态
-              if (isFullScreen &&
-                  !((GetPlatform.isAndroid || GetPlatform.isIOS) &&
-                      MediaQuery.of(context).orientation ==
-                          Orientation.portrait))
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 6,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.black12,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      // 系统时间 (带动态 Icon)
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          _buildTimeIcon(_currentTime),
-                          const SizedBox(width: 6),
-                          Text(
-                            _formatTime(_currentTime),
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              fontFamily: 'RobotoMono',
+                          if (!isFullScreen &&
+                              !widget
+                                  .myVideoStateController
+                                  .isDesktopAppFullScreen
+                                  .value)
+                            IconButton(
+                              tooltip: t.videoDetail.home,
+                              icon: PlayerIcon(
+                                PlayerSymbol.home,
+                                color: Colors.white,
+                                size: iconSize,
+                              ),
+                              // 回到「视频」那一类的首页页签：从订阅进来的落回订阅的
+                              // 视频半边，其余（社区 / 图库 / 视频栏）落回视频栏。
+                              onPressed: () => goHomeForMedia(MediaType.VIDEO),
+                            ),
+                          Expanded(
+                            child: Obx(
+                              () => Text(
+                                widget
+                                        .myVideoStateController
+                                        .videoInfo
+                                        .value
+                                        ?.title ??
+                                    t.videoDetail.videoPlayer,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: fontSize,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 1,
+                              ),
                             ),
                           ),
                         ],
                       ),
-                      // 分隔符
-                      if (_batterySupported) ...[
-                        const SizedBox(width: 8),
-                        Container(width: 1, height: 12, color: Colors.white24),
-                        const SizedBox(width: 8),
-                      ],
-                      // 电量显示 (SVG 动态构建)
-                      if (_batterySupported) ...[
-                        Row(
+                    ),
+
+                    // 中间:[状态信息]全屏模式下显示时间、电量、网络状态
+                    if (isFullScreen &&
+                        !((GetPlatform.isAndroid || GetPlatform.isIOS) &&
+                            MediaQuery.of(context).orientation ==
+                                Orientation.portrait))
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.black12,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            _buildBatterySvg(_batteryLevel, _batteryState),
-                            const SizedBox(width: 6),
-                            Text(
-                              '$_batteryLevel%',
-                              style: TextStyle(
-                                color: (_batteryState == BatteryState.charging)
-                                    ? const Color(0xFF4CAF50)
-                                    : (_batteryLevel <= 20
-                                          ? const Color(0xFFF44336)
-                                          : Colors.white),
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                              ),
+                            // 系统时间 (带动态 Icon)
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                _buildTimeIcon(_currentTime),
+                                const SizedBox(width: 6),
+                                Text(
+                                  _formatTime(_currentTime),
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                    fontFamily: 'RobotoMono',
+                                  ),
+                                ),
+                              ],
                             ),
+                            // 分隔符
+                            if (_batterySupported) ...[
+                              const SizedBox(width: 8),
+                              Container(
+                                width: 1,
+                                height: 12,
+                                color: Colors.white24,
+                              ),
+                              const SizedBox(width: 8),
+                            ],
+                            // 电量显示
+                            if (_batterySupported) ...[
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  _buildBatteryIcon(
+                                    _batteryLevel,
+                                    _batteryState,
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    '$_batteryLevel%',
+                                    style: TextStyle(
+                                      color:
+                                          (_batteryState ==
+                                              BatteryState.charging)
+                                          ? const Color(0xFF4CAF50)
+                                          : (_batteryLevel <= 20
+                                                ? const Color(0xFFF44336)
+                                                : Colors.white),
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                            // 电量与网络之间的分隔
+                            if (_shouldShowNetworkStatus()) ...[
+                              const SizedBox(width: 8),
+                              Container(
+                                width: 1,
+                                height: 12,
+                                color: Colors.white24,
+                              ),
+                              const SizedBox(width: 8),
+                            ],
+                            // 网络状态
+                            if (_shouldShowNetworkStatus())
+                              _buildNetworkStatus(),
                           ],
                         ),
-                      ],
-                      // 电量与网络之间的分隔
-                      if (_shouldShowNetworkStatus()) ...[
-                        const SizedBox(width: 8),
-                        Container(width: 1, height: 12, color: Colors.white24),
-                        const SizedBox(width: 8),
-                      ],
-                      // 网络状态
-                      if (_shouldShowNetworkStatus()) _buildNetworkStatus(),
-                    ],
-                  ),
-                ),
+                      ),
 
-              // 右侧部分
-              Row(
-                children: [
-                  if (!GetPlatform.isWeb &&
-                      !GetPlatform.isLinux &&
-                      !widget.myVideoStateController.isLocalVideoMode)
-                    IconButton(
-                      tooltip: t.videoDetail.cast.dlnaCast,
-                      icon: Icon(
-                        Icons.cast,
-                        color: Colors.white,
-                        size: iconSize,
-                      ),
-                      onPressed: () =>
-                          widget.myVideoStateController.showDlnaCastDialog(),
-                    ),
-                  if (GetPlatform.isAndroid)
-                    IconButton(
-                      tooltip: t.videoDetail.pipMode,
-                      icon: Icon(
-                        Icons.picture_in_picture_alt,
-                        color: Colors.white,
-                        size: iconSize,
-                      ),
-                      onPressed: () async {
-                        final floating = Floating();
-                        if (await floating.isPipAvailable) {
-                          final status = await floating.pipStatus;
-                          if (status == PiPStatus.disabled ||
-                              status == PiPStatus.automatic) {
-                            if (isFullScreen) {
-                              AppService.tryPop();
-                            }
-                            if (widget
-                                .myVideoStateController
-                                .isDesktopAppFullScreen
-                                .value) {
-                              widget
-                                      .myVideoStateController
-                                      .isDesktopAppFullScreen
-                                      .value =
-                                  false;
-                            }
-                            widget.myVideoStateController.enterPiPMode();
-                          } else if (status == PiPStatus.enabled) {
-                            widget.myVideoStateController.exitPiPMode();
+                    // 右侧部分
+                    Row(
+                      children: [
+                        // 「进入影院」：把当前视频交给 XR 沉浸空间，作为独立的空间对象呈现
+                        // （平面片走幕布，180/360 走球幕，配空间化控制条），而不是继续画在
+                        // 这块 2D 面板里。
+                        //
+                        // ⛔ 露出条件只问「沉浸场景在不在」，**不问设备是不是 Quest**：
+                        // standard 变体根本不注册这条通道，可用性天然为 false；
+                        // 而 Quest 上应用也可能处在普通 2D 面板形态（场景没起来），
+                        // 那时同样不该露出。
+                        Obx(() {
+                          if (!Get.find<XrImmersiveService>().available.value) {
+                            return const SizedBox.shrink();
                           }
-                        }
-                      },
+                          return IconButton(
+                            tooltip: slang.t.vrFormat.playInSpace,
+                            icon: PlayerIcon(
+                              PlayerSymbol.theater,
+                              color: Colors.white,
+                              size: iconSize,
+                            ),
+                            onPressed: _presentInImmersiveSpace,
+                          );
+                        }),
+                        // 「换个方式放」：一枚钮吐出两条路——交给本机其它播放器，或者
+                        // 换一套几何（VR 180/360、左右 3D）在这儿放。合成一枚的理由
+                        // （语义同类 + 顶栏宽度）见 [PlaybackHandoffButton] 的类文档。
+                        // 摆在投屏旁边是因为语义再同类不过：都是「不这么放」。
+                        PlaybackHandoffButton(
+                          controller: widget.myVideoStateController,
+                          iconSize: iconSize,
+                        ),
+                        if (!GetPlatform.isWeb &&
+                            !GetPlatform.isLinux &&
+                            !widget.myVideoStateController.isLocalVideoMode)
+                          Obx(
+                            () => IconButton(
+                              tooltip: t.videoDetail.cast.dlnaCast,
+                              icon: PlayerIcon(
+                                widget
+                                        .myVideoStateController
+                                        .castService
+                                        .isConnected
+                                        .value
+                                    ? PlayerSymbol.castConnected
+                                    : PlayerSymbol.cast,
+                                color: Colors.white,
+                                size: iconSize,
+                              ),
+                              onPressed:
+                                  widget
+                                      .myVideoStateController
+                                      .castService
+                                      .isCasting
+                                      .value
+                                  ? null
+                                  : () => widget.myVideoStateController
+                                        .showDlnaCastDialog(),
+                            ),
+                          ),
+                        if (GetPlatform.isAndroid)
+                          IconButton(
+                            tooltip: t.videoDetail.pipMode,
+                            icon: PlayerIcon(
+                              PlayerSymbol.pictureInPicture,
+                              color: Colors.white,
+                              size: iconSize,
+                            ),
+                            // ⛔ 别再先问系统「是否已在画中画」再决定进还是退：
+                            // 这颗按钮只在正常布局里出现，能点到就说明不在小窗里；
+                            // 那个状态读错一次，按钮就会静默走去「退出」。
+                            onPressed: () {
+                              final controller = widget.myVideoStateController;
+                              controller.enterPiPMode(
+                                beforeEnter: () {
+                                  if (isFullScreen) {
+                                    AppService.tryPop();
+                                  }
+                                  controller.exitDesktopAppFullscreen();
+                                },
+                              );
+                            },
+                          ),
+                        _buildAnime4KButton(context, iconSize),
+                        IconButton(
+                          tooltip: t.videoDetail.moreSettings,
+                          icon: PlayerIcon(
+                            PlayerSymbol.more,
+                            color: Colors.white,
+                            size: iconSize,
+                          ),
+                          onPressed: () => showPlayerSettingsDrawer(
+                            context: context,
+                            controller: widget.myVideoStateController,
+                          ),
+                        ),
+                      ],
                     ),
-                  _buildAnime4KButton(context, iconSize),
-                  IconButton(
-                    tooltip: t.videoDetail.moreSettings,
-                    icon: Icon(
-                      Icons.more_vert,
-                      color: Colors.white,
-                      size: iconSize,
-                    ),
-                    onPressed: () => showSettingsModal(context),
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              );
+            },
           ),
         ),
       ),
     );
   }
 
-  // ... 后面保持原本的 showSettingsModal 和 showInfoModal 代码不变 ...
-  // 为了简洁，这里省略了未修改的 modal 代码，实际使用时请保留原有的代码
-
-  void showSettingsModal(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (BuildContext context) {
-        return DraggableScrollableSheet(
-          initialChildSize: 0.8,
-          minChildSize: 0.2,
-          maxChildSize: 0.80,
-          expand: false,
-          builder: (context, scrollController) {
-            return SingleChildScrollView(
-              controller: scrollController,
-              child: SettingsContent(
-                myVideoStateController: widget.myVideoStateController,
-              ),
-            );
-          },
-        );
-      },
+  /// Anime4K 设置按钮。
+  ///
+  /// 面板走全站统一的玻璃菜单：原来是 `PopupMenuButton`，靠
+  /// `PopupMenuItem(enabled: false)` 硬凑分组标题、每条自己拿 Column 排
+  /// 「名字 + 说明」，吐出来还是块不透明的 Material 卡片。现在分组标题用
+  /// [GlassMenuSectionHeader]、说明用 [GlassMenuOption.description]，选中态
+  /// 交给 `selected`（对勾 + 主色），不再自己画 check_circle。
+  /// 把当前视频交给沉浸空间呈现。
+  ///
+  /// 格式走 `vrFormatForImmersive`：用户在「播放模式」里选过就以用户的为准，
+  /// 没选过则采纳机器的建议——⛔ 与平面播放器**刻意不同**（那边推断从不自动
+  /// 生效），理由见那个 getter 的注释。
+  Future<void> _presentInImmersiveSpace() async {
+    final c = widget.myVideoStateController;
+    final url = c.currentMediaSource;
+    if (url == null || url.isEmpty) return;
+    await Get.find<XrImmersiveService>().present(
+      url: url,
+      format: c.vrFormatForImmersive,
+      // 标题与 id 是空间控制面板要的：前者显示在面板上，后者让「接着看」列表能
+      // 把当前这条高亮出来（否则用户在列表里看不出自己正在放哪条）。
+      title: c.videoInfo.value?.title?.trim() ?? '',
+      author: c.videoInfo.value?.user?.name ?? '',
+      videoId: c.videoId,
+      // 本机文件页没有 videoId：视频类型按本地库条目 id 记（见 present 的 formatKey）。
+      formatKey: c.vrOverrideKey,
+      width: c.sourceVideoWidth.value,
+      height: c.sourceVideoHeight.value,
+      positionMs: c.currentPosition.inMilliseconds,
     );
+    // ok == false 表示沉浸场景还没就绪；原生侧已把请求暂存，场景 ready 时会补投，
+    // 所以这里不需要报错，也不该给用户弹提示。
   }
 
-  /// Anime4K 设置按钮
   Widget _buildAnime4KButton(BuildContext context, double iconSize) {
-    Future<void> applyAnime4K(String value) => widget.myVideoStateController
-        .switchAnime4KPreset(value == 'disable' ? '' : value);
-
-    return PopupMenuButton<String>(
-      tooltip: slang.t.anime4k.settings,
-      icon: Icon(Icons.adjust, color: Colors.white, size: iconSize),
-      onSelected: applyAnime4K,
-      itemBuilder: (context) {
-        final configService = Get.find<ConfigService>();
-        final currentPresetId =
-            configService[ConfigKey.ANIME4K_PRESET_ID] as String;
-        final isEnabled = currentPresetId.isNotEmpty;
-        return _buildAnime4KMenuItems(context, isEnabled, currentPresetId);
-      },
+    return Tooltip(
+      message: slang.t.anime4k.settings,
+      child: Builder(
+        builder: (anchorContext) => GlassPressable(
+          // 这枚键就是菜单的触发钮：长按也能打开，且长按不抬手可以直接划到
+          // 某一条上松手选中（见 GlassTapArea.opensOverlay）。
+          opensOverlay: true,
+          onTap: () => _openAnime4KMenu(anchorContext),
+          builder: (context, pressed) => SizedBox(
+            width: 48,
+            height: 48,
+            child: PlayerIcon(
+              PlayerSymbol.enhance,
+              color: Colors.white,
+              size: iconSize,
+            ),
+          ),
+        ),
+      ),
     );
   }
 
-  // 构建 Anime4K 菜单项
-  List<PopupMenuEntry<String>> _buildAnime4KMenuItems(
-    BuildContext context,
-    bool isEnabled,
-    String currentPresetId,
-  ) {
-    final items = <PopupMenuEntry<String>>[];
-
-    // 添加顶部提示文本
-    items.add(
-      PopupMenuItem<String>(
-        enabled: false,
-        child: Text(
-          slang.t.anime4k.realTimeVideoUpscalingAndDenoising,
-          style: TextStyle(
-            fontWeight: FontWeight.w500,
-            color: Colors.grey[800],
-            fontSize: 12,
-          ),
-          textAlign: TextAlign.center,
-        ),
-      ),
+  Future<void> _openAnime4KMenu(BuildContext anchorContext) async {
+    final configService = Get.find<ConfigService>();
+    final currentPresetId =
+        configService[ConfigKey.ANIME4K_PRESET_ID] as String;
+    final picked = await showGlassMenu<String>(
+      anchorContext: anchorContext,
+      entries: _buildAnime4KMenuEntries(currentPresetId),
     );
+    if (picked == null) return;
+    await widget.myVideoStateController.switchAnime4KPreset(
+      picked == 'disable' ? '' : picked,
+    );
+  }
 
-    // 分隔线
-    items.add(const PopupMenuDivider());
-
-    // 关闭选项
-    items.add(
-      PopupMenuItem<String>(
+  /// Anime4K 菜单条目：一行说明 + 关闭项 + 五组预设。
+  List<GlassMenuEntry> _buildAnime4KMenuEntries(String currentPresetId) {
+    final bool isEnabled = currentPresetId.isNotEmpty;
+    final entries = <GlassMenuEntry>[
+      GlassMenuSectionHeader(
+        slang.t.anime4k.realTimeVideoUpscalingAndDenoising,
+      ),
+      GlassMenuOption<String>(
         value: 'disable',
-        child: Row(
-          children: [
-            Icon(
-              !isEnabled ? Icons.check_circle : Icons.radio_button_unchecked,
-              color: !isEnabled ? Colors.blue : Colors.grey[600],
-              size: 18,
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    slang.t.anime4k.disable,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: !isEnabled ? Colors.blue : Colors.grey[700],
-                    ),
-                  ),
-                  Text(
-                    slang.t.anime4k.disableDescription,
-                    style: TextStyle(fontSize: 12, color: Colors.grey[600]),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+        label: slang.t.anime4k.disable,
+        description: slang.t.anime4k.disableDescription,
+        selected: !isEnabled,
       ),
-    );
+    ];
 
-    // 分隔线
-    items.add(const PopupMenuDivider());
+    void addGroup(String title, Anime4KPresetGroup group) {
+      final presets = Anime4KPresets.getPresetsByGroup(group);
+      if (presets.isEmpty) return;
+      entries.add(const GlassMenuSeparator());
+      entries.add(GlassMenuSectionHeader(title));
+      for (final preset in presets) {
+        entries.add(
+          GlassMenuOption<String>(
+            value: preset.id,
+            label: preset.name,
+            description: preset.description,
+            selected: currentPresetId == preset.id,
+          ),
+        );
+      }
+    }
 
-    // 预设分组
-    final highQualityPresets = Anime4KPresets.getPresetsByGroup(
+    addGroup(
+      slang.t.anime4k.highQualityPresets,
       Anime4KPresetGroup.highQuality,
     );
-    final fastPresets = Anime4KPresets.getPresetsByGroup(
-      Anime4KPresetGroup.fast,
-    );
-    final litePresets = Anime4KPresets.getPresetsByGroup(
-      Anime4KPresetGroup.lite,
-    );
-    final moreLitePresets = Anime4KPresets.getPresetsByGroup(
-      Anime4KPresetGroup.moreLite,
-    );
-    final customPresets = Anime4KPresets.getPresetsByGroup(
-      Anime4KPresetGroup.custom,
-    );
-
-    // 高质量预设
-    if (highQualityPresets.isNotEmpty) {
-      items.add(
-        PopupMenuItem<String>(
-          enabled: false,
-          child: Text(
-            slang.t.anime4k.highQualityPresets,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.grey[700],
-              fontSize: 13,
-            ),
-          ),
-        ),
-      );
-      for (final preset in highQualityPresets) {
-        final isSelected = currentPresetId == preset.id;
-        items.add(
-          PopupMenuItem<String>(
-            value: preset.id,
-            child: Row(
-              children: [
-                Icon(
-                  isSelected
-                      ? Icons.check_circle
-                      : Icons.radio_button_unchecked,
-                  color: isSelected ? Colors.blue : Colors.grey,
-                  size: 18,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        preset.name,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          color: isSelected ? Colors.blue : null,
-                        ),
-                      ),
-                      Text(
-                        preset.description,
-                        style: TextStyle(fontSize: 11, color: Colors.grey[600]),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      }
-    }
-
-    // 快速预设
-    if (fastPresets.isNotEmpty) {
-      items.add(
-        PopupMenuItem<String>(
-          enabled: false,
-          child: Text(
-            slang.t.anime4k.fastPresets,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.grey[700],
-              fontSize: 13,
-            ),
-          ),
-        ),
-      );
-      for (final preset in fastPresets) {
-        final isSelected = currentPresetId == preset.id;
-        items.add(
-          PopupMenuItem<String>(
-            value: preset.id,
-            child: Row(
-              children: [
-                Icon(
-                  isSelected
-                      ? Icons.check_circle
-                      : Icons.radio_button_unchecked,
-                  color: isSelected ? Colors.blue : Colors.grey,
-                  size: 18,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        preset.name,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          color: isSelected ? Colors.blue : null,
-                        ),
-                      ),
-                      Text(
-                        preset.description,
-                        style: TextStyle(fontSize: 11, color: Colors.grey[600]),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      }
-    }
-
-    // 轻量级预设
-    if (litePresets.isNotEmpty) {
-      items.add(
-        PopupMenuItem<String>(
-          enabled: false,
-          child: Text(
-            slang.t.anime4k.litePresets,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.grey[700],
-              fontSize: 13,
-            ),
-          ),
-        ),
-      );
-      for (final preset in litePresets) {
-        final isSelected = currentPresetId == preset.id;
-        items.add(
-          PopupMenuItem<String>(
-            value: preset.id,
-            child: Row(
-              children: [
-                Icon(
-                  isSelected
-                      ? Icons.check_circle
-                      : Icons.radio_button_unchecked,
-                  color: isSelected ? Colors.blue : Colors.grey,
-                  size: 18,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        preset.name,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          color: isSelected ? Colors.blue : null,
-                        ),
-                      ),
-                      Text(
-                        preset.description,
-                        style: TextStyle(fontSize: 11, color: Colors.grey[600]),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      }
-    }
-
-    // 更多轻量级预设
-    if (moreLitePresets.isNotEmpty) {
-      items.add(
-        PopupMenuItem<String>(
-          enabled: false,
-          child: Text(
-            slang.t.anime4k.moreLitePresets,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.grey[700],
-              fontSize: 13,
-            ),
-          ),
-        ),
-      );
-      for (final preset in moreLitePresets) {
-        final isSelected = currentPresetId == preset.id;
-        items.add(
-          PopupMenuItem<String>(
-            value: preset.id,
-            child: Row(
-              children: [
-                Icon(
-                  isSelected
-                      ? Icons.check_circle
-                      : Icons.radio_button_unchecked,
-                  color: isSelected ? Colors.blue : Colors.grey,
-                  size: 18,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        preset.name,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          color: isSelected ? Colors.blue : null,
-                        ),
-                      ),
-                      Text(
-                        preset.description,
-                        style: TextStyle(fontSize: 11, color: Colors.grey[600]),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      }
-    }
-
-    // 自定义预设
-    if (customPresets.isNotEmpty) {
-      items.add(
-        PopupMenuItem<String>(
-          enabled: false,
-          child: Text(
-            slang.t.anime4k.customPresets,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.grey[700],
-              fontSize: 13,
-            ),
-          ),
-        ),
-      );
-      for (final preset in customPresets) {
-        final isSelected = currentPresetId == preset.id;
-        items.add(
-          PopupMenuItem<String>(
-            value: preset.id,
-            child: Row(
-              children: [
-                Icon(
-                  isSelected
-                      ? Icons.check_circle
-                      : Icons.radio_button_unchecked,
-                  color: isSelected ? Colors.blue : Colors.grey,
-                  size: 18,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        preset.name,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          color: isSelected ? Colors.blue : null,
-                        ),
-                      ),
-                      Text(
-                        preset.description,
-                        style: TextStyle(fontSize: 11, color: Colors.grey[600]),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      }
-    }
-
-    return items;
-  }
-}
-
-class SettingsContent extends StatelessWidget {
-  final MyVideoStateController myVideoStateController;
-
-  const SettingsContent({super.key, required this.myVideoStateController});
-
-  @override
-  Widget build(BuildContext context) {
-    final t = slang.Translations.of(context);
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: const BoxDecoration(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              margin: const EdgeInsets.only(bottom: 20),
-              decoration: BoxDecoration(
-                color: Colors.grey[300],
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-          ),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  t.videoDetail.videoPlayerSettings,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    // 用 colorScheme.primary 而非 primaryColor：后者在 M3 暗色主题下会
-                    // 退化成深色 surface，导致标题在暗色弹窗里几乎不可见。
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                ),
-              ),
-              IconButton(
-                tooltip: t.videoDetail.gestureGuide.viewGuide,
-                icon: const Icon(Icons.help_outline),
-                // 同上：跟随主题强调色，兼顾亮色/暗色。
-                color: Theme.of(context).colorScheme.primary,
-                onPressed: () => VideoGestureGuideDialog.show(context),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          PlayerSettingsWidget(
-            openKeybindingAsSheet: true,
-            playerController: myVideoStateController,
-          ),
-          const SizedBox(height: 16),
-          if (ProxyUtil.isSupportedPlatform())
-            ProxySettingsWidget(embedded: true),
-        ],
-      ),
-    );
+    addGroup(slang.t.anime4k.fastPresets, Anime4KPresetGroup.fast);
+    addGroup(slang.t.anime4k.litePresets, Anime4KPresetGroup.lite);
+    addGroup(slang.t.anime4k.moreLitePresets, Anime4KPresetGroup.moreLite);
+    addGroup(slang.t.anime4k.customPresets, Anime4KPresetGroup.custom);
+    return entries;
   }
 }

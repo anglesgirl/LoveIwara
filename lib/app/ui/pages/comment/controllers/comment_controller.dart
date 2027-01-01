@@ -4,12 +4,13 @@ import 'package:get/get.dart';
 import 'package:i_iwara/app/models/api_result.model.dart';
 import 'package:i_iwara/app/services/app_service.dart';
 import 'package:i_iwara/app/services/config_service.dart';
-import 'package:i_iwara/app/ui/widgets/md_toast_widget.dart';
+import 'package:i_iwara/app/services/signature_service.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 import 'package:i_iwara/i18n/strings.g.dart';
 import 'package:i_iwara/utils/common_utils.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
-import 'package:oktoast/oktoast.dart';
 import 'package:loading_more_list/loading_more_list.dart';
+import 'package:i_iwara/utils/loading_more_refresh_guard.dart';
 
 import '../../../../../common/constants.dart';
 import '../../../../models/comment.model.dart';
@@ -50,6 +51,20 @@ class CommentController<T extends CommentType> extends GetxController {
   // API 服务实例
   final CommentService _commentService = Get.find<CommentService>();
   final ConfigService _configService = Get.find<ConfigService>();
+
+  /// 「正在评论的是什么」——小尾巴里的 `{title}` `{author}` `{tags}` 从这儿取值。
+  ///
+  /// ⭐ 挂在 controller 上而不是一层层往下传：评论输入框有五个入口（列表弹层、
+  /// 视频页的浮动钮、每条评论的回复、子回复弹层里的回复……），它们唯一共有的
+  /// 东西就是这只 controller。挨个加参数等于把同一件事在五处各写一遍，而漏掉
+  /// 任何一处的表现都是「小尾巴变量在某个入口莫名其妙填不出值」。
+  ///
+  /// ⛔ 存的是**取值函数**不是快照：controller 在详情页 onInit 时就建好了，
+  /// 那会儿标题、作者、标签都还没拉回来。
+  SignatureContext Function()? signatureContextBuilder;
+
+  SignatureContext get signatureContext =>
+      signatureContextBuilder?.call() ?? SignatureContext.empty;
 
   CommentController({required this.id, required this.type});
 
@@ -241,17 +256,16 @@ class CommentController<T extends CommentType> extends GetxController {
         comments.insert(0, result.data!);
       }
       totalComments.value++;
-      showToastWidget(
-        MDToastWidget(
-          message: t.common.commentPostedSuccessfully,
-          type: MDToastType.success,
-        ),
+      showAppToast(
+        t.common.commentPostedSuccessfully,
+        type: AppToastType.success,
       );
       AppService.tryPop();
     } else {
-      showToastWidget(
-        MDToastWidget(message: result.message, type: MDToastType.error),
-        position: ToastPosition.bottom,
+      showAppToast(
+        result.message,
+        type: AppToastType.error,
+        position: AppToastPosition.bottom,
       );
     }
 
@@ -264,18 +278,27 @@ class CommentController<T extends CommentType> extends GetxController {
     if (result.isSuccess) {
       comments.removeWhere((comment) => comment.id == commentId);
       totalComments.value--;
-      showToastWidget(
-        MDToastWidget(
-          message: t.common.commentDeletedSuccessfully,
-          type: MDToastType.success,
-        ),
+      showAppToast(
+        t.common.commentDeletedSuccessfully,
+        type: AppToastType.success,
       );
     } else {
-      showToastWidget(
-        MDToastWidget(message: result.message, type: MDToastType.error),
-        position: ToastPosition.bottom,
+      showAppToast(
+        result.message,
+        type: AppToastType.error,
+        position: AppToastPosition.bottom,
       );
     }
+  }
+
+  /// 子回复被删除后，同步主列表中对应顶级评论的 numReplies（仅本地状态）。
+  /// 与 postComment 里 parentId 分支的 +1 互为镜像。
+  void onReplyDeleted(String parentId) {
+    final index = comments.indexWhere((c) => c.id == parentId);
+    if (index == -1) return;
+    final parent = comments[index];
+    if (parent.numReplies <= 0) return;
+    comments[index] = parent.copyWith(numReplies: parent.numReplies - 1);
   }
 
   // 编辑评论
@@ -288,18 +311,17 @@ class CommentController<T extends CommentType> extends GetxController {
           body: newBody,
           updatedAt: DateTime.now(),
         );
-        showToastWidget(
-          MDToastWidget(
-            message: t.common.commentUpdatedSuccessfully,
-            type: MDToastType.success,
-          ),
+        showAppToast(
+          t.common.commentUpdatedSuccessfully,
+          type: AppToastType.success,
         );
         AppService.tryPop();
       }
     } else {
-      showToastWidget(
-        MDToastWidget(message: result.message, type: MDToastType.error),
-        position: ToastPosition.bottom,
+      showAppToast(
+        result.message,
+        type: AppToastType.error,
+        position: AppToastPosition.bottom,
       );
     }
   }
@@ -311,7 +333,8 @@ class CommentController<T extends CommentType> extends GetxController {
 }
 
 /// LoadingMoreList 数据源类，用于管理评论列表的分页加载
-class CommentListSource extends LoadingMoreBase<Comment> {
+class CommentListSource extends LoadingMoreBase<Comment>
+    with LoadingMoreRefreshGuard<Comment> {
   final CommentController controller;
 
   // 持有订阅以便在 dispose 时取消，避免泄漏（每个详情页都会创建评论数据源）
@@ -338,22 +361,53 @@ class CommentListSource extends LoadingMoreBase<Comment> {
   bool get hasMore => controller.hasMore.value;
 
   @override
+  void resetPagingState() {
+    super.resetPagingState(); // 代际自增，作废在途回写
+    // 本数据源自己不持有分页字段：currentPage / loadedTopLevelComments /
+    // comments 都在 controller 里，由 fetchComments(refresh: true) 重置。
+    // 这里只需提前把 hasMore 打回 true —— 否则列表已加载到底时，
+    // super.refresh() 会被框架的 `if (isLoading || !hasMore)` 闸门
+    // 在发出请求之前拦掉（还会谎报成功）。
+    controller.hasMore.value = true;
+  }
+
+  @override
   Future<bool> refresh([bool notifyStateChanged = false]) async {
-    super.refresh(notifyStateChanged);
-    await controller.refreshComments();
-    return controller.errorMessage.value.isEmpty;
+    return runGuardedRefresh(() async {
+      final int generation = currentGeneration;
+      // 只走 super.refresh()：它会经 loadData 调到
+      // controller.fetchComments(refresh: true)，不会重复发起刷新。
+      final bool result = await super.refresh(notifyStateChanged);
+      return isStaleGeneration(generation) ? true : result;
+    });
   }
 
   @override
   Future<bool> loadData([bool isloadMoreAction = false]) async {
+    // 代际快照必须在 await 之前取：await 期间可能发生 refresh()。
+    final int generation = currentGeneration;
     try {
       if (isloadMoreAction) {
         await controller.loadMoreComments();
       } else {
         await controller.fetchComments(refresh: true);
       }
+      // await 期间已被 refresh() 作废 → 丢弃本次结果。必须返回 true：
+      // 返回 false 会被 loading_more_list 映射成一个假的错误页。
+      if (isStaleGeneration(generation)) {
+        return true;
+      }
       return controller.errorMessage.value.isEmpty;
-    } catch (e) {
+    } catch (e, stack) {
+      if (isStaleGeneration(generation)) {
+        return true;
+      }
+      LogUtils.e(
+        '加载评论列表失败',
+        tag: 'CommentListSource<${controller.type.toString()}>',
+        error: e,
+        stack: stack,
+      );
       return false;
     }
   }

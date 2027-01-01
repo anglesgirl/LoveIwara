@@ -1,14 +1,18 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_alert_dialog.dart';
+import 'package:i_iwara/app/utils/show_app_dialog.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../i18n/strings.g.dart' as slang;
+import 'quest_gesture_guide_content.dart';
+import 'video_gesture_guide_page.dart';
 
 /// 视频播放器手势 / 交互指引弹窗，按当前平台展示对应的操作说明。
 class VideoGestureGuideDialog extends StatelessWidget {
   const VideoGestureGuideDialog({super.key});
 
   static Future<void> show(BuildContext context) {
-    return showDialog<void>(
+    return showAppDialogBuilder<void>(
       context: context,
       builder: (_) => const VideoGestureGuideDialog(),
     );
@@ -16,6 +20,11 @@ class VideoGestureGuideDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // All three settings entry points use the exact same Quest lessons and
+    // animations as onboarding; reopening the guide does not touch its flag.
+    if (usesQuestGestureGuide) {
+      return const Dialog.fullscreen(child: VideoGestureGuidePage());
+    }
     final t = slang.Translations.of(context);
     final g = t.videoDetail.gestureGuide;
     final theme = Theme.of(context);
@@ -47,14 +56,8 @@ class VideoGestureGuideDialog extends StatelessWidget {
             _GuideEntry(Icons.rotate_right, g.mRotate),
           ];
 
-    return AlertDialog(
-      title: Row(
-        children: [
-          Icon(Icons.gesture, color: theme.colorScheme.primary),
-          const SizedBox(width: 8),
-          Expanded(child: Text(g.title)),
-        ],
-      ),
+    return GlassAlertDialog(
+      title: g.title,
       content: SizedBox(
         width: 420,
         child: SingleChildScrollView(
@@ -62,6 +65,11 @@ class VideoGestureGuideDialog extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Icon(Icons.gesture, color: theme.colorScheme.primary),
+              ),
+              const SizedBox(height: 8),
               _sectionTitle(theme, g.basicTitle),
               ...basic.map((e) => _row(theme, e)),
               const SizedBox(height: 14),
@@ -95,12 +103,6 @@ class VideoGestureGuideDialog extends StatelessWidget {
           ),
         ),
       ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(t.common.close),
-        ),
-      ],
     );
   }
 

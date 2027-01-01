@@ -1,5 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_menu.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_morph.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_surface.dart';
+import 'package:i_iwara/app/ui/widgets/glass/glass_tokens.dart';
 import 'package:i_iwara/common/constants.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 import 'package:shimmer/shimmer.dart';
@@ -19,323 +23,199 @@ class SubscriptionDropdownItem {
   });
 }
 
-/// 紧凑型订阅选择下拉组件 - 用于AppBar收缩状态
+/// 「特别关注」筛选入口：header 右侧动作胶囊里的一枚无壳触发位，点开一张
+/// 玻璃菜单选人。
+///
+/// # 弹窗走 [showGlassMenu]，不再自建 Overlay
+///
+/// 2026-08-23 之前这里自己搭了一整套：`OverlayEntry` + `CompositedTransformFollower`
+/// + 手写落点算术 + `_DropdownPanel` 出入场 + `_DropdownRow` 行反馈——和
+/// `glass_menu.dart` 那套逐行做着同一件事，却各自演化：
+///   - 出入场用的是 `FadeTransition`，**正是那条会把液态折射打断的写法**
+///     （α∈(0,1) 时 `saveLayer` 把子树隔离，lens 采样不到背景，读起来是
+///     「文字先出现、玻璃背景后到」，见 `liquid_glass_material.dart` 顶部）；
+///   - 没有跟手形变，而同一行 header 上「更多」吐出来的菜单有；
+///   - 没有滑动取焦，行高 / 圆角 / 底色也是另抄的一份。
+///
+/// 现在整只删掉，改用 [showGlassMenu]：出入场、材质取样、跟手形变、滑动取焦、
+/// 落点与翻转、无障碍全都跟着那一份走。**同一个 App 里只该有一种下拉面板。**
+///
+/// 头像塞进 [GlassMenuOption.leading]（固定 22 见方的槽位），长按跳作者主页
+/// 挂 [GlassMenuOption.onLongPress]——那张菜单会因此关掉滑动取焦，理由见该字段。
+///
+/// # 形状语言：方形 = 筛选条件，圆形 = 身份
+///
+/// 这个入口和 header 左侧的「我」头像圆钮（`IdentityAvatarButton`）长得太像
+/// （都是一张圆头像），所以这里刻意换一套形状把两者拉开：
+///   - 没选人时压根不显示头像，只是一枚 `person_search` 图标，和胶囊里其他
+///     功能键完全同款；
+///   - 选中某人后头像裁成**圆角方形**并套一圈主色描边。
 class CompactSubscriptionDropdown extends StatefulWidget {
   final List<SubscriptionDropdownItem> userList;
   final String selectedUserId;
   final Function(String) onUserSelected;
-  final double height;
 
   const CompactSubscriptionDropdown({
     super.key,
     required this.userList,
     required this.selectedUserId,
     required this.onUserSelected,
-    this.height = 48.0,
   });
 
   @override
-  State<CompactSubscriptionDropdown> createState() => _CompactSubscriptionDropdownState();
+  State<CompactSubscriptionDropdown> createState() =>
+      _CompactSubscriptionDropdownState();
 }
 
-class _CompactSubscriptionDropdownState extends State<CompactSubscriptionDropdown> {
-  final SubscriptionDropdownItem _allItem = SubscriptionDropdownItem(
+class _CompactSubscriptionDropdownState
+    extends State<CompactSubscriptionDropdown> {
+  /// 菜单里那枚 22 见方的头像（[GlassMenuOption.leading] 的槽位尺寸）。
+  Widget _menuAvatar(SubscriptionDropdownItem item, {required bool selected}) {
+    final cs = Theme.of(context).colorScheme;
+    const double size = 22;
+    if (item.avatarUrl.isEmpty) {
+      return CircleAvatar(
+        radius: size / 2,
+        backgroundColor: selected ? cs.primary : cs.surfaceContainerHighest,
+        child: Icon(
+          Icons.cloud,
+          size: 13,
+          color: selected ? cs.onPrimary : cs.onSurfaceVariant,
+        ),
+      );
+    }
+    return ClipOval(
+      child: SizedBox.square(
+        dimension: size,
+        child: CachedNetworkImage(
+          imageUrl: item.avatarUrl,
+          fit: BoxFit.cover,
+          httpHeaders: const {'referer': CommonConstants.iwaraBaseUrl},
+          placeholder: (context, url) => Shimmer.fromColors(
+            baseColor: cs.surfaceContainerHighest,
+            highlightColor: cs.surface,
+            child: const ColoredBox(color: Colors.white),
+          ),
+          errorWidget: (context, url, error) => CachedNetworkImage(
+            imageUrl: CommonConstants.defaultAvatarUrl,
+            fit: BoxFit.cover,
+            errorWidget: (context, url, error) =>
+                Icon(Icons.person, size: 14, color: cs.onSurfaceVariant),
+          ),
+        ),
+      ),
+    );
+  }
+
+  SubscriptionDropdownItem get _allItem => SubscriptionDropdownItem(
     id: '',
     label: slang.t.common.all,
     avatarUrl: '',
   );
 
-  late OverlayEntry _overlayEntry;
-  final LayerLink _layerLink = LayerLink();
-  bool _isDropdownOpen = false;
-
-  @override
-  void dispose() {
-    if (_isDropdownOpen) {
-      _overlayEntry.remove();
-    }
-    super.dispose();
-  }
-
-  void _toggleDropdown() {
-    if (_isDropdownOpen) {
-      _closeDropdown();
-    } else {
-      _openDropdown();
-    }
-  }
-  
-  // 关闭下拉菜单
-  void _closeDropdown() {
-    if (_isDropdownOpen) {
-      _overlayEntry.remove();
-      setState(() {
-        _isDropdownOpen = false;
-      });
-    }
-  }
-  
-  // 打开下拉菜单
-  void _openDropdown() {
-    _overlayEntry = _createOverlayEntry();
-    Overlay.of(context).insert(_overlayEntry);
-    setState(() {
-      _isDropdownOpen = true;
-    });
-  }
-
-  OverlayEntry _createOverlayEntry() {
-    RenderBox renderBox = context.findRenderObject() as RenderBox;
-    var size = renderBox.size;
-    var offset = renderBox.localToGlobal(Offset.zero);
-
-    // 计算下拉菜单最大高度 - 屏幕高度的1/3
-    final double screenHeight = MediaQuery.of(context).size.height;
-    final double screenWidth = MediaQuery.of(context).size.width;
-    final double maxHeight = screenHeight / 3;
-    final double itemHeight = 48.0; // 每个选项的高度
-    final double calculatedHeight = min(
-      maxHeight,
-      (widget.userList.length + 1) * itemHeight, // +1 为"全部"选项
+  SubscriptionDropdownItem get _selectedItem {
+    if (widget.selectedUserId.isEmpty) return _allItem;
+    return widget.userList.firstWhere(
+      (item) => item.id == widget.selectedUserId,
+      orElse: () => _allItem,
     );
+  }
 
-    return OverlayEntry(
-      builder: (context) => Stack(
-        children: [
-          // 全屏透明遮罩层，用于捕获点击事件关闭下拉菜单
-          Positioned.fill(
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: _closeDropdown,
-              child: Container(
-                color: Colors.transparent,
-              ),
+  Future<void> _openMenu(BuildContext anchorContext) async {
+    final String? picked = await showGlassMenu<String>(
+      anchorContext: anchorContext,
+      entries: [
+        for (final item in [_allItem, ...widget.userList])
+          GlassMenuOption<String>(
+            value: item.id,
+            label: item.label,
+            selected: widget.selectedUserId == item.id,
+            leading: _menuAvatar(
+              item,
+              selected: widget.selectedUserId == item.id,
             ),
+            onLongPress: item.onLongPress,
           ),
-          // 下拉菜单内容
-          Positioned(
-            left: offset.dx,
-            top: offset.dy + size.height,
-            width: min(size.width * 1.5, screenWidth - offset.dx * 2), // 设置一个合理的宽度
-            child: CompositedTransformFollower(
-              link: _layerLink,
-              showWhenUnlinked: false,
-              offset: Offset(0.0, size.height),
-              child: Material(
-                elevation: 4.0,
-                borderRadius: BorderRadius.circular(8.0),
-                color: Theme.of(context).scaffoldBackgroundColor,
-                child: Container(
-                  constraints: BoxConstraints(
-                    maxHeight: calculatedHeight,
-                  ),
-                  child: ListView(
-                    padding: EdgeInsets.zero,
-                    shrinkWrap: true,
-                    children: [
-                      _buildDropdownItem(_allItem),
-                      ...widget.userList.map((item) => _buildDropdownItem(item)),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+      ],
     );
-  }
-
-  Widget _buildDropdownItem(SubscriptionDropdownItem item) {
-    final theme = Theme.of(context);
-    final bool isSelected = widget.selectedUserId == item.id;
-    
-    return InkWell(
-      onTap: () {
-        if (widget.selectedUserId != item.id) {
-          widget.onUserSelected(item.id);
-        }
-        _closeDropdown();
-      },
-      onLongPress: item.onLongPress,
-      child: Container(
-        height: 48.0,
-        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-        decoration: BoxDecoration(
-          color: isSelected ? theme.colorScheme.surfaceContainerHighest : null,
-          borderRadius: BorderRadius.circular(8.0),
-        ),
-        child: Row(
-          children: [
-            if (item.avatarUrl.isEmpty)
-              CircleAvatar(
-                radius: 14,
-                backgroundColor: isSelected
-                    ? theme.colorScheme.primary
-                    : theme.colorScheme.surfaceContainerHighest,
-                child: Icon(
-                  Icons.cloud,
-                  color: isSelected
-                      ? theme.colorScheme.onPrimary
-                      : theme.colorScheme.onSurfaceVariant,
-                  size: 14,
-                ),
-              )
-            else
-              CircleAvatar(
-                radius: 14,
-                backgroundColor: Colors.transparent,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
-                  child: CachedNetworkImage(
-                    imageUrl: item.avatarUrl,
-                    placeholder: (context, url) => Shimmer.fromColors(
-                      baseColor: Colors.grey[300]!,
-                      highlightColor: Colors.grey[100]!,
-                      child: CircleAvatar(
-                        radius: 14,
-                        backgroundColor: Colors.white,
-                      ),
-                    ),
-                    errorWidget: (context, url, error) => CircleAvatar(
-                      radius: 14,
-                      backgroundImage: const NetworkImage(CommonConstants.defaultAvatarUrl),
-                      onBackgroundImageError: (exception, stackTrace) => const Icon(
-                        Icons.person,
-                        size: 14,
-                      ),
-                    ),
-                    httpHeaders: const {
-                      'referer': CommonConstants.iwaraBaseUrl
-                    },
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                item.label,
-                style: TextStyle(
-                  fontSize: 14,
-                  color: isSelected
-                      ? theme.colorScheme.primary
-                      : theme.textTheme.bodyMedium?.color,
-                  fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                ),
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-            if (isSelected)
-              Icon(
-                Icons.check,
-                color: theme.colorScheme.primary,
-                size: 16,
-              ),
-          ],
-        ),
-      ),
-    );
+    if (!mounted || picked == null) return;
+    // 选中当前项等于没选：这里不回调，免得撞上页面那条「再点一次取消选择」
+    // 的逻辑（`SubscriptionsPageState._onUserSelected`）。
+    if (picked != widget.selectedUserId) widget.onUserSelected(picked);
   }
 
   @override
   Widget build(BuildContext context) {
-    // 查找当前选中的用户
-    SubscriptionDropdownItem selectedItem;
-    if (widget.selectedUserId.isEmpty) {
-      selectedItem = _allItem;
-    } else {
-      selectedItem = widget.userList.firstWhere(
-        (item) => item.id == widget.selectedUserId,
-        orElse: () => _allItem,
-      );
-    }
+    final t = slang.Translations.of(context);
+    final cs = Theme.of(context).colorScheme;
+    final SubscriptionDropdownItem selected = _selectedItem;
+    final bool hasSelection = selected.avatarUrl.isNotEmpty;
+    const double avatarBox = 28;
+    const double outerRadius = 9;
 
-    return CompositedTransformTarget(
-      link: _layerLink,
-      child: InkWell(
-        onTap: _toggleDropdown,
-        borderRadius: BorderRadius.circular(8.0),
-        child: Container(
-          height: widget.height,
-          padding: const EdgeInsets.symmetric(horizontal: 12.0),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8.0),
-            border: Border.all(
-              color: Colors.transparent,
-              width: 1.0,
+    final Widget content = hasSelection
+        ? Container(
+            key: ValueKey('special_follow_${selected.id}'),
+            width: avatarBox,
+            height: avatarBox,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(outerRadius),
+              border: Border.all(color: cs.primary, width: 1.6),
             ),
-          ),
-          child: Row(
-            children: [
-              if (selectedItem.avatarUrl.isEmpty)
-                CircleAvatar(
-                  radius: 14,
-                  backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
-                  child: Icon(
-                    Icons.cloud,
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    size: 14,
-                  ),
-                )
-              else
-                CircleAvatar(
-                  radius: 14,
-                  backgroundColor: Colors.transparent,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(14),
-                    child: CachedNetworkImage(
-                      imageUrl: selectedItem.avatarUrl,
-                      placeholder: (context, url) => Shimmer.fromColors(
-                        baseColor: Colors.grey[300]!,
-                        highlightColor: Colors.grey[100]!,
-                        child: CircleAvatar(
-                          radius: 14,
-                          backgroundColor: Colors.white,
-                        ),
-                      ),
-                      errorWidget: (context, url, error) => CircleAvatar(
-                        radius: 14,
-                        backgroundImage: const NetworkImage(CommonConstants.defaultAvatarUrl),
-                        onBackgroundImageError: (exception, stackTrace) => const Icon(
-                          Icons.person,
-                          size: 14,
-                        ),
-                      ),
-                      httpHeaders: const {
-                        'referer': CommonConstants.iwaraBaseUrl
-                      },
-                      fit: BoxFit.cover,
-                    ),
-                  ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(outerRadius - 1.6),
+              child: CachedNetworkImage(
+                imageUrl: selected.avatarUrl,
+                fit: BoxFit.cover,
+                httpHeaders: const {'referer': CommonConstants.iwaraBaseUrl},
+                placeholder: (context, url) => Shimmer.fromColors(
+                  baseColor: cs.surfaceContainerHighest,
+                  highlightColor: cs.surface,
+                  child: const ColoredBox(color: Colors.white),
                 ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  selectedItem.label,
-                  maxLines: 1,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                    color: Theme.of(context).textTheme.titleLarge?.color,
-                  ),
-                  overflow: TextOverflow.ellipsis,
+                errorWidget: (context, url, error) => CachedNetworkImage(
+                  imageUrl: CommonConstants.defaultAvatarUrl,
+                  fit: BoxFit.cover,
+                  errorWidget: (context, url, error) =>
+                      Icon(Icons.person, size: 16, color: cs.onSurfaceVariant),
                 ),
               ),
-              const SizedBox(width: 4),
-              Icon(
-                _isDropdownOpen ? Icons.arrow_drop_up : Icons.arrow_drop_down,
-                size: 20,
-                color: Theme.of(context).colorScheme.onSurface,
-              ),
-            ],
+            ),
+          )
+        : Icon(
+            Icons.person_search,
+            key: const ValueKey('special_follow_all'),
+            size: GlassTokens.iconSize,
+            color: cs.onSurface,
+          );
+
+    return Tooltip(
+      message: hasSelection
+          ? '${t.common.specialFollow} · ${selected.label}'
+          : t.common.specialFollow,
+      // Builder：落点与材质档位都是从**触发位自身**的 context 量出来的。
+      child: Builder(
+        builder: (anchorContext) => GlassPressable(
+          // 这枚键就是菜单的触发钮：长按也能打开，且长按不抬手可以直接划到某一条上
+          // 松手选中（见 GlassTapArea.opensOverlay）。
+          opensOverlay: true,
+          onTap: () => _openMenu(anchorContext),
+          scale: 0.9,
+          builder: (context, pressed) => AnimatedContainer(
+            duration: GlassTokens.pressDuration,
+            width: GlassTokens.groupIconButtonSize,
+            height: GlassTokens.groupIconButtonSize,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: pressed
+                  ? cs.onSurface.withValues(alpha: 0.08)
+                  : Colors.transparent,
+            ),
+            // 图标 ↔ 头像换形走同一套形变词汇表，别瞬间跳变
+            child: Center(child: GlassShapeSwitcher(child: content)),
           ),
         ),
       ),
     );
   }
-  
-  double min(double a, double b) {
-    return a < b ? a : b;
-  }
-} 
+}

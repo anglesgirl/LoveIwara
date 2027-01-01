@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Centralized constants for consistent UI styling across tabs.
 class UIConstants {
@@ -49,7 +49,7 @@ class SectionHeader extends StatelessWidget {
         Expanded(
           child: Text(title, style: UIConstants.sectionHeaderStyle),
         ),
-        if (action != null) action!,
+        ?action,
       ],
     );
   }

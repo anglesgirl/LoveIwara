@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class RipplePainter extends CustomPainter {
   final Color color;
@@ -32,7 +32,7 @@ class RipplePainter extends CustomPainter {
   @override
   bool shouldRepaint(RipplePainter oldDelegate) =>
       color != oldDelegate.color ||
-          animationValue != oldDelegate.animationValue ||
-          origin != oldDelegate.origin ||
-          maxRadius != oldDelegate.maxRadius;
+      animationValue != oldDelegate.animationValue ||
+      origin != oldDelegate.origin ||
+      maxRadius != oldDelegate.maxRadius;
 }

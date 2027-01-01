@@ -1,13 +1,14 @@
 import 'dart:async';
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:i_iwara/app/my_app.dart';
 import 'package:i_iwara/app/services/theme_service.dart';
+import 'package:i_iwara/app/ui/widgets/system_bars.dart';
 import 'package:i_iwara/common/constants.dart';
 import 'package:i_iwara/i18n/strings.g.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
+import 'package:i_iwara/utils/startup_trace.dart';
 
 import 'app_startup.dart';
 
@@ -62,6 +63,7 @@ class _AppStartupShellState extends State<AppStartupShell> {
       if (!mounted) {
         return;
       }
+      StartupTrace.mark('shell.ready');
       setState(() {
         _showApp = true;
         _isRunning = false;
@@ -148,18 +150,13 @@ class _StartupShellMaterialApp extends StatelessWidget {
       themeMode: brightness == Brightness.dark
           ? ThemeMode.dark
           : ThemeMode.light,
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      supportedLocales: const [
-        Locale('en', ''),
-        Locale('ja', ''),
-        Locale('zh', 'CN'),
-        Locale('zh', 'TW'),
-      ],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      // 与 [MyApp] 一样跟着 slang 的 AppLocale 走，避免两处各维护一份清单。
+      supportedLocales: AppLocaleUtils.supportedLocales,
       locale: LocaleSettings.currentLocale.flutterLocale,
+      // 启动壳是另一只 MaterialApp，不经过 [MyApp] 的 builder，兜底要自己挂。
+      builder: (context, child) =>
+          SystemBarsThemeFallback(child: child ?? const SizedBox.shrink()),
       home: _StartupSplashPage(
         progress: progress,
         error: error,

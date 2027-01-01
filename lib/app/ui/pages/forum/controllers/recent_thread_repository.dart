@@ -1,47 +1,60 @@
 import 'package:get/get.dart';
 import 'package:i_iwara/app/models/forum.model.dart';
 import 'package:i_iwara/app/services/forum_service.dart';
-import 'package:loading_more_list/loading_more_list.dart';
+import 'package:i_iwara/app/ui/pages/popular_media_list/widgets/media_list_view.dart';
+import 'package:i_iwara/utils/logger_utils.dart';
 
-class RecentThreadListRepository extends LoadingMoreBase<ForumThreadModel> {
+/// 「最近帖子」数据源，支持瀑布流和分页模式。
+///
+/// 基类 [ExtendedLoadingMoreBase] 已带代际防护（refresh 作废在途回写）与
+/// 统一的 loadData / loadPageData 实现，这里只负责拼请求和拆响应。
+class RecentThreadListRepository
+    extends ExtendedLoadingMoreBase<ForumThreadModel> {
   final ForumService _forumService = Get.find<ForumService>();
-  int _pageIndex = 0;
-  bool _hasMore = true;
 
   RecentThreadListRepository();
 
   @override
-  bool get hasMore => _hasMore;
+  Future<Map<String, dynamic>> fetchDataFromSource(
+    Map<String, dynamic> params,
+    int page,
+    int limit,
+  ) async {
+    final result = await _forumService.fetchRecentThreads(
+      page: page,
+      limit: limit,
+    );
 
-  @override
-  Future<bool> loadData([bool isLoadMoreAction = false]) async {
-    try {
-      final result = await _forumService.fetchRecentThreads(
-        page: _pageIndex,
-        limit: 20,
-      );
-
-      if (!result.isSuccess) {
-        return false;
-      }
-
-      if (_pageIndex == 0) {
-        clear();
-      }
-
-      addAll(result.data?.results ?? []);
-      _hasMore = (result.data?.results.length ?? 0) >= 20;
-      _pageIndex++;
-      return true;
-    } catch (e) {
-      return false;
+    if (!result.isSuccess) {
+      lastErrorMessage = result.message;
+      throw Exception(result.message);
     }
+
+    final pageData = result.data!;
+    return <String, dynamic>{
+      'results': pageData.results,
+      'count': pageData.count,
+    };
   }
 
   @override
-  Future<bool> refresh([bool notifyStateChanged = false]) async {
-    _pageIndex = 0;
-    _hasMore = true;
-    return super.refresh(notifyStateChanged);
+  List<ForumThreadModel> extractDataList(Map<String, dynamic> response) {
+    return response['results'] as List<ForumThreadModel>;
+  }
+
+  @override
+  int extractTotalCount(Map<String, dynamic> response) {
+    final threads = response['results'] as List<ForumThreadModel>;
+    return response['count'] as int? ?? threads.length;
+  }
+
+  @override
+  void logError(String message, dynamic error, [StackTrace? stackTrace]) {
+    LogUtils.e(
+      message,
+      error: error,
+      stack: stackTrace,
+      tag: 'RecentThreadListRepository',
+    );
   }
 }

@@ -11,7 +11,7 @@ import 'package:slang/generated.dart';
 import 'strings.g.dart';
 
 // Path: <root>
-class TranslationsZhTw with BaseTranslations<AppLocale, Translations> implements Translations {
+class TranslationsZhTw extends Translations with BaseTranslations<AppLocale, Translations> {
 	/// You can call this constructor and build your own translation instance of this locale.
 	/// Constructing via the enum [AppLocale.build] is preferred.
 	TranslationsZhTw({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
@@ -21,7 +21,9 @@ class TranslationsZhTw with BaseTranslations<AppLocale, Translations> implements
 		    overrides: overrides ?? {},
 		    cardinalResolver: cardinalResolver,
 		    ordinalResolver: ordinalResolver,
-		  ) {
+		  ),
+		  super(cardinalResolver: cardinalResolver, ordinalResolver: ordinalResolver) {
+		super.$meta.setFlatMapFunction($meta.getTranslation); // copy base translations to super.$meta
 		$meta.setFlatMapFunction(_flatMapFunction);
 	}
 
@@ -29,7 +31,7 @@ class TranslationsZhTw with BaseTranslations<AppLocale, Translations> implements
 	@override final TranslationMetadata<AppLocale, Translations> $meta;
 
 	/// Access flat map
-	@override dynamic operator[](String key) => $meta.getTranslation(key);
+	@override dynamic operator[](String key) => $meta.getTranslation(key) ?? super.$meta.getTranslation(key);
 
 	late final TranslationsZhTw _root = this; // ignore: unused_field
 
@@ -76,6 +78,7 @@ class TranslationsZhTw with BaseTranslations<AppLocale, Translations> implements
 	@override late final _TranslationsEmojiZhTw emoji = _TranslationsEmojiZhTw._(_root);
 	@override late final _TranslationsDisplaySettingsZhTw displaySettings = _TranslationsDisplaySettingsZhTw._(_root);
 	@override late final _TranslationsLayoutSettingsZhTw layoutSettings = _TranslationsLayoutSettingsZhTw._(_root);
+	@override late final _TranslationsBottomNavZhTw bottomNav = _TranslationsBottomNavZhTw._(_root);
 	@override late final _TranslationsNavigationOrderSettingsZhTw navigationOrderSettings = _TranslationsNavigationOrderSettingsZhTw._(_root);
 	@override late final _TranslationsNewsZhTw news = _TranslationsNewsZhTw._(_root);
 	@override late final _TranslationsSearchFilterZhTw searchFilter = _TranslationsSearchFilterZhTw._(_root);
@@ -85,12 +88,30 @@ class TranslationsZhTw with BaseTranslations<AppLocale, Translations> implements
 	@override late final _TranslationsSavedSearchConfigZhTw savedSearchConfig = _TranslationsSavedSearchConfigZhTw._(_root);
 	@override late final _TranslationsSavedSearchZhTw savedSearch = _TranslationsSavedSearchZhTw._(_root);
 	@override late final _TranslationsDefaultBlacklistReminderZhTw defaultBlacklistReminder = _TranslationsDefaultBlacklistReminderZhTw._(_root);
+	@override late final _TranslationsHideSensitiveReminderZhTw hideSensitiveReminder = _TranslationsHideSensitiveReminderZhTw._(_root);
 	@override late final _TranslationsColorVisionAssistZhTw colorVisionAssist = _TranslationsColorVisionAssistZhTw._(_root);
+	@override late final _TranslationsExternalPlayerZhTw externalPlayer = _TranslationsExternalPlayerZhTw._(_root);
+	@override late final _TranslationsWatchLaterZhTw watchLater = _TranslationsWatchLaterZhTw._(_root);
+	@override late final _TranslationsMediaMenuZhTw mediaMenu = _TranslationsMediaMenuZhTw._(_root);
+	@override late final _TranslationsMediaPreviewZhTw mediaPreview = _TranslationsMediaPreviewZhTw._(_root);
+	@override late final _TranslationsPlaybackQueueZhTw playbackQueue = _TranslationsPlaybackQueueZhTw._(_root);
+	@override late final _TranslationsVrFormatZhTw vrFormat = _TranslationsVrFormatZhTw._(_root);
+	@override late final _TranslationsLocalMediaZhTw localMedia = _TranslationsLocalMediaZhTw._(_root);
+	@override late final _TranslationsHistoryPageZhTw historyPage = _TranslationsHistoryPageZhTw._(_root);
+	@override late final _TranslationsAiZhTw ai = _TranslationsAiZhTw._(_root);
+	@override late final _TranslationsFollowSearchZhTw followSearch = _TranslationsFollowSearchZhTw._(_root);
+	@override late final _TranslationsPagedSearchZhTw pagedSearch = _TranslationsPagedSearchZhTw._(_root);
+	@override late final _TranslationsPollZhTw poll = _TranslationsPollZhTw._(_root);
+	@override late final _TranslationsFrameInterpZhTw frameInterp = _TranslationsFrameInterpZhTw._(_root);
+	@override late final _TranslationsTagsPromoZhTw tagsPromo = _TranslationsTagsPromoZhTw._(_root);
+	@override late final _TranslationsUserRoleZhTw userRole = _TranslationsUserRoleZhTw._(_root);
+	@override late final _TranslationsDonateZhTw donate = _TranslationsDonateZhTw._(_root);
+	@override late final _TranslationsTagPickerZhTw tagPicker = _TranslationsTagPickerZhTw._(_root);
 }
 
 // Path: personalProfile
-class _TranslationsPersonalProfileZhTw implements TranslationsPersonalProfileEn {
-	_TranslationsPersonalProfileZhTw._(this._root);
+class _TranslationsPersonalProfileZhTw extends TranslationsPersonalProfileEn {
+	_TranslationsPersonalProfileZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -141,35 +162,31 @@ class _TranslationsPersonalProfileZhTw implements TranslationsPersonalProfileEn 
 }
 
 // Path: tutorial
-class _TranslationsTutorialZhTw implements TranslationsTutorialEn {
-	_TranslationsTutorialZhTw._(this._root);
+class _TranslationsTutorialZhTw extends TranslationsTutorialEn {
+	_TranslationsTutorialZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
 	// Translations
-	@override String get specialFollowFeature => '特別關注功能';
-	@override String get specialFollowDescription => '這裡顯示你特別關注的作者。在影片、圖庫、作者詳情頁點擊關注按鈕，然後選擇"添加為特別關注"即可。';
-	@override String get exampleAuthorInfoRow => '範例：作者資訊行';
-	@override String get authorName => '作者名稱';
-	@override String get followed => '已關注';
-	@override String get specialFollowInstruction => '點擊"已關注"按鈕 → 選擇"添加為特別關注"';
-	@override String get followButtonLocations => '關注按鈕位置：';
-	@override String get videoDetailPage => '影片詳情頁';
-	@override String get galleryDetailPage => '圖庫詳情頁';
-	@override String get authorDetailPage => '作者詳情頁';
-	@override String get afterSpecialFollow => '特別關注後，可在此快速查看作者最新內容！';
-	@override String get specialFollowManagementTip => '特別關注列表可在側邊抽屜欄-關注列表-特別關注列表頁面裡管理';
-	@override String get skip => '跳過';
+	@override String get specialFollowFeature => '特別關注';
+	@override String get specialFollowDescription => '把常看的作者設為特別關注，就能從這裡一鍵切過去，只看他的最新內容。';
+	@override String get stepsTitle => '三步加入';
+	@override String get stepFollowAuthor => '在作者的影片、圖庫或主頁點「關注」。';
+	@override String get stepPickSpecial => '再點一下「已關注」，在彈出的選單裡選「特別關注」。';
+	@override String get stepSwitchHere => '回到訂閱頁，用上方的頭像選擇器切到這位作者。';
+	@override String get specialFollowManagementTip => '特別關注列表可在側邊抽屜 - 關注列表 - 特別關注中管理。';
+	@override String get gotIt => '知道了';
 }
 
 // Path: common
-class _TranslationsCommonZhTw implements TranslationsCommonEn {
-	_TranslationsCommonZhTw._(this._root);
+class _TranslationsCommonZhTw extends TranslationsCommonEn {
+	_TranslationsCommonZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
 	// Translations
 	@override String get sort => '排序';
+	@override String get filter => '篩選';
 	@override String get appName => 'Love Iwara';
 	@override String get ok => '確定';
 	@override String get cancel => '取消';
@@ -179,7 +196,7 @@ class _TranslationsCommonZhTw implements TranslationsCommonEn {
 	@override String get visit => '訪問';
 	@override String get loading => '載入中...';
 	@override String get scrollToTop => '滾動到頂部';
-	@override String get privacyHint => '隱私內容，不與展示';
+	@override String get privacyHint => '隱私模式已開啟，內容不予展示';
 	@override String get latest => '最新';
 	@override String get likesCount => '按讚數';
 	@override String get viewsCount => '觀看次數';
@@ -212,7 +229,10 @@ class _TranslationsCommonZhTw implements TranslationsCommonEn {
 	@override String get success => '成功';
 	@override String get commentDeletedSuccessfully => '評論已刪除';
 	@override String get commentUpdatedSuccessfully => '評論已更新';
-	@override String totalComments({required Object count}) => '評論 ${count} 則';
+	@override String totalComments({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		one: '評論 ${n} 則',
+		other: '評論 ${n} 則',
+	);
 	@override String get writeYourCommentHere => '請寫下你的評論...';
 	@override String get tmpNoReplies => '暫無回覆';
 	@override String get loadMore => '載入更多';
@@ -223,9 +243,18 @@ class _TranslationsCommonZhTw implements TranslationsCommonEn {
 	@override String get translateFailedPleaseTryAgainLater => '翻譯失敗，請稍後再試';
 	@override String get translationResult => '翻譯結果';
 	@override String get justNow => '剛剛';
-	@override String minutesAgo({required Object num}) => '${num} 分鐘前';
-	@override String hoursAgo({required Object num}) => '${num} 小時前';
-	@override String daysAgo({required Object num}) => '${num} 天前';
+	@override String minutesAgo({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		one: '${n} 分鐘前',
+		other: '${n} 分鐘前',
+	);
+	@override String hoursAgo({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		one: '${n} 小時前',
+		other: '${n} 小時前',
+	);
+	@override String daysAgo({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		one: '${n} 天前',
+		other: '${n} 天前',
+	);
 	@override String editedAt({required Object num}) => '${num} 編輯';
 	@override String get editComment => '編輯評論';
 	@override String get commentUpdated => '評論已更新';
@@ -259,12 +288,16 @@ class _TranslationsCommonZhTw implements TranslationsCommonEn {
 	@override String selectedRecords({required Object num}) => '已選擇 ${num} 筆資料';
 	@override String get cancelSelectAll => '取消全選';
 	@override String get selectAll => '全選';
+	@override String get invertSelection => '反選';
 	@override String get exitEditMode => '退出編輯模式';
 	@override String areYouSureYouWantToDeleteSelectedItems({required Object num}) => '確定要刪除選中的 ${num} 筆資料嗎？';
 	@override String get searchHistoryRecords => '搜尋歷史紀錄...';
 	@override String get settings => '設定';
 	@override String get subscriptions => '訂閱';
-	@override String videoCount({required Object num}) => '${num} 支影片';
+	@override String videoCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		one: '${n} 支影片',
+		other: '${n} 支影片',
+	);
 	@override String get share => '分享';
 	@override String get areYouSureYouWantToShareThisPlaylist => '要分享這個播放清單嗎？';
 	@override String get editTitle => '編輯標題';
@@ -287,6 +320,8 @@ class _TranslationsCommonZhTw implements TranslationsCommonEn {
 	@override String get paused => '已暫停';
 	@override String get clear => '清除';
 	@override String get clearSelection => '清空選擇';
+	@override String get selectItemsToContinue => '選擇項目以繼續';
+	@override String andMoreItems({required Object num}) => '還有 ${num} 項';
 	@override String get batchDelete => '批量刪除';
 	@override String get user => '使用者';
 	@override String get post => '投稿';
@@ -317,11 +352,16 @@ class _TranslationsCommonZhTw implements TranslationsCommonEn {
 	@override String get publishedAt => '發布時間';
 	@override String get download => '下載';
 	@override String get selectQuality => '選擇畫質';
+	@override String get videoQualitySource => '原畫';
 	@override String get selectImageQuality => '選擇清晰度';
 	@override String get imageQualityStandard => '標清';
 	@override String get imageQualityOriginal => '原畫';
 	@override String get externalVideo => '站外影片';
 	@override String get originalText => '原文';
+	@override String get translatedTag => '已翻譯';
+	@override String get translationText => '譯文';
+	@override String get alreadyInTargetLanguage => '已經是目標語言，無需翻譯';
+	@override String get translatingShort => '翻譯中';
 	@override String get showOriginalText => '顯示原始文字';
 	@override String get showProcessedText => '顯示處理後文字';
 	@override String get preview => '預覽';
@@ -329,6 +369,9 @@ class _TranslationsCommonZhTw implements TranslationsCommonEn {
 	@override String get agree => '同意';
 	@override String get disagree => '不同意';
 	@override String get agreeToRules => '同意規則';
+	@override String get tapToReread => '點擊重讀全文';
+	@override String get rulesRequiredHint => '發表前需要先閱讀並同意社群規則';
+	@override String get readAndAgree => '閱讀並同意';
 	@override String get markdownSyntaxHelp => 'Markdown語法幫助';
 	@override String get previewContent => '預覽內容';
 	@override String characterCount({required Object current, required Object max}) => '${current}/${max}';
@@ -357,13 +400,17 @@ class _TranslationsCommonZhTw implements TranslationsCommonEn {
 	@override String deleteRecordsInDateRangeConfirm({required Object num}) => '確定要刪除該時間範圍內的 ${num} 條歷史紀錄嗎？此操作無法復原。';
 	@override String get noHistoryRecordsInRange => '該時間範圍內沒有歷史紀錄';
 	@override String get followSuccessClickAgainToSpecialFollow => '已成功關注，再次點擊以特別關注';
+	@override String get specialFollowTip => '已加入特別關注，可在訂閱頁右上角的選擇框中切換到TA，快速查看更新';
 	@override String get exitConfirmTip => '確定要退出嗎？';
 	@override String get error => '錯誤';
 	@override String get taskRunning => '任務正在進行中，請稍後再試。';
 	@override String get operationCancelled => '操作已取消。';
 	@override String get unsavedChanges => '您有未儲存的更改';
-	@override String get specialFollowsManagementTip => '拖動可重新排序 • 向左滑動可移除';
+	@override String get specialFollowsManagementTip => '拖動手柄可重新排序 • 點右側按鈕可移除';
 	@override String get specialFollowsManagement => '特別關注管理';
+	@override String get removeSpecialFollow => '移除特別關注';
+	@override String removeSpecialFollowConfirm({required Object name}) => '確定要將 ${name} 從特別關注中移除嗎？';
+	@override String get noSpecialFollows => '還沒有特別關注的作者';
 	@override String get createTimeDesc => '建立時間倒序';
 	@override String get createTimeAsc => '建立時間正序';
 	@override late final _TranslationsCommonPaginationZhTw pagination = _TranslationsCommonPaginationZhTw._(_root);
@@ -375,6 +422,7 @@ class _TranslationsCommonZhTw implements TranslationsCommonEn {
 	@override String get tagOriginalKey => '原始標籤';
 	@override String get tagTranslation => '譯文';
 	@override String get copy => '複製';
+	@override String get selectCopy => '選擇複製';
 	@override String get copiedToClipboard => '已複製到剪貼簿';
 	@override String get showOriginalTag => '顯示原始標籤';
 	@override String get showTranslatedTag => '顯示譯文';
@@ -382,6 +430,7 @@ class _TranslationsCommonZhTw implements TranslationsCommonEn {
 	@override String get tagLocalizationGuideTitle => '關於標籤本地化';
 	@override String get tagLocalizationGuideContent => '應用會把 Iwara 的原始標籤（如 mother）顯示為你目前語言的譯名。\n\n• 搜尋標籤時，輸入譯名或原始標籤都能匹配。\n• 長按 / 右鍵標籤可檢視並複製原始標籤與譯文。\n• 譯名由社群維護，屬盡力翻譯，可能存在錯誤。';
 	@override String get likeThisVideo => '喜歡這個影片的人';
+	@override String get likeThisGallery => '喜歡這個圖庫的人';
 	@override String get operation => '操作';
 	@override String get replies => '回覆';
 	@override String get externalLinkWarning => '外部連結警告';
@@ -391,8 +440,8 @@ class _TranslationsCommonZhTw implements TranslationsCommonEn {
 }
 
 // Path: auth
-class _TranslationsAuthZhTw implements TranslationsAuthEn {
-	_TranslationsAuthZhTw._(this._root);
+class _TranslationsAuthZhTw extends TranslationsAuthEn {
+	_TranslationsAuthZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -428,8 +477,8 @@ class _TranslationsAuthZhTw implements TranslationsAuthEn {
 }
 
 // Path: errors
-class _TranslationsErrorsZhTw implements TranslationsErrorsEn {
-	_TranslationsErrorsZhTw._(this._root);
+class _TranslationsErrorsZhTw extends TranslationsErrorsEn {
+	_TranslationsErrorsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -495,8 +544,8 @@ class _TranslationsErrorsZhTw implements TranslationsErrorsEn {
 }
 
 // Path: friends
-class _TranslationsFriendsZhTw implements TranslationsFriendsEn {
-	_TranslationsFriendsZhTw._(this._root);
+class _TranslationsFriendsZhTw extends TranslationsFriendsEn {
+	_TranslationsFriendsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -512,8 +561,8 @@ class _TranslationsFriendsZhTw implements TranslationsFriendsEn {
 }
 
 // Path: authorProfile
-class _TranslationsAuthorProfileZhTw implements TranslationsAuthorProfileEn {
-	_TranslationsAuthorProfileZhTw._(this._root);
+class _TranslationsAuthorProfileZhTw extends TranslationsAuthorProfileEn {
+	_TranslationsAuthorProfileZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -523,25 +572,31 @@ class _TranslationsAuthorProfileZhTw implements TranslationsAuthorProfileEn {
 }
 
 // Path: favorites
-class _TranslationsFavoritesZhTw implements TranslationsFavoritesEn {
-	_TranslationsFavoritesZhTw._(this._root);
+class _TranslationsFavoritesZhTw extends TranslationsFavoritesEn {
+	_TranslationsFavoritesZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
 	// Translations
 	@override String get clickToRestoreFavorite => '點擊復原最愛';
 	@override String get myFavorites => '我的最愛';
+	@override String get batchCancelFavorite => '批次取消最愛';
+	@override String batchCancelFavoriteConfirm({required Object count}) => '確定要取消選取的 ${count} 項最愛嗎？取消後可以在列表中點擊卡片復原。';
+	@override String batchCancelFavoriteSuccess({required Object count}) => '已取消 ${count} 項最愛';
+	@override String batchCancelFavoriteResult({required Object success, required Object failed}) => '已取消 ${success} 項，${failed} 項失敗';
 }
 
 // Path: galleryDetail
-class _TranslationsGalleryDetailZhTw implements TranslationsGalleryDetailEn {
-	_TranslationsGalleryDetailZhTw._(this._root);
+class _TranslationsGalleryDetailZhTw extends TranslationsGalleryDetailEn {
+	_TranslationsGalleryDetailZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
 	// Translations
+	@override String get browseInSpace => '在空間中瀏覽';
 	@override String get galleryDetail => '圖庫詳情';
 	@override String get viewGalleryDetail => '查看圖庫詳情';
+	@override String get zoomReset => '重置縮放';
 	@override String get copyLink => '複製連結地址';
 	@override String get copyImage => '複製圖片';
 	@override String get saveAs => '另存為';
@@ -560,12 +615,16 @@ class _TranslationsGalleryDetailZhTw implements TranslationsGalleryDetailEn {
 	@override String get relatedGalleries => '相關圖庫';
 	@override String get authorNoOtherGalleries => '作者暫無其他圖庫';
 	@override String get noRelatedGalleries => '暫無相關圖庫';
+	@override String get scrollLeft => '向左捲動';
+	@override String get scrollRight => '向右捲動';
 	@override String get clickLeftAndRightEdgeToSwitchImage => '點擊左右邊緣以切換圖片';
+	@override String get rotateToLandscape => '橫螢幕全螢幕';
+	@override String get backToPortrait => '回到直螢幕';
 }
 
 // Path: playList
-class _TranslationsPlayListZhTw implements TranslationsPlayListEn {
-	_TranslationsPlayListZhTw._(this._root);
+class _TranslationsPlayListZhTw extends TranslationsPlayListEn {
+	_TranslationsPlayListZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -589,8 +648,8 @@ class _TranslationsPlayListZhTw implements TranslationsPlayListEn {
 }
 
 // Path: search
-class _TranslationsSearchZhTw implements TranslationsSearchEn {
-	_TranslationsSearchZhTw._(this._root);
+class _TranslationsSearchZhTw extends TranslationsSearchEn {
+	_TranslationsSearchZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -600,6 +659,12 @@ class _TranslationsSearchZhTw implements TranslationsSearchEn {
 	@override String get contentRating => '內容分級';
 	@override String get removeTag => '移除標籤';
 	@override String get pleaseEnterSearchContent => '請輸入搜尋內容';
+	@override String get exactMatch => '精確匹配';
+	@override String get exactMatchOnHint => '正按整個詞精確匹配，並額外搜尋中文與日文標題。點一下改回鬆散搜尋。';
+	@override String get exactMatchOffHint => '正在鬆散匹配——iwara 會把詞拆開。點一下改成精確匹配整個詞。';
+	@override String get tagExpansion => '依標籤補搜';
+	@override String tagExpansionOnHint({required Object tags}) => '同時依標籤「${tags}」及其日文、英文名搜尋——很多作品的標題裡根本沒有你搜的這個詞。';
+	@override String tagExpansionOffHint({required Object tags}) => '只搜尋你輸入的原文。開啟後會同時依標籤「${tags}」及其各語言名稱搜尋。';
 	@override String get searchHistory => '搜尋歷史';
 	@override String get searchSuggestion => '搜尋建議';
 	@override String get usedTimes => '使用次數';
@@ -625,8 +690,8 @@ class _TranslationsSearchZhTw implements TranslationsSearchEn {
 }
 
 // Path: mediaList
-class _TranslationsMediaListZhTw implements TranslationsMediaListEn {
-	_TranslationsMediaListZhTw._(this._root);
+class _TranslationsMediaListZhTw extends TranslationsMediaListEn {
+	_TranslationsMediaListZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -635,8 +700,8 @@ class _TranslationsMediaListZhTw implements TranslationsMediaListEn {
 }
 
 // Path: settings
-class _TranslationsSettingsZhTw implements TranslationsSettingsEn {
-	_TranslationsSettingsZhTw._(this._root);
+class _TranslationsSettingsZhTw extends TranslationsSettingsEn {
+	_TranslationsSettingsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -647,8 +712,14 @@ class _TranslationsSettingsZhTw implements TranslationsSettingsEn {
 	@override String get useTraditionalPaginationModeDesc => '開啟後列表將使用傳統分頁模式，關閉則使用瀑布流模式。重新渲染頁面或重啟應用後生效';
 	@override String get showVideoProgressBottomBarWhenToolbarHidden => '顯示底部進度條';
 	@override String get showVideoProgressBottomBarWhenToolbarHiddenDesc => '此設定決定是否在工具列隱藏時顯示底部進度條';
-	@override String get showFullscreenUpNextHint => '顯示「接著看」側邊提示';
-	@override String get showFullscreenUpNextHintDesc => '全螢幕播放時在右側顯示一個小提示條，用來快速展開「接著看」列表。';
+	@override String get seekPreviewSize => '進度預覽視窗大小';
+	@override String get seekPreviewSizeDesc => '進度條上方那扇預覽視窗的大小。它本來就會跟著播放器大小與影片比例走，這裡只是再調大或調小一些';
+	@override String get seekPreviewSizeSmall => '小';
+	@override String get seekPreviewSizeStandard => '標準';
+	@override String get seekPreviewSizeLarge => '大';
+	@override String get seekPreviewSizeStandardDesc => '依播放器與影片自動推算出的大小';
+	@override String get showFullscreenUpNextHint => '顯示「接著看」入口';
+	@override String get showFullscreenUpNextHintDesc => '在播放器右緣顯示一枚把手，用來開啟影片池抽屜（來源 / 播放清單 / 稍後再看）。關掉之後就沒有其他入口了。';
 	@override String get basicSettings => '基礎設定';
 	@override String get personalizedSettings => '個性化設定';
 	@override String get otherSettings => '其他設定';
@@ -683,6 +754,7 @@ class _TranslationsSettingsZhTw implements TranslationsSettingsEn {
 	@override String testProxyFailedWithStatusCode({required Object code}) => '代理請求失敗，狀態碼: ${code}';
 	@override String testProxyFailedWithException({required Object exception}) => '代理請求出錯: ${exception}';
 	@override String get proxyConfig => '代理設定';
+	@override late final _TranslationsSettingsProxyEditorZhTw proxyEditor = _TranslationsSettingsProxyEditorZhTw._(_root);
 	@override String get thisIsHttpProxyAddress => '此為 HTTP 代理伺服器地址';
 	@override String get checkProxy => '檢查代理';
 	@override String get proxyAddress => '代理地址';
@@ -721,7 +793,6 @@ class _TranslationsSettingsZhTw implements TranslationsSettingsEn {
 	@override String get updateContent => '更新內容';
 	@override String get releaseDate => '發布日期';
 	@override String get ignoreThisVersion => '忽略此版本';
-	@override String get minVersionUpdateRequired => '目前版本過低，請盡快更新';
 	@override String get forceUpdateTip => '此版本為強制更新，請盡快更新到最新版本';
 	@override String get viewChangelog => '查看更新日誌';
 	@override String get alreadyLatestVersion => '已是最新版本';
@@ -739,25 +810,100 @@ class _TranslationsSettingsZhTw implements TranslationsSettingsEn {
 	@override String get showUnprocessedMarkdownTextDesc => '顯示Markdown的原始文字';
 	@override String get markdown => 'Markdown';
 	@override String get activeBackgroundPrivacyMode => '隱私模式';
-	@override String get activeBackgroundPrivacyModeDesc => '禁止截圖、後台執行時隱藏畫面...';
+	@override String get activeBackgroundPrivacyModeDesc => '禁止截圖與錄影，並在切到背景時隱藏畫面';
+	@override String get activeBackgroundPrivacyModeDescNonAndroid => '切到背景時隱藏畫面（目前平台無法阻止截圖）';
+	@override String get activeBackgroundPrivacyModeDescScreenshotOnly => '禁止截圖與錄影';
 	@override String get privacy => '隱私';
+	@override String get appLock => '應用程式鎖';
+	@override String get appLockEnabled => '啟用應用程式鎖';
+	@override String get appLockEnabledDesc => '開啟應用程式時需要使用 PIN 或生物辨識，並自動隱藏背景畫面';
+	@override String get appLockEnabledSummary => '已開啟 · PIN 保護';
+	@override String get appLockDisabledSummary => '未開啟';
+	@override String get appLockTimeout => '離開應用程式後鎖定';
+	@override String get appLockTimeoutDesc => '應用程式進入背景多久後需要重新驗證';
+	@override String get appLockAfterScreenOff => '鎖定螢幕後鎖定';
+	@override String get appLockAfterScreenOffDesc => '系統鎖定螢幕後，再次進入應用程式時需要重新驗證';
+	@override String get appLockTimeoutDisabled => '停用';
+	@override String get appLockImmediately => '立即';
+	@override String appLockSeconds({required Object seconds}) => '${seconds} 秒';
+	@override String appLockMinutes({required Object minutes}) => '${minutes} 分鐘';
+	@override String get appLockUseBiometrics => '使用生物辨識';
+	@override String get appLockUseBiometricsDesc => '使用指紋或臉部辨識解鎖';
+	@override String get appLockBiometricsUnavailable => '此裝置沒有可用的生物辨識';
+	@override String get appLockSetPin => '設定 PIN';
+	@override String get appLockEnterPin => '輸入 PIN';
+	@override String get appLockConfirmPin => '確認 PIN';
+	@override String get appLockCurrentPin => '輸入目前 PIN';
+	@override String get appLockNewPin => '輸入新 PIN';
+	@override String get appLockPinRequirements => 'PIN 必須為 4–8 位數字';
+	@override String get appLockPinsDoNotMatch => '兩次輸入的 PIN 不一致';
+	@override String get appLockInvalidPin => 'PIN 錯誤';
+	@override String get appLockSetupFailed => '無法安全儲存 PIN';
+	@override String get appLockDisable => '輸入 PIN 以關閉應用程式鎖';
+	@override String get appLockChangePin => '修改 PIN';
+	@override String get appLockNow => '立即鎖定';
+	@override String get appLockUnlock => '解鎖';
+	@override String get appLockLockedTitle => '已鎖定';
+	@override String get appLockLockedDesc => '請驗證身分以繼續使用';
+	@override String get appLockAuthenticateReason => '驗證身分以解鎖';
+	@override String get appLockEnableBiometricsReason => '驗證身分以啟用生物解鎖';
+	@override String get appLockBiometricFailed => '未能完成生物驗證';
+	@override String appLockTooManyAttempts({required Object seconds}) => '嘗試次數過多，請在 ${seconds} 秒後重試';
+	@override String get appLockCredentialUnavailableTitle => '無法讀取應用鎖憑證';
+	@override String get appLockCredentialUnavailableDesc => '系統安全儲存暫時不可用或憑證已損毀。應用保持鎖定狀態。可以先重試；若始終失敗，可以重置應用鎖——重置會關閉應用鎖並清除已儲存的 PIN。';
+	@override String get appLockRetry => '重試';
+	@override String get appLockReset => '重置應用鎖';
+	@override String get appLockResetAction => '重置';
+	@override String get appLockResetConfirmTitle => '重置應用鎖？';
+	@override String get appLockResetConfirmDesc => '將關閉應用鎖並清除已儲存的 PIN 與生物驗證設定。之後可以重新設定。';
+	@override String get appLockRetrySucceeded => '已重新讀取到憑證，請輸入 PIN';
+	@override String get appLockRetryFailed => '仍然無法讀取憑證';
 	@override String get forum => '論壇';
 	@override String get news => '新聞';
+	@override String get community => '社群';
 	@override String get disableForumReplyQuote => '停用論壇回覆引用';
 	@override String get disableForumReplyQuoteDesc => '停用論壇回覆時攜帶被回覆樓層資訊';
 	@override String get theaterMode => '劇院模式';
-	@override String get theaterModeDesc => '開啟後，播放器背景會被設定為影片封面的模糊版本';
+	@override String get theaterModeDesc => '畫面四周的黑邊會透出目前畫面的柔光，隨影片變化';
 	@override String get appLinks => '應用連結';
 	@override String get defaultBrowser => '預設瀏覽';
 	@override String get defaultBrowserDesc => '請在系統設定中打開預設連結配置項，並添加iwara.tv網站連結';
 	@override String get themeMode => '主題模式';
 	@override String get themeModeDesc => '此配置決定應用的主題模式';
+	@override String get glassQuality => '渲染畫質';
+	@override String get glassQualityAuto => '自動';
+	@override String get glassQualityAutoDesc => '依據影格耗時調整畫質，折射效果可能隨之變化';
+	@override String get glassQualityStandard => '流暢';
+	@override String get glassQualityPremium => '完整折射';
+	@override String get glassPreview => '預覽';
+	@override String get glassOpacity => '不透明度';
+	@override String get glassBlur => '背景模糊（sigma）';
+	@override String get glassTargetNav => '導航';
+	@override String get glassTargetMenu => '選單';
+	@override String get glassThickness => '透鏡厚度';
+	@override String get glassRefractiveIndex => '折射率';
+	@override String get glassLightIntensity => '高光強度';
+	@override String get glassSaturation => '背景飽和度';
+	@override String get glassChromaticAberration => '色散強度';
+	@override String get glassShadows => '投影';
+	@override String get glassResetParameters => '還原玻璃預設參數';
+	@override String get glassEffect => '介面材質';
+	@override String get glassEffectDesc => '決定全域介面材質（頂欄膠囊、選單、彈窗按鈕、底部導覽列）';
+	@override String get liquidGlassEffect => '液態玻璃';
+	@override String get liquidGlassEffectDesc => '可調底色、折射與模糊，保留液態互動效果';
+	@override String get plainGlassEffect => 'Material';
+	@override String get plainGlassEffectDesc => '標準 Material 3 介面：不透明、無模糊、無陰影，效能與續航最好';
+	@override String get glassEffectIntroTitle => '挑一套介面材質';
+	@override String get glassEffectIntroContent => '現在頂欄、底欄與選單用的是液態玻璃（真實的模糊與折射）。若在裝置上覺得卡頓或偏好簡潔，可以現在換成 Material（不透明、無模糊、無陰影）。';
+	@override String get glassEffectIntroHint => '之後隨時可以在「設定 → 主題設定 → 介面材質」裡修改。';
+	@override String get glassEffectIntroDone => '就這樣';
 	@override String get dynamicColor => '動態顏色';
 	@override String get dynamicColorDesc => '此配置決定應用是否使用動態顏色';
 	@override String get useDynamicColor => '使用動態顏色';
 	@override String get useDynamicColorDesc => '此配置決定應用是否使用動態顏色';
 	@override String get presetColors => '預設顏色';
 	@override String get customColors => '自訂顏色';
+	@override String get customColorsDisabledByDynamicColor => '已開啟動態顏色，預設/自訂顏色暫不可用，請先關閉動態顏色';
 	@override String get pickColor => '選擇顏色';
 	@override String get cancel => '取消';
 	@override String get confirm => '確認';
@@ -765,12 +911,220 @@ class _TranslationsSettingsZhTw implements TranslationsSettingsEn {
 	@override String get recordAndRestorePlaybackProgress => '記錄和復原播放進度';
 	@override String get autoPlayVideoOnFirstEnter => '首次進入頁面自動播放影片';
 	@override String get autoPlayVideoOnFirstEnterDesc => '此設定決定首次進入影片頁面時是否自動開始播放影片。';
+	@override String get autoEnterFullscreen => '自動進入全螢幕';
+	@override String get autoEnterFullscreenDesc => '播放器在什麼時候自己進入全螢幕。私密／已刪除影片、外站影片以及子母畫面期間始終不會進入';
+	@override String get autoEnterFullscreenOff => '關閉';
+	@override String get autoEnterFullscreenOffDesc => '不自動進入全螢幕';
+	@override String get autoEnterFullscreenOnPlaybackStart => '播放時再進入';
+	@override String get autoEnterFullscreenOnPlaybackStartDesc => '播放真正開始的那一刻進入全螢幕';
+	@override String get autoEnterFullscreenOnDetailPageEnter => '進入詳情頁便進入';
+	@override String get autoEnterFullscreenOnDetailPageEnterDesc => '開啟影片頁面就進入全螢幕，不等播放開始';
+	@override String get autoEnterFullscreenKind => '全螢幕類型';
+	@override String get autoEnterFullscreenKindDesc => '自動進入哪一種全螢幕。僅桌面端';
+	@override String get autoEnterFullscreenKindSystem => '系統全螢幕';
+	@override String get autoEnterFullscreenKindSystemDesc => '讓視窗管理員把視窗變成全螢幕';
+	@override String get autoEnterFullscreenKindApp => '應用全螢幕';
+	@override String get autoEnterFullscreenKindAppDesc => '視窗大小不變，整個應用變成播放器';
+	@override String get autoEnterPipOnLeave => '回桌面自動進小窗';
+	@override String get autoEnterPipOnLeaveDesc => '在影片詳情頁或全螢幕播放時，回到桌面或切到別的應用會自動縮成小窗。暫停時不會；開著應用鎖或後台隱私模式時也不會';
 	@override String get signature => '小尾巴';
 	@override String get enableSignature => '小尾巴啟用';
 	@override String get enableSignatureDesc => '此配置決定回覆時是否自動添加小尾巴';
 	@override String get enterSignature => '輸入小尾巴';
 	@override String get editSignature => '編輯小尾巴';
 	@override String get signatureContent => '小尾巴內容';
+	@override String get signaturePreview => '效果預覽';
+	@override String get signatureSampleBody => '這裡是你寫的正文';
+	@override String get signatureRegenerate => '換一句';
+	@override String get signatureNotSet => '尚未設定';
+	@override String get signatureRuleHint => '小尾巴會跟在正文後面，中間自動隔一條分隔線——分隔線由應用程式產生，你只需要寫下面這句話。';
+	@override String get signatureInsertVariable => '插入變數';
+	@override String get varDate => '日期';
+	@override String get varTime => '時間';
+	@override String get varDatetime => '日期時間';
+	@override String get varWeekday => '星期';
+	@override String get varPlatform => '平台';
+	@override String get varPick => '隨機一句';
+	@override String get varTitle => '標題';
+	@override String get varAuthor => '作者';
+	@override String get varTags => '標籤';
+	@override String get varSection => '所在分區';
+	@override String get varReplyTo => '回覆對象';
+	@override String get varPlaytime => '播放進度';
+	@override String get signatureContextGroup => '上下文變數';
+	@override String get signatureContextHint => '值來自你發這條內容時所在的頁面：影片頁給得出標題、作者、標籤和播放進度，論壇給得出分區和樓層。右邊是示範值，填不出的那一段發出去時會自己消失。';
+	@override String get signatureContextValue => '看頁面而定';
+	@override String get varFloor => '樓層';
+	@override String get varDuration => '影片長度';
+	@override String get signatureRecipesHint => '不知道寫什麼？點一條直接用，再照著改。下面顯示的就是它發出去的樣子。';
+	@override String get recipeWatchingName => '正在看什麼';
+	@override String get recipeWatchingTemplate => '正在看《%title%》 · %date%';
+	@override String get recipeTimestampName => '看到這裡';
+	@override String get recipeTimestampTemplate => '看到 %playtime% / %duration%';
+	@override String get recipeHitokotoName => '今日一言';
+	@override String get recipeHitokotoTemplate => '今日一言：%hitokoto%';
+	@override String get recipeAiName => '讓 AI 現寫';
+	@override String get recipeAiTemplate => '%ai_hitokoto%';
+	@override String get recipeReplyName => '回覆時報個到';
+	@override String get recipeReplyTemplate => '回 %reply_to% · 發自 %platform%';
+	@override String get recipeMoodName => '隨機換著說';
+	@override String get recipeMoodTemplate => '今天心情：%pick:好|普通|不想說%';
+	@override String get signatureRecipesTitle => '範例';
+	@override String get signatureRecipesMore => '更多範例';
+	@override String get signatureSceneVideo => '在影片頁';
+	@override String get signatureSceneForum => '在論壇';
+	@override String get signatureSceneAuthor => '在作者頁';
+	@override String get signatureSceneNone => '沒有上下文';
+	@override String get signatureSceneFromHistory => '示範內容取自你最近看過的那條。真正發送時用的是你當時所在的頁面。';
+	@override String get signatureSceneFromDemo => '還沒有瀏覽記錄，先拿一條示範內容頂著。真正發送時用的是你當時所在的頁面。';
+	@override String get signatureDemoVideoTitle => '月光下的旋轉';
+	@override String get signatureDemoAuthor => 'Hoshino';
+	@override String get signatureDemoTags => 'mmd 4k 60fps';
+	@override String get signatureDemoThreadTitle => '求一個畫質設定的建議';
+	@override String get signatureDemoSection => '綜合討論';
+	@override String get signatureDemoQuote => '慢慢來，比較快。';
+	@override String get signatureDemoAiQuote => '三分半那個轉身，值回票價。';
+	@override String get signatureRecipeGroupWatching => '看影片時';
+	@override String get signatureRecipeGroupReplying => '回覆別人時';
+	@override String get signatureRecipeGroupForum => '逛論壇時';
+	@override String get signatureRecipeGroupDaily => '每天換一句';
+	@override String get signatureRecipeGroupAi => '交給 AI 寫';
+	@override String get recipeAuthorTagsName => '作者和標籤';
+	@override String get recipeAuthorTagsTemplate => '%author% · %tags%';
+	@override String get recipeFloorName => '回某一樓';
+	@override String get recipeFloorTemplate => '%floor% 樓路過 · 回 %reply_to%';
+	@override String get recipeSectionName => '說清在哪個版塊';
+	@override String get recipeSectionTemplate => '來自「%section%」';
+	@override String get recipeDailyName => '日期加一言';
+	@override String get recipeDailyTemplate => '%date% %weekday% · %hitokoto%';
+	@override String get signatureSources => '資料來源';
+	@override String get signatureAutoTranslate => '翻譯成我的語言';
+	@override String get signatureAutoTranslateDesc => '一言這類資料來源目前只有中文。開著的話，取回來的句子會在送出前先翻譯一遍。';
+	@override String get signatureWizardTitle => '接一個資料來源';
+	@override String get signatureWizardUrlTitle => '介面網址';
+	@override String get signatureWizardUrlHint => '填一個打開後會回傳一句話的網址。點下面的按鈕會真的請求一次，看看它回傳什麼。';
+	@override String get signatureWizardFetch => '請求一次';
+	@override String get signatureWizardSkipTest => '跳過，只改名稱';
+	@override String get signatureWizardPickTitle => '挑一段內容';
+	@override String get signatureWizardPickHint => '這是剛才那個介面回傳的東西。點中哪一條，小尾巴裡就顯示哪一條。';
+	@override String get signatureWizardPickPlainHint => '這個介面直接回傳了一段文字，整段就是要顯示的內容。';
+	@override String get signatureWizardWholeBody => '整段內容';
+	@override String get signatureWizardNameTitle => '取個名稱';
+	@override String get signatureWizardNameHint => '名稱只是方便你自己辨認。下面那個引用名稱，才是小尾巴裡用來指向它的詞。';
+	@override String get signatureWizardNext => '下一步';
+	@override String get signatureWizardDone => '完成';
+	@override String get signatureWizardStripHtml => '去掉 HTML 標籤';
+	@override String get signatureWizardAdvanced => '進階：用正規表示式擷取';
+	@override String get signatureWizardExtractHint => '正規表示式，取第一個擷取群組';
+	@override String get signatureWizardExtractMissed => '這條規則沒有比對到，先按原樣使用';
+	@override String get signatureWizardChooseTitle => '挑一個';
+	@override String get signatureWizardChooseHint => '點現成的那幾條就用上了。也可以填自己的介面網址。';
+	@override String get signatureWizardCustomSource => '自己填介面網址';
+	@override String get signatureWizardWithOrigin => '帶上出處';
+	@override String get signatureWizardRandomItem => '每次隨機取一條';
+	@override String get signatureWizardSuffixTitle => '再接一段';
+	@override String get signatureWizardSuffixNone => '不接';
+	@override String get signatureOptFlavor => '內容';
+	@override String get signatureOptFlavorAny => '不限';
+	@override String get signatureOptFlavorOtaku => '二次元';
+	@override String get signatureOptFlavorLiterary => '文學詩詞';
+	@override String get signatureOptFlavorMeme => '網路流行';
+	@override String get signatureOptLength => '長度';
+	@override String get signatureOptLengthAny => '不限';
+	@override String get signatureOptLengthShort => '只要短句';
+	@override String get signatureRestoreDefault => '恢復預設';
+	@override String get signatureSourceHitokoto => '一言';
+	@override String get signatureAiSourceName => 'AI 一言';
+	@override String get signatureEditTextHint => '這是這則留言裡已經寫好的小尾巴——一言、日期這會兒都只是普通文字，隨便改。清空就是不要小尾巴了。';
+	@override String signatureResolving({required Object name}) => '正在產生${name}…';
+	@override String get signaturePendingValue => '（發送時產生）';
+	@override String get signatureAiHint => '由 AI 現寫的一句話，每則留言都是新的，用的是你設定好的 AI 供應商。點開能看到它拿得到哪些資訊，並告訴它要寫什麼。';
+	@override String get signatureAiUnavailable => '還沒配 AI 供應商，所以它暫時不會出現在變數面板裡。';
+	@override String get signaturePromptReset => '恢復預設';
+	@override String get signaturePromptTry => '試一下';
+	@override String get signaturePromptEdited => '改過';
+	@override String get signatureAiSheetTitle => 'AI 一言怎麼寫';
+	@override String get signatureAiSeeTitle => 'AI 看得到什麼';
+	@override String get signatureAiFactUnavailable => '這裡給不出';
+	@override String get signatureAiFactTapHint => '點一項就把它插進下面的要求裡。';
+	@override String get signatureAiReadReply => '讓它讀對方的原文';
+	@override String get signatureAiReadReplyDesc => '回覆別人時，把對方那則留言的內容也給它看。預設關閉：那是別人寫的字。';
+	@override String signatureAiCannotSee({required Object items}) => '看不到：${items}';
+	@override String get signatureAiCannotSeeDraft => '你正在寫的內容';
+	@override String get signatureAiCannotSeeReply => '對方的原文';
+	@override String get signatureAiCannotSeeAccount => '你的帳號資訊';
+	@override String get signatureAiPrivacy => '看得到的這些只會傳給你在 AI 設定裡配置的供應商。';
+	@override String get signatureAiWhatTitle => '你想讓它寫什麼';
+	@override String get signatureAiWhatHint => '用你自己的話寫一兩句就好。點上面的標籤能插進來，這個場合給不出的會自己消失。';
+	@override String signatureAiWhatPreview({required Object scene}) => '代入「${scene}」後';
+	@override String get signatureAiDefaultInstruction => '用一句話接著我在看的東西隨口感慨一下，別複述標題。';
+	@override String get signatureAiFormatTitle => '格式';
+	@override String get signatureAiFormatFixed => '只寫一行 · 不帶引號 · 不帶署名';
+	@override String get signatureAiLength => '長短';
+	@override String get signatureAiLengthShort => '短 · 約 15 字';
+	@override String get signatureAiLengthMedium => '中 · 約 30 字';
+	@override String get signatureAiLengthLong => '長 · 約 60 字';
+	@override String get signatureAiLanguage => '語言';
+	@override String get signatureAiLanguageUi => '跟介面';
+	@override String get signatureAiLanguageDraft => '跟內文';
+	@override String get signatureAiLanguageDraftHint => '看你這則留言寫的是哪種文字就用哪種。內文本身不會傳給 AI；看不出來時跟介面。';
+	@override String get signatureAiAllowEmoji => '允許 emoji';
+	@override String get signatureAiRecipesTitle => '玩法';
+	@override String get signatureAiRecipesHint => '點一張就換成它的要求，再照著改。下面那句是寫好的示例，想看真的就點「試一下」。';
+	@override String get signatureAiExample => '示例';
+	@override String get signatureAiRecipeNeedsReply => '要先打開上面的「讓它讀對方的原文」';
+	@override String get signatureAiTryTitle => '試一下';
+	@override String signatureAiTryEmpty({required Object scene}) => '還沒試過。會按「${scene}」的情境寫一句。';
+	@override String get signatureAiTryNeedsProvider => '設定好 AI 供應商之後才能試。';
+	@override String get signatureAiWireTitle => '這次 AI 實際收到的';
+	@override String get signatureAiWireSystem => '系統提示詞（由上面的格式產生）';
+	@override String get signatureAiWireUser => '使用者訊息（看得到的 + 你的要求）';
+	@override String get signatureDemoReplyText => '這次的運鏡比上一部順多了，燈光是不是也換過了？';
+	@override String get aiRecipeFeelName => '一句看後感';
+	@override String get aiRecipeFeelInstruction => '寫一句像剛看完《%title%》隨口冒出來的感慨，別複述標題。';
+	@override String get aiRecipeFeelExample => '看完才發現，原來夏天也能拍得這麼安靜。';
+	@override String get aiRecipeRoastName => '毒舌吐槽標題';
+	@override String get aiRecipeRoastInstruction => '毒舌吐槽一下《%title%》這個標題，損一點但別真的刻薄。';
+	@override String get aiRecipeRoastExample => '標題取得比內容本身還大膽。';
+	@override String get aiRecipePraiseName => '彩虹屁誇作者';
+	@override String get aiRecipePraiseInstruction => '用一句彩虹屁誇誇 %author%，誇得具體一點，別直接喊名字。';
+	@override String get aiRecipePraiseExample => '這手速跟審美，看起來都不像地球人。';
+	@override String get aiRecipeHaikuName => '五七五俳句';
+	@override String get aiRecipeHaikuInstruction => '照著《%title%》寫一句五七五節奏的俳句，三段之間用「/」隔開。';
+	@override String get aiRecipeHaikuExample => '風扇轉不停 / 螢幕的光落在臉上 / 夜又深一寸';
+	@override String get aiRecipeChuuniName => '中二台詞';
+	@override String get aiRecipeChuuniInstruction => '寫一句中二動漫角色會喊出來的台詞，和 %tags% 沾點邊。';
+	@override String get aiRecipeChuuniExample => '這份熱度，我全部接下了。';
+	@override String get aiRecipeAcrosticName => '標籤藏頭';
+	@override String get aiRecipeAcrosticInstruction => '把 %tags% 裡的詞依序藏進句子裡，寫成一句通順的話。';
+	@override String get aiRecipeAcrosticExample => '夢裡都是這個調調，4K 也裝不下這份心動。';
+	@override String get aiRecipeGreetName => '按時段問候';
+	@override String get aiRecipeGreetInstruction => '現在是 %time%，按這個時段打個招呼，再順口感慨一句。';
+	@override String get aiRecipeGreetExample => '凌晨兩點還在刷，看來今晚又不打算睡了。';
+	@override String get aiRecipeEchoName => '接對方的梗';
+	@override String get aiRecipeEchoInstruction => '接住 %reply_to% 剛才說的話，順著往下補一句梗。';
+	@override String get aiRecipeEchoExample => '你說得對，但我已經循環第三遍了。';
+	@override String get signatureVariablesGroup => '內建變數';
+	@override String get signatureNeedsNetwork => '需要連網';
+	@override String get signatureBuiltinSource => '內建';
+	@override String get signatureSourceIdReserved => '這個名稱被內建變數佔用了';
+	@override String get signatureSourcesTitle => '自訂資料來源';
+	@override String get signatureSourcesHint => '填一個會回傳一句話的介面網址，就能把它接進小尾巴。';
+	@override String get signatureSourcesEmpty => '還沒有資料來源';
+	@override String get signatureAddSource => '新增';
+	@override String get signatureEditSource => '編輯資料來源';
+	@override String get signatureSourceName => '名稱';
+	@override String get signatureSourceId => '引用名稱';
+	@override String get signatureSourceIdHint => '小尾巴裡用這個名稱引用它';
+	@override String get signatureSourceUrl => '介面網址';
+	@override String get signatureSourcePath => '取值路徑';
+	@override String get signatureSourcePathHint => '留空表示整個回傳內容就是那句話；填 data.text 表示取 JSON 裡的那個欄位。';
+	@override String get signatureSourceTest => '測試';
+	@override String get signatureSourceTestOk => '取到了';
+	@override String get signatureSourceTestFailed => '什麼也沒取到';
+	@override String get signatureSourceIdInvalid => '引用名稱只能用小寫字母、數字和底線';
+	@override String get signatureSourceIdDuplicate => '這個引用名稱已經被用了';
+	@override String get signatureSourceUrlRequired => '請填介面網址';
 	@override String get exportConfig => '匯出應用配置';
 	@override String get exportConfigDesc => '將設定與歷史紀錄（瀏覽紀錄、播放進度、收藏等）匯出為文件，可用於備份或同步到其他裝置。不包含下載任務。';
 	@override String get importConfig => '匯入應用配置';
@@ -800,7 +1154,9 @@ class _TranslationsSettingsZhTw implements TranslationsSettingsEn {
 	@override String get fullscreenOrientationLeftLandscape => '左側橫螢幕';
 	@override String get fullscreenOrientationRightLandscape => '右側橫螢幕';
 	@override String get screenFit => '畫面尺寸';
-	@override String get screenFitDesc => '僅對當前播放器生效，不會儲存為預設設定。';
+	@override String get screenFitDesc => '選擇視頻畫面在播放區域內的顯示方式。';
+	@override String get rememberScreenFit => '記住畫面尺寸';
+	@override String get rememberScreenFitDesc => '開啟後，之後開啟的視頻會沿用目前選擇。';
 	@override String get screenFitFit => '適應';
 	@override String get screenFitFitDesc => '保持比例完整顯示畫面';
 	@override String get screenFitStretch => '拉伸';
@@ -810,6 +1166,9 @@ class _TranslationsSettingsZhTw implements TranslationsSettingsEn {
 	@override String get screenFitRatioDesc => '強制按該比例拉伸顯示，畫面可能變形';
 	@override String get jumpLink => '跳轉連結';
 	@override String get language => '語言';
+	@override String get languageNativeName => '繁體中文';
+	@override String get followSystemLanguage => '跟隨系統';
+	@override String get languageChangedMessage => '語言切換成功，部分功能需重啟應用生效';
 	@override String get languageChanged => '語言設定已更改，請重新啟動應用以生效。';
 	@override late final _TranslationsSettingsKeybindingZhTw keybinding = _TranslationsSettingsKeybindingZhTw._(_root);
 	@override String get gestureControl => '手勢控制';
@@ -828,15 +1187,13 @@ class _TranslationsSettingsZhTw implements TranslationsSettingsEn {
 	@override String get showCenterPlayPauseButtonDesc => '顯示播放器中央的大號播放/暫停按鈕。';
 	@override String get audioVideoConfig => '影音配置';
 	@override String get expandBuffer => '擴大緩衝區';
-	@override String get expandBufferInfo => '開啟後緩衝區增大，載入時間變長但播放更流暢';
+	@override String get expandBufferInfo => '開啟後預先載入更多影片，網路不穩時較少卡頓，但會佔用更多記憶體';
 	@override String get videoSyncMode => '影片同步模式';
 	@override String get videoSyncModeSubtitle => '影音同步策略';
 	@override String get hardwareDecodingMode => '硬解模式';
 	@override String get hardwareDecodingModeSubtitle => '硬體解碼設定';
 	@override String get enableHardwareAcceleration => '啟用硬體加速';
 	@override String get enableHardwareAccelerationInfo => '開啟硬體加速可以提高解碼效能，但某些裝置可能不相容';
-	@override String get useOpenSLESAudioOutput => '使用OpenSLES音訊輸出';
-	@override String get useOpenSLESAudioOutputInfo => '使用低延遲音訊輸出，可能提高音頻效能';
 	@override String get videoSyncAudio => '音訊同步';
 	@override String get videoSyncDisplayResample => '顯示重採樣';
 	@override String get videoSyncDisplayResampleVdrop => '顯示重採樣(丟幀)';
@@ -876,8 +1233,8 @@ class _TranslationsSettingsZhTw implements TranslationsSettingsEn {
 }
 
 // Path: favoriteTags
-class _TranslationsFavoriteTagsZhTw implements TranslationsFavoriteTagsEn {
-	_TranslationsFavoriteTagsZhTw._(this._root);
+class _TranslationsFavoriteTagsZhTw extends TranslationsFavoriteTagsEn {
+	_TranslationsFavoriteTagsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -889,7 +1246,10 @@ class _TranslationsFavoriteTagsZhTw implements TranslationsFavoriteTagsEn {
 	@override String get quickPickHint => '收藏的項目會出現在搜尋的快速選擇中。';
 	@override String get pickerTitle => '選擇 Oreno3D';
 	@override String get searchHint => '按名稱或原文搜尋';
-	@override String worksCount({required Object count}) => '${count} 作品';
+	@override String worksCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		one: '${n} 作品',
+		other: '${n} 作品',
+	);
 	@override String get browseEntry => '瀏覽 原作 / 角色 / 標籤';
 	@override String get favoritesSection => '收藏';
 	@override String get addFavorite => '新增';
@@ -900,8 +1260,8 @@ class _TranslationsFavoriteTagsZhTw implements TranslationsFavoriteTagsEn {
 }
 
 // Path: oreno3d
-class _TranslationsOreno3dZhTw implements TranslationsOreno3dEn {
-	_TranslationsOreno3dZhTw._(this._root);
+class _TranslationsOreno3dZhTw extends TranslationsOreno3dEn {
+	_TranslationsOreno3dZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -918,8 +1278,8 @@ class _TranslationsOreno3dZhTw implements TranslationsOreno3dEn {
 }
 
 // Path: firstTimeSetup
-class _TranslationsFirstTimeSetupZhTw implements TranslationsFirstTimeSetupEn {
-	_TranslationsFirstTimeSetupZhTw._(this._root);
+class _TranslationsFirstTimeSetupZhTw extends TranslationsFirstTimeSetupEn {
+	_TranslationsFirstTimeSetupZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -929,13 +1289,14 @@ class _TranslationsFirstTimeSetupZhTw implements TranslationsFirstTimeSetupEn {
 	@override late final _TranslationsFirstTimeSetupNetworkZhTw network = _TranslationsFirstTimeSetupNetworkZhTw._(_root);
 	@override late final _TranslationsFirstTimeSetupThemeZhTw theme = _TranslationsFirstTimeSetupThemeZhTw._(_root);
 	@override late final _TranslationsFirstTimeSetupPlayerZhTw player = _TranslationsFirstTimeSetupPlayerZhTw._(_root);
+	@override late final _TranslationsFirstTimeSetupSpatialZhTw spatial = _TranslationsFirstTimeSetupSpatialZhTw._(_root);
 	@override late final _TranslationsFirstTimeSetupCompletionZhTw completion = _TranslationsFirstTimeSetupCompletionZhTw._(_root);
 	@override late final _TranslationsFirstTimeSetupCommonZhTw common = _TranslationsFirstTimeSetupCommonZhTw._(_root);
 }
 
 // Path: proxyHelper
-class _TranslationsProxyHelperZhTw implements TranslationsProxyHelperEn {
-	_TranslationsProxyHelperZhTw._(this._root);
+class _TranslationsProxyHelperZhTw extends TranslationsProxyHelperEn {
+	_TranslationsProxyHelperZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -946,8 +1307,8 @@ class _TranslationsProxyHelperZhTw implements TranslationsProxyHelperEn {
 }
 
 // Path: signIn
-class _TranslationsSignInZhTw implements TranslationsSignInEn {
-	_TranslationsSignInZhTw._(this._root);
+class _TranslationsSignInZhTw extends TranslationsSignInEn {
+	_TranslationsSignInZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -975,8 +1336,8 @@ class _TranslationsSignInZhTw implements TranslationsSignInEn {
 }
 
 // Path: subscriptions
-class _TranslationsSubscriptionsZhTw implements TranslationsSubscriptionsEn {
-	_TranslationsSubscriptionsZhTw._(this._root);
+class _TranslationsSubscriptionsZhTw extends TranslationsSubscriptionsEn {
+	_TranslationsSubscriptionsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -988,20 +1349,29 @@ class _TranslationsSubscriptionsZhTw implements TranslationsSubscriptionsEn {
 }
 
 // Path: videoDetail
-class _TranslationsVideoDetailZhTw implements TranslationsVideoDetailEn {
-	_TranslationsVideoDetailZhTw._(this._root);
+class _TranslationsVideoDetailZhTw extends TranslationsVideoDetailEn {
+	_TranslationsVideoDetailZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
 	// Translations
 	@override String get pipMode => '畫中畫模式';
+	@override String get pipUnsupported => '裝置不支援畫中畫';
+	@override String get pipEnterFailed => '進入畫中畫失敗';
+	@override String get pipEnterOnLeaveHint => '系統暫時沒讓小窗彈出，回到桌面即可進入小窗';
 	@override String resumeFromLastPosition({required Object position}) => '從上次播放位置繼續播放: ${position}';
+	@override String resumedFromHistoryTip({required Object position}) => '已從 ${position} 繼續播放';
+	@override String get restartFromBeginning => '從頭播放';
+	@override String get dismissResumeTip => '知道了';
 	@override late final _TranslationsVideoDetailLocalInfoZhTw localInfo = _TranslationsVideoDetailLocalInfoZhTw._(_root);
 	@override String get videoIdIsEmpty => '影片ID為空';
 	@override String get videoInfoIsEmpty => '影片資訊為空';
 	@override String get thisIsAPrivateVideo => '這是私密影片';
 	@override String get getVideoInfoFailed => '取得影片資訊失敗，請稍後再試';
 	@override String get noVideoSourceFound => '未找到對應的影片來源';
+	@override String get sourceFileMissingOnServer => '影片檔案在 Iwara 伺服器上不存在（HTTP 404），網頁端同樣無法播放。可能是伺服器故障，請稍後再試。';
+	@override String qualityFileMissingOnServer({required Object quality}) => '「${quality}」這一檔的影片檔案在伺服器上不存在（HTTP 404），可以在畫質選單裡換一檔。';
+	@override String get playbackRetryExhausted => '影片連續多次無法開啟，已停止自動重試。可以稍後點重試。';
 	@override String tagCopiedToClipboard({required Object tagId}) => '標籤 "${tagId}" 已複製到剪貼簿';
 	@override String get errorLoadingVideo => '載入影片時出錯';
 	@override String get play => '播放';
@@ -1061,8 +1431,8 @@ class _TranslationsVideoDetailZhTw implements TranslationsVideoDetailEn {
 }
 
 // Path: share
-class _TranslationsShareZhTw implements TranslationsShareEn {
-	_TranslationsShareZhTw._(this._root);
+class _TranslationsShareZhTw extends TranslationsShareEn {
+	_TranslationsShareZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -1097,8 +1467,8 @@ class _TranslationsShareZhTw implements TranslationsShareEn {
 }
 
 // Path: markdown
-class _TranslationsMarkdownZhTw implements TranslationsMarkdownEn {
-	_TranslationsMarkdownZhTw._(this._root);
+class _TranslationsMarkdownZhTw extends TranslationsMarkdownEn {
+	_TranslationsMarkdownZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -1107,7 +1477,6 @@ class _TranslationsMarkdownZhTw implements TranslationsMarkdownEn {
 	@override String get iwaraSpecialMarkdownSyntax => 'Iwara 專用語法';
 	@override String get internalLink => '站內連結';
 	@override String get supportAutoConvertLinkBelow => '支援自動轉換以下類型的連結：';
-	@override String get convertLinkExample => '🎬 影片連結\n🖼️ 圖片連結\n👤 使用者連結\n📌 論壇連結\n🎵 播放列錶連結\n💬 帖子連結';
 	@override String get mentionUser => '提及使用者';
 	@override String get mentionUserDescription => '輸入@後跟使用者名稱，將自動轉換為使用者連結';
 	@override String get markdownBasicSyntax => 'Markdown 基本語法';
@@ -1136,12 +1505,15 @@ class _TranslationsMarkdownZhTw implements TranslationsMarkdownEn {
 }
 
 // Path: forum
-class _TranslationsForumZhTw implements TranslationsForumEn {
-	_TranslationsForumZhTw._(this._root);
+class _TranslationsForumZhTw extends TranslationsForumEn {
+	_TranslationsForumZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
 	// Translations
+	@override String get attachQuote => '攜帶引用';
+	@override String replyToFloor({required Object floor, required Object username}) => '回覆 #${floor} @${username}';
+	@override String get removeQuote => '移除引用';
 	@override String get recent => '最近';
 	@override String get category => '分類';
 	@override String get lastReply => '最終回覆';
@@ -1164,6 +1536,8 @@ class _TranslationsForumZhTw implements TranslationsForumEn {
 	@override late final _TranslationsForumLeafDescriptionsZhTw leafDescriptions = _TranslationsForumLeafDescriptionsZhTw._(_root);
 	@override String get reply => '回覆';
 	@override String get pendingReview => '審核中';
+	@override String get floorNotFound => '該樓層不存在或已被刪除';
+	@override String get floorNotLoadedYet => '該樓層在更早的位置，繼續向上載入後才能跳轉';
 	@override String get editedAt => '編輯時間';
 	@override String get copySuccess => '已複製到剪貼簿';
 	@override String copySuccessForMessage({required Object str}) => '已複製到剪貼簿: ${str}';
@@ -1173,8 +1547,8 @@ class _TranslationsForumZhTw implements TranslationsForumEn {
 }
 
 // Path: notifications
-class _TranslationsNotificationsZhTw implements TranslationsNotificationsEn {
-	_TranslationsNotificationsZhTw._(this._root);
+class _TranslationsNotificationsZhTw extends TranslationsNotificationsEn {
+	_TranslationsNotificationsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -1183,7 +1557,6 @@ class _TranslationsNotificationsZhTw implements TranslationsNotificationsEn {
 	@override String get notifications => '通知';
 	@override String get profile => '個人首頁';
 	@override String get postedNewComment => '發表了評論';
-	@override String get notifiedOn => '在您的個人首頁上發表了評論';
 	@override String get inYour => '在您的';
 	@override String get video => '影片';
 	@override String get repliedYourVideoComment => '回覆了您的影片評論';
@@ -1193,11 +1566,9 @@ class _TranslationsNotificationsZhTw implements TranslationsNotificationsEn {
 	@override String get markAllAsRead => '全部標記已讀';
 	@override String get markAllAsReadSuccess => '所有通知已標記為已讀';
 	@override String get markAllAsReadFailed => '全部標記已讀失敗';
-	@override String markAllAsReadFailedWithException({required Object exception}) => '全部標記已讀失敗: ${exception}';
 	@override String get markSelectedAsRead => '標記已讀';
 	@override String get markSelectedAsReadSuccess => '已標記為已讀';
 	@override String get markSelectedAsReadFailed => '標記已讀失敗';
-	@override String markSelectedAsReadFailedWithException({required Object exception}) => '標記已讀失敗: ${exception}';
 	@override String get markAsRead => '標記已讀';
 	@override String get markAsReadSuccess => '已標記為已讀';
 	@override String get markAsReadFailed => '標記已讀失敗';
@@ -1224,12 +1595,14 @@ class _TranslationsNotificationsZhTw implements TranslationsNotificationsEn {
 	@override String get kApprovedPost => '投稿已審核';
 	@override String get kApprovedForumPost => '論壇發言審核透過';
 	@override String get kRejectedContent => '內容審核被拒絕';
+	@override String get kWarning => '收到站點警告';
+	@override String get kWarningHint => '站方對你的帳號發出了警告，請留意社群規範。詳情請在網頁端查看。';
 	@override String get kUnknownType => '未知通知類型';
 }
 
 // Path: conversation
-class _TranslationsConversationZhTw implements TranslationsConversationEn {
-	_TranslationsConversationZhTw._(this._root);
+class _TranslationsConversationZhTw extends TranslationsConversationEn {
+	_TranslationsConversationZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -1247,12 +1620,13 @@ class _TranslationsConversationZhTw implements TranslationsConversationEn {
 	@override String get deleteThisMessage => '刪除此消息';
 	@override String get deleteThisMessageSubtitle => '此操作不可復原';
 	@override String get writeMessageHere => '在此處輸入消息';
+	@override String get lastMessageFromMe => '我：';
 	@override String get sendMessage => '發送消息';
 }
 
 // Path: splash
-class _TranslationsSplashZhTw implements TranslationsSplashEn {
-	_TranslationsSplashZhTw._(this._root);
+class _TranslationsSplashZhTw extends TranslationsSplashEn {
+	_TranslationsSplashZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -1266,8 +1640,8 @@ class _TranslationsSplashZhTw implements TranslationsSplashEn {
 }
 
 // Path: download
-class _TranslationsDownloadZhTw implements TranslationsDownloadEn {
-	_TranslationsDownloadZhTw._(this._root);
+class _TranslationsDownloadZhTw extends TranslationsDownloadEn {
+	_TranslationsDownloadZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -1276,6 +1650,14 @@ class _TranslationsDownloadZhTw implements TranslationsDownloadEn {
 	@override String get downloadList => '下載列表';
 	@override String get viewDownloadList => '查看下載列表';
 	@override String get download => '下載';
+	@override String get selectDownloadTitle => '選擇下載';
+	@override String get qualitySectionLabel => '清晰度';
+	@override String get categorySectionLabel => '分類';
+	@override String get saveToPreviewLabel => '將儲存到';
+	@override String saveToPreviewSuggested({required Object name}) => '建議檔名：${name}（可在系統對話框修改）';
+	@override String get saveToPreviewChange => '更改…';
+	@override String get lastUsedBadge => '上次選擇';
+	@override String get pickedBadge => '已選擇';
 	@override String get forceDeleteTask => '強制刪除任務';
 	@override String get startDownloading => '開始下載...';
 	@override String get clearAllFailedTasks => '清除全部失敗任務';
@@ -1329,16 +1711,27 @@ class _TranslationsDownloadZhTw implements TranslationsDownloadEn {
 	@override String get allStatus => '所有狀態';
 	@override String typeLabel({required Object label}) => '類型: ${label}';
 	@override String get allTypes => '所有類型';
+	@override String get taskType => '類型';
 	@override String get video => '影片';
 	@override String get gallery => '圖庫';
 	@override String get other => '其他';
 	@override String get clearFilters => '清除篩選';
 	@override String get pauseAll => '全部暫停';
 	@override String get resumeAll => '全部開始';
+	@override String remainingTime({required Object time}) => '剩 ${time}';
+	@override late final _TranslationsDownloadTimelineZhTw timeline = _TranslationsDownloadTimelineZhTw._(_root);
+	@override late final _TranslationsDownloadErrorTypesZhTw errorTypes = _TranslationsDownloadErrorTypesZhTw._(_root);
+	@override String get errorDetailCopied => '已複製錯誤詳情';
+	@override String get errorDetailCopyHint => '長按複製錯誤詳情';
+	@override late final _TranslationsDownloadRestoredPausedZhTw restoredPaused = _TranslationsDownloadRestoredPausedZhTw._(_root);
+	@override late final _TranslationsDownloadActionsZhTw actions = _TranslationsDownloadActionsZhTw._(_root);
+	@override late final _TranslationsDownloadNoticeZhTw notice = _TranslationsDownloadNoticeZhTw._(_root);
 	@override String get emptyTaskList => '暫無下載任務';
 	@override String get noMatchingTasks => '沒有符合的任務';
 	@override late final _TranslationsDownloadDeleteByDateZhTw deleteByDate = _TranslationsDownloadDeleteByDateZhTw._(_root);
+	@override late final _TranslationsDownloadRelocationZhTw relocation = _TranslationsDownloadRelocationZhTw._(_root);
 	@override late final _TranslationsDownloadCategoryZhTw category = _TranslationsDownloadCategoryZhTw._(_root);
+	@override late final _TranslationsDownloadLocationZhTw location = _TranslationsDownloadLocationZhTw._(_root);
 	@override String get maxConcurrentDownloads => '最大同時下載數';
 	@override String get maxConcurrentDownloadsDesc => '同時進行下載的任務數量（1-5）';
 	@override String get stillInDevelopment => '開發中';
@@ -1350,8 +1743,8 @@ class _TranslationsDownloadZhTw implements TranslationsDownloadEn {
 }
 
 // Path: downloadNotifications
-class _TranslationsDownloadNotificationsZhTw implements TranslationsDownloadNotificationsEn {
-	_TranslationsDownloadNotificationsZhTw._(this._root);
+class _TranslationsDownloadNotificationsZhTw extends TranslationsDownloadNotificationsEn {
+	_TranslationsDownloadNotificationsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -1362,13 +1755,22 @@ class _TranslationsDownloadNotificationsZhTw implements TranslationsDownloadNoti
 	@override String failedBody({required Object name}) => '${name} 下載失敗';
 	@override String completedToast({required Object name}) => '${name} 已下載完成';
 	@override String failedToast({required Object name}) => '${name} 下載失敗';
+	@override String savedToFolder({required Object dir}) => '已儲存到 ${dir}';
+	@override String savedAsRenamed({required Object name}) => '已儲存為 ${name}（原位置已有同名檔案）';
+	@override String savedToAppFolder({required Object target, required Object reason}) => '已儲存到應用程式資料夾 — 無法寫入 ${target}（${reason}）';
+	@override String get viewFolder => '查看資料夾';
+	@override String get fixInSettings => '前往設定修復';
 	@override String get channelName => '下載狀態';
 	@override String get channelDescription => '下載完成與失敗的通知';
+	@override String get progressChannelName => '下載進度';
+	@override String get progressChannelDescription => '有下載在進行時常駐顯示，確保關閉螢幕或切到其他應用時下載不中斷';
+	@override String ongoingTitle({required Object count}) => '正在下載 ${count} 項';
+	@override String ongoingQueued({required Object count}) => '${count} 項等待中';
 }
 
 // Path: favorite
-class _TranslationsFavoriteZhTw implements TranslationsFavoriteEn {
-	_TranslationsFavoriteZhTw._(this._root);
+class _TranslationsFavoriteZhTw extends TranslationsFavoriteEn {
+	_TranslationsFavoriteZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -1406,11 +1808,16 @@ class _TranslationsFavoriteZhTw implements TranslationsFavoriteEn {
 	@override String get editFolderSuccess => '資料夾更新成功';
 	@override String get editFolderFailed => '資料夾更新失敗';
 	@override String get searchTags => '搜尋標籤';
+	@override String get noTagsInFolder => '本收藏夾內的作品還沒有標籤';
+	@override String get tagFilterMatchAll => '僅顯示同時包含全部所選標籤的作品';
+	@override String get clearSelectedTags => '清除已選標籤';
+	@override String selectedTagCount({required Object count}) => '已選 ${count} 個';
+	@override String get noMatchingTags => '沒有符合的標籤';
 }
 
 // Path: translation
-class _TranslationsTranslationZhTw implements TranslationsTranslationEn {
-	_TranslationsTranslationZhTw._(this._root);
+class _TranslationsTranslationZhTw extends TranslationsTranslationEn {
+	_TranslationsTranslationZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -1582,8 +1989,8 @@ class _TranslationsTranslationZhTw implements TranslationsTranslationEn {
 }
 
 // Path: mediaPlayer
-class _TranslationsMediaPlayerZhTw implements TranslationsMediaPlayerEn {
-	_TranslationsMediaPlayerZhTw._(this._root);
+class _TranslationsMediaPlayerZhTw extends TranslationsMediaPlayerEn {
+	_TranslationsMediaPlayerZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -1604,6 +2011,12 @@ class _TranslationsMediaPlayerZhTw implements TranslationsMediaPlayerEn {
 	@override String get checkNetworkConnection => '請檢查網路連線後重試';
 	@override String get appMayLackMediaPermission => '應用可能缺少必要的媒體播放權限';
 	@override String get tryOtherVideoPlayer => '請嘗試使用其他影片播放器';
+	@override String get unrecognizedVideoFormat => '無法識別的影片檔案';
+	@override String get unrecognizedVideoFormatSuggestion => '可能是連結已失效，或回傳的根本不是影片。請重試，或用其他應用程式開啟。';
+	@override String get accessDenied => '伺服器拒絕了這次存取（403）';
+	@override String get accessDeniedSuggestion => '播放連結多半已經過期。點「重試」重新取一次，或用其他應用程式開啟。';
+	@override String get mute => '靜音';
+	@override String get unmute => '取消靜音';
 	@override String get video => '影片';
 	@override String get serverSelector => 'CDN 伺服器選擇';
 	@override String get serverSelectorDescription => '選擇延遲最低的伺服器以獲得最佳播放體驗';
@@ -1628,6 +2041,7 @@ class _TranslationsMediaPlayerZhTw implements TranslationsMediaPlayerEn {
 	@override String get localVideoPathEmpty => '本地影片路徑為空';
 	@override String localVideoFileNotExists({required Object path}) => '本地影片檔案不存在: ${path}';
 	@override String unableToPlayLocalVideo({required Object error}) => '無法播放本地影片: ${error}';
+	@override String unableToPlayNasVideo({required Object error}) => '無法播放 NAS 上的影片：${error}';
 	@override String get dropVideoFileHere => '拖放影片檔案至此處播放';
 	@override String get supportedFormats => '支援格式: MP4, MKV, AVI, MOV, WEBM 等';
 	@override String get noSupportedVideoFile => '未找到支援的影片檔案';
@@ -1639,11 +2053,12 @@ class _TranslationsMediaPlayerZhTw implements TranslationsMediaPlayerEn {
 	@override String videoLoadErrorWithDetail({required Object event}) => '影片載入錯誤: ${event}';
 	@override String get playbackFailureDiagnosticsHint => '多次播放失敗，建議前往 設定 > 診斷與回饋 匯出日誌回報';
 	@override String get openSettingsAction => '查看';
+	@override late final _TranslationsMediaPlayerNoticeZhTw notice = _TranslationsMediaPlayerNoticeZhTw._(_root);
 }
 
 // Path: diagnostics
-class _TranslationsDiagnosticsZhTw implements TranslationsDiagnosticsEn {
-	_TranslationsDiagnosticsZhTw._(this._root);
+class _TranslationsDiagnosticsZhTw extends TranslationsDiagnosticsEn {
+	_TranslationsDiagnosticsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -1656,7 +2071,12 @@ class _TranslationsDiagnosticsZhTw implements TranslationsDiagnosticsEn {
 	@override String get secureStorageHealthy => '可用';
 	@override String get secureStorageRecovered => '已自癒重置（歷史資料已清除）';
 	@override String get secureStorageUnavailable => '不可用（登入狀態使用降級加密保存）';
+	@override String get secureStoragePlatformOptOut => '依平台策略使用本機加密（macOS 不使用系統鑰匙圈）';
 	@override String get secureStorageDualWrite => '（雙寫保護已啟用）';
+	@override String get schemaHealthLabel => '資料庫結構';
+	@override String get schemaHealthOk => '正常';
+	@override String get schemaHealthRepairedNow => '本次啟動被安全網補建（遷移未生效）';
+	@override String get schemaHealthRepairedBefore => '曾被安全網補建';
 	@override String get logPolicySectionTitle => '日誌策略';
 	@override String get configServiceUnavailable => '設定服務未初始化，無法調整日誌策略';
 	@override String get enableLoggingTitle => '啟用日誌記錄';
@@ -1693,8 +2113,8 @@ class _TranslationsDiagnosticsZhTw implements TranslationsDiagnosticsEn {
 }
 
 // Path: logViewer
-class _TranslationsLogViewerZhTw implements TranslationsLogViewerEn {
-	_TranslationsLogViewerZhTw._(this._root);
+class _TranslationsLogViewerZhTw extends TranslationsLogViewerEn {
+	_TranslationsLogViewerZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -1706,8 +2126,8 @@ class _TranslationsLogViewerZhTw implements TranslationsLogViewerEn {
 }
 
 // Path: crashRecoveryDialog
-class _TranslationsCrashRecoveryDialogZhTw implements TranslationsCrashRecoveryDialogEn {
-	_TranslationsCrashRecoveryDialogZhTw._(this._root);
+class _TranslationsCrashRecoveryDialogZhTw extends TranslationsCrashRecoveryDialogEn {
+	_TranslationsCrashRecoveryDialogZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -1727,8 +2147,8 @@ class _TranslationsCrashRecoveryDialogZhTw implements TranslationsCrashRecoveryD
 }
 
 // Path: linkInputDialog
-class _TranslationsLinkInputDialogZhTw implements TranslationsLinkInputDialogEn {
-	_TranslationsLinkInputDialogZhTw._(this._root);
+class _TranslationsLinkInputDialogZhTw extends TranslationsLinkInputDialogEn {
+	_TranslationsLinkInputDialogZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -1754,8 +2174,8 @@ class _TranslationsLinkInputDialogZhTw implements TranslationsLinkInputDialogEn 
 }
 
 // Path: log
-class _TranslationsLogZhTw implements TranslationsLogEn {
-	_TranslationsLogZhTw._(this._root);
+class _TranslationsLogZhTw extends TranslationsLogEn {
+	_TranslationsLogZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -1817,12 +2237,14 @@ class _TranslationsLogZhTw implements TranslationsLogEn {
 }
 
 // Path: emoji
-class _TranslationsEmojiZhTw implements TranslationsEmojiEn {
-	_TranslationsEmojiZhTw._(this._root);
+class _TranslationsEmojiZhTw extends TranslationsEmojiEn {
+	_TranslationsEmojiZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
 	// Translations
+	@override String get recentlyUsed => '最近使用';
+	@override String insertedCount({required Object count}) => '已插入 ${count} 個';
 	@override String get name => '表情';
 	@override String get size => '大小';
 	@override String get small => '小';
@@ -1884,8 +2306,8 @@ class _TranslationsEmojiZhTw implements TranslationsEmojiEn {
 }
 
 // Path: displaySettings
-class _TranslationsDisplaySettingsZhTw implements TranslationsDisplaySettingsEn {
-	_TranslationsDisplaySettingsZhTw._(this._root);
+class _TranslationsDisplaySettingsZhTw extends TranslationsDisplaySettingsEn {
+	_TranslationsDisplaySettingsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -1897,11 +2319,14 @@ class _TranslationsDisplaySettingsZhTw implements TranslationsDisplaySettingsEn 
 	@override String get navigationOrderSettings => '導航排序設定';
 	@override String get customNavigationOrder => '自訂導航順序';
 	@override String get customNavigationOrderDesc => '調整底部導航欄和側邊欄中頁面的顯示順序';
+	@override String get mediaCardSettings => '媒體卡片';
+	@override String get followingMarkTitle => '標記已關注的作者';
+	@override String get followingMarkDesc => '關注的人頭像右下角帶一枚勾勾，特別關注是星星；訂閱頁只顯示星星，作者頁不標作者本人';
 }
 
 // Path: layoutSettings
-class _TranslationsLayoutSettingsZhTw implements TranslationsLayoutSettingsEn {
-	_TranslationsLayoutSettingsZhTw._(this._root);
+class _TranslationsLayoutSettingsZhTw extends TranslationsLayoutSettingsEn {
+	_TranslationsLayoutSettingsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -1955,9 +2380,23 @@ class _TranslationsLayoutSettingsZhTw implements TranslationsLayoutSettingsEn {
 	@override String get save => '儲存';
 }
 
+// Path: bottomNav
+class _TranslationsBottomNavZhTw extends TranslationsBottomNavEn {
+	_TranslationsBottomNavZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get video => '影片';
+	@override String get gallery => '圖庫';
+	@override String get subscription => '訂閱';
+	@override String get community => '社區';
+	@override String get localMedia => '本機';
+}
+
 // Path: navigationOrderSettings
-class _TranslationsNavigationOrderSettingsZhTw implements TranslationsNavigationOrderSettingsEn {
-	_TranslationsNavigationOrderSettingsZhTw._(this._root);
+class _TranslationsNavigationOrderSettingsZhTw extends TranslationsNavigationOrderSettingsEn {
+	_TranslationsNavigationOrderSettingsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -1979,17 +2418,19 @@ class _TranslationsNavigationOrderSettingsZhTw implements TranslationsNavigation
 	@override String get show => '顯示';
 	@override String get hide => '隱藏';
 	@override String get hidden => '已隱藏';
-	@override String get hideHint => '點擊眼睛圖示可顯示或隱藏論壇和新聞';
+	@override String get hideHint => '點擊眼睛圖示可顯示或隱藏社區和本機檔案';
 	@override String get videoDescription => '瀏覽熱門影片內容';
 	@override String get galleryDescription => '瀏覽圖片和畫廊';
 	@override String get subscriptionDescription => '查看追蹤使用者的最新內容';
 	@override String get forumDescription => '參與社群討論';
 	@override String get newsDescription => '瀏覽官方新聞、文章與公告廣播';
+	@override String get communityDescription => '論壇討論與官方新聞、文章、公告廣播';
+	@override String get localMediaDescription => '瀏覽這台裝置上的影片與圖片';
 }
 
 // Path: news
-class _TranslationsNewsZhTw implements TranslationsNewsEn {
-	_TranslationsNewsZhTw._(this._root);
+class _TranslationsNewsZhTw extends TranslationsNewsEn {
+	_TranslationsNewsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2002,8 +2443,8 @@ class _TranslationsNewsZhTw implements TranslationsNewsEn {
 }
 
 // Path: searchFilter
-class _TranslationsSearchFilterZhTw implements TranslationsSearchFilterEn {
-	_TranslationsSearchFilterZhTw._(this._root);
+class _TranslationsSearchFilterZhTw extends TranslationsSearchFilterEn {
+	_TranslationsSearchFilterZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2079,11 +2520,12 @@ class _TranslationsSearchFilterZhTw implements TranslationsSearchFilterEn {
 	@override String get forumPosts => '論壇貼文';
 	@override String get playlists => '播放清單';
 	@override late final _TranslationsSearchFilterSortTypesZhTw sortTypes = _TranslationsSearchFilterSortTypesZhTw._(_root);
+	@override String get drawerSubtitle => '變更即時生效';
 }
 
 // Path: tagSelector
-class _TranslationsTagSelectorZhTw implements TranslationsTagSelectorEn {
-	_TranslationsTagSelectorZhTw._(this._root);
+class _TranslationsTagSelectorZhTw extends TranslationsTagSelectorEn {
+	_TranslationsTagSelectorZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2104,8 +2546,8 @@ class _TranslationsTagSelectorZhTw implements TranslationsTagSelectorEn {
 }
 
 // Path: anime4k
-class _TranslationsAnime4kZhTw implements TranslationsAnime4kEn {
-	_TranslationsAnime4kZhTw._(this._root);
+class _TranslationsAnime4kZhTw extends TranslationsAnime4kEn {
+	_TranslationsAnime4kZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2124,11 +2566,13 @@ class _TranslationsAnime4kZhTw implements TranslationsAnime4kEn {
 	@override late final _TranslationsAnime4kPresetDescriptionsZhTw presetDescriptions = _TranslationsAnime4kPresetDescriptionsZhTw._(_root);
 	@override late final _TranslationsAnime4kPresetNamesZhTw presetNames = _TranslationsAnime4kPresetNamesZhTw._(_root);
 	@override String get performanceTip => '💡 提示：根據裝置性能選擇合適的預設，低端裝置建議選擇輕量級預設。';
+	@override String get compatibilityTip => '⚠️ 部分行動裝置 GPU（如麒麟 980 / Mali-G76）無法渲染任何自訂著色器。若開啟後出現「有聲音但畫面全黑」，請在此關閉 Anime4K。';
+	@override String get autoDisabledOnRenderFailure => '目前裝置 GPU 無法渲染 Anime4K 著色器，已自動關閉。';
 }
 
 // Path: siteMode
-class _TranslationsSiteModeZhTw implements TranslationsSiteModeEn {
-	_TranslationsSiteModeZhTw._(this._root);
+class _TranslationsSiteModeZhTw extends TranslationsSiteModeEn {
+	_TranslationsSiteModeZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2149,8 +2593,8 @@ class _TranslationsSiteModeZhTw implements TranslationsSiteModeEn {
 }
 
 // Path: savedSearchConfig
-class _TranslationsSavedSearchConfigZhTw implements TranslationsSavedSearchConfigEn {
-	_TranslationsSavedSearchConfigZhTw._(this._root);
+class _TranslationsSavedSearchConfigZhTw extends TranslationsSavedSearchConfigEn {
+	_TranslationsSavedSearchConfigZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2172,8 +2616,8 @@ class _TranslationsSavedSearchConfigZhTw implements TranslationsSavedSearchConfi
 }
 
 // Path: savedSearch
-class _TranslationsSavedSearchZhTw implements TranslationsSavedSearchEn {
-	_TranslationsSavedSearchZhTw._(this._root);
+class _TranslationsSavedSearchZhTw extends TranslationsSavedSearchEn {
+	_TranslationsSavedSearchZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2194,8 +2638,8 @@ class _TranslationsSavedSearchZhTw implements TranslationsSavedSearchEn {
 }
 
 // Path: defaultBlacklistReminder
-class _TranslationsDefaultBlacklistReminderZhTw implements TranslationsDefaultBlacklistReminderEn {
-	_TranslationsDefaultBlacklistReminderZhTw._(this._root);
+class _TranslationsDefaultBlacklistReminderZhTw extends TranslationsDefaultBlacklistReminderEn {
+	_TranslationsDefaultBlacklistReminderZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2206,9 +2650,29 @@ class _TranslationsDefaultBlacklistReminderZhTw implements TranslationsDefaultBl
 	@override String get dismiss => '暫不處理';
 }
 
+// Path: hideSensitiveReminder
+class _TranslationsHideSensitiveReminderZhTw extends TranslationsHideSensitiveReminderEn {
+	_TranslationsHideSensitiveReminderZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get contentFilter => '內容過濾';
+	@override String get desc => '開啟後，所有帶敏感標籤的影片和圖片都不會出現在搜尋和列表裡。這和標籤黑名單無關：即使黑名單裡沒有這些標籤，也照樣看不到。與 iwara 網站的帳號設定同步。';
+	@override String get blacklistHint => '只隱藏你自己加進去的標籤';
+	@override String get turnedOff => '已關閉「隱藏敏感內容」，重新整理列表後生效';
+	@override String get turnedOn => '已開啟「隱藏敏感內容」';
+	@override String updateFailed({required Object error}) => '更新「隱藏敏感內容」失敗：${error}';
+	@override String get reminderTitle => '「隱藏敏感內容」是開著的';
+	@override String get reminderContent => '你的 iwara 帳號開著「隱藏敏感內容」，它會把所有帶敏感標籤的影片和圖片從搜尋和列表裡整個藏起來。這和標籤黑名單是兩回事：就算黑名單裡沒有這些標籤，開著它也照樣搜不到、看不到。\n\n只提醒這一次，之後可以在標籤黑名單頁或個人資料頁隨時開關。';
+	@override String get keepOn => '保持開啟';
+	@override String get goSettings => '前往設定';
+	@override String get turnOff => '關閉它';
+}
+
 // Path: colorVisionAssist
-class _TranslationsColorVisionAssistZhTw implements TranslationsColorVisionAssistEn {
-	_TranslationsColorVisionAssistZhTw._(this._root);
+class _TranslationsColorVisionAssistZhTw extends TranslationsColorVisionAssistEn {
+	_TranslationsColorVisionAssistZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2216,6 +2680,7 @@ class _TranslationsColorVisionAssistZhTw implements TranslationsColorVisionAssis
 	@override String get title => '色覺輔助';
 	@override String get description => '為色覺障礙使用者矯正影片畫面色彩，可與 Anime4K 同時開啟';
 	@override String get galleryDescription => '為色覺障礙使用者矯正圖庫圖片色彩（與播放器開關相互獨立）';
+	@override String get galleryDescriptionSpatial => '為色覺障礙使用者矯正圖庫圖片色彩。僅作用於這塊面板裡的 2D 大圖頁——空間幕布上的畫面由原生渲染，不套這個濾鏡';
 	@override String get disable => '關閉';
 	@override String get disableDescription => '不進行色彩矯正';
 	@override String get protanopia => '紅色覺輔助';
@@ -2228,9 +2693,818 @@ class _TranslationsColorVisionAssistZhTw implements TranslationsColorVisionAssis
 	@override String get disabledToast => '已關閉色覺輔助濾鏡';
 }
 
+// Path: externalPlayer
+class _TranslationsExternalPlayerZhTw extends TranslationsExternalPlayerEn {
+	_TranslationsExternalPlayerZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '用其他應用程式開啟';
+	@override String get description => '把目前影片交給本機的其它播放器，例如 VR 頭顯上的 Skybox、Pigasus，手機上的 MX Player、VLC';
+	@override String get openWithOtherApp => '選擇其他應用程式開啟';
+	@override String get openWithOtherAppDescription => '彈出系統選擇器，挑一個播放器接手';
+	@override String get openWithSystemPlayer => '用系統預設播放器開啟';
+	@override String get openWithSystemPlayerDescription => '交給系統關聯的預設影片程式';
+	@override String get copyLink => '複製影片連結';
+	@override String get copyLinkDescription => '給只能貼上連結的播放器用，例如 Skybox、DeoVR';
+	@override String get linkCopied => '影片連結已複製';
+	@override String get sourceLocal => '本機檔案';
+	@override String get sourceOnline => '線上直連';
+	@override String sourceOnlineWithQuality({required Object quality}) => '線上直連 · ${quality}';
+	@override String get onlineLinkExpiryHint => '線上直連有時效，外部播放器可能播到一半失效；先下載再轉交最穩';
+	@override String get vrPlayerHint => 'VR 播放器沒出現在選擇器裡的話，用「複製影片連結」再到播放器內貼上開啟';
+	@override String get noHandler => '找不到能開啟影片的應用程式';
+	@override String handoffFailed({required Object message}) => '轉交失敗：${message}';
+	@override String get handoffFailedUnknown => '轉交失敗';
+	@override String get sourceUnavailable => '拿不到目前影片的位址，請稍後重試';
+	@override String get localFileMissing => '本機檔案不存在，可能已被刪除';
+	@override String get handedOff => '已交給外部播放器';
+	@override String get desktopSectionTitle => '外部播放器';
+	@override String get managePlayers => '管理外部播放器';
+	@override String get managePlayersDescWindows => 'HereSphere、DeoVR、Whirligig 這類 PCVR 播放器不是系統預設關聯程式，指定它們的 .exe 之後，就能從播放器裡把目前影片直接轉交過去';
+	@override String get managePlayersDescMac => '指定 IINA、VLC、mpv 這類播放器的應用程式，之後就能從播放器裡把目前影片直接轉交過去';
+	@override String get managePlayersDescLinux => '指定 mpv、VLC、Celluloid 這類播放器的可執行檔，之後就能從播放器裡把目前影片直接轉交過去';
+	@override String get pickExecutableHintWindows => '選播放器安裝目錄裡的 .exe 主程式，例如 HereSphere.exe、vlc.exe。桌面捷徑（.lnk）不行';
+	@override String get pickExecutableHintMac => '在「應用程式」裡選播放器的 .app，例如 IINA.app；裡面真正的可執行檔會自動定位';
+	@override String get pickExecutableHintLinux => '選播放器的可執行檔，例如 /usr/bin/mpv；用 which mpv 就能查到它在哪裡';
+	@override String emptyStateGuide({required Object examples}) => '設定好之後，播放頁的「用其他應用程式開啟」裡會直接多出對應的項目。常見的有：${examples}';
+	@override String get detectNothingFoundGuide => '沒偵測到已安裝的播放器。裝在自訂目錄、或者是免安裝的綠色版都偵測不到，用「新增播放器」手動指定即可';
+	@override String get detectNothingNew => '沒有發現新的播放器，裝了的都已經在清單裡了';
+	@override String get detectFailed => '偵測失敗，可以改用「新增播放器」手動指定';
+	@override String get advancedOptions => '進階選項';
+	@override String get playerNameHint => '留空就用檔名';
+	@override String get executablePathRequired => '請先選擇播放器的可執行檔';
+	@override String playerCount({required Object count}) => '已設定 ${count} 個';
+	@override String get noPlayerConfigured => '還沒有設定任何外部播放器';
+	@override String get autoDetect => '自動偵測';
+	@override String get detecting => '偵測中…';
+	@override String detectFound({required Object count}) => '偵測到 ${count} 個播放器';
+	@override String get detectNothingFound => '沒有偵測到新的播放器，可以手動新增';
+	@override String get autoDetectedTag => '自動偵測';
+	@override String get addPlayer => '新增播放器';
+	@override String get editPlayer => '編輯播放器';
+	@override String get playerName => '名稱';
+	@override String get executablePath => '可執行檔';
+	@override String get browse => '瀏覽';
+	@override String get argumentTemplate => '啟動參數';
+	@override String get argumentTemplateHint => '用 {input} 代表影片路徑或連結；留空就是把它當唯一參數傳給播放器';
+	@override String get nameAndPathRequired => '名稱和可執行檔都不能為空';
+	@override String get testLaunch => '測試啟動';
+	@override String get testLaunched => '播放器已啟動';
+	@override String get testFailed => '啟動失敗，請檢查可執行檔路徑';
+	@override String get executableMissing => '可執行檔不存在';
+	@override String openWithNamed({required Object name}) => '用 ${name} 開啟';
+	@override String get managePlayersEntry => '管理外部播放器…';
+}
+
+// Path: watchLater
+class _TranslationsWatchLaterZhTw extends TranslationsWatchLaterEn {
+	_TranslationsWatchLaterZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '稍後再看';
+	@override String get addToWatchLater => '稍後再看';
+	@override String get removeFromWatchLater => '移出稍後再看';
+	@override String get addedToWatchLater => '已加入稍後再看';
+	@override String get alreadyInWatchLater => '已經在稍後再看裡了';
+	@override String get removedFromWatchLater => '已移出稍後再看';
+	@override String removedCount({required Object count}) => '已移出 ${count} 筆';
+	@override String get viewWatchLaterList => '檢視清單';
+	@override String get addFailed => '加入稍後再看失敗';
+	@override String get invalidItem => '已失效';
+	@override String get clearWatched => '清除已看完';
+	@override String watchedCleared({required Object count}) => '已清除 ${count} 筆看完的內容';
+	@override String get noWatchedToClear => '沒有已看完的內容';
+	@override String get emptyVideo => '還沒有加入稍後再看的影片';
+	@override String get emptyGallery => '還沒有加入稍後再看的圖庫';
+	@override String get filterAll => '全部';
+	@override String get filterUnwatched => '未看完';
+	@override String get sortRecentlyAdded => '最近加入';
+	@override String get sortEarliestAdded => '最早加入';
+	@override String get watched => '已看完';
+	@override String get playlistLoadFailed => '播放清單載入失敗';
+	@override String get noPlaylists => '還沒有播放清單';
+	@override String get undo => '復原';
+	@override String get clearWatchedConfirm => '要清除這個分類下所有已看完的內容嗎？此操作無法復原。';
+	@override String get emptyUnwatchedVideo => '沒有未看完的影片';
+	@override String get emptyUnwatchedGallery => '沒有未看完的圖庫';
+	@override String get queueLoadFailed => '載入失敗，點擊重試';
+}
+
+// Path: mediaMenu
+class _TranslationsMediaMenuZhTw extends TranslationsMediaMenuEn {
+	_TranslationsMediaMenuZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get like => '按讚';
+	@override String get unlike => '取消按讚';
+	@override String get viewAuthor => '檢視作者主頁';
+	@override String inFolders({required Object count}) => '${count} 個收藏夾';
+	@override String inPlaylists({required Object count}) => '${count} 個播放清單';
+	@override String get downloaded => '已下載';
+}
+
+// Path: mediaPreview
+class _TranslationsMediaPreviewZhTw extends TranslationsMediaPreviewEn {
+	_TranslationsMediaPreviewZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get preview => '預覽';
+	@override String get openDetail => '開啟';
+	@override String get moreActions => '更多操作';
+	@override String get previousImage => '上一張';
+	@override String get nextImage => '下一張';
+}
+
+// Path: playbackQueue
+class _TranslationsPlaybackQueueZhTw extends TranslationsPlaybackQueueEn {
+	_TranslationsPlaybackQueueZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String galleryImageCount({required Object count}) => '${count} 張';
+	@override String get upNext => '接著看';
+	@override String get sourceTab => '來源';
+	@override String get emptyQueue => '這個池裡沒有可播的影片';
+	@override String get emptyGalleryQueue => '這個池裡沒有可看的圖庫';
+	@override String get nowPlaying => '正在播放';
+	@override String get myPlaylists => '我的播放清單';
+	@override String get authorPlaylists => '作者的播放清單';
+	@override String get openQueue => '接著看';
+	@override String get continueInQueue => '在目前影片池內續播';
+	@override String get continueInQueueSubtitle => '一部播完自動播池裡的下一部；開啟後「播放結束重播」不再生效';
+	@override String get repeatDisabledByQueue => '已開啟「池內續播」，重播不再生效';
+	@override String get playNext => '下一部';
+	@override String get queueEnded => '已經是這個池裡的最後一部了';
+	@override String get playNextHint => '點擊播放下一部，長按開啟「接著看」';
+	@override String get authorVideos => '作者的影片';
+	@override String get authorGalleries => '作者的圖庫';
+	@override String get favoriteFolders => '收藏夾';
+	@override String get localFiles => '本機檔案';
+	@override String get currentFolder => '目前檔案所在資料夾';
+	@override String get playThisFolder => '查看本資料夾下的影片池';
+	@override String get browseThisFolder => '查看本資料夾下的圖庫池';
+	@override String get downloads => '已下載';
+	@override String get otherPlaylists => '他人的播放清單';
+	@override String get nothingHere => '暫無內容';
+}
+
+// Path: vrFormat
+class _TranslationsVrFormatZhTw extends TranslationsVrFormatEn {
+	_TranslationsVrFormatZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get playInSpace => '在空間播放器中播放';
+	@override String get handingOff => '正在交給空間…';
+	@override String get title => '播放模式';
+	@override String get spatialSectionTitle => '空間播放';
+	@override String get spatialSectionDesc => '頭戴裝置上的影片不會畫在這塊面板裡，而是交給空間播放器呈現在幕布上。';
+	@override String get spatialPanelEntry => '空間控制面板';
+	@override String get spatialPanelEntryDesc => '幕布的遠近、大小、曲率、背景環境，以及倍速、循環、面板自動隱藏，都在空間控制面板裡調。';
+	@override String get spatialGuideEntry => '頭戴裝置操作指引';
+	@override String get spatialGuideEntryDesc => '控制器按鍵、抓取移動幕布、搖桿快轉與翻頁';
+	@override String get spatialFlatOmitted => '觸控手勢、畫質增強與音視訊參數只對 2D 播放器生效；空間播放器用的是另一套引擎，因此不在這裡列出。';
+	@override String get spatialGallerySectionTitle => '空間畫廊';
+	@override String get spatialGalleryPanelDesc => '幻燈片間隔、短片單條循環、幕布曲率都在空間控制面板裡調。';
+	@override String get autoEnterGallery => '點開圖庫圖片自動進入空間畫廊';
+	@override String get autoEnterGalleryDesc => '在 Quest 上，點一張圖就把整本圖庫放到空間中的幕布上瀏覽：縮圖膠卷、幻燈片、搖桿翻頁，而不是在這塊面板裡開大圖頁。';
+	@override String get panelSettings => '面板與背景';
+	@override String get panelSettingsDesc => '這塊應用面板放多遠，背後透出多少真實房間';
+	@override String get panelDistance => '面板距離';
+	@override String panelDistanceValue({required Object meters}) => '${meters} 公尺';
+	@override String get panelResetPlacement => '重設位置';
+	@override String get panelResetBackground => '恢復預設';
+	@override String get panelBackground => '背景不透明度';
+	@override String get panelBackgroundHint => '0%：純黑環境，只剩畫面 · 100%：環境光下的真實房間';
+	@override String get panelUnavailable => '面板此刻不在場，稍後再試';
+	@override String get desc => '選擇這部影片的畫面要按什麼幾何來放。網站不提供這項資訊，自動辨識只給一個預設檔，最終以你的選擇為準。';
+	@override String get sectionFlat => '平面';
+	@override String get sectionStereo => '平面立體';
+	@override String get sectionPanorama => 'VR 全景';
+	@override String get flat => '一般影片';
+	@override String get flatDesc => '不做任何處理，按原樣播放';
+	@override String get flatSideBySide => '左右 3D';
+	@override String get flatSideBySideDesc => '一幀裡左右各一隻眼，只顯示左眼並還原比例';
+	@override String get flatTopBottom => '上下 3D';
+	@override String get flatTopBottomDesc => '一幀裡上下各一隻眼，只顯示上半幅並還原比例';
+	@override String get vr180SideBySide => 'VR180 左右';
+	@override String get vr180SideBySideDesc => '半球全景 + 左右雙眼，最常見的 VR 片源';
+	@override String get vr180Mono => 'VR180 單目';
+	@override String get vr180MonoDesc => '半球全景，整幀只有一隻眼';
+	@override String get vr360Mono => 'VR360 單目';
+	@override String get vr360MonoDesc => '環繞一圈的全景，整幀只有一隻眼';
+	@override String get vr360TopBottom => 'VR360 上下';
+	@override String get vr360TopBottomDesc => '環繞一圈的全景 + 上下雙眼';
+	@override String get resetView => '重設視角';
+	@override String get resetViewDesc => '把環視方向與視野角復位到正前方';
+	@override String get resetToAuto => '恢復自動辨識';
+	@override String get resetToAutoDesc => '忘掉這部影片的手動選擇，交回給自動判斷';
+	@override String get manualBadge => '已手動指定';
+	@override String get panoramaHint => '拖曳畫面即可環視，捏合改變視野';
+	@override String get gyroControl => '重力感應控制視角';
+	@override String get gyroControlDesc => 'VR 全景播放時轉動手機即可環視，拖動畫面仍可微調';
+	@override String get gyroPromptTitle => '開啟重力感應？';
+	@override String get gyroPromptBody => '是否開啟重力感應，獲得更好的 VR 模擬體驗？此功能可以在設定中關閉。';
+	@override String get gyroPromptEnable => '開啟';
+	@override String get gyroPromptDecline => '不用了';
+	@override String get panoramaGestureNotice => '環視時畫面區的拖曳用於轉頭，快轉請用進度條';
+	@override String get shaderUnsupported => '本機不支援即時環視，已退回單眼顯示';
+	@override String get handoffTooltip => '換個方式播放';
+	@override String get suggestedBadge => '建議';
+	@override String suggestedEntryDesc({required Object format}) => '可能是 ${format}，點這裡切過去';
+	@override String suggestionTitle({required Object format}) => '這可能是 VR 影片（${format}）';
+	@override String get suggestionTitleShort => '這可能是 VR 影片';
+	@override String get suggestionAction => '以 VR 播放';
+	@override String get suggestionDismiss => '不再提示';
+}
+
+// Path: localMedia
+class _TranslationsLocalMediaZhTw extends TranslationsLocalMediaEn {
+	_TranslationsLocalMediaZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override late final _TranslationsLocalMediaBrowseZhTw browse = _TranslationsLocalMediaBrowseZhTw._(_root);
+	@override String get tabFolders => '檔案目錄';
+	@override String get tabFavoriteVideos => '精選影片';
+	@override String get tabAllVideos => '所有影片';
+	@override String get tabAllImages => '所有圖片';
+	@override String get tabDownloadedVideos => '下載完成影片';
+	@override String get tabDownloadedGalleries => '下載完成圖庫';
+	@override String get title => '本機檔案';
+	@override String get sourceOnline => 'Iwara 線上';
+	@override String get manageSources => '管理來源';
+	@override String get moveToCategory => '移到分類';
+	@override String get manageCategories => '管理分類';
+	@override String get suggestedFolders => '偵測到含有影片的資料夾';
+	@override String get sortRecentlyAdded => '最近加入';
+	@override String get sortRecentlyPlayed => '最近播放';
+	@override String get sortName => '名稱';
+	@override String get sortDuration => '時長';
+	@override String get sortSize => '大小';
+	@override String get sortFolder => '資料夾';
+	@override String get sortRecentlyModified => '最近修改';
+	@override String get sortCount => '數量';
+	@override String folderCardItemCount({required Object count}) => '${count} 張';
+	@override String get downloadsSource => '已下載';
+	@override String get builtInSourceHint => '「已下載」由下載模組自動維護';
+	@override String get filterByCategory => '依分類篩選';
+	@override String get longPressToCategorize => '長按可移到分類';
+	@override String get uncategorized => '未分類';
+	@override String get setCategoryFailed => '設定分類失敗';
+	@override String get categoryUpdated => '已更新分類';
+	@override String get addFolder => '新增資料夾';
+	@override String get addDeviceVideos => '掃描裝置影片';
+	@override String get mediaStoreSourceName => '裝置影片';
+	@override String get scanQueued => '排隊等待掃描';
+	@override String get itemInfo => '檔案資訊';
+	@override String get revealInFolder => '在資料夾中顯示';
+	@override String get rescanAll => '全部重新掃描';
+	@override String rescanAllStarted({required Object count}) => '開始重新掃描 ${count} 個來源';
+	@override String get searchLibrary => '搜尋';
+	@override String get searchIncludeSubfolders => '含子資料夾';
+	@override String get searchThisFolderOnly => '僅此資料夾';
+	@override String searchResultCount({required Object count}) => '找到 ${count} 項';
+	@override String get savedServers => '已儲存的 NAS';
+	@override String get newServer => '連接新的 NAS';
+	@override late final _TranslationsLocalMediaItemInfoLabelsZhTw itemInfoLabels = _TranslationsLocalMediaItemInfoLabelsZhTw._(_root);
+	@override String get addSource => '新增來源';
+	@override String get addSourceKinds => '資料夾 · NAS';
+	@override String get openSettings => '去設定開啟';
+	@override String removeSourceLoses({required Object items}) => '以下內容會一起清除，重新新增也找不回來：${items}';
+	@override String loseProgress({required Object count}) => '${count} 筆觀看進度';
+	@override String loseFavorites({required Object count}) => '${count} 個精選';
+	@override String losePinned({required Object count}) => '${count} 個常用目錄';
+	@override String loseHidden({required Object count}) => '${count} 個隱藏設定';
+	@override String loseCovers({required Object count}) => '${count} 張手選封面';
+	@override String get renameSource => '重新命名';
+	@override String get renameSourceTitle => '重新命名來源';
+	@override String get renameSourceLabel => '名稱';
+	@override String get renamed => '已重新命名';
+	@override String get nasAggregateHint => 'NAS 上的內容只收錄開啟過的資料夾。沒開啟過的資料夾，裡面的影片和圖片不會出現在這裡。';
+	@override String rescanDone({required Object name}) => '「${name}」已更新';
+	@override String get unknownSourceHint => '這個來源需要更新版本的應用才能使用';
+	@override late final _TranslationsLocalMediaMissingZhTw missing = _TranslationsLocalMediaMissingZhTw._(_root);
+	@override late final _TranslationsLocalMediaWebdavZhTw webdav = _TranslationsLocalMediaWebdavZhTw._(_root);
+	@override String get mediaStoreUnavailable => '裝置媒體索引僅在 Android 上可用';
+	@override String get mediaStorePermissionDenied => '未授予影片存取權限';
+	@override String get mediaStorePermissionNeeded => '需要授權才能讀取裝置影片';
+	@override String get mediaStoreGrantAction => '授權';
+	@override String get rescan => '重新掃描';
+	@override String scanning({required Object count}) => '掃描中… 已找到 ${count} 個';
+	@override String scanFailed({required Object reason}) => '掃描失敗：${reason}';
+	@override String scanTruncated({required Object count}) => '這個資料夾太大了，只收了前 ${count} 個檔案。';
+	@override String sourceOverlaps({required Object name}) => '已被資料夾「${name}」涵蓋';
+	@override String addedAsPinnedFolder({required Object name, required Object source}) => '「${name}」在「${source}」裡面，已加到常用資料夾';
+	@override String alreadyPinnedFolder({required Object name}) => '「${name}」已經在常用資料夾裡了';
+	@override String sourceAlreadyAdded({required Object name}) => '已經新增過「${name}」';
+	@override String sourceContainsExisting({required Object name}) => '裡面已經有新增過的資料夾「${name}」，暫時不能再新增它的上層資料夾';
+	@override String get addSourceFailed => '新增資料夾失敗';
+	@override String get fileMissing => '這個檔案已經不在磁碟上了';
+	@override String get permissionDenied => '未授予檔案存取權限，新增資料夾前需要先開啟';
+	@override String get noVideosFound => '這個資料夾裡沒有影片';
+	@override String get emptyTitle => '新增資料夾或連接 NAS，看你已有的影片';
+	@override String get emptyPrivacyNote => '只在本機讀取，不上傳任何東西。';
+	@override String removeSourceTitle({required Object name}) => '移除「${name}」？';
+	@override String get removeSourceBody => '檔案本身一個不動，只是把它從本機媒體庫移出去。';
+	@override String get remove => '移除';
+	@override String get removeFolder => '移除來源';
+	@override String get removeFolderSelectTitle => '選擇要移除的來源';
+	@override String get longPressToRemove => '長按可移除這個資料夾';
+	@override String get clearProgress => '清除本機觀看記錄';
+	@override String clearProgressCount({required Object count}) => '共 ${count} 筆';
+	@override String get clearProgressEmpty => '還沒有任何本機觀看記錄';
+	@override String get clearProgressTitle => '清除本機觀看記錄？';
+	@override String get clearProgressBody => '只刪觀看進度和「已看完」標記，磁碟上的檔案和已加入的資料夾一個不動。';
+	@override String clearProgressDone({required Object count}) => '已清除 ${count} 筆本機觀看記錄';
+	@override String get clearAction => '清除';
+	@override String get iosManualRescanNotice => 'iOS 不會自動發現新檔案，新增或刪除檔案後需要手動重新掃描。';
+}
+
+// Path: historyPage
+class _TranslationsHistoryPageZhTw extends TranslationsHistoryPageEn {
+	_TranslationsHistoryPageZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get removeFromHistory => '從歷史中刪除';
+	@override String get removed => '已從歷史中刪除';
+	@override String watchedTo({required Object time}) => '看到 ${time}';
+	@override String get finished => '已看完';
+	@override String clearTabTitle({required Object tab}) => '清空「${tab}」';
+	@override String clearTabConfirm({required Object tab}) => '將刪除「${tab}」中的全部歷史記錄，以及對應影片的觀看進度。此操作無法復原。';
+	@override String get rangeByLastViewed => '依最後瀏覽時間篩選';
+}
+
+// Path: ai
+class _TranslationsAiZhTw extends TranslationsAiEn {
+	_TranslationsAiZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'AI';
+	@override String get providers => '供應商';
+	@override String get providersHint => '新增一個或多個 AI 供應商，再為每項功能指定用哪一個。';
+	@override String get addProvider => '新增供應商';
+	@override String get noProviders => '還沒有供應商。新增一個之後，翻譯、搜尋和小尾巴才能用上 AI。';
+	@override String get pickPreset => '選擇供應商';
+	@override String get providerNameLabel => '名稱';
+	@override String get apiKey => 'API 金鑰';
+	@override String get baseUrl => '端點位址';
+	@override String get model => '模型';
+	@override String get modelPick => '選擇模型';
+	@override String get modelEmpty => '沒抓到模型列表，直接填模型名也可以';
+	@override String get advanced => '進階';
+	@override String get reasoning => '推理模型';
+	@override String get streaming => '串流輸出';
+	@override String get structuredOutput => '結構化輸出';
+	@override String get structuredOutputHint => 'AI 搜尋要用它。不少中轉端點並不支援，搜尋老是失敗就關掉。';
+	@override String get temperature => '溫度';
+	@override String get maxTokens => '輸出上限（token）';
+	@override String get maxTokensAuto => '自動（模型上限）';
+	@override String get test => '測試';
+	@override String get testOk => '連線正常';
+	@override String get deleteProvider => '刪除供應商';
+	@override String get usedBy => '正在用於';
+	@override String get taskBindings => '功能分配';
+	@override String get taskBindingsHint => '每項功能可以指定不同的供應商。';
+	@override String get taskTranslate => '翻譯';
+	@override String get taskSearch => 'AI 搜尋';
+	@override String get taskSignature => '小尾巴';
+	@override String get taskAuto => '自動';
+	@override String get usage => '用量';
+	@override String get usageCalls => '呼叫';
+	@override String get usageTokens => 'token';
+	@override String get usageFailures => '失敗';
+	@override String get usageReset => '清空統計';
+	@override String get usageEmpty => '還沒有呼叫紀錄';
+	@override String get openSettings => '前往 AI 設定';
+	@override String get notConfigured => '未設定';
+	@override String get searchTitle => 'AI 搜尋';
+	@override String get searchHint => '用一句話描述你想找什麼，AI 會替你填好搜尋詞和篩選條件。';
+	@override String get searchPlaceholder => '例如：播放量破萬的最新 MMD';
+	@override String get searchApply => '用這些條件搜尋';
+	@override String get searchEmpty => '沒能從這句話裡解析出搜尋條件，換個說法試試';
+	@override String get searchFilters => '篩選條件';
+	@override String searchSwitchSegment({required Object segment}) => '切換到「${segment}」';
+	@override String get searchGenerating => '正在理解…';
+	@override String get searchRetrying => '上一次失敗了，正在重試…';
+	@override String searchRetryReason({required Object reason}) => '失敗原因：${reason}';
+	@override String get searchStageWaiting => '已送出請求，等待回應…';
+	@override String get searchStageThinkingNext => '正在繼續思考…';
+	@override String get searchStageReasoning => '正在推理…';
+	@override String get searchStageTool => '正在試搜…';
+	@override String searchStageDrafting({required Object chars}) => '正在寫答案 · 已 ${chars} 字';
+	@override String get searchStageParsing => '正在整理結果…';
+	@override String get searchThinking => '思考過程';
+	@override String get searchKeywordNeedsQuotes => '這個關鍵詞沒加引號，iwara 會把它拆碎了鬆散匹配——按這個排序，第一頁多半與它無關。給它加上英文雙引號，或者改成按相關度排序。';
+	@override String searchToolProbing({required Object query}) => '試搜 ${query}';
+	@override String searchToolFound({required Object count, required Object titles}) => '約 ${count} 筆 · ${titles}';
+	@override String searchToolFailed({required Object reason}) => '試搜失敗：${reason}';
+	@override String searchToolFilterCount({required Object count}) => '${count} 個篩選';
+	@override String searchToolExpanded({required Object tags}) => '按 ${tags} 補搜';
+	@override String searchToolLookupTags({required Object terms}) => '查標籤 ${terms}';
+	@override String get searchToolTagMissing => '詞庫裡沒有';
+	@override String searchToolFindUser({required Object name}) => '查作者 ${name}';
+	@override String searchToolUsersFound({required Object count, required Object users}) => '${count} 位 · ${users}';
+	@override String get searchPlanTitle => '搜尋方案';
+	@override String searchPlanEstimate({required Object count}) => '約 ${count} 筆';
+	@override String searchToolCount({required Object count}) => '查了 ${count} 次';
+	@override String get searchWillExpandTags => '會自動按標籤補搜';
+	@override String get searchTraceReasoning => '推理';
+	@override String searchFiltersDropped({required Object count}) => '已移除 ${count} 條本板塊沒有的篩選。';
+	@override String get revealKey => '顯示';
+	@override String get hideKey => '隱藏';
+	@override String get connection => '連線';
+	@override String get providerEnabled => '啟用';
+	@override String get providerEnabledHint => '關掉之後設定還在，只是不再用這一家。';
+	@override String providerModelCount({required Object count}) => '${count} 個模型';
+	@override String get noModels => '沒有模型';
+	@override String get noModelsHint => '還沒有模型。從伺服器拉一張清單，或者直接填模型名。';
+	@override String get missingApiKey => '缺少金鑰';
+	@override String get providerGone => '這家供應商已經不在了。';
+	@override String get deleteProviderConfirm => '刪除這家供應商？它底下的模型和功能分配會一起消失。';
+	@override String get getApiKey => '去拿一個金鑰';
+	@override String get providerDocs => '文件';
+	@override String get models => '模型';
+	@override String get fetchModels => '從伺服器拉取';
+	@override String get fetchModelsHint => '從這個端點真有的模型裡挑，不用猜名字。';
+	@override String get addModel => '手填模型名';
+	@override String get deleteModel => '移除模型';
+	@override String get modelUnknown => '目錄裡沒有這條，能力未知';
+	@override String get serverDefaultModel => '伺服器預設模型';
+	@override String get resetToDefault => '重設為預設';
+	@override String contextWindow({required Object tokens}) => '上下文 ${tokens}';
+	@override String get capFunctionCall => '函式呼叫';
+	@override String get capReasoning => '推理';
+	@override String get capStructuredOutput => 'JSON 輸出';
+	@override String get capVision => '看圖';
+	@override String get capFileInput => '讀檔案';
+	@override String get triOn => '開';
+	@override String get triOff => '關';
+	@override String get triAutoOn => '自動（開）';
+	@override String get triAutoOff => '自動（關）';
+	@override String get triAutoUnknown => '自動（未知）';
+	@override String endpointPreview({required Object url}) => '實際會請求 ${url}';
+	@override String get endpointTrailingSlash => '結尾這個斜線會讓路徑裡多出一個 //。';
+	@override String get endpointMissingVersion => '沒有版本段——多數 OpenAI 相容端點要帶 /v1。';
+	@override String get modelOverrideHint => '下面每一項都可以不填。不動它就跟著模型自己的能力和內建目錄走。';
+	@override String followCatalog({required Object value}) => '跟隨目錄：${value}';
+	@override String get userOverride => '你改過了';
+	@override String get sendTemperature => '下發 temperature';
+	@override String get sendTemperatureHint => '有的端點收到這個參數會直接拒絕請求。';
+	@override String maxTokensFromCatalog({required Object tokens}) => '目錄裡寫的是 ${tokens}';
+	@override String get contextWindowLabel => '上下文長度';
+	@override String get contextWindowUnknown => '目錄裡沒記，照模型文件填';
+	@override String get maxTokensHint => '留空＝跟隨目錄。填 0 ＝ 根本不發這個參數，由伺服器用該模型自己的上限。';
+	@override String catalogVersion({required Object version}) => '供應商目錄 ${version}';
+	@override String get catalogMissing => '供應商目錄還沒就緒。';
+	@override String get searchModel => '搜尋模型';
+	@override String get searchProvider => '搜尋供應商';
+	@override String get customProvider => '自訂（OpenAI 相容端點）';
+	@override String get customProviderHint => '清單裡沒有的中轉或自建閘道走這條。';
+	@override String get wizardNext => '下一步';
+	@override String get wizardApiKeyTitle => '填金鑰';
+	@override String get wizardModelsTitle => '選模型';
+	@override String get wizardVerifyTitle => '驗證';
+	@override String get wizardModelsHint => '這些是端點自己報上來的，挑你想用的。';
+	@override String get wizardModelsFallbackHint => '沒拉到清單，這些是這一家常見的模型。';
+	@override String get wizardNoModels => '拿不到清單。跳過這一步，回頭手填模型名也行——模型名留空同樣能用，伺服器會挑它的預設模型。';
+	@override String get wizardVerifyHint => '真發一次請求。清單裡有的模型不一定能用，而這家端點認不認 JSON schema，也只有發一次才知道。';
+	@override String get wizardCheckChat => '發一條測試訊息';
+	@override String get wizardCheckSchema => '偵測 JSON 輸出支援';
+	@override String get wizardCheckSchemaWarn => '這家端點會忽略 JSON schema。AI 搜尋仍然能用（走提示詞契約那條路），只是慢一點。';
+	@override String get unsavedBadge => 'Unsaved changes';
+	@override String get unsavedTitle => 'Unsaved changes';
+	@override String get unsavedBody => 'This page has changes you haven\'t saved yet. Leaving now discards them.';
+	@override String get saveAndLeave => 'Save and leave';
+	@override String get discardChanges => 'Discard';
+	@override String get savedToast => 'Saved';
+}
+
+// Path: followSearch
+class _TranslationsFollowSearchZhTw extends TranslationsFollowSearchEn {
+	_TranslationsFollowSearchZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get scopeLoaded => '已載入';
+	@override String get scopeAll => '整個清單';
+	@override String get hint => '搜尋暱稱或 @使用者名稱';
+	@override String get loaded => '已載入資料';
+	@override String get all => '全量搜尋';
+	@override String loadedCount({required Object count, required Object total}) => '已載入 ${count} / ${total}';
+	@override String get noLoadedMatches => '已載入資料中沒有符合的結果，可嘗試全量搜尋。';
+	@override String get noAllMatches => '完整清單中沒有符合的結果。';
+	@override String get noLocalMatches => '沒有符合的特別關注。';
+	@override String get probing => '正在探測介面支援的最大分頁大小…';
+	@override String complete({required Object count, required Object size, required Object rounds}) => '全量資料已就緒：${count} 位使用者 · 每頁 ${size} 筆 · 共 ${rounds} 次請求';
+	@override String get incomplete => '全量資料尚未載入完整，仍可搜尋已載入結果。';
+	@override String progress({required Object current, required Object total, required Object size, required Object done, required Object rounds, required Object time}) => '${current} / ${total} 位使用者 · 每頁 ${size} 筆 · 請求 ${done} / 約 ${rounds} 輪 · 預計還需 ${time}';
+	@override String get longWait => '清單較大時可能需要等待很久。預估已增加等待餘裕，並會依實際請求速度更新。';
+	@override String get failed => '載入未完成，可搜尋已載入結果或重試。';
+	@override String get cancelled => '已取消載入，已取得的資料會保留。';
+	@override String seconds({required Object value}) => '${value} 秒';
+	@override String minutes({required Object value}) => '${value} 分鐘';
+	@override String get continueSearch => '繼續載入';
+}
+
+// Path: pagedSearch
+class _TranslationsPagedSearchZhTw extends TranslationsPagedSearchEn {
+	_TranslationsPagedSearchZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get mediaHint => '搜尋標題或作者';
+	@override String get authorWorksHint => '搜尋該作者的作品';
+	@override String get nameHint => '搜尋名稱';
+	@override String get noMatches => '沒有符合的結果。';
+	@override String get scopeLoaded => '已載入';
+	@override String get scopeAll => '整個清單';
+	@override String get all => '全量搜尋';
+	@override String loadedCount({required Object count, required Object total}) => '已載入 ${count} / ${total}';
+	@override String get noLoadedMatches => '已載入資料中沒有符合的結果，可嘗試全量搜尋。';
+	@override String get noAllMatches => '完整清單中沒有符合的結果。';
+	@override String get probing => '正在探測介面支援的最大分頁大小…';
+	@override String complete({required Object count, required Object size, required Object rounds}) => '全量資料已就緒：${count} 項 · 每頁 ${size} 筆 · 共 ${rounds} 次請求';
+	@override String get incomplete => '全量資料尚未載入完整，仍可搜尋已載入結果。';
+	@override String progress({required Object current, required Object total, required Object size, required Object done, required Object rounds, required Object time}) => '${current} / ${total} 項 · 每頁 ${size} 筆 · 請求 ${done} / 約 ${rounds} 輪 · 預計還需 ${time}';
+	@override String get longWait => '清單較大時可能需要等待很久。預估已增加等待餘裕，並會依實際請求速度更新。';
+	@override String get failed => '載入未完成，可搜尋已載入結果或重試。';
+	@override String get cancelled => '已取消載入，已取得的資料會保留。';
+	@override String seconds({required Object value}) => '${value} 秒';
+	@override String minutes({required Object value}) => '${value} 分鐘';
+	@override String get continueSearch => '繼續載入';
+}
+
+// Path: poll
+class _TranslationsPollZhTw extends TranslationsPollEn {
+	_TranslationsPollZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '投票';
+	@override String get chooseThenVote => '選一個選項，再點「投票」';
+	@override String get vote => '投票';
+	@override String get voteIrreversible => '投出後無法修改';
+	@override String get youVoted => '你已投票';
+	@override String totalVotes({required Object count}) => '共 ${count} 票';
+	@override String get loginToVote => '登入後投票';
+	@override String get notFound => '這個投票已被刪除';
+	@override String get loadFailed => '投票載入失敗';
+	@override String get alreadyVoted => '你已經投過這個投票了';
+	@override String get voteFailed => '投票未能送出';
+	@override String get copyLink => '複製投票連結';
+	@override String get translateFailed => '投票翻譯失敗';
+}
+
+// Path: frameInterp
+class _TranslationsFrameInterpZhTw extends TranslationsFrameInterpEn {
+	_TranslationsFrameInterpZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '補幀任務';
+	@override String get action => '補幀（產生 2 倍幀率版本）';
+	@override String get playInterpolated => '播放補幀版本';
+	@override String get playOriginal => '播放原影片';
+	@override String get deleteInterpolated => '同時刪除補幀版本';
+	@override String get deleteInterpolatedDesc => '補幀後的影片檔案和它的任務紀錄一起刪除';
+	@override String get deleteInterpolatedOnly => '刪除補幀版本';
+	@override String get deleteInterpolatedOnlyTitle => '刪除補幀版本？';
+	@override String get deleteInterpolatedOnlyBody => '只刪除補幀後的影片檔案和它的任務紀錄，原影片保留不動。之後還可以重新補幀。';
+	@override String get interpolatedDeleted => '已刪除補幀版本';
+	@override String get deleteInterpolatedFailed => '補幀版本沒有刪掉，檔案可能正被佔用或沒有權限';
+	@override String get viewTasks => '查看補幀任務';
+	@override String get badge => '補幀';
+	@override String fpsBadge({required Object fps}) => '${fps} 幀';
+	@override String specLine({required Object width, required Object height, required Object from, required Object to}) => '${width}×${height} · ${from} → ${to} fps';
+	@override String runningDetail({required Object percent, required Object speed}) => '${percent}% · ${speed} fps';
+	@override String get preparing => '準備中…';
+	@override String get outputMissing => '補幀檔案已不存在';
+	@override String get empty => '還沒有補幀任務';
+	@override String get emptyHint => '在「本機檔案」或「下載列表」中對影片選擇「補幀」。';
+	@override String get clearFinished => '清除已結束的記錄';
+	@override late final _TranslationsFrameInterpStatusZhTw status = _TranslationsFrameInterpStatusZhTw._(_root);
+	@override late final _TranslationsFrameInterpActionsZhTw actions = _TranslationsFrameInterpActionsZhTw._(_root);
+	@override late final _TranslationsFrameInterpConfirmZhTw confirm = _TranslationsFrameInterpConfirmZhTw._(_root);
+	@override late final _TranslationsFrameInterpToastZhTw toast = _TranslationsFrameInterpToastZhTw._(_root);
+	@override late final _TranslationsFrameInterpRejectZhTw reject = _TranslationsFrameInterpRejectZhTw._(_root);
+	@override late final _TranslationsFrameInterpErrorZhTw error = _TranslationsFrameInterpErrorZhTw._(_root);
+	@override late final _TranslationsFrameInterpNotificationZhTw notification = _TranslationsFrameInterpNotificationZhTw._(_root);
+	@override late final _TranslationsFrameInterpComponentZhTw component = _TranslationsFrameInterpComponentZhTw._(_root);
+	@override late final _TranslationsFrameInterpRemoteZhTw remote = _TranslationsFrameInterpRemoteZhTw._(_root);
+}
+
+// Path: tagsPromo
+class _TranslationsTagsPromoZhTw extends TranslationsTagsPromoEn {
+	_TranslationsTagsPromoZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get line => '標籤太少？管理標籤麻煩？推薦作者試試我們的網頁擴充功能';
+	@override String get title => '讓作者更方便地打標籤';
+	@override String get tagline => '給創作者的 Iwara 網頁端增強 · 電腦瀏覽器使用';
+	@override String get intro => '把它推薦給作者，作者為作品挑標籤、整理標籤都會省事很多。';
+	@override String get fTags => '多語言標籤選擇';
+	@override String get fPublish => '分步發布';
+	@override String get fDrafts => '草稿與範本';
+	@override String get fWall => '作品管理牆';
+	@override String get open => '查看擴充功能';
+}
+
+// Path: userRole
+class _TranslationsUserRoleZhTw extends TranslationsUserRoleEn {
+	_TranslationsUserRoleZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get user => '一般使用者';
+	@override String get current => '目前身分';
+	@override String get limitedCan => '可以留言、發論壇文章和回覆，也能上傳作品';
+	@override String get limitedReview => '發出的內容要先經版主審核：幾分鐘到幾天不等';
+	@override String get limitedPromote => '升級看的是留言和論壇回覆：通過審核的夠多後自動升為一般使用者，不是靠上傳影片或圖庫';
+	@override String get limitedBanned => '曾被封鎖的帳號會降到這裡，且不會自動升級';
+	@override String get restrictedBasic => '只能使用網站最基礎的功能';
+	@override String get restrictedNoInteract => '不能與其他使用者有任何互動';
+	@override String get restrictedWho => '用於被封鎖的帳號或特殊情況';
+	@override String get admin => '管理員';
+	@override String get adminDesc => '可以使用網站的全部功能。';
+	@override String get officer => '管理官';
+	@override String get officerDesc => '可以管理網站頁面和規則等後台功能，並擁有最高級別的處理權限。';
+	@override String get moderator => '版主';
+	@override String get moderatorDesc => '負責基礎的社群管理：封鎖使用者、編輯或刪除使用者發布的內容。';
+	@override String get janitor => '社群助理';
+	@override String get janitorDesc => '可以存取一般人看不到的頁面（如私人影片、管理面板），並能發出警告；同時享有進階會員的全部權益。';
+	@override String get limited => '受限使用者';
+	@override String get restricted => '限制使用者';
+}
+
+// Path: donate
+class _TranslationsDonateZhTw extends TranslationsDonateEn {
+	_TranslationsDonateZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get button => '打賞';
+	@override String title({required Object name}) => '支持 ${name}';
+	@override String get lead => 'Iwara 上的打賞使用站內貨幣 Wura 完成，需要到網頁版操作。';
+	@override String get step1Title => '準備 Wura';
+	@override String get step1 => '在 Iwara 商店購買 Wura 兌換券，兌換碼會寄到信箱';
+	@override String get step2Title => '兌換到錢包';
+	@override String get step2 => '在網頁版兌換兌換碼，餘額會出現在你的錢包裡';
+	@override String get step3Title => '在主頁上打賞';
+	@override String step3({required Object name}) => '打開 ${name} 的主頁，點「捐」，填好數量和留言即可';
+	@override String get whatIsWura => '什麼是 Wura？';
+	@override String get loadFailed => '說明沒有載入，可以先到網頁版看看';
+	@override String get openWeb => '前往網頁版打賞';
+	@override String whyOnlySome({required Object program}) => '為什麼有的作者有這個按鈕，有的沒有？只有加入 Iwara「${program}」的作者才能收打賞，所以按鈕只會出現在他們的影片、圖庫和主頁上。';
+	@override String get programName => '創作者計畫';
+}
+
+// Path: tagPicker
+class _TranslationsTagPickerZhTw extends TranslationsTagPickerEn {
+	_TranslationsTagPickerZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '標籤';
+	@override String get searchHint => '搜尋標籤';
+	@override String get clearSearch => '清除搜尋';
+	@override String get translatedShort => '譯';
+	@override String get originalShort => '原';
+	@override String get showTranslated => '顯示譯名';
+	@override String get showOriginal => '顯示原名';
+	@override String get browseAll => '瀏覽全部標籤';
+	@override String get browseByGroup => '按分組瀏覽';
+	@override String get back => '返回';
+	@override String get close => '關閉';
+	@override String get recommended => '推薦';
+	@override String get allGroups => '全部分組';
+	@override String get searchTitle => '搜尋';
+	@override String get noMatch => '沒有符合的標籤';
+	@override String get unknownTag => '未收錄';
+	@override String get exclude => '排除';
+	@override String get toInclude => '改為包含';
+	@override String get toExclude => '改為排除';
+	@override String get select => '選取';
+	@override String get deselect => '取消選取';
+	@override String removeTag({required Object name}) => '移除 ${name}';
+	@override String get modeAll => '全部';
+	@override String get modeAny => '任一';
+	@override String get modeLabel => '多個標籤的比對方式';
+	@override String get clear => '清空';
+	@override String get cancel => '取消';
+	@override String get apply => '套用';
+	@override String get done => '完成';
+	@override String selectedCount({required Object n}) => '已選 ${n} 個';
+	@override String limitUsed({required Object used, required Object limit}) => '已用 ${used} / ${limit}';
+	@override String limitReached({required Object limit}) => '最多 ${limit} 個';
+	@override String get alreadyListed => '已在名單裡';
+	@override String sameAs({required Object name}) => '同 ${name}';
+	@override String get otherBlock => '其他';
+	@override String drillInto({required Object name, required Object n}) => '${name} 底下的 ${n} 個標籤';
+	@override String get toc => '本頁目錄';
+	@override String get needCategory => '選一個分類';
+	@override late final _TranslationsTagPickerHomeZhTw home = _TranslationsTagPickerHomeZhTw._(_root);
+	@override late final _TranslationsTagPickerWorkZhTw work = _TranslationsTagPickerWorkZhTw._(_root);
+	@override late final _TranslationsTagPickerDisplayZhTw display = _TranslationsTagPickerDisplayZhTw._(_root);
+	@override late final _TranslationsTagPickerManageZhTw manage = _TranslationsTagPickerManageZhTw._(_root);
+	@override Map<String, String> get groups => {
+		'work': '作品',
+		'character': '角色',
+		'music': '音樂',
+		'genre': '題材',
+		'appearance': '外觀',
+		'outfit': '服裝',
+		'adult': '成人',
+		'creator': '作者',
+		'format': '規格',
+		'category': '分類',
+		'other': '其他',
+	};
+	@override Map<String, String> get subs => {
+		'work_game': '遊戲',
+		'work_anime_manga': '動漫',
+		'work_vtuber': 'VTuber',
+		'work_vocal_synth': '虛擬歌手',
+		'work_film_tv': '影視',
+		'work_other': '其他',
+		'character_game': '遊戲',
+		'character_anime_manga': '動漫',
+		'character_vtuber': 'VTuber',
+		'character_vocal_synth': '虛擬歌手',
+		'character_film_tv': '影視',
+		'character_original': '原創',
+		'character_other': '其他',
+		'music_song': '歌曲',
+		'music_artist': '歌手 · 團體',
+		'appearance_hair_eyes': '髮色 · 瞳色',
+		'appearance_body': '身材',
+		'appearance_species': '種族 · 獸耳',
+		'appearance_other': '其他',
+		'outfit_swimwear': '泳裝',
+		'outfit_underwear': '內衣',
+		'outfit_uniform': '制服',
+		'outfit_traditional': '傳統服飾',
+		'outfit_costume': '角色服',
+		'outfit_accessory': '配飾',
+		'outfit_exposure': '穿著狀態',
+		'outfit_other': '其他',
+		'act_sex': '性愛',
+		'act_oral': '口',
+		'act_anal': '後庭',
+		'act_masturbation': '自慰',
+		'act_toy': '道具',
+		'act_group': '多人',
+		'act_position': '體位',
+		'act_other': '其他行為',
+		'fetish_relationship': '關係',
+		'fetish_domination': '支配',
+		'fetish_body': '身體',
+		'fetish_fluid': '體液',
+		'fetish_monster': '異種',
+		'fetish_other': '其他癖好',
+		'genre_dance': '舞蹈',
+		'genre_story': '劇情',
+		'genre_music_video': 'MV · 翻跳',
+		'genre_animation': '畫風 · 動畫',
+		'genre_parody': '惡搞',
+		'genre_setting': '場景 · 節日',
+		'genre_other': '其他',
+		'format_quality': '畫質',
+		'format_orientation': '畫幅',
+		'format_camera': '鏡頭 · 視角',
+		'format_vr': 'VR',
+		'format_tool': '工具',
+		'format_other': '其他',
+	};
+}
+
 // Path: common.pagination
-class _TranslationsCommonPaginationZhTw implements TranslationsCommonPaginationEn {
-	_TranslationsCommonPaginationZhTw._(this._root);
+class _TranslationsCommonPaginationZhTw extends TranslationsCommonPaginationEn {
+	_TranslationsCommonPaginationZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2247,8 +3521,8 @@ class _TranslationsCommonPaginationZhTw implements TranslationsCommonPaginationE
 }
 
 // Path: errors.network
-class _TranslationsErrorsNetworkZhTw implements TranslationsErrorsNetworkEn {
-	_TranslationsErrorsNetworkZhTw._(this._root);
+class _TranslationsErrorsNetworkZhTw extends TranslationsErrorsNetworkEn {
+	_TranslationsErrorsNetworkZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2276,9 +3550,34 @@ class _TranslationsErrorsNetworkZhTw implements TranslationsErrorsNetworkEn {
 	@override String get sslConnectionFailed => 'SSL連線失敗，請檢查網路設定';
 }
 
+// Path: settings.proxyEditor
+class _TranslationsSettingsProxyEditorZhTw extends TranslationsSettingsProxyEditorEn {
+	_TranslationsSettingsProxyEditorZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get description => '填寫代理軟體或伺服器提供的位址和 HTTP 連接埠。';
+	@override String get hostLabel => '伺服器位址';
+	@override String get portLabel => '連接埠';
+	@override String get fieldsHelp => '位址填寫 IP 或網域，連接埠使用代理軟體的 HTTP 或混合連接埠。貼上完整位址會自動拆分，請勿填寫訂閱連結。';
+	@override String get hostRequired => '請填寫伺服器位址。';
+	@override String get invalidHost => '請填寫 IP 或網域，例如 127.0.0.1 或 proxy.example.com。';
+	@override String get portRequired => '請填寫連接埠。';
+	@override String get invalidPort => '連接埠應為 1–65535 之間的數字。';
+	@override String useSystemProxy({required Object address}) => '使用 ${address}';
+	@override String get saved => '已儲存';
+	@override String get testConnection => '測試連線';
+	@override String get testing => '測試中…';
+	@override String get testSuccess => '此代理可以存取 Google。測試不會啟用代理。';
+	@override String get testFailure => '無法透過此代理存取 Google。請確認代理軟體正在執行，並檢查位址和 HTTP 連接埠。';
+	@override String get enabled => '重新啟動後使用已儲存的代理。';
+	@override String get disabled => '使用目前的網路連線。';
+}
+
 // Path: settings.keybinding
-class _TranslationsSettingsKeybindingZhTw implements TranslationsSettingsKeybindingEn {
-	_TranslationsSettingsKeybindingZhTw._(this._root);
+class _TranslationsSettingsKeybindingZhTw extends TranslationsSettingsKeybindingEn {
+	_TranslationsSettingsKeybindingZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2297,7 +3596,15 @@ class _TranslationsSettingsKeybindingZhTw implements TranslationsSettingsKeybind
 	@override String get pressNewShortcut => '請按下新的快捷鍵…';
 	@override String get recordingCancelHint => '按 Esc 取消';
 	@override String get mouseHint => '也可綁定滑鼠側鍵（後退 / 前進）或中鍵';
+	@override String get mouseNotSupportedInScope => '此區域不處理滑鼠按鍵，請改用鍵盤';
+	@override String get capabilityKeyboardOnly => '本區域只接受鍵盤按鍵';
+	@override String get capabilityKeyboardAndMouse => '本區域接受鍵盤按鍵，以及滑鼠中鍵 / 側鍵';
+	@override String get capabilityKeyboardAndMouseMobile => '本區域接受鍵盤按鍵，以及滑鼠中鍵 / 前進鍵（後退鍵已被系統用作返回，無法綁定）';
+	@override String get rejectMultipleButtons => '請一次只按一個滑鼠鍵';
+	@override String get rejectPlatformBack => '該按鍵已被系統用作「返回」，綁定後會返回兩次';
+	@override String get detectedLabel => '偵測到';
 	@override String get reservedKey => '該按鍵為系統保留，無法綁定';
+	@override String reservedForGlobalBack({required Object action}) => '該按鍵是「${action}」的快捷鍵，本區域保留給它，否則在這裡就退不出去了';
 	@override String get conflictTitle => '快捷鍵衝突';
 	@override String conflictMessage({required Object action}) => '該組合已綁定到「${action}」，繼續將解除其原有綁定。';
 	@override String get conflictContinue => '仍然綁定';
@@ -2320,6 +3627,10 @@ class _TranslationsSettingsKeybindingZhTw implements TranslationsSettingsKeybind
 	@override String get actionGalleryZoomIn => '放大';
 	@override String get actionGalleryZoomOut => '縮小';
 	@override String get actionGalleryResetZoom => '重置縮放';
+	@override String get actionGalleryPlayPause => '播放 / 暫停';
+	@override String get actionGallerySeekBackward => '快退';
+	@override String get actionGallerySeekForward => '快進';
+	@override String get actionGalleryToggleMute => '靜音切換';
 	@override String get actionPlayPause => '播放 / 暫停';
 	@override String get actionSpeedUp => '加快倍速';
 	@override String get actionSpeedDown => '減慢倍速';
@@ -2341,8 +3652,8 @@ class _TranslationsSettingsKeybindingZhTw implements TranslationsSettingsKeybind
 }
 
 // Path: settings.forumSettings
-class _TranslationsSettingsForumSettingsZhTw implements TranslationsSettingsForumSettingsEn {
-	_TranslationsSettingsForumSettingsZhTw._(this._root);
+class _TranslationsSettingsForumSettingsZhTw extends TranslationsSettingsForumSettingsEn {
+	_TranslationsSettingsForumSettingsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2352,8 +3663,8 @@ class _TranslationsSettingsForumSettingsZhTw implements TranslationsSettingsForu
 }
 
 // Path: settings.gallerySettings
-class _TranslationsSettingsGallerySettingsZhTw implements TranslationsSettingsGallerySettingsEn {
-	_TranslationsSettingsGallerySettingsZhTw._(this._root);
+class _TranslationsSettingsGallerySettingsZhTw extends TranslationsSettingsGallerySettingsEn {
+	_TranslationsSettingsGallerySettingsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2365,14 +3676,14 @@ class _TranslationsSettingsGallerySettingsZhTw implements TranslationsSettingsGa
 }
 
 // Path: settings.blockSettings
-class _TranslationsSettingsBlockSettingsZhTw implements TranslationsSettingsBlockSettingsEn {
-	_TranslationsSettingsBlockSettingsZhTw._(this._root);
+class _TranslationsSettingsBlockSettingsZhTw extends TranslationsSettingsBlockSettingsEn {
+	_TranslationsSettingsBlockSettingsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => '內容封鎖';
-	@override String get subtitle => '當影片或圖庫的標題命中關鍵字或正規，或來自被封鎖的使用者時，自動隱藏。所有比對都在本機完成，不會上傳。';
+	@override String get subtitle => '當影片或圖庫的標題命中關鍵字或正規、帶有被封鎖的標籤，或來自被封鎖的使用者時，自動隱藏。所有比對都在本機完成，不會上傳。';
 	@override String get blocked => '已封鎖';
 	@override String get reveal => '顯示';
 	@override String get reblock => '重新封鎖';
@@ -2381,6 +3692,7 @@ class _TranslationsSettingsBlockSettingsZhTw implements TranslationsSettingsBloc
 	@override String reasonKeyword({required Object value}) => '標題包含「${value}」';
 	@override String reasonRegex({required Object value}) => '標題符合正規「${value}」';
 	@override String get reasonUser => '來自已封鎖的使用者';
+	@override String reasonTag({required Object value}) => '帶有標籤「${value}」';
 	@override String get addRule => '新增規則';
 	@override String get editRule => '編輯規則';
 	@override String get deleteRule => '刪除規則';
@@ -2388,6 +3700,7 @@ class _TranslationsSettingsBlockSettingsZhTw implements TranslationsSettingsBloc
 	@override String get keyword => '關鍵字';
 	@override String get regex => '正規';
 	@override String get userId => '使用者';
+	@override String get tag => '標籤';
 	@override String get value => '要比對的內容';
 	@override String get caseSensitive => '區分大小寫';
 	@override String get regexHint => '例如 預告|花絮';
@@ -2399,6 +3712,12 @@ class _TranslationsSettingsBlockSettingsZhTw implements TranslationsSettingsBloc
 	@override String blockUserConfirm({required Object name}) => '確定封鎖「${name}」嗎？TA 的影片和圖庫會在清單和搜尋中被隱藏。';
 	@override String get userBlocked => '已封鎖該使用者';
 	@override String get userUnblocked => '已取消封鎖';
+	@override String get selectTags => '選擇標籤';
+	@override String get tagRequired => '請至少選擇一個標籤';
+	@override String get blockTag => '本機封鎖此標籤';
+	@override String get unblockTag => '取消封鎖此標籤';
+	@override String get tagBlocked => '已封鎖該標籤';
+	@override String get tagUnblocked => '已取消封鎖該標籤';
 	@override String get exportRules => '匯出';
 	@override String get importRules => '匯入';
 	@override String get importExport => '匯入 / 匯出';
@@ -2418,8 +3737,8 @@ class _TranslationsSettingsBlockSettingsZhTw implements TranslationsSettingsBloc
 	@override String get regexEx3Desc => '比對以「合集」結尾的標題';
 	@override String get regexEx4Pattern => '第.話';
 	@override String get regexEx4Desc => '「.」代表任一個字，可比對「第1話」「第X話」';
-	@override String get regexEx5Pattern => '\d{4}';
-	@override String get regexEx5Desc => '「\d」是數字，{4} 表示連續 4 位，可比對年份等';
+	@override String get regexEx5Pattern => '\\d{4}';
+	@override String get regexEx5Desc => '「\\d」是數字，{4} 表示連續 4 位，可比對年份等';
 	@override String get regexEx1Sample => '新作預告搶先看';
 	@override String get regexEx2Sample => '【合集】夏日特輯';
 	@override String get regexEx3Sample => '夏日泳裝合集';
@@ -2446,8 +3765,8 @@ class _TranslationsSettingsBlockSettingsZhTw implements TranslationsSettingsBloc
 }
 
 // Path: settings.chatSettings
-class _TranslationsSettingsChatSettingsZhTw implements TranslationsSettingsChatSettingsEn {
-	_TranslationsSettingsChatSettingsZhTw._(this._root);
+class _TranslationsSettingsChatSettingsZhTw extends TranslationsSettingsChatSettingsEn {
+	_TranslationsSettingsChatSettingsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2457,8 +3776,8 @@ class _TranslationsSettingsChatSettingsZhTw implements TranslationsSettingsChatS
 }
 
 // Path: settings.downloadSettings
-class _TranslationsSettingsDownloadSettingsZhTw implements TranslationsSettingsDownloadSettingsEn {
-	_TranslationsSettingsDownloadSettingsZhTw._(this._root);
+class _TranslationsSettingsDownloadSettingsZhTw extends TranslationsSettingsDownloadSettingsEn {
+	_TranslationsSettingsDownloadSettingsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2474,6 +3793,8 @@ class _TranslationsSettingsDownloadSettingsZhTw implements TranslationsSettingsD
 	@override String get storagePermissionNotGranted => '需要儲存權限';
 	@override String get storagePermissionGrantSuccess => '儲存權限授權成功';
 	@override String get storagePermissionGrantFailedButSomeFeaturesMayBeLimited => '儲存權限授權失敗，部分功能可能受限';
+	@override String get storagePermissionRationale => '為了把檔案下載到你選擇的位置，應用程式需要儲存權限。\n\nAndroid 11 以上需要授予「所有檔案存取權」才能寫入公共目錄；未授予時，檔案會儲存到應用程式專用目錄。';
+	@override String get storagePermissionRationaleLegacy => '為了把檔案下載到你選擇的位置，應用程式需要儲存權限。\n\n未授予時，檔案會儲存到應用程式專用目錄。';
 	@override String get grantStoragePermission => '授權儲存權限';
 	@override String get customDownloadPath => '自訂下載位置';
 	@override String get customDownloadPathDescription => '啟用後可以為下載的檔案選擇自訂儲存位置';
@@ -2505,6 +3826,8 @@ class _TranslationsSettingsDownloadSettingsZhTw implements TranslationsSettingsD
 	@override String get warningPublicDirectory => '警告：選擇的是公共目錄，可能無法存取。建議選擇應用程式專用目錄。';
 	@override String get downloadPathUpdated => '下載路徑已更新';
 	@override String get selectPathFailed => '選擇路徑失敗';
+	@override String get pickerAlreadyActive => '目錄選擇器已在執行';
+	@override String get unsupportedStorageVolume => '不支援的儲存位置，請選擇裝置儲存空間或 SD 卡中的目錄';
 	@override String get recommendedPathSet => '已設定為推薦路徑';
 	@override String get setRecommendedPathFailed => '設定推薦路徑失敗';
 	@override String get templateResetToDefault => '已重設為預設範本';
@@ -2514,6 +3837,8 @@ class _TranslationsSettingsDownloadSettingsZhTw implements TranslationsSettingsD
 	@override String get testDownloadPathAndPermissions => '測試下載路徑和權限配置是否正常運作';
 	@override String get testResults => '測試結果';
 	@override String get testCompleted => '測試完成';
+	@override String get testMultisegmentDomain => '值域檢查（多段 / 超段 / 逃逸形狀）';
+	@override String get testMultisegmentPaths => '多段結構渲染（issue #126）';
 	@override String get testPassed => '項透過';
 	@override String get testFailed => '測試失敗';
 	@override String get testStoragePermissionCheck => '儲存權限檢查';
@@ -2586,6 +3911,8 @@ class _TranslationsSettingsDownloadSettingsZhTw implements TranslationsSettingsD
 	@override String get downloadPathSetTo => '下載路徑已設定為';
 	@override String get setPathFailed => '設定路徑失敗';
 	@override String get variableTitle => '標題';
+	@override String get variableTitletext => '純文字標題（過濾特殊符號，適用於外置儲存）';
+	@override String get variableAuthorcache => '作者首見名（作者改名不漂移）';
 	@override String get variableAuthor => '作者名稱';
 	@override String get variableUsername => '作者使用者名稱';
 	@override String get variableQuality => '影片品質';
@@ -2600,11 +3927,29 @@ class _TranslationsSettingsDownloadSettingsZhTw implements TranslationsSettingsD
 	@override String get suchAsTitleQuality => '例如: %title_%quality';
 	@override String get suchAsTitleId => '例如: %title_%id';
 	@override String get suchAsTitleFilename => '例如: %title_%filename';
+	@override String get structureSection => '儲存結構與命名';
+	@override String get structureSectionDescription => '下載的檔案會依照下方所選方式自動歸入子資料夾。只影響之後的新下載，已下載的不會動。';
+	@override String get structureNoticeTitle => '新功能：可按作者自動歸檔';
+	@override String get structureNoticeBody => '在下方選擇即可 · 只影響新下載的檔案，已下載的不會動。';
+	@override String get presetFlat => '平鋪';
+	@override String get presetFlatDesc => '全部檔案直接放在下載根目錄';
+	@override String get presetAuthor => '按作者';
+	@override String get presetAuthorBadge => '推薦';
+	@override String get presetAuthorDesc => '每位作者一個資料夾 · 改名不漂移';
+	@override String get presetDate => '按日期';
+	@override String get presetDateDesc => '按下載日期歸檔';
+	@override String get presetCustomActive => '目前生效';
+	@override String get structurePreviewLabel => '效果預覽';
+	@override String get structurePreviewNote => '彩色段＝組織層級，隨所選方式即時變化。';
+	@override String get pathTooLongWarning => '相對路徑超過 200 字元，部分裝置可能無法儲存';
+	@override String get pathTemplateEditorEntry => '自訂路徑範本';
+	@override String get pathTemplateEditorEntryDesc => '自己決定資料夾怎麼分';
+	@override late final _TranslationsSettingsDownloadSettingsPathTemplateEditorZhTw pathTemplateEditor = _TranslationsSettingsDownloadSettingsPathTemplateEditorZhTw._(_root);
 }
 
 // Path: oreno3d.sortTypes
-class _TranslationsOreno3dSortTypesZhTw implements TranslationsOreno3dSortTypesEn {
-	_TranslationsOreno3dSortTypesZhTw._(this._root);
+class _TranslationsOreno3dSortTypesZhTw extends TranslationsOreno3dSortTypesEn {
+	_TranslationsOreno3dSortTypesZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2616,8 +3961,8 @@ class _TranslationsOreno3dSortTypesZhTw implements TranslationsOreno3dSortTypesE
 }
 
 // Path: oreno3d.errors
-class _TranslationsOreno3dErrorsZhTw implements TranslationsOreno3dErrorsEn {
-	_TranslationsOreno3dErrorsZhTw._(this._root);
+class _TranslationsOreno3dErrorsZhTw extends TranslationsOreno3dErrorsEn {
+	_TranslationsOreno3dErrorsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2642,8 +3987,8 @@ class _TranslationsOreno3dErrorsZhTw implements TranslationsOreno3dErrorsEn {
 }
 
 // Path: oreno3d.loading
-class _TranslationsOreno3dLoadingZhTw implements TranslationsOreno3dLoadingEn {
-	_TranslationsOreno3dLoadingZhTw._(this._root);
+class _TranslationsOreno3dLoadingZhTw extends TranslationsOreno3dLoadingEn {
+	_TranslationsOreno3dLoadingZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2653,8 +3998,8 @@ class _TranslationsOreno3dLoadingZhTw implements TranslationsOreno3dLoadingEn {
 }
 
 // Path: oreno3d.messages
-class _TranslationsOreno3dMessagesZhTw implements TranslationsOreno3dMessagesEn {
-	_TranslationsOreno3dMessagesZhTw._(this._root);
+class _TranslationsOreno3dMessagesZhTw extends TranslationsOreno3dMessagesEn {
+	_TranslationsOreno3dMessagesZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2665,8 +4010,8 @@ class _TranslationsOreno3dMessagesZhTw implements TranslationsOreno3dMessagesEn 
 }
 
 // Path: firstTimeSetup.welcome
-class _TranslationsFirstTimeSetupWelcomeZhTw implements TranslationsFirstTimeSetupWelcomeEn {
-	_TranslationsFirstTimeSetupWelcomeZhTw._(this._root);
+class _TranslationsFirstTimeSetupWelcomeZhTw extends TranslationsFirstTimeSetupWelcomeEn {
+	_TranslationsFirstTimeSetupWelcomeZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2677,8 +4022,8 @@ class _TranslationsFirstTimeSetupWelcomeZhTw implements TranslationsFirstTimeSet
 }
 
 // Path: firstTimeSetup.basic
-class _TranslationsFirstTimeSetupBasicZhTw implements TranslationsFirstTimeSetupBasicEn {
-	_TranslationsFirstTimeSetupBasicZhTw._(this._root);
+class _TranslationsFirstTimeSetupBasicZhTw extends TranslationsFirstTimeSetupBasicEn {
+	_TranslationsFirstTimeSetupBasicZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2689,8 +4034,8 @@ class _TranslationsFirstTimeSetupBasicZhTw implements TranslationsFirstTimeSetup
 }
 
 // Path: firstTimeSetup.network
-class _TranslationsFirstTimeSetupNetworkZhTw implements TranslationsFirstTimeSetupNetworkEn {
-	_TranslationsFirstTimeSetupNetworkZhTw._(this._root);
+class _TranslationsFirstTimeSetupNetworkZhTw extends TranslationsFirstTimeSetupNetworkEn {
+	_TranslationsFirstTimeSetupNetworkZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2702,8 +4047,8 @@ class _TranslationsFirstTimeSetupNetworkZhTw implements TranslationsFirstTimeSet
 }
 
 // Path: firstTimeSetup.theme
-class _TranslationsFirstTimeSetupThemeZhTw implements TranslationsFirstTimeSetupThemeEn {
-	_TranslationsFirstTimeSetupThemeZhTw._(this._root);
+class _TranslationsFirstTimeSetupThemeZhTw extends TranslationsFirstTimeSetupThemeEn {
+	_TranslationsFirstTimeSetupThemeZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2714,8 +4059,8 @@ class _TranslationsFirstTimeSetupThemeZhTw implements TranslationsFirstTimeSetup
 }
 
 // Path: firstTimeSetup.player
-class _TranslationsFirstTimeSetupPlayerZhTw implements TranslationsFirstTimeSetupPlayerEn {
-	_TranslationsFirstTimeSetupPlayerZhTw._(this._root);
+class _TranslationsFirstTimeSetupPlayerZhTw extends TranslationsFirstTimeSetupPlayerEn {
+	_TranslationsFirstTimeSetupPlayerZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2725,9 +4070,21 @@ class _TranslationsFirstTimeSetupPlayerZhTw implements TranslationsFirstTimeSetu
 	@override String get description => '您可以在此快速設定常用的播放體驗';
 }
 
+// Path: firstTimeSetup.spatial
+class _TranslationsFirstTimeSetupSpatialZhTw extends TranslationsFirstTimeSetupSpatialEn {
+	_TranslationsFirstTimeSetupSpatialZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '空間播放';
+	@override String get subtitle => '頭戴裝置上的播放與瀏覽';
+	@override String get description => '在頭戴裝置上，影片與圖庫都會放到空間中呈現，而不是畫在這塊懸浮面板上';
+}
+
 // Path: firstTimeSetup.completion
-class _TranslationsFirstTimeSetupCompletionZhTw implements TranslationsFirstTimeSetupCompletionEn {
-	_TranslationsFirstTimeSetupCompletionZhTw._(this._root);
+class _TranslationsFirstTimeSetupCompletionZhTw extends TranslationsFirstTimeSetupCompletionEn {
+	_TranslationsFirstTimeSetupCompletionZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2742,19 +4099,22 @@ class _TranslationsFirstTimeSetupCompletionZhTw implements TranslationsFirstTime
 }
 
 // Path: firstTimeSetup.common
-class _TranslationsFirstTimeSetupCommonZhTw implements TranslationsFirstTimeSetupCommonEn {
-	_TranslationsFirstTimeSetupCommonZhTw._(this._root);
+class _TranslationsFirstTimeSetupCommonZhTw extends TranslationsFirstTimeSetupCommonEn {
+	_TranslationsFirstTimeSetupCommonZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
 	// Translations
 	@override String get settingsChangeableTip => '這些設定可在應用設定中隨時修改';
+	@override String get previousStep => '上一步';
+	@override String get nextStep => '下一步';
+	@override String get finishSetup => '完成設定';
 	@override String get agreeAgreementSnackbar => '請先同意使用者協議與社群規則';
 }
 
 // Path: videoDetail.localInfo
-class _TranslationsVideoDetailLocalInfoZhTw implements TranslationsVideoDetailLocalInfoEn {
-	_TranslationsVideoDetailLocalInfoZhTw._(this._root);
+class _TranslationsVideoDetailLocalInfoZhTw extends TranslationsVideoDetailLocalInfoEn {
+	_TranslationsVideoDetailLocalInfoZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2763,6 +4123,10 @@ class _TranslationsVideoDetailLocalInfoZhTw implements TranslationsVideoDetailLo
 	@override String get currentQuality => '目前清晰度';
 	@override String get duration => '時長';
 	@override String get resolution => '解析度';
+	@override String get frameRate => '影格率';
+	@override String frameRateValue({required Object fps}) => '${fps} 幀/秒';
+	@override String frameRateInterpolated({required Object fps, required Object from}) => '${fps} 幀/秒（補幀版，原片 ${from} 幀/秒）';
+	@override String frameRateHasInterpolated({required Object fps, required Object to}) => '${fps} 幀/秒（原片，已有 ${to} 幀/秒補幀版）';
 	@override String get fileInfo => '檔案資訊';
 	@override String get fileName => '檔案名稱';
 	@override String get fileSize => '檔案大小';
@@ -2774,12 +4138,13 @@ class _TranslationsVideoDetailLocalInfoZhTw implements TranslationsVideoDetailLo
 }
 
 // Path: videoDetail.gestureGuide
-class _TranslationsVideoDetailGestureGuideZhTw implements TranslationsVideoDetailGestureGuideEn {
-	_TranslationsVideoDetailGestureGuideZhTw._(this._root);
+class _TranslationsVideoDetailGestureGuideZhTw extends TranslationsVideoDetailGestureGuideEn {
+	_TranslationsVideoDetailGestureGuideZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
 	// Translations
+	@override String get sampleVideo => '範例影片';
 	@override String get title => '手勢與互動指引';
 	@override String get viewGuide => '檢視手勢與互動指引';
 	@override String get firstTimeIntro => '花幾秒了解播放器手勢，之後可隨時在播放器設定裡再次檢視。';
@@ -2801,11 +4166,12 @@ class _TranslationsVideoDetailGestureGuideZhTw implements TranslationsVideoDetai
 	@override String get dTrackpadRotate => '觸控板旋轉：旋轉畫面';
 	@override String get dCtrlWheel => 'Ctrl + 滾輪：以游標為中心縮放';
 	@override String get dShiftWheel => 'Shift + 滾輪：以游標為中心旋轉';
+	@override late final _TranslationsVideoDetailGestureGuideQuestZhTw quest = _TranslationsVideoDetailGestureGuideQuestZhTw._(_root);
 }
 
 // Path: videoDetail.player
-class _TranslationsVideoDetailPlayerZhTw implements TranslationsVideoDetailPlayerEn {
-	_TranslationsVideoDetailPlayerZhTw._(this._root);
+class _TranslationsVideoDetailPlayerZhTw extends TranslationsVideoDetailPlayerEn {
+	_TranslationsVideoDetailPlayerZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2816,8 +4182,8 @@ class _TranslationsVideoDetailPlayerZhTw implements TranslationsVideoDetailPlaye
 }
 
 // Path: videoDetail.skeleton
-class _TranslationsVideoDetailSkeletonZhTw implements TranslationsVideoDetailSkeletonEn {
-	_TranslationsVideoDetailSkeletonZhTw._(this._root);
+class _TranslationsVideoDetailSkeletonZhTw extends TranslationsVideoDetailSkeletonEn {
+	_TranslationsVideoDetailSkeletonZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2826,14 +4192,14 @@ class _TranslationsVideoDetailSkeletonZhTw implements TranslationsVideoDetailSke
 	@override String get fetchingVideoSources => '取得影片來源中...';
 	@override String get loadingVideo => '正在載入影片...';
 	@override String get applyingSolution => '正在應用此解析度...';
-	@override String get addingListeners => '正在添加監聽器...';
+	@override String get addingListeners => '正在連接影片伺服器...';
 	@override String get successFecthVideoDurationInfo => '成功獲取影片資源，開始載入影片...';
 	@override String get successFecthVideoHeightInfo => '載入完成';
 }
 
 // Path: videoDetail.cast
-class _TranslationsVideoDetailCastZhTw implements TranslationsVideoDetailCastEn {
-	_TranslationsVideoDetailCastZhTw._(this._root);
+class _TranslationsVideoDetailCastZhTw extends TranslationsVideoDetailCastEn {
+	_TranslationsVideoDetailCastZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2851,8 +4217,8 @@ class _TranslationsVideoDetailCastZhTw implements TranslationsVideoDetailCastEn 
 }
 
 // Path: videoDetail.likeAvatars
-class _TranslationsVideoDetailLikeAvatarsZhTw implements TranslationsVideoDetailLikeAvatarsEn {
-	_TranslationsVideoDetailLikeAvatarsZhTw._(this._root);
+class _TranslationsVideoDetailLikeAvatarsZhTw extends TranslationsVideoDetailLikeAvatarsEn {
+	_TranslationsVideoDetailLikeAvatarsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2868,8 +4234,8 @@ class _TranslationsVideoDetailLikeAvatarsZhTw implements TranslationsVideoDetail
 }
 
 // Path: forum.sitewide
-class _TranslationsForumSitewideZhTw implements TranslationsForumSitewideEn {
-	_TranslationsForumSitewideZhTw._(this._root);
+class _TranslationsForumSitewideZhTw extends TranslationsForumSitewideEn {
+	_TranslationsForumSitewideZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2880,8 +4246,8 @@ class _TranslationsForumSitewideZhTw implements TranslationsForumSitewideEn {
 }
 
 // Path: forum.errors
-class _TranslationsForumErrorsZhTw implements TranslationsForumErrorsEn {
-	_TranslationsForumErrorsZhTw._(this._root);
+class _TranslationsForumErrorsZhTw extends TranslationsForumErrorsEn {
+	_TranslationsForumErrorsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2891,8 +4257,8 @@ class _TranslationsForumErrorsZhTw implements TranslationsForumErrorsEn {
 }
 
 // Path: forum.groups
-class _TranslationsForumGroupsZhTw implements TranslationsForumGroupsEn {
-	_TranslationsForumGroupsZhTw._(this._root);
+class _TranslationsForumGroupsZhTw extends TranslationsForumGroupsEn {
+	_TranslationsForumGroupsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2906,8 +4272,8 @@ class _TranslationsForumGroupsZhTw implements TranslationsForumGroupsEn {
 }
 
 // Path: forum.leafNames
-class _TranslationsForumLeafNamesZhTw implements TranslationsForumLeafNamesEn {
-	_TranslationsForumLeafNamesZhTw._(this._root);
+class _TranslationsForumLeafNamesZhTw extends TranslationsForumLeafNamesEn {
+	_TranslationsForumLeafNamesZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2933,8 +4299,8 @@ class _TranslationsForumLeafNamesZhTw implements TranslationsForumLeafNamesEn {
 }
 
 // Path: forum.leafDescriptions
-class _TranslationsForumLeafDescriptionsZhTw implements TranslationsForumLeafDescriptionsEn {
-	_TranslationsForumLeafDescriptionsZhTw._(this._root);
+class _TranslationsForumLeafDescriptionsZhTw extends TranslationsForumLeafDescriptionsEn {
+	_TranslationsForumLeafDescriptionsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2960,8 +4326,8 @@ class _TranslationsForumLeafDescriptionsZhTw implements TranslationsForumLeafDes
 }
 
 // Path: notifications.errors
-class _TranslationsNotificationsErrorsZhTw implements TranslationsNotificationsErrorsEn {
-	_TranslationsNotificationsErrorsZhTw._(this._root);
+class _TranslationsNotificationsErrorsZhTw extends TranslationsNotificationsErrorsEn {
+	_TranslationsNotificationsErrorsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2973,8 +4339,8 @@ class _TranslationsNotificationsErrorsZhTw implements TranslationsNotificationsE
 }
 
 // Path: conversation.errors
-class _TranslationsConversationErrorsZhTw implements TranslationsConversationErrorsEn {
-	_TranslationsConversationErrorsZhTw._(this._root);
+class _TranslationsConversationErrorsZhTw extends TranslationsConversationErrorsEn {
+	_TranslationsConversationErrorsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2989,8 +4355,8 @@ class _TranslationsConversationErrorsZhTw implements TranslationsConversationErr
 }
 
 // Path: splash.errors
-class _TranslationsSplashErrorsZhTw implements TranslationsSplashErrorsEn {
-	_TranslationsSplashErrorsZhTw._(this._root);
+class _TranslationsSplashErrorsZhTw extends TranslationsSplashErrorsEn {
+	_TranslationsSplashErrorsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -2999,8 +4365,8 @@ class _TranslationsSplashErrorsZhTw implements TranslationsSplashErrorsEn {
 }
 
 // Path: download.errors
-class _TranslationsDownloadErrorsZhTw implements TranslationsDownloadErrorsEn {
-	_TranslationsDownloadErrorsZhTw._(this._root);
+class _TranslationsDownloadErrorsZhTw extends TranslationsDownloadErrorsEn {
+	_TranslationsDownloadErrorsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -3053,6 +4419,10 @@ class _TranslationsDownloadErrorsZhTw implements TranslationsDownloadErrorsEn {
 	@override String get deleteTaskError => '任務刪除失敗';
 	@override String get taskNotFound => '任務未找到';
 	@override String get canNotRefreshVideoTask => '無法重新整理影片任務';
+	@override String get videoRemovedCanNotRefresh => '影片已被刪除或不存在，無法重新取得下載連結';
+	@override String get videoInaccessibleCanNotRefresh => '影片無法存取，可能已設為私密或需要重新登入';
+	@override String get videoQualityGone => '該畫質已不再提供，請重新加入下載';
+	@override String get refreshLinkNetworkFailed => '網路異常，暫時無法重新取得下載連結，請稍後再試';
 	@override String get taskAlreadyProcessing => '任務已處理中';
 	@override String get failedToLoadTasks => '載入任務失敗';
 	@override String partialDownloadFailedWithMessage({required Object message}) => '部分下載失敗: ${message}';
@@ -3061,9 +4431,107 @@ class _TranslationsDownloadErrorsZhTw implements TranslationsDownloadErrorsEn {
 	@override String get imageLoadFailed => '圖片載入失敗';
 }
 
+// Path: download.timeline
+class _TranslationsDownloadTimelineZhTw extends TranslationsDownloadTimelineEn {
+	_TranslationsDownloadTimelineZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get today => '今天';
+	@override String get yesterday => '昨天';
+	@override String get thisWeek => '本週';
+	@override String get thisMonth => '本月';
+}
+
+// Path: download.errorTypes
+class _TranslationsDownloadErrorTypesZhTw extends TranslationsDownloadErrorTypesEn {
+	_TranslationsDownloadErrorTypesZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get network => '網路異常，可重試';
+	@override String get serverRejected => '伺服器拒絕，可能需要重新登入';
+	@override String get notFound => '資源已失效或被刪除';
+	@override String get diskFull => '儲存空間不足';
+	@override String get fileInUse => '檔案被其他程式佔用';
+	@override String get permission => '沒有寫入權限';
+	@override String get cancelled => '已取消';
+	@override String get unknown => '未知錯誤';
+}
+
+// Path: download.restoredPaused
+class _TranslationsDownloadRestoredPausedZhTw extends TranslationsDownloadRestoredPausedEn {
+	_TranslationsDownloadRestoredPausedZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String banner({required Object num}) => '上次離開時有 ${num} 個任務未完成，已暫停';
+	@override String get resume => '全部繼續';
+	@override String get dismiss => '忽略';
+}
+
+// Path: download.actions
+class _TranslationsDownloadActionsZhTw extends TranslationsDownloadActionsEn {
+	_TranslationsDownloadActionsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get open => '開啟';
+	@override String get play => '播放';
+	@override String get openWith => '用其他應用程式開啟';
+	@override String get redownload => '重新下載';
+	@override String get relocate => '移動檔案到…';
+	@override String get categorize => '歸類到…';
+	@override String get viewOnline => '查看線上頁面';
+	@override String get delete => '刪除…';
+	@override String redownloadStarted({required Object count}) => '已開始重新下載 ${count} 項';
+	@override String get redownloadNone => '沒有可重新下載的項目';
+	@override String deleteTitle({required Object count}) => '刪除 ${count} 項下載？';
+	@override String deleteSummary({required Object count, required Object size}) => '共 ${count} 項 · ${size}';
+	@override String deleteSummaryNoSize({required Object count}) => '共 ${count} 項';
+	@override String deleteGalleryNote({required Object count}) => '其中 ${count} 個圖庫的大小未計入';
+	@override String get deleteFiles => '同時刪除磁碟檔案';
+	@override String get deleteFilesDesc => '關閉後只移除列表記錄，檔案留在原處';
+	@override String get deleteFilesAllMissing => '檔案已經不在了，只會移除記錄';
+	@override String deleteDone({required Object count}) => '已刪除 ${count} 項';
+	@override String deletePartial({required Object failed}) => '${failed} 項的檔案刪不掉（可能正被佔用），記錄已保留';
+	@override String get removeRecordAnyway => '仍移除記錄';
+	@override String get fileMissing => '檔案已不在';
+	@override String get filePending => '暫時找不到檔案，可能還能找回';
+	@override String get statusActive => '進行中';
+	@override String get statusCompleted => '已完成';
+	@override String get needsAttention => '需處理';
+	@override String needsAttentionCount({required Object count}) => '需處理 · ${count}';
+	@override String get organize => '整理';
+	@override String get checkIntegrity => '檢查檔案完整性…';
+	@override String get migrateToCurrent => '遷移到目前下載目錄…';
+	@override String get migrateNone => '所有已下載內容都在目前下載目錄裡';
+}
+
+// Path: download.notice
+class _TranslationsDownloadNoticeZhTw extends TranslationsDownloadNoticeEn {
+	_TranslationsDownloadNoticeZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String failed({required Object count}) => '${count} 個任務下載失敗';
+	@override String get retryAll => '全部重試';
+	@override String get view => '查看';
+	@override String missing({required Object count}) => '${count} 項已下載內容的檔案不見了';
+	@override String get handle => '處理…';
+	@override String outside({required Object count}) => '舊下載目錄裡還有 ${count} 項';
+	@override String get migrate => '遷移';
+	@override String get dismiss => '忽略';
+}
+
 // Path: download.deleteByDate
-class _TranslationsDownloadDeleteByDateZhTw implements TranslationsDownloadDeleteByDateEn {
-	_TranslationsDownloadDeleteByDateZhTw._(this._root);
+class _TranslationsDownloadDeleteByDateZhTw extends TranslationsDownloadDeleteByDateEn {
+	_TranslationsDownloadDeleteByDateZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -3087,9 +4555,152 @@ class _TranslationsDownloadDeleteByDateZhTw implements TranslationsDownloadDelet
 	@override String resultPartial({required Object deleted, required Object skipped}) => '已刪除 ${deleted} 個任務，略過 ${skipped} 個（被佔用）';
 }
 
+// Path: download.relocation
+class _TranslationsDownloadRelocationZhTw extends TranslationsDownloadRelocationEn {
+	_TranslationsDownloadRelocationZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get moveFiles => '移動檔案';
+	@override String get moveFilesEllipsis => '移動檔案…';
+	@override String get chooseDestination => '把檔案移動到';
+	@override String get currentDownloadDir => '目前下載目錄';
+	@override String get otherFolder => '選擇其他資料夾…';
+	@override String get pickerUnsupported => '此裝置無法選擇資料夾，下載內容只能留在應用程式自己的目錄中。';
+	@override String get planning => '正在檢查檔案…';
+	@override String get confirmTitle => '移動檔案？';
+	@override String get confirmNote => '會實際在磁碟上移動檔案，觀看進度、VR 設定和收藏會一起跟過去。';
+	@override String get nothingToMove => '所選內容都無法移動，每一項的原因見下方。';
+	@override String get move => '移動';
+	@override String moving({required Object done, required Object total}) => '正在移動 ${done}/${total}';
+	@override String get stop => '停止';
+	@override String get stopping => '目前這一項完成後停止…';
+	@override String get resultTitle => '移動完成';
+	@override String resultMoved({required Object count}) => '已移動 ${count} 項';
+	@override String get cancelled => '已停止。已移動的項目都是完整的。';
+	@override String get alreadyRunning => '已有一個移動工作在進行';
+	@override String get destination => '目標位置';
+	@override String get statMove => '將移動';
+	@override String get statSkip => '略過';
+	@override String get statRenamed => '改名';
+	@override String get statMoved => '已移動';
+	@override String get statFailed => '未移動';
+	@override String get statLeftover => '殘留';
+	@override String get sectionMove => '將移動';
+	@override String get sectionSkip => '將略過';
+	@override String get sectionMoved => '已移動';
+	@override String get sectionFailed => '未移動（仍在原處）';
+	@override String get sectionLeftover => '沒刪乾淨的舊資料夾';
+	@override String get leftoverHint => '新位置的那份是完整的，這些殘留可以放心刪除。';
+	@override String get from => '從';
+	@override String get to => '到';
+	@override String renamedBadge({required Object name}) => '目標處已有同名項目，將另存為「${name}」';
+	@override String get showPaths => '顯示路徑';
+	@override String get hidePaths => '收起路徑';
+	@override String get revealInFolder => '在資料夾中顯示';
+	@override String get copyPath => '複製路徑';
+	@override String get pathCopied => '已複製路徑';
+	@override String stateDownloading({required Object percent}) => '下載中 ${percent}%';
+	@override String get statePending => '等待下載';
+	@override String statePaused({required Object percent}) => '已暫停於 ${percent}%';
+	@override String get stateFailed => '下載失敗';
+	@override String get skipAlreadyThere => '已經在這個資料夾中';
+	@override String get skipInsideSource => '目標資料夾就在這個圖庫自己的資料夾裡面';
+	@override String get reasonBusy => '正在進行其他操作（刪除或移動）';
+	@override String get reasonSourceLocked => '檔案正被占用（如正在播放），舊位置刪不掉，本項已撤回，什麼都沒改。';
+	@override String get reasonNoSpace => '目標位置空間不足，其餘的已全部停止。';
+	@override String get reasonVerifyFailed => '複製出的檔案與原檔大小不一致，複製件已丟棄。';
+	@override String get reasonIoError => '讀寫檔案出錯，什麼都沒改。';
+	@override String systemMessage({required Object message}) => '系統訊息：${message}';
+	@override String outsideTitle({required Object count}) => '有 ${count} 項已下載內容不在這個目錄中';
+	@override String get outsideSubtitle => '它們在原位置照樣能播放。移到這裡可以把內容集中在一處。';
+	@override String get moveHere => '移到這裡';
+	@override String get missingTitle => '找不到檔案';
+	@override String get recordedLocation => '記錄的位置';
+	@override String get legendExists => '仍然存在';
+	@override String get legendMissing => '已不存在';
+	@override String diagVolume({required Object volume}) => '儲存空間「${volume}」目前無法使用，記憶卡或外接硬碟可能沒有連接。';
+	@override String diagVolumeShort({required Object volume}) => '儲存空間「${volume}」未連接';
+	@override String get diagContainer => '應用程式更新後，系統移動了應用程式的儲存位置。檔案還在這裡：';
+	@override String get diagContainerShort => '應用程式更新後儲存位置變了';
+	@override String get diagNoAccess => '應用程式沒有讀取這個位置的權限。授予「所有檔案存取權」後再檢查一次。';
+	@override String get diagNoAccessShort => '沒有讀取該位置的權限';
+	@override String diagFolder({required Object folder}) => '資料夾「${folder}」已經不存在了。';
+	@override String diagFolderShort({required Object folder}) => '資料夾「${folder}」已不存在';
+	@override String diagFile({required Object name}) => '資料夾還在，但裡面沒有「${name}」。';
+	@override String get diagFileShort => '原資料夾裡沒有它';
+	@override String get diagCandidates => '在那個資料夾裡找到了像是它的（可能被改了名）：';
+	@override String get diagNoCandidates => '那個資料夾裡沒有大小相同的檔案。';
+	@override String get useThis => '就是它';
+	@override String get fixPath => '修復路徑';
+	@override String get checkAgain => '再檢查一次';
+	@override String get grantPermission => '授予權限';
+	@override String get locate => '去其他資料夾找…';
+	@override String get deleteRecord => '刪除記錄';
+	@override String get locateNotFound => '那個資料夾裡沒有這項下載的檔案';
+	@override String get located => '已找到，記錄已指向新位置';
+	@override String get stillMissing => '仍然找不到';
+	@override String downloadedOn({required Object date}) => '下載於 ${date}';
+	@override String galleryImages({required Object count}) => '${count} 張圖';
+	@override String unfinishedDownloading({required Object percent}) => '下載中 ${percent}%：先暫停，已下的部分一起搬，搬完自動繼續';
+	@override String get unfinishedPending => '等待下載：搬完重新排隊';
+	@override String unfinishedPaused({required Object percent}) => '已暫停於 ${percent}%：已下的部分一起搬，搬完仍保持暫停';
+	@override String get unfinishedFailed => '下載失敗：已下的部分一起搬';
+	@override String get noDataYet => '還沒有下載任何內容，只改儲存位置';
+	@override String missingGroup({required Object count}) => '找不到檔案的 ${count} 項';
+	@override String get missingSkip => '不處理';
+	@override String get missingRedownload => '重新下載到目標位置';
+	@override String get missingRemove => '移除記錄';
+	@override String missingRemoveVolumeNote({required Object count}) => '其中 ${count} 項所在的儲存空間未連接，不會被移除';
+	@override String failedGroup({required Object count}) => '下載失敗的 ${count} 項';
+	@override String get failedMoveOnly => '只移動';
+	@override String get failedMoveAndRetry => '移動後重新下載';
+	@override String get failedRemove => '移除任務';
+	@override String get failedRemoveNote => '會一併刪除已下載的半截檔案';
+	@override String get execute => '執行';
+	@override String get actionWillRedownload => '將重新下載到目標位置';
+	@override String get actionWillRemove => '將移除這條記錄';
+	@override String get actionWillKeep => '儲存空間未連接，保留不移除';
+	@override String get actionWillRetry => '移動後重新下載';
+	@override String get actionWillRemoveTask => '將移除任務';
+	@override String get statRedownload => '重新下載';
+	@override String get statRemoved => '已移除';
+	@override String get sectionRedownloaded => '已開始重新下載';
+	@override String get sectionRedownloadFailed => '沒能開始重新下載';
+	@override String get redownloadFailedHint => '多半是下載連結已失效（作品被刪除或設為私密），可以稍後在下載列表中重試。';
+	@override String get sectionRemoved => '已移除';
+	@override String get sectionKept => '保留（儲存空間未連接）';
+	@override String get redownload => '重新下載';
+	@override String get redownloadStarted => '已開始重新下載';
+	@override String get redownloadNotStarted => '沒能開始重新下載';
+	@override String get diagFileShortWithCandidates => '原資料夾裡有大小相同的檔案，可能被改了名';
+	@override String get cleanupMenu => '清理失效記錄…';
+	@override String cleanupScanning({required Object done, required Object total}) => '正在檢查 ${done}/${total}';
+	@override String get cleanupTitle => '清理失效記錄';
+	@override String cleanupNone({required Object count}) => '檢查了 ${count} 項已完成的下載，檔案都在。';
+	@override String get statChecked => '已檢查';
+	@override String get statMissing => '找不到';
+	@override String get statKeep => '建議保留';
+	@override String get cleanupGroupGone => '檔案已不在';
+	@override String get cleanupGroupRecoverable => '可能還能找回';
+	@override String get cleanupRecoverableHint => '儲存空間未連接、沒有權限、或可能被改了名，預設不選。點開單項可查看詳情並找回。';
+	@override String get selectAll => '全選';
+	@override String get selectNone => '全不選';
+	@override String removeSelected({required Object count}) => '移除所選（${count}）';
+	@override String redownloadSelected({required Object count}) => '重新下載所選（${count}）';
+	@override String processing({required Object done, required Object total}) => '正在處理 ${done}/${total}';
+	@override String cleanupRemoved({required Object count}) => '已移除 ${count} 條記錄';
+	@override String cleanupRedownloaded({required Object count}) => '已開始重新下載 ${count} 項';
+	@override String get tapForDetail => '查看詳情';
+	@override String get deleteRecordFailed => '刪除記錄失敗，請稍後再試';
+	@override String get sectionNotAttempted => '未處理（已停止，原樣未動）';
+	@override String unexpectedError({required Object message}) => '中途出錯停止：${message}。已移動的項目都是完整的。';
+}
+
 // Path: download.category
-class _TranslationsDownloadCategoryZhTw implements TranslationsDownloadCategoryEn {
-	_TranslationsDownloadCategoryZhTw._(this._root);
+class _TranslationsDownloadCategoryZhTw extends TranslationsDownloadCategoryEn {
+	_TranslationsDownloadCategoryZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -3098,6 +4709,7 @@ class _TranslationsDownloadCategoryZhTw implements TranslationsDownloadCategoryE
 	@override String get label => '分類';
 	@override String get uncategorized => '未分類';
 	@override String get manage => '管理';
+	@override String get createShortcut => '新建';
 	@override String get newCategoryHint => '新分類名稱';
 	@override String get createSuccess => '分類已建立';
 	@override String get createFailed => '建立分類失敗';
@@ -3113,14 +4725,97 @@ class _TranslationsDownloadCategoryZhTw implements TranslationsDownloadCategoryE
 	@override String get renameSuccess => '已重新命名';
 	@override String get renameFailed => '重新命名失敗';
 	@override String get deleteTitle => '刪除分類';
-	@override String deleteConfirm({required Object title, required Object count}) => '刪除分類「${title}」？該分類下的 ${count} 個下載將移到「未分類」，檔案不會被刪除。';
+	@override String deleteConfirm({required Object title, required Object count}) => '刪除分類「${title}」？該分類下的 ${count} 項內容將移到「未分類」，檔案不會被刪除。';
 	@override String get deleteSuccess => '分類已刪除';
 	@override String get deleteFailed => '刪除分類失敗';
 }
 
+// Path: download.location
+class _TranslationsDownloadLocationZhTw extends TranslationsDownloadLocationEn {
+	_TranslationsDownloadLocationZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get sectionTitle => '儲存位置';
+	@override String get behaviorSection => '下載行為';
+	@override String get namingSection => '檔案命名';
+	@override String get advancedSection => '進階';
+	@override String get advancedSubtitle => '寫入診斷等工具';
+	@override String get volumeInternal => '內部儲存空間';
+	@override String get volumeSdCard => 'SD 卡';
+	@override String get volumeExternalDrive => '外接磁碟';
+	@override String get appSpace => '應用程式專屬空間';
+	@override String get downloadsFolder => '下載';
+	@override String get askEveryTime => '每次詢問';
+	@override String askEveryTimeDesc({required Object location}) => '每次下載時選擇儲存位置；批次下載存到 ${location}';
+	@override String firstDownloadNotice({required Object location}) => '已開始下載，檔案存到「${location}」，可在下載設定中更改';
+	@override String freeSpace({required Object size}) => '剩餘 ${size}';
+	@override String get statusWritable => '可寫入';
+	@override String get statusNeedsPermission => '需要授權';
+	@override String get statusFallback => '已暫時改存';
+	@override String get statusLowSpace => '空間不足';
+	@override String get statusChecking => '檢查中';
+	@override String get grant => '授權';
+	@override String get fix => '修復';
+	@override String get changeLocation => '變更位置';
+	@override String get openInFileManager => '在檔案管理器中開啟';
+	@override String get moreActions => '更多';
+	@override String get copyPath => '複製路徑';
+	@override String get pathCopied => '已複製路徑';
+	@override String get manualInput => '手動輸入路徑（進階）';
+	@override String get restoreDefault => '還原預設';
+	@override String get runDiagnostics => '執行診斷';
+	@override String get restoredDefault => '已還原預設位置';
+	@override String get sheetTitle => '選擇下載位置';
+	@override String get chooseOtherFolder => '選擇其他資料夾…';
+	@override String get chooseOtherFolderDesc => '用系統檔案選擇器挑一個';
+	@override String get optionRecommendedDesc => '推薦 · 無需授權';
+	@override String get optionRecommendedLegacyDesc => '推薦 · 需要儲存權限';
+	@override String get optionAppPrivateDesc => '解除安裝時刪除 · 相簿看不到';
+	@override String get optionRemovableDesc => '需要「所有檔案存取權」';
+	@override String get optionDesktopDownloadsDesc => '推薦 · 系統的下載資料夾';
+	@override String get optionAskEveryTimeDesc => '每次下載時挑一個資料夾';
+	@override String get current => '目前';
+	@override String get fallbackBanner => '上次下載暫時存到了應用程式空間，因為選定的資料夾暫時無法使用。';
+	@override String get fallbackReasonPermission => '缺少儲存權限';
+	@override String get fallbackReasonVolumeMissing => '儲存裝置沒有連接';
+	@override String get fallbackReasonCannotCreate => '無法建立資料夾';
+	@override String get fallbackReasonNotWritable => '資料夾無法寫入';
+	@override String fallbackDetail({required Object reason}) => '已暫時改存：${reason}';
+	@override String get errorUnresolvable => '這個位置來自雲端硬碟或其他 App，無法直接寫入。請選擇手機儲存空間或 SD 卡裡的資料夾。';
+	@override String get errorNotWritable => '這個資料夾無法寫入（唯讀、受系統保護或已中斷連線），位置沒有變更。';
+	@override String get errorVolumeMissing => '找不到這個儲存裝置（已移除或沒有連接），位置沒有變更。';
+	@override String get permissionTitle => '需要授權';
+	@override String get permissionAllFiles => '要寫到這個資料夾需開啟「所有檔案存取權」，不想開可改用「下載 › LoveIwara」。';
+	@override String get permissionLegacy => '要寫到這個資料夾需要儲存權限，不想開可改用應用程式專屬空間。';
+	@override String get useDownloadsInstead => '改用 下載 › LoveIwara';
+	@override String get useAppSpaceInstead => '改用應用程式專屬空間';
+	@override String get goToSettings => '去授權';
+	@override String get permissionDenied => '沒有取得權限，位置沒有變更。';
+	@override String get checking => '正在檢查這個位置…';
+	@override String get confirmTitle => '改用這個位置？';
+	@override String confirmFree({required Object size}) => '剩餘空間 ${size}';
+	@override String confirmOutside({required Object count}) => '有 ${count} 項已下載內容還在舊位置';
+	@override String get confirmOutsideDesc => '之後的下載會存到新位置。已經下載的內容要怎麼處理？';
+	@override String get moveThem => '搬過去';
+	@override String get keepThem => '保留在原處';
+	@override String get decideLater => '之後再說';
+	@override String get useThisLocation => '使用這個位置';
+	@override String get locationChanged => '下載位置已變更';
+	@override String get manualTitle => '手動輸入路徑';
+	@override String get manualLabel => '資料夾路徑';
+	@override String get manualHint => '例如 /storage/emulated/0/Download/LoveIwara';
+	@override String get manualSubmit => '檢查並使用';
+	@override String get manualEmpty => '請輸入路徑';
+	@override String get manualNotAbsolute => '請輸入完整的絕對路徑';
+	@override String get fixStillFailing => '這個位置仍然無法使用，請換一個。';
+	@override String get fixed => '位置已恢復正常';
+}
+
 // Path: download.batchDownload
-class _TranslationsDownloadBatchDownloadZhTw implements TranslationsDownloadBatchDownloadEn {
-	_TranslationsDownloadBatchDownloadZhTw._(this._root);
+class _TranslationsDownloadBatchDownloadZhTw extends TranslationsDownloadBatchDownloadEn {
+	_TranslationsDownloadBatchDownloadZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -3155,8 +4850,8 @@ class _TranslationsDownloadBatchDownloadZhTw implements TranslationsDownloadBatc
 }
 
 // Path: favorite.errors
-class _TranslationsFavoriteErrorsZhTw implements TranslationsFavoriteErrorsEn {
-	_TranslationsFavoriteErrorsZhTw._(this._root);
+class _TranslationsFavoriteErrorsZhTw extends TranslationsFavoriteErrorsEn {
+	_TranslationsFavoriteErrorsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -3169,8 +4864,8 @@ class _TranslationsFavoriteErrorsZhTw implements TranslationsFavoriteErrorsEn {
 }
 
 // Path: translation.presetNames
-class _TranslationsTranslationPresetNamesZhTw implements TranslationsTranslationPresetNamesEn {
-	_TranslationsTranslationPresetNamesZhTw._(this._root);
+class _TranslationsTranslationPresetNamesZhTw extends TranslationsTranslationPresetNamesEn {
+	_TranslationsTranslationPresetNamesZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -3187,9 +4882,29 @@ class _TranslationsTranslationPresetNamesZhTw implements TranslationsTranslation
 	@override String get zhipu => '智譜 GLM';
 }
 
+// Path: mediaPlayer.notice
+class _TranslationsMediaPlayerNoticeZhTw extends TranslationsMediaPlayerNoticeEn {
+	_TranslationsMediaPlayerNoticeZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String semanticsPrefix({required Object message}) => '播放提示：${message}';
+	@override String get networkUnstable => '請檢查網路，播放可能卡頓';
+	@override String get audioTrackUnavailable => '無法播放聲音，畫面繼續播放';
+	@override String get hardwareDecodeFellBack => '已切換為軟體解碼，可能更耗電';
+	@override String get videoDecodeProblem => '可嘗試切換畫質，畫面可能破圖';
+	@override String get repeatedPlaybackProblems => '匯出日誌回報：播放多次出錯';
+	@override String get issuesSheetTitle => '播放問題';
+	@override String issueOccurrences({required Object count}) => '出現 ${count} 次';
+	@override String issueAtPosition({required Object position}) => '位於 ${position}';
+	@override String get noIssuesRecorded => '暫無問題記錄';
+	@override String get exportLogsAction => '匯出日誌';
+}
+
 // Path: diagnostics.healthAlert
-class _TranslationsDiagnosticsHealthAlertZhTw implements TranslationsDiagnosticsHealthAlertEn {
-	_TranslationsDiagnosticsHealthAlertZhTw._(this._root);
+class _TranslationsDiagnosticsHealthAlertZhTw extends TranslationsDiagnosticsHealthAlertEn {
+	_TranslationsDiagnosticsHealthAlertZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -3209,8 +4924,8 @@ class _TranslationsDiagnosticsHealthAlertZhTw implements TranslationsDiagnostics
 }
 
 // Path: diagnostics.toast
-class _TranslationsDiagnosticsToastZhTw implements TranslationsDiagnosticsToastEn {
-	_TranslationsDiagnosticsToastZhTw._(this._root);
+class _TranslationsDiagnosticsToastZhTw extends TranslationsDiagnosticsToastEn {
+	_TranslationsDiagnosticsToastZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -3222,8 +4937,8 @@ class _TranslationsDiagnosticsToastZhTw implements TranslationsDiagnosticsToastE
 }
 
 // Path: searchFilter.sortTypes
-class _TranslationsSearchFilterSortTypesZhTw implements TranslationsSearchFilterSortTypesEn {
-	_TranslationsSearchFilterSortTypesZhTw._(this._root);
+class _TranslationsSearchFilterSortTypesZhTw extends TranslationsSearchFilterSortTypesEn {
+	_TranslationsSearchFilterSortTypesZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -3235,8 +4950,8 @@ class _TranslationsSearchFilterSortTypesZhTw implements TranslationsSearchFilter
 }
 
 // Path: anime4k.presetGroups
-class _TranslationsAnime4kPresetGroupsZhTw implements TranslationsAnime4kPresetGroupsEn {
-	_TranslationsAnime4kPresetGroupsZhTw._(this._root);
+class _TranslationsAnime4kPresetGroupsZhTw extends TranslationsAnime4kPresetGroupsEn {
+	_TranslationsAnime4kPresetGroupsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -3249,8 +4964,8 @@ class _TranslationsAnime4kPresetGroupsZhTw implements TranslationsAnime4kPresetG
 }
 
 // Path: anime4k.presetDescriptions
-class _TranslationsAnime4kPresetDescriptionsZhTw implements TranslationsAnime4kPresetDescriptionsEn {
-	_TranslationsAnime4kPresetDescriptionsZhTw._(this._root);
+class _TranslationsAnime4kPresetDescriptionsZhTw extends TranslationsAnime4kPresetDescriptionsEn {
+	_TranslationsAnime4kPresetDescriptionsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -3277,8 +4992,8 @@ class _TranslationsAnime4kPresetDescriptionsZhTw implements TranslationsAnime4kP
 }
 
 // Path: anime4k.presetNames
-class _TranslationsAnime4kPresetNamesZhTw implements TranslationsAnime4kPresetNamesEn {
-	_TranslationsAnime4kPresetNamesZhTw._(this._root);
+class _TranslationsAnime4kPresetNamesZhTw extends TranslationsAnime4kPresetNamesEn {
+	_TranslationsAnime4kPresetNamesZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -3304,9 +5019,580 @@ class _TranslationsAnime4kPresetNamesZhTw implements TranslationsAnime4kPresetNa
 	@override String get mode_a_hq_thin => 'Mode A (HQ) + 線條細化';
 }
 
+// Path: localMedia.browse
+class _TranslationsLocalMediaBrowseZhTw extends TranslationsLocalMediaBrowseEn {
+	_TranslationsLocalMediaBrowseZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get pinnedSection => '常用目錄';
+	@override String get sourcesSection => '資料夾';
+	@override String get pin => '設為常用';
+	@override String get unpin => '取消常用';
+	@override String get pinned => '已設為常用目錄';
+	@override String get unpinned => '已取消常用';
+	@override String folderCount({required Object count}) => '${count} 個資料夾';
+	@override String videoCount({required Object count}) => '${count} 部影片';
+	@override String imageCount({required Object count}) => '${count} 張圖片';
+	@override String get emptyFolder => '這個資料夾是空的';
+	@override String get videosSection => '影片';
+	@override String get imagesSection => '圖片';
+	@override String get galleriesSection => '圖庫';
+	@override String get filterAll => '全部';
+	@override String get searchInFolder => '在這個資料夾裡搜尋';
+	@override String get searchHint => '依名稱搜尋';
+	@override String get clearSearch => '清除搜尋';
+	@override String searchNoResult({required Object query}) => '沒有符合「${query}」的內容';
+	@override String viewAllFolders({required Object count}) => '查看全部 ${count} 個資料夾';
+	@override String viewAllVideos({required Object count}) => '查看全部 ${count} 個影片';
+	@override String viewAllImages({required Object count}) => '查看全部 ${count} 張圖片';
+	@override String viewAllGalleries({required Object count}) => '查看全部 ${count} 個圖庫';
+	@override String get location => '位置';
+	@override String get sourceMissing => '這個來源已經不在了';
+	@override String get notScannedYet => '還沒掃描過這個資料夾';
+	@override String get scanning => '正在讀取這個資料夾…';
+	@override String get deleteFileTitle => '刪除這個檔案？';
+	@override String deleteFileBody({required Object name}) => '「${name}」會從這台裝置上真的被刪除，無法復原。';
+	@override String get hideFolder => '隱藏此資料夾';
+	@override String get unhideFolder => '取消隱藏';
+	@override String get showHiddenFolders => '顯示隱藏的資料夾';
+	@override String get includeDotFolders => '掃描 . 開頭的資料夾';
+	@override String get dotFoldersIncluded => '開始掃描 . 開頭的資料夾';
+	@override String get dotFoldersExcluded => '不再掃描 . 開頭的資料夾';
+	@override String get showDotFolders => '顯示 . 開頭的資料夾';
+	@override String dotFoldersSkipped({required Object count}) => '這裡還有 ${count} 個以 . 開頭的資料夾沒有掃描';
+	@override String get scanDotFoldersAction => '為此來源開啟';
+	@override String get otherAppsPrivateNotice => 'Android 11 起，系統不允許任何應用程式讀取其他應用程式在 Android/data、Android/obb 裡的檔案，本應用程式也無法繞過。請在原應用程式裡把影片下載或匯出到 Download 等公共目錄，再把那個資料夾加進來。邊看邊快取的資料通常是分片，即使讀到也無法播放。';
+	@override String get folderHidden => '已隱藏，掃描也會跳過它';
+	@override String get folderUnhidden => '已取消隱藏';
+	@override String get hiddenFolderBadge => '已隱藏';
+	@override String get deleteFolder => '刪除資料夾';
+	@override String get deleteFolderTitle => '刪除這個資料夾？';
+	@override String deleteFolderBody({required Object name}) => '「${name}」連同裡面的所有內容都會從這台裝置上真的被刪除，無法復原。';
+	@override String get deleteFolderIncludesOthers => '裡面的其它檔案也會一併刪除';
+	@override String get folderDeleted => '已刪除資料夾';
+	@override String get deleteFolderFailed => '刪除失敗，可能沒有權限，或裡面的檔案正被占用';
+	@override String get deleteGalleryTitle => '刪除這個圖庫？';
+	@override String deleteGalleryBody({required Object name}) => '「${name}」的下載記錄和本地圖片文件都會被刪除，無法復原。';
+	@override String get galleryResourceMissing => '本地資源已不存在，已清理該記錄';
+	@override String get viewDownloadDetail => '查看下載詳情';
+	@override String get viewOnlineGallery => '在網頁中查看';
+	@override String get pickFolderTitle => '選擇資料夾';
+	@override String get useThisFolder => '使用這個資料夾';
+	@override String get noSubfolders => '這裡沒有子資料夾';
+	@override String get storageRoot => '裝置儲存空間';
+	@override String get homeFolder => '個人資料夾';
+	@override String get filesystemRoot => '根目錄';
+	@override String get folderUnreadable => '這個資料夾讀不動';
+	@override String get setCover => '設定封面';
+	@override String get setAsFolderCover => '設為資料夾封面';
+	@override String get folderCoverSet => '已設為資料夾封面';
+	@override String get setFolderCoverPick => '設為封面…';
+	@override String get restoreAutoCover => '恢復自動封面';
+	@override String get autoCoverRestored => '已恢復自動封面';
+	@override String get rescanFolder => '重新掃描此目錄';
+	@override String get coverPickerTitle => '挑一幀做封面';
+	@override String get folderCoverPickerTitle => '選擇封面';
+	@override String get coverPickerEmpty => '這個目錄裡還沒有可用的圖片。影片的縮圖可能還在背景產生，稍後再來看看。';
+	@override String get coverSaved => '封面已更新';
+	@override String get coverSaveFailed => '封面儲存失敗';
+	@override String get coverUnavailable => '這個檔案讀不出畫面';
+	@override String get deleted => '已刪除';
+	@override String get deleteFailed => '刪除失敗，檔案可能正被占用或沒有權限';
+	@override String get openFolder => '開啟';
+	@override String get favorite => '精選';
+	@override String get unfavorite => '取消精選';
+	@override String get favorited => '已加入精選';
+	@override String get unfavorited => '已取消精選';
+	@override String get sortBy => '排序方式';
+	@override String get sortAscending => '升序';
+	@override String get sortDescending => '降序';
+	@override String get sortFieldName => '檔名';
+	@override String get sortFieldModified => '修改日期';
+	@override String get sortFieldDuration => '時長';
+	@override String get sortFieldSize => '檔案大小';
+	@override String get sortFieldResolution => '解析度';
+	@override String get sortFieldFileType => '檔案類型';
+	@override String get sortFieldFps => '幀率';
+	@override String get sortFieldFavorited => '精選時間';
+	@override String get emptyAllVideos => '還沒有掃描到影片。到「檔案目錄」裡新增一個資料夾試試。';
+	@override String get emptyAllImages => '還沒有掃描到圖片。到「檔案目錄」裡新增一個資料夾試試。';
+	@override String get emptyFavorites => '還沒有精選。在影片的「⋮」選單裡可以把它加進來。';
+	@override String get emptyPinned => '還沒有常用資料夾。在「檔案目錄」裡長按一個資料夾，選「設為常用」。';
+	@override String get emptyDownloadedVideos => '還沒有下載完成的影片。';
+	@override String get emptyDownloadedGalleries => '還沒有下載完成的圖庫。';
+	@override String get folderInfo => '資料夾資訊';
+	@override String get folderInfoName => '名稱';
+	@override String get folderInfoPath => '路徑';
+	@override String get folderInfoSource => '所屬來源';
+	@override String get folderInfoContents => '內容';
+	@override String get folderInfoSize => '佔用空間';
+	@override String get folderInfoScannedAt => '最近掃描';
+	@override String get folderInfoNeverScanned => '還沒掃描過';
+	@override String get folderInfoNoPath => '這個來源沒有可開啟的目錄';
+	@override String get copyPath => '複製路徑';
+	@override String get pathCopied => '路徑已複製';
+}
+
+// Path: localMedia.itemInfoLabels
+class _TranslationsLocalMediaItemInfoLabelsZhTw extends TranslationsLocalMediaItemInfoLabelsEn {
+	_TranslationsLocalMediaItemInfoLabelsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get size => '大小';
+	@override String get resolution => '解析度';
+	@override String get duration => '時長';
+	@override String get modified => '修改時間';
+	@override String get lastPlayed => '上次播放';
+	@override String get neverPlayed => '還沒看過';
+	@override String get completed => '已看完';
+}
+
+// Path: localMedia.missing
+class _TranslationsLocalMediaMissingZhTw extends TranslationsLocalMediaMissingEn {
+	_TranslationsLocalMediaMissingZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '找不到這個檔案';
+	@override String get rescanFolder => '重新掃描資料夾';
+	@override String get relistNas => '重新列出這個資料夾';
+	@override String get removeFromList => '從列表移除';
+	@override String get removed => '已從列表移除，磁碟上的檔案沒有變動';
+	@override String get found => '找到了';
+	@override String nasGone({required Object name}) => 'NAS 上已經找不到「${name}」：可能被刪除、移動或改了名。重新列一遍這個資料夾，就能看到它現在的樣子。';
+}
+
+// Path: localMedia.webdav
+class _TranslationsLocalMediaWebdavZhTw extends TranslationsLocalMediaWebdavEn {
+	_TranslationsLocalMediaWebdavZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get addNas => '連接 NAS（WebDAV）';
+	@override String get connectTitle => '連接 NAS';
+	@override String get editTitle => '重新登入 NAS';
+	@override String get hint => '在 NAS 管理頁開啟 WebDAV 服務後，填入它的位址和帳號。';
+	@override String get address => '位址';
+	@override String get addressHint => '例如 192.168.1.10:5005';
+	@override String get username => '使用者名稱';
+	@override String get password => '密碼';
+	@override String get displayName => '名稱（可選）';
+	@override String get connect => '連接';
+	@override String get invalidAddress => '位址格式不對';
+	@override String get errorAuth => '使用者名稱或密碼不對';
+	@override String get errorUnreachable => '連不上伺服器：檢查位址和連接埠，以及裝置和 NAS 是否在同一網路';
+	@override String get errorNotWebdav => '這個位址不是 WebDAV 服務';
+	@override String errorGeneric({required Object code}) => '連接失敗（${code}）';
+	@override String get errorCredUnreadable => '讀取已儲存的密碼失敗，請稍後重試';
+	@override String get certTitle => '信任這個伺服器？';
+	@override String get certBody => '伺服器的憑證不受系統信任（NAS 自簽憑證常見這種情況）。請確認下面的指紋與 NAS 管理頁顯示的一致：';
+	@override String get certChangedBody => '這個伺服器的憑證和上次信任的不一樣。如果你沒有更換過 NAS 的憑證，可能有人在冒充它，請不要繼續。';
+	@override String get trust => '信任';
+	@override String get pickRootTitle => '選擇要加入的資料夾';
+	@override String get serverRoot => '根目錄';
+	@override String get alreadyAdded => '這個 NAS 資料夾已經加入過了';
+	@override String get relogin => '重新登入';
+	@override String get stateAuthFailed => '需要重新登入';
+	@override String get stateCertUntrusted => '伺服器憑證已變更';
+	@override String get stateUnreachable => '連不上 NAS';
+	@override String get stateCredUnreadable => '讀取密碼失敗';
+	@override String get connected => '已連接';
+	@override String get errorForbidden => '這個帳號沒有 WebDAV 存取權限：請在 NAS 的 WebDAV 設定裡為它開啟權限';
+	@override String get errorTls => '安全連線失敗：檢查位址開頭的 http:// 或 https:// 是否與 NAS 設定一致';
+	@override String get errorTryHttps => '如果 NAS 只開了 HTTPS，請在位址前加上 https://';
+	@override String get previousStep => '上一步';
+	@override String get bannerUnreachable => '連不上 NAS，下面是上次看到的內容';
+	@override String get bannerAuthFailed => '登入已失效，重新登入後才能看到最新內容';
+	@override String get bannerCertUntrusted => 'NAS 的憑證變了，確認之後才能繼續';
+	@override String get bannerCredUnreadable => '讀取儲存的密碼失敗，重新登入一次即可';
+}
+
+// Path: frameInterp.status
+class _TranslationsFrameInterpStatusZhTw extends TranslationsFrameInterpStatusEn {
+	_TranslationsFrameInterpStatusZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get pending => '排隊中';
+	@override String get running => '處理中';
+	@override String get completed => '已完成';
+	@override String get failed => '失敗';
+	@override String get cancelled => '已取消';
+}
+
+// Path: frameInterp.actions
+class _TranslationsFrameInterpActionsZhTw extends TranslationsFrameInterpActionsEn {
+	_TranslationsFrameInterpActionsZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get play => '播放';
+	@override String get cancel => '取消';
+	@override String get retry => '重試';
+	@override String get delete => '刪除記錄';
+	@override String get revealInFolder => '在資料夾中顯示';
+}
+
+// Path: frameInterp.confirm
+class _TranslationsFrameInterpConfirmZhTw extends TranslationsFrameInterpConfirmEn {
+	_TranslationsFrameInterpConfirmZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get cancelTitle => '取消這個任務？';
+	@override String get cancelContent => '已處理的進度會遺失，之後可以從頭重試。';
+	@override String get deleteTitle => '刪除這筆記錄？';
+	@override String get deleteContent => '原始影片不會受到影響。';
+	@override String get deleteOutput => '同時刪除補幀檔案';
+	@override String get clearTitle => '清除已結束的記錄？';
+	@override String get clearContent => '補幀檔案會保留在磁碟上，只會移除記錄。';
+	@override String get enqueueTitle => '加入補幀？';
+	@override String get enqueueAction => '開始補幀';
+	@override String get fpsUnit => '幀/秒';
+	@override String get saveNote => '另存為新檔案，原影片保留不動';
+	@override String get resetTitle => '暫不支援斷點續傳，以下情況會從頭開始：';
+	@override String get resetBackground => '切到其他 App 或鎖定螢幕';
+	@override String get resetClosed => '關閉 App，或 App 被系統清理';
+}
+
+// Path: frameInterp.toast
+class _TranslationsFrameInterpToastZhTw extends TranslationsFrameInterpToastEn {
+	_TranslationsFrameInterpToastZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get queued => '已加入補幀佇列';
+	@override String completed({required Object title}) => '補幀完成：${title}';
+	@override String failed({required Object title}) => '補幀失敗：${title}';
+}
+
+// Path: frameInterp.reject
+class _TranslationsFrameInterpRejectZhTw extends TranslationsFrameInterpRejectEn {
+	_TranslationsFrameInterpRejectZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get sourceMissing => '影片檔案已不存在';
+	@override String get alreadyInterpolated => '這已經是補幀後的影片';
+	@override String get alreadyQueued => '此影片已在補幀佇列中';
+	@override String get alreadyDone => '此影片已有補幀版本';
+	@override String get hdr => '目前不支援 HDR 影片';
+	@override String get resolutionTooLarge => '解析度過高，無法補幀';
+	@override String get unreadable => '無法讀取此影片';
+	@override String get noGpu => '找不到可用的顯示卡（需要支援 Vulkan）';
+}
+
+// Path: frameInterp.error
+class _TranslationsFrameInterpErrorZhTw extends TranslationsFrameInterpErrorEn {
+	_TranslationsFrameInterpErrorZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get unknown => '發生了一點問題';
+	@override String get openInput => '無法開啟影片';
+	@override String get noVideo => '檔案中沒有影片軌';
+	@override String get decoder => '影片解碼失敗';
+	@override String get hdrUnsupported => '目前不支援 HDR 影片';
+	@override String get noGpu => '找不到可用的顯示卡';
+	@override String get model => '補幀模型載入失敗，可嘗試重新安裝元件';
+	@override String get encoder => '沒有可用的影片編碼器';
+	@override String get openOutput => '無法建立輸出檔案';
+	@override String get write => '寫入失敗，可能是磁碟空間不足';
+	@override String get interpolate => '處理失敗，可能是顯示記憶體不足';
+	@override String get componentUnavailable => '補幀元件無法使用';
+	@override String get interrupted => '應用程式關閉導致任務中斷';
+	@override String get finalizeFailed => '成品檔案儲存失敗';
+	@override String get sourceMissing => '影片檔案已不存在';
+	@override String get backgrounded => '應用程式切到了背景，回到前景後會自動重新開始';
+	@override String get remoteUnreachable => '連不上處理補幀的電腦';
+	@override String get remoteUnauthorized => '電腦已撤銷配對，請重新配對';
+	@override String get remoteRejected => '電腦沒能處理這部影片';
+	@override String get remoteCancelled => '在電腦上被取消了';
+}
+
+// Path: frameInterp.notification
+class _TranslationsFrameInterpNotificationZhTw extends TranslationsFrameInterpNotificationEn {
+	_TranslationsFrameInterpNotificationZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '正在補幀';
+	@override String titleWithQueue({required Object count}) => '正在補幀 · ${count} 個排隊';
+	@override String get waiting => '等待開始';
+}
+
+// Path: frameInterp.component
+class _TranslationsFrameInterpComponentZhTw extends TranslationsFrameInterpComponentEn {
+	_TranslationsFrameInterpComponentZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get unsupported => '此裝置暫不支援補幀';
+}
+
+// Path: frameInterp.remote
+class _TranslationsFrameInterpRemoteZhTw extends TranslationsFrameInterpRemoteEn {
+	_TranslationsFrameInterpRemoteZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get entry => '交給電腦補幀';
+	@override String get title => '區域網路補幀';
+	@override String get preferRemote => '補幀交給電腦';
+	@override String get unpair => '取消配對';
+	@override String unpairConfirm({required Object name}) => '取消與「${name}」的配對？之後的補幀會在本機處理。';
+	@override String get myComputer => '我的電腦';
+	@override String get address => '位址';
+	@override String get nearby => '附近的電腦';
+	@override String get manualAdd => '手動輸入位址';
+	@override String get addressHint => '例如 192.168.1.5:47821';
+	@override String get addressInvalid => '位址格式不對';
+	@override String get probeFailed => '這個位址上沒有找到補幀服務';
+	@override String get pairTooMany => '嘗試次數太多，請稍等片刻，用電腦上新的配對碼再試';
+	@override String get pairUnreachable => '連不上這台電腦';
+	@override String get pairError => '配對失敗';
+	@override String get hostTitle => '區域網路補幀服務';
+	@override String hostStartFailed({required Object error}) => '服務沒能啟動：${error}';
+	@override String get pairingCode => '配對碼';
+	@override String get firewallHint => '手機搜不到這台電腦時，檢查系統防火牆是否放行了本應用，或在手機上手動輸入上面的位址。';
+	@override String get pairedDevices => '已配對的手機';
+	@override String get revoke => '撤銷';
+	@override String revokeConfirm({required Object name}) => '撤銷後「${name}」不能再把補幀交給這台電腦，需要重新配對。';
+	@override String get thisDevice => '本機';
+	@override String get online => '線上';
+	@override String get offline => '連不上';
+	@override String get troubleshoot => '搜不到電腦？';
+	@override String get checkSameWifi => '手機和電腦連同一個 Wi-Fi';
+	@override String get checkVpn => '關掉手機上的 VPN 或代理';
+	@override String get checkFirewall => '電腦防火牆放行本應用';
+	@override String get checkRouter => '路由器沒開 AP 隔離，不是訪客網路';
+	@override String pairedAt({required Object time}) => '配對於 ${time}';
+	@override String get copyAddress => '複製位址';
+	@override String get firstUseHostTitle => '讓手機也能用這台電腦補幀？';
+	@override String get firstUseHostBody => '開啟「區域網路補幀服務」後，同一 Wi-Fi 下的手機可以把補幀交給這台電腦來算，比在手機上快得多。之後可以在「設定 › 區域網路補幀」裡隨時關閉。';
+	@override String get firstUseHostAction => '開啟服務';
+	@override String get firstUseNotNow => '暫不';
+	@override String get firstUseClientTitle => '交給電腦補幀？';
+	@override String get firstUseClientBody => '在手機上補幀很慢，一段影片可能要算很久。如果同一 Wi-Fi 下有一台裝了本應用的電腦，可以讓它來算。';
+	@override String get firstUseClientLocal => '在手機上補幀';
+	@override String get firstUseClientConnect => '連接電腦';
+	@override String get checkDesktopService => '在電腦上開啟本應用，進入「設定 › 區域網路補幀」，開啟「區域網路補幀服務」';
+	@override String get hostHelpTitle => '這個頁面是做什麼的？';
+	@override String get hostHelpWhat => '讓同一個 Wi-Fi 下的手機把補幀任務交給這台電腦：電腦算得快，手機不發燙也不耗電。';
+	@override String get hostHelpStep1 => '在這裡開啟「區域網路補幀服務」';
+	@override String get hostHelpStep2 => '在手機上進入「設定 › 區域網路補幀」，點這台電腦，輸入這裡顯示的配對碼';
+	@override String get hostHelpStep3 => '之後手機發起的補幀會在這台電腦上執行，完成後手機自動取回成品';
+	@override String get hostHelpKeepOpen => '處理期間讓本應用保持執行；手機和電腦要連同一個 Wi-Fi';
+	@override String fromDevice({required Object name}) => '來自 ${name}';
+	@override String uploading({required Object percent}) => '正在傳到電腦 · ${percent}%';
+	@override String queued({required Object count}) => '在電腦上排隊 · 前面還有 ${count} 個';
+	@override String get remotePreparing => '電腦準備中…';
+	@override String processing({required Object percent, required Object speed}) => '電腦處理中 · ${percent}% · ${speed} 幀/秒';
+	@override String downloading({required Object percent}) => '正在取回 · ${percent}%';
+}
+
+// Path: tagPicker.home
+class _TranslationsTagPickerHomeZhTw extends TranslationsTagPickerHomeEn {
+	_TranslationsTagPickerHomeZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get pool => '常用';
+	@override String get recent => '最近';
+	@override String get used => '用過';
+	@override String get sens => '敏感';
+	@override String get folderTop => '夾內標籤';
+	@override String get hot => '熱門';
+	@override String get mine => '我的常用';
+}
+
+// Path: tagPicker.work
+class _TranslationsTagPickerWorkZhTw extends TranslationsTagPickerWorkEn {
+	_TranslationsTagPickerWorkZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get characters => '角色';
+	@override String get sequels => '分部 · 續作';
+	@override String get others => '其他';
+}
+
+// Path: tagPicker.display
+class _TranslationsTagPickerDisplayZhTw extends TranslationsTagPickerDisplayEn {
+	_TranslationsTagPickerDisplayZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get actions => '標籤操作';
+	@override String get watch => '看影片';
+	@override String get favorite => '常用';
+	@override String get block => '封鎖';
+	@override String get copy => '複製';
+	@override String watchTag({required Object name}) => '看「${name}」的影片';
+	@override String get addFavorite => '加入常用';
+	@override String get removeFavorite => '移出常用';
+	@override String get blockTag => '封鎖這個標籤';
+	@override String get copyId => '複製原名';
+	@override String copied({required Object id}) => '已複製 ${id}';
+}
+
+// Path: tagPicker.manage
+class _TranslationsTagPickerManageZhTw extends TranslationsTagPickerManageEn {
+	_TranslationsTagPickerManageZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get blockTitle => '封鎖標籤';
+	@override String get add => '加入';
+	@override String get replaceTitle => '換一個標籤';
+	@override String get replace => '替換';
+	@override String get details => '詳情';
+	@override String get unblockTag => '取消封鎖這個標籤';
+}
+
+// Path: settings.downloadSettings.pathTemplateEditor
+class _TranslationsSettingsDownloadSettingsPathTemplateEditorZhTw extends TranslationsSettingsDownloadSettingsPathTemplateEditorEn {
+	_TranslationsSettingsDownloadSettingsPathTemplateEditorZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '路徑範本';
+	@override String get subtitle => '給下載的檔案自動分資料夾';
+	@override String get tabVideo => '影片';
+	@override String get tabGallery => '圖庫';
+	@override String get tabImage => '單張圖片';
+	@override String get previewLabel => '預覽 · 清洗後的真實落盤結果';
+	@override String get galleryPreviewLabel => '預覽 · 圖庫範本＝資料夾名（內部圖片按 ID 命名）';
+	@override String get addFolder => '新增一層資料夾';
+	@override String get folderCapReached => '已達資料夾層數上限';
+	@override String get folderSegmentHint => '%authorcache、變數或固定文字';
+	@override String get fileSegmentHint => '如 %title_%quality';
+	@override String videoCapNote({required Object max}) => '副檔名（.mp4）會自動加上 · 段內輸入 / 自動拆為兩層 · 最多 ${max} 層資料夾';
+	@override String imageCapNote({required Object max}) => '原副檔名會自動加上 · 段內輸入 / 自動拆為兩層 · 最多 ${max} 層資料夾';
+	@override String galleryCapNote({required Object max}) => '圖庫範本全部為資料夾段，最多 ${max} 層 · 內部圖片沿用 圖片ID.副檔名';
+	@override String get trayHint => '點按插入到目前焦點段 · 長按查看說明';
+	@override String get emptySegment => '空段';
+	@override String get emptySegmentSaveBlocked => '無法儲存：存在空段，請刪除或填入內容';
+	@override String get tooManySegmentsSaveBlocked => '無法儲存：路徑段數超過上限（最多 4 段），請合併或刪減';
+	@override String get templateInvalidSaveBlocked => '無法儲存：範本含非法字元或格式無效';
+	@override String get variableInserted => '變數已插入';
+	@override String get savedToast => '已儲存 · 只影響之後的新下載';
+	@override String get trayCategoryContent => '內容';
+	@override String get trayCategoryAuthor => '作者';
+	@override String get trayCategoryTime => '時間';
+	@override String get chipTitletext => '純文字標題';
+	@override String get chipAuthorcache => '作者名·固定';
+	@override String get chipDate => '日期';
+	@override String get chipTime => '時間';
+	@override String get chipDatetime => '日期時間';
+	@override String get chipCount => '序號';
+}
+
+// Path: videoDetail.gestureGuide.quest
+class _TranslationsVideoDetailGestureGuideQuestZhTw extends TranslationsVideoDetailGestureGuideQuestEn {
+	_TranslationsVideoDetailGestureGuideQuestZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '熟悉你的 Quest 操作';
+	@override String get intro => '看看控制器上的哪個鍵會做什麼，再回到你的空間裡試一試。';
+	@override String get videoTab => '空間影片';
+	@override String get galleryTab => '空間圖庫';
+	@override String get scopeNote => '適用於 Quest 空間中的幕布與視窗。可隨時從播放器設定重新開啟。';
+	@override String get catalog => '選擇一個操作';
+	@override String lessonCount({required Object current, required Object total}) => '${current} / ${total}';
+	@override String get previous => '上一個';
+	@override String get next => '下一個操作';
+	@override String get replay => '重播示範';
+	@override String get pauseDemo => '暫停示範';
+	@override String get resumeDemo => '繼續示範';
+	@override String get looping => '操作示範';
+	@override String get still => '靜態示意';
+	@override String get done => '知道了，繼續';
+	@override String get leftController => '左手';
+	@override String get rightController => '右手';
+	@override String get trigger => '食指扳機';
+	@override String get grip => '側握鍵';
+	@override String get bothGrips => '雙手側握鍵';
+	@override String get stick => '搖桿';
+	@override String get handTracking => '手勢追蹤';
+	@override String get ready => '準備';
+	@override String get press => '按下';
+	@override String get hold => '保持';
+	@override String get release => '放開';
+	@override String get result => '查看效果';
+	@override String get pinch => '捏合';
+	@override String get selectTitle => '用射線點選';
+	@override String get selectBody => '將射線對準按鈕，輕扣並放開食指扳機即可選擇。控制面板上的播放、設定和滑桿都可以這樣操作。';
+	@override String get selectHint => '食指扳機在圓盤背面；控制器內側的側握鍵用於抓取視窗。';
+	@override String get panelTitle => '喚出或收起面板';
+	@override String get panelBody => '將射線移到控制面板外，輕扣並放開食指扳機，切換面板的顯示狀態。用手時，在面板外輕捏一下也可以。';
+	@override String get panelHint => '短按後放開即可。按住拖動是在操作畫面或視窗，不會切換面板。';
+	@override String get playTitle => '播放與暫停';
+	@override String get playBody => '射線離開控制面板後，按右手 A 或左手 X，切換影片播放與暫停。也可以直接點控制面板上的播放按鈕。';
+	@override String get playHint => '這是預設快捷鍵，可在空間播放器設定中關閉。射線停在面板上時，按鍵優先操作面板。';
+	@override String get seekTitle => '用搖桿調整進度';
+	@override String get seekBody => '任一搖桿向左或向右輕撥一次，後退或快進 5 秒。持續推住會逐漸加速，預覽目標時間，放開搖桿後才跳轉。';
+	@override String get seekHint => '操作這隻搖桿時，讓它的射線離開控制面板；指向面板時搖桿會捲動面板。';
+	@override String get browseTitle => '用搖桿翻閱圖庫';
+	@override String get browseBody => '任一搖桿向左或向右撥動，查看上一項或下一項，按住可連續翻閱。也可以用射線點選膠片列中的縮圖。';
+	@override String get browseHint => '圖庫中的影片也按「項」翻閱。射線指向控制面板時，搖桿用於捲動面板。';
+	@override String get swipeTitle => '按住畫面，橫拖翻頁';
+	@override String get swipeBody => '對準大圖，按住食指扳機向左拖動，出現翻頁提示後放開，進入下一項；向右拖則返回上一項。捏合拖動也可以。';
+	@override String get swipeHint => '圖片在 1× 時才能橫拖翻頁，圖庫裡的影片也支援。拖動時舞台保持原位，放開才換圖。';
+	@override String get zoomTitle => '放大圖片細節';
+	@override String get zoomBody => '對準圖片中想看的位置，按住食指扳機，再向上推搖桿放大，向下推縮小。縮放以射線按下的位置為中心。';
+	@override String get zoomHint => '只放大圖片內容，視窗大小不變。未按住圖片時，搖桿上下調整的是觀看距離。';
+	@override String get panTitle => '移動細節與還原';
+	@override String get panBody => '圖片放大後，按住食指扳機拖動可查看其他部分。連按兩下圖片可在 2.5× 放大和還原之間切換，手勢追蹤下也可快速捏合兩次。';
+	@override String get panHint => '放大狀態下，拖動用於平移；還原到 1× 後，橫拖才會翻頁。';
+	@override String get slideshowTitle => '自動播放圖庫';
+	@override String get slideshowBody => '看圖片時，按 A / X 開始或暫停幻燈片；在控制面板中選擇 3、5、10 或 20 秒的間隔，也可切換標準畫質或原圖。';
+	@override String get slideshowHint => '遇到圖庫中的影片時，A / X 控制這段影片的播放與暫停。快捷鍵需在設定中保持開啟。';
+	@override String get moveTitle => '抓起並移動幕布';
+	@override String get moveBody => '按住控制器內側的側握鍵，移動控制器，把幕布放到舒服的位置，再放開。觀看時不必瞄準幕布即可抓起它。';
+	@override String get moveHint => '瞄準應用視窗或控制面板時，會優先抓取那塊視窗。全景影片用抓握調整朝向。';
+	@override String get scaleTitle => '雙手改變幕布大小';
+	@override String get scaleBody => '同時按住兩隻控制器的側握鍵，雙手拉開放大，靠攏縮小。手勢追蹤時，也可雙手同時捏住後拉開或靠攏。';
+	@override String get scaleHint => '適用於平面或弧形幕布，圖庫舞台也支援。讓射線離開控制面板；這會改變整塊幕布的大小。';
+	@override String get distanceTitle => '調整觀看距離';
+	@override String get distanceBody => '搖桿向上推遠，向下拉近。抓著某塊視窗時，搖桿上下會調整那塊視窗的距離。音量請在控制面板中調整。';
+	@override String get distanceHint => '射線要離開控制面板。圖庫中按住圖片再推搖桿會改為縮放細節；全景影片調整的是觀看視野。';
+	@override String get resizeTitle => '拖動窗邊與窗角';
+	@override String get resizeBody => '射線靠近窗邊時會亮起邊框。對準邊緣，按住扳機或捏合可移動視窗；對準角落，按住拖動可改變大小。';
+	@override String get resizeHint => '應用視窗、控制面板和幕布使用同一套操作。應用視窗可調整寬高，幕布保持畫面比例。';
+	@override String get navigationTitle => '返回與空間設定';
+	@override String get navigationBody => 'B / Y 每次返回一層：先關閉浮層或返回面板首頁，再收起面板，最後回到應用。左手 Menu 鍵可直接喚出空間設定。';
+	@override String get navigationHint => '右手 Meta 鍵由系統處理。使用系統重新置中可把視線前方設為中心，保留幕布大小和距離。';
+	@override String get handsTitle => '放下控制器，用手操作';
+	@override String get handsBody => '開啟手勢追蹤後，用系統射線瞄準按鈕，食指與拇指捏合並放開即可選擇。播放、進度和圖庫翻頁都可透過控制面板操作。';
+	@override String get handsHint => '輕捏面板外可切換面板顯隱；捏住窗邊可移動，捏住窗角可縮放，雙手捏住拉開可放大幕布。';
+}
+
 // Path: videoDetail.cast.deviceTypes
-class _TranslationsVideoDetailCastDeviceTypesZhTw implements TranslationsVideoDetailCastDeviceTypesEn {
-	_TranslationsVideoDetailCastDeviceTypesZhTw._(this._root);
+class _TranslationsVideoDetailCastDeviceTypesZhTw extends TranslationsVideoDetailCastDeviceTypesEn {
+	_TranslationsVideoDetailCastDeviceTypesZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -3325,8 +5611,8 @@ class _TranslationsVideoDetailCastDeviceTypesZhTw implements TranslationsVideoDe
 }
 
 // Path: videoDetail.cast.dlnaCastSheet
-class _TranslationsVideoDetailCastDlnaCastSheetZhTw implements TranslationsVideoDetailCastDlnaCastSheetEn {
-	_TranslationsVideoDetailCastDlnaCastSheetZhTw._(this._root);
+class _TranslationsVideoDetailCastDlnaCastSheetZhTw extends TranslationsVideoDetailCastDlnaCastSheetEn {
+	_TranslationsVideoDetailCastDlnaCastSheetZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
 
 	final TranslationsZhTw _root; // ignore: unused_field
 
@@ -3343,6 +5629,32 @@ class _TranslationsVideoDetailCastDlnaCastSheetZhTw implements TranslationsVideo
 	@override String connectedTo({required Object deviceName}) => '已連接到: ${deviceName}';
 	@override String get notConnected => '未連接裝置';
 	@override String get stopCasting => '停止投影';
+	@override String searchFinished({required Object count}) => '搜尋完成，找到 ${count} 台裝置';
+	@override String get protocolDlna => 'DLNA';
+	@override String get protocolGoogleCast => 'Google Cast';
+	@override String get addByIp => '手動新增';
+	@override String get addByIpTitle => '手動新增裝置';
+	@override String get addByIpDesc => '輸入電視或機上盒的 IP 位址。通常可在電視的「設定 → 網路 → 網路狀態」中找到。';
+	@override String get addByIpHint => '例如 192.168.1.20';
+	@override String get addByIpAction => '尋找';
+	@override String get addByIpInvalid => '位址格式不正確，請輸入類似 192.168.1.20 的 IPv4 位址';
+	@override String addByIpNotFound({required Object host}) => '在 ${host} 上找不到投放裝置';
+	@override String get troubleshootTitle => '找不到你的裝置？';
+	@override String get troubleshoot => '· 手機（電腦）和電視要連同一個 Wi-Fi；訪客網路、路由器開啟「AP 隔離」都會搜不到\n· 開著 VPN／代理軟體時可能搜不到，請先關閉再試\n· 支援 DLNA 和 Google Cast（Chromecast）；不支援 Apple TV（AirPlay）與部分品牌的私有投放協定，電視需開啟 DLNA／多螢幕互動功能\n· 仍然沒有？點「手動新增」輸入電視的 IP';
+	@override late final _TranslationsVideoDetailCastDlnaCastSheetFailureZhTw failure = _TranslationsVideoDetailCastDlnaCastSheetFailureZhTw._(_root);
+}
+
+// Path: videoDetail.cast.dlnaCastSheet.failure
+class _TranslationsVideoDetailCastDlnaCastSheetFailureZhTw extends TranslationsVideoDetailCastDlnaCastSheetFailureEn {
+	_TranslationsVideoDetailCastDlnaCastSheetFailureZhTw._(TranslationsZhTw root) : this._root = root, super.internal(root);
+
+	final TranslationsZhTw _root; // ignore: unused_field
+
+	// Translations
+	@override String get unreachable => '連不上裝置，請確認在同一個 Wi-Fi，並暫時關閉 VPN';
+	@override String get timeout => '裝置沒有回應';
+	@override String get mediaRejected => '裝置無法播放這部影片（格式不支援或網址無法開啟）';
+	@override String get deviceRejected => '裝置拒絕了投放指令';
 }
 
 /// The flat map containing all translations for locale <zh-TW>.
@@ -3396,20 +5708,16 @@ extension on TranslationsZhTw {
 			'personalProfile.updateBackgroundFailed' => ({required Object error}) => '更新背景失敗: ${error}',
 			'personalProfile.editPersonalIntroduction' => '編輯個人簡介',
 			'personalProfile.enterPersonalIntroduction' => '請輸入個人簡介',
-			'tutorial.specialFollowFeature' => '特別關注功能',
-			'tutorial.specialFollowDescription' => '這裡顯示你特別關注的作者。在影片、圖庫、作者詳情頁點擊關注按鈕，然後選擇"添加為特別關注"即可。',
-			'tutorial.exampleAuthorInfoRow' => '範例：作者資訊行',
-			'tutorial.authorName' => '作者名稱',
-			'tutorial.followed' => '已關注',
-			'tutorial.specialFollowInstruction' => '點擊"已關注"按鈕 → 選擇"添加為特別關注"',
-			'tutorial.followButtonLocations' => '關注按鈕位置：',
-			'tutorial.videoDetailPage' => '影片詳情頁',
-			'tutorial.galleryDetailPage' => '圖庫詳情頁',
-			'tutorial.authorDetailPage' => '作者詳情頁',
-			'tutorial.afterSpecialFollow' => '特別關注後，可在此快速查看作者最新內容！',
-			'tutorial.specialFollowManagementTip' => '特別關注列表可在側邊抽屜欄-關注列表-特別關注列表頁面裡管理',
-			'tutorial.skip' => '跳過',
+			'tutorial.specialFollowFeature' => '特別關注',
+			'tutorial.specialFollowDescription' => '把常看的作者設為特別關注，就能從這裡一鍵切過去，只看他的最新內容。',
+			'tutorial.stepsTitle' => '三步加入',
+			'tutorial.stepFollowAuthor' => '在作者的影片、圖庫或主頁點「關注」。',
+			'tutorial.stepPickSpecial' => '再點一下「已關注」，在彈出的選單裡選「特別關注」。',
+			'tutorial.stepSwitchHere' => '回到訂閱頁，用上方的頭像選擇器切到這位作者。',
+			'tutorial.specialFollowManagementTip' => '特別關注列表可在側邊抽屜 - 關注列表 - 特別關注中管理。',
+			'tutorial.gotIt' => '知道了',
 			'common.sort' => '排序',
+			'common.filter' => '篩選',
 			'common.appName' => 'Love Iwara',
 			'common.ok' => '確定',
 			'common.cancel' => '取消',
@@ -3419,7 +5727,7 @@ extension on TranslationsZhTw {
 			'common.visit' => '訪問',
 			'common.loading' => '載入中...',
 			'common.scrollToTop' => '滾動到頂部',
-			'common.privacyHint' => '隱私內容，不與展示',
+			'common.privacyHint' => '隱私模式已開啟，內容不予展示',
 			'common.latest' => '最新',
 			'common.likesCount' => '按讚數',
 			'common.viewsCount' => '觀看次數',
@@ -3452,7 +5760,7 @@ extension on TranslationsZhTw {
 			'common.success' => '成功',
 			'common.commentDeletedSuccessfully' => '評論已刪除',
 			'common.commentUpdatedSuccessfully' => '評論已更新',
-			'common.totalComments' => ({required Object count}) => '評論 ${count} 則',
+			'common.totalComments' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '評論 ${n} 則', other: '評論 ${n} 則', ), 
 			'common.writeYourCommentHere' => '請寫下你的評論...',
 			'common.tmpNoReplies' => '暫無回覆',
 			'common.loadMore' => '載入更多',
@@ -3463,9 +5771,9 @@ extension on TranslationsZhTw {
 			'common.translateFailedPleaseTryAgainLater' => '翻譯失敗，請稍後再試',
 			'common.translationResult' => '翻譯結果',
 			'common.justNow' => '剛剛',
-			'common.minutesAgo' => ({required Object num}) => '${num} 分鐘前',
-			'common.hoursAgo' => ({required Object num}) => '${num} 小時前',
-			'common.daysAgo' => ({required Object num}) => '${num} 天前',
+			'common.minutesAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '${n} 分鐘前', other: '${n} 分鐘前', ), 
+			'common.hoursAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '${n} 小時前', other: '${n} 小時前', ), 
+			'common.daysAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '${n} 天前', other: '${n} 天前', ), 
 			'common.editedAt' => ({required Object num}) => '${num} 編輯',
 			'common.editComment' => '編輯評論',
 			'common.commentUpdated' => '評論已更新',
@@ -3499,12 +5807,13 @@ extension on TranslationsZhTw {
 			'common.selectedRecords' => ({required Object num}) => '已選擇 ${num} 筆資料',
 			'common.cancelSelectAll' => '取消全選',
 			'common.selectAll' => '全選',
+			'common.invertSelection' => '反選',
 			'common.exitEditMode' => '退出編輯模式',
 			'common.areYouSureYouWantToDeleteSelectedItems' => ({required Object num}) => '確定要刪除選中的 ${num} 筆資料嗎？',
 			'common.searchHistoryRecords' => '搜尋歷史紀錄...',
 			'common.settings' => '設定',
 			'common.subscriptions' => '訂閱',
-			'common.videoCount' => ({required Object num}) => '${num} 支影片',
+			'common.videoCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '${n} 支影片', other: '${n} 支影片', ), 
 			'common.share' => '分享',
 			'common.areYouSureYouWantToShareThisPlaylist' => '要分享這個播放清單嗎？',
 			'common.editTitle' => '編輯標題',
@@ -3527,6 +5836,8 @@ extension on TranslationsZhTw {
 			'common.paused' => '已暫停',
 			'common.clear' => '清除',
 			'common.clearSelection' => '清空選擇',
+			'common.selectItemsToContinue' => '選擇項目以繼續',
+			'common.andMoreItems' => ({required Object num}) => '還有 ${num} 項',
 			'common.batchDelete' => '批量刪除',
 			'common.user' => '使用者',
 			'common.post' => '投稿',
@@ -3557,11 +5868,16 @@ extension on TranslationsZhTw {
 			'common.publishedAt' => '發布時間',
 			'common.download' => '下載',
 			'common.selectQuality' => '選擇畫質',
+			'common.videoQualitySource' => '原畫',
 			'common.selectImageQuality' => '選擇清晰度',
 			'common.imageQualityStandard' => '標清',
 			'common.imageQualityOriginal' => '原畫',
 			'common.externalVideo' => '站外影片',
 			'common.originalText' => '原文',
+			'common.translatedTag' => '已翻譯',
+			'common.translationText' => '譯文',
+			'common.alreadyInTargetLanguage' => '已經是目標語言，無需翻譯',
+			'common.translatingShort' => '翻譯中',
 			'common.showOriginalText' => '顯示原始文字',
 			'common.showProcessedText' => '顯示處理後文字',
 			'common.preview' => '預覽',
@@ -3569,6 +5885,9 @@ extension on TranslationsZhTw {
 			'common.agree' => '同意',
 			'common.disagree' => '不同意',
 			'common.agreeToRules' => '同意規則',
+			'common.tapToReread' => '點擊重讀全文',
+			'common.rulesRequiredHint' => '發表前需要先閱讀並同意社群規則',
+			'common.readAndAgree' => '閱讀並同意',
 			'common.markdownSyntaxHelp' => 'Markdown語法幫助',
 			'common.previewContent' => '預覽內容',
 			'common.characterCount' => ({required Object current, required Object max}) => '${current}/${max}',
@@ -3597,13 +5916,17 @@ extension on TranslationsZhTw {
 			'common.deleteRecordsInDateRangeConfirm' => ({required Object num}) => '確定要刪除該時間範圍內的 ${num} 條歷史紀錄嗎？此操作無法復原。',
 			'common.noHistoryRecordsInRange' => '該時間範圍內沒有歷史紀錄',
 			'common.followSuccessClickAgainToSpecialFollow' => '已成功關注，再次點擊以特別關注',
+			'common.specialFollowTip' => '已加入特別關注，可在訂閱頁右上角的選擇框中切換到TA，快速查看更新',
 			'common.exitConfirmTip' => '確定要退出嗎？',
 			'common.error' => '錯誤',
 			'common.taskRunning' => '任務正在進行中，請稍後再試。',
 			'common.operationCancelled' => '操作已取消。',
 			'common.unsavedChanges' => '您有未儲存的更改',
-			'common.specialFollowsManagementTip' => '拖動可重新排序 • 向左滑動可移除',
+			'common.specialFollowsManagementTip' => '拖動手柄可重新排序 • 點右側按鈕可移除',
 			'common.specialFollowsManagement' => '特別關注管理',
+			'common.removeSpecialFollow' => '移除特別關注',
+			'common.removeSpecialFollowConfirm' => ({required Object name}) => '確定要將 ${name} 從特別關注中移除嗎？',
+			'common.noSpecialFollows' => '還沒有特別關注的作者',
 			'common.createTimeDesc' => '建立時間倒序',
 			'common.createTimeAsc' => '建立時間正序',
 			'common.pagination.totalItems' => ({required Object num}) => '共 ${num} 項',
@@ -3623,6 +5946,7 @@ extension on TranslationsZhTw {
 			'common.tagOriginalKey' => '原始標籤',
 			'common.tagTranslation' => '譯文',
 			'common.copy' => '複製',
+			'common.selectCopy' => '選擇複製',
 			'common.copiedToClipboard' => '已複製到剪貼簿',
 			'common.showOriginalTag' => '顯示原始標籤',
 			'common.showTranslatedTag' => '顯示譯文',
@@ -3630,6 +5954,7 @@ extension on TranslationsZhTw {
 			'common.tagLocalizationGuideTitle' => '關於標籤本地化',
 			'common.tagLocalizationGuideContent' => '應用會把 Iwara 的原始標籤（如 mother）顯示為你目前語言的譯名。\n\n• 搜尋標籤時，輸入譯名或原始標籤都能匹配。\n• 長按 / 右鍵標籤可檢視並複製原始標籤與譯文。\n• 譯名由社群維護，屬盡力翻譯，可能存在錯誤。',
 			'common.likeThisVideo' => '喜歡這個影片的人',
+			'common.likeThisGallery' => '喜歡這個圖庫的人',
 			'common.operation' => '操作',
 			'common.replies' => '回覆',
 			'common.externalLinkWarning' => '外部連結警告',
@@ -3754,8 +6079,14 @@ extension on TranslationsZhTw {
 			'authorProfile.userProfile' => '使用者資料',
 			'favorites.clickToRestoreFavorite' => '點擊復原最愛',
 			'favorites.myFavorites' => '我的最愛',
+			'favorites.batchCancelFavorite' => '批次取消最愛',
+			'favorites.batchCancelFavoriteConfirm' => ({required Object count}) => '確定要取消選取的 ${count} 項最愛嗎？取消後可以在列表中點擊卡片復原。',
+			'favorites.batchCancelFavoriteSuccess' => ({required Object count}) => '已取消 ${count} 項最愛',
+			'favorites.batchCancelFavoriteResult' => ({required Object success, required Object failed}) => '已取消 ${success} 項，${failed} 項失敗',
+			'galleryDetail.browseInSpace' => '在空間中瀏覽',
 			'galleryDetail.galleryDetail' => '圖庫詳情',
 			'galleryDetail.viewGalleryDetail' => '查看圖庫詳情',
+			'galleryDetail.zoomReset' => '重置縮放',
 			'galleryDetail.copyLink' => '複製連結地址',
 			'galleryDetail.copyImage' => '複製圖片',
 			'galleryDetail.saveAs' => '另存為',
@@ -3774,7 +6105,11 @@ extension on TranslationsZhTw {
 			'galleryDetail.relatedGalleries' => '相關圖庫',
 			'galleryDetail.authorNoOtherGalleries' => '作者暫無其他圖庫',
 			'galleryDetail.noRelatedGalleries' => '暫無相關圖庫',
+			'galleryDetail.scrollLeft' => '向左捲動',
+			'galleryDetail.scrollRight' => '向右捲動',
 			'galleryDetail.clickLeftAndRightEdgeToSwitchImage' => '點擊左右邊緣以切換圖片',
+			'galleryDetail.rotateToLandscape' => '橫螢幕全螢幕',
+			'galleryDetail.backToPortrait' => '回到直螢幕',
 			'playList.myPlayList' => '我的播放清單',
 			'playList.friendlyTips' => '友情提示',
 			'playList.dearUser' => '親愛的使用者',
@@ -3796,6 +6131,12 @@ extension on TranslationsZhTw {
 			'search.contentRating' => '內容分級',
 			'search.removeTag' => '移除標籤',
 			'search.pleaseEnterSearchContent' => '請輸入搜尋內容',
+			'search.exactMatch' => '精確匹配',
+			'search.exactMatchOnHint' => '正按整個詞精確匹配，並額外搜尋中文與日文標題。點一下改回鬆散搜尋。',
+			'search.exactMatchOffHint' => '正在鬆散匹配——iwara 會把詞拆開。點一下改成精確匹配整個詞。',
+			'search.tagExpansion' => '依標籤補搜',
+			'search.tagExpansionOnHint' => ({required Object tags}) => '同時依標籤「${tags}」及其日文、英文名搜尋——很多作品的標題裡根本沒有你搜的這個詞。',
+			'search.tagExpansionOffHint' => ({required Object tags}) => '只搜尋你輸入的原文。開啟後會同時依標籤「${tags}」及其各語言名稱搜尋。',
 			'search.searchHistory' => '搜尋歷史',
 			'search.searchSuggestion' => '搜尋建議',
 			'search.usedTimes' => '使用次數',
@@ -3825,11 +6166,19 @@ extension on TranslationsZhTw {
 			'settings.useTraditionalPaginationModeDesc' => '開啟後列表將使用傳統分頁模式，關閉則使用瀑布流模式。重新渲染頁面或重啟應用後生效',
 			'settings.showVideoProgressBottomBarWhenToolbarHidden' => '顯示底部進度條',
 			'settings.showVideoProgressBottomBarWhenToolbarHiddenDesc' => '此設定決定是否在工具列隱藏時顯示底部進度條',
-			'settings.showFullscreenUpNextHint' => '顯示「接著看」側邊提示',
-			'settings.showFullscreenUpNextHintDesc' => '全螢幕播放時在右側顯示一個小提示條，用來快速展開「接著看」列表。',
+			'settings.seekPreviewSize' => '進度預覽視窗大小',
+			'settings.seekPreviewSizeDesc' => '進度條上方那扇預覽視窗的大小。它本來就會跟著播放器大小與影片比例走，這裡只是再調大或調小一些',
+			'settings.seekPreviewSizeSmall' => '小',
+			'settings.seekPreviewSizeStandard' => '標準',
+			'settings.seekPreviewSizeLarge' => '大',
+			'settings.seekPreviewSizeStandardDesc' => '依播放器與影片自動推算出的大小',
+			'settings.showFullscreenUpNextHint' => '顯示「接著看」入口',
+			'settings.showFullscreenUpNextHintDesc' => '在播放器右緣顯示一枚把手，用來開啟影片池抽屜（來源 / 播放清單 / 稍後再看）。關掉之後就沒有其他入口了。',
 			'settings.basicSettings' => '基礎設定',
 			'settings.personalizedSettings' => '個性化設定',
 			'settings.otherSettings' => '其他設定',
+			_ => null,
+		} ?? switch (path) {
 			'settings.searchConfig' => '搜尋設定',
 			'settings.thisConfigurationDeterminesWhetherThePreviousConfigurationWillBeUsedWhenPlayingVideosAgain' => '此設定將決定您之後播放影片時是否會沿用之前的設定。',
 			'settings.playControl' => '播放控制',
@@ -3861,12 +6210,26 @@ extension on TranslationsZhTw {
 			'settings.testProxyFailedWithStatusCode' => ({required Object code}) => '代理請求失敗，狀態碼: ${code}',
 			'settings.testProxyFailedWithException' => ({required Object exception}) => '代理請求出錯: ${exception}',
 			'settings.proxyConfig' => '代理設定',
+			'settings.proxyEditor.description' => '填寫代理軟體或伺服器提供的位址和 HTTP 連接埠。',
+			'settings.proxyEditor.hostLabel' => '伺服器位址',
+			'settings.proxyEditor.portLabel' => '連接埠',
+			'settings.proxyEditor.fieldsHelp' => '位址填寫 IP 或網域，連接埠使用代理軟體的 HTTP 或混合連接埠。貼上完整位址會自動拆分，請勿填寫訂閱連結。',
+			'settings.proxyEditor.hostRequired' => '請填寫伺服器位址。',
+			'settings.proxyEditor.invalidHost' => '請填寫 IP 或網域，例如 127.0.0.1 或 proxy.example.com。',
+			'settings.proxyEditor.portRequired' => '請填寫連接埠。',
+			'settings.proxyEditor.invalidPort' => '連接埠應為 1–65535 之間的數字。',
+			'settings.proxyEditor.useSystemProxy' => ({required Object address}) => '使用 ${address}',
+			'settings.proxyEditor.saved' => '已儲存',
+			'settings.proxyEditor.testConnection' => '測試連線',
+			'settings.proxyEditor.testing' => '測試中…',
+			'settings.proxyEditor.testSuccess' => '此代理可以存取 Google。測試不會啟用代理。',
+			'settings.proxyEditor.testFailure' => '無法透過此代理存取 Google。請確認代理軟體正在執行，並檢查位址和 HTTP 連接埠。',
+			'settings.proxyEditor.enabled' => '重新啟動後使用已儲存的代理。',
+			'settings.proxyEditor.disabled' => '使用目前的網路連線。',
 			'settings.thisIsHttpProxyAddress' => '此為 HTTP 代理伺服器地址',
 			'settings.checkProxy' => '檢查代理',
 			'settings.proxyAddress' => '代理地址',
 			'settings.pleaseEnterTheUrlOfTheProxyServerForExample1270018080' => '請輸入代理伺服器的 URL，例如 127.0.0.1:8080',
-			_ => null,
-		} ?? switch (path) {
 			'settings.enableProxy' => '啟用代理',
 			'settings.left' => '左側',
 			'settings.middle' => '中間',
@@ -3901,7 +6264,6 @@ extension on TranslationsZhTw {
 			'settings.updateContent' => '更新內容',
 			'settings.releaseDate' => '發布日期',
 			'settings.ignoreThisVersion' => '忽略此版本',
-			'settings.minVersionUpdateRequired' => '目前版本過低，請盡快更新',
 			'settings.forceUpdateTip' => '此版本為強制更新，請盡快更新到最新版本',
 			'settings.viewChangelog' => '查看更新日誌',
 			'settings.alreadyLatestVersion' => '已是最新版本',
@@ -3919,25 +6281,100 @@ extension on TranslationsZhTw {
 			'settings.showUnprocessedMarkdownTextDesc' => '顯示Markdown的原始文字',
 			'settings.markdown' => 'Markdown',
 			'settings.activeBackgroundPrivacyMode' => '隱私模式',
-			'settings.activeBackgroundPrivacyModeDesc' => '禁止截圖、後台執行時隱藏畫面...',
+			'settings.activeBackgroundPrivacyModeDesc' => '禁止截圖與錄影，並在切到背景時隱藏畫面',
+			'settings.activeBackgroundPrivacyModeDescNonAndroid' => '切到背景時隱藏畫面（目前平台無法阻止截圖）',
+			'settings.activeBackgroundPrivacyModeDescScreenshotOnly' => '禁止截圖與錄影',
 			'settings.privacy' => '隱私',
+			'settings.appLock' => '應用程式鎖',
+			'settings.appLockEnabled' => '啟用應用程式鎖',
+			'settings.appLockEnabledDesc' => '開啟應用程式時需要使用 PIN 或生物辨識，並自動隱藏背景畫面',
+			'settings.appLockEnabledSummary' => '已開啟 · PIN 保護',
+			'settings.appLockDisabledSummary' => '未開啟',
+			'settings.appLockTimeout' => '離開應用程式後鎖定',
+			'settings.appLockTimeoutDesc' => '應用程式進入背景多久後需要重新驗證',
+			'settings.appLockAfterScreenOff' => '鎖定螢幕後鎖定',
+			'settings.appLockAfterScreenOffDesc' => '系統鎖定螢幕後，再次進入應用程式時需要重新驗證',
+			'settings.appLockTimeoutDisabled' => '停用',
+			'settings.appLockImmediately' => '立即',
+			'settings.appLockSeconds' => ({required Object seconds}) => '${seconds} 秒',
+			'settings.appLockMinutes' => ({required Object minutes}) => '${minutes} 分鐘',
+			'settings.appLockUseBiometrics' => '使用生物辨識',
+			'settings.appLockUseBiometricsDesc' => '使用指紋或臉部辨識解鎖',
+			'settings.appLockBiometricsUnavailable' => '此裝置沒有可用的生物辨識',
+			'settings.appLockSetPin' => '設定 PIN',
+			'settings.appLockEnterPin' => '輸入 PIN',
+			'settings.appLockConfirmPin' => '確認 PIN',
+			'settings.appLockCurrentPin' => '輸入目前 PIN',
+			'settings.appLockNewPin' => '輸入新 PIN',
+			'settings.appLockPinRequirements' => 'PIN 必須為 4–8 位數字',
+			'settings.appLockPinsDoNotMatch' => '兩次輸入的 PIN 不一致',
+			'settings.appLockInvalidPin' => 'PIN 錯誤',
+			'settings.appLockSetupFailed' => '無法安全儲存 PIN',
+			'settings.appLockDisable' => '輸入 PIN 以關閉應用程式鎖',
+			'settings.appLockChangePin' => '修改 PIN',
+			'settings.appLockNow' => '立即鎖定',
+			'settings.appLockUnlock' => '解鎖',
+			'settings.appLockLockedTitle' => '已鎖定',
+			'settings.appLockLockedDesc' => '請驗證身分以繼續使用',
+			'settings.appLockAuthenticateReason' => '驗證身分以解鎖',
+			'settings.appLockEnableBiometricsReason' => '驗證身分以啟用生物解鎖',
+			'settings.appLockBiometricFailed' => '未能完成生物驗證',
+			'settings.appLockTooManyAttempts' => ({required Object seconds}) => '嘗試次數過多，請在 ${seconds} 秒後重試',
+			'settings.appLockCredentialUnavailableTitle' => '無法讀取應用鎖憑證',
+			'settings.appLockCredentialUnavailableDesc' => '系統安全儲存暫時不可用或憑證已損毀。應用保持鎖定狀態。可以先重試；若始終失敗，可以重置應用鎖——重置會關閉應用鎖並清除已儲存的 PIN。',
+			'settings.appLockRetry' => '重試',
+			'settings.appLockReset' => '重置應用鎖',
+			'settings.appLockResetAction' => '重置',
+			'settings.appLockResetConfirmTitle' => '重置應用鎖？',
+			'settings.appLockResetConfirmDesc' => '將關閉應用鎖並清除已儲存的 PIN 與生物驗證設定。之後可以重新設定。',
+			'settings.appLockRetrySucceeded' => '已重新讀取到憑證，請輸入 PIN',
+			'settings.appLockRetryFailed' => '仍然無法讀取憑證',
 			'settings.forum' => '論壇',
 			'settings.news' => '新聞',
+			'settings.community' => '社群',
 			'settings.disableForumReplyQuote' => '停用論壇回覆引用',
 			'settings.disableForumReplyQuoteDesc' => '停用論壇回覆時攜帶被回覆樓層資訊',
 			'settings.theaterMode' => '劇院模式',
-			'settings.theaterModeDesc' => '開啟後，播放器背景會被設定為影片封面的模糊版本',
+			'settings.theaterModeDesc' => '畫面四周的黑邊會透出目前畫面的柔光，隨影片變化',
 			'settings.appLinks' => '應用連結',
 			'settings.defaultBrowser' => '預設瀏覽',
 			'settings.defaultBrowserDesc' => '請在系統設定中打開預設連結配置項，並添加iwara.tv網站連結',
 			'settings.themeMode' => '主題模式',
 			'settings.themeModeDesc' => '此配置決定應用的主題模式',
+			'settings.glassQuality' => '渲染畫質',
+			'settings.glassQualityAuto' => '自動',
+			'settings.glassQualityAutoDesc' => '依據影格耗時調整畫質，折射效果可能隨之變化',
+			'settings.glassQualityStandard' => '流暢',
+			'settings.glassQualityPremium' => '完整折射',
+			'settings.glassPreview' => '預覽',
+			'settings.glassOpacity' => '不透明度',
+			'settings.glassBlur' => '背景模糊（sigma）',
+			'settings.glassTargetNav' => '導航',
+			'settings.glassTargetMenu' => '選單',
+			'settings.glassThickness' => '透鏡厚度',
+			'settings.glassRefractiveIndex' => '折射率',
+			'settings.glassLightIntensity' => '高光強度',
+			'settings.glassSaturation' => '背景飽和度',
+			'settings.glassChromaticAberration' => '色散強度',
+			'settings.glassShadows' => '投影',
+			'settings.glassResetParameters' => '還原玻璃預設參數',
+			'settings.glassEffect' => '介面材質',
+			'settings.glassEffectDesc' => '決定全域介面材質（頂欄膠囊、選單、彈窗按鈕、底部導覽列）',
+			'settings.liquidGlassEffect' => '液態玻璃',
+			'settings.liquidGlassEffectDesc' => '可調底色、折射與模糊，保留液態互動效果',
+			'settings.plainGlassEffect' => 'Material',
+			'settings.plainGlassEffectDesc' => '標準 Material 3 介面：不透明、無模糊、無陰影，效能與續航最好',
+			'settings.glassEffectIntroTitle' => '挑一套介面材質',
+			'settings.glassEffectIntroContent' => '現在頂欄、底欄與選單用的是液態玻璃（真實的模糊與折射）。若在裝置上覺得卡頓或偏好簡潔，可以現在換成 Material（不透明、無模糊、無陰影）。',
+			'settings.glassEffectIntroHint' => '之後隨時可以在「設定 → 主題設定 → 介面材質」裡修改。',
+			'settings.glassEffectIntroDone' => '就這樣',
 			'settings.dynamicColor' => '動態顏色',
 			'settings.dynamicColorDesc' => '此配置決定應用是否使用動態顏色',
 			'settings.useDynamicColor' => '使用動態顏色',
 			'settings.useDynamicColorDesc' => '此配置決定應用是否使用動態顏色',
 			'settings.presetColors' => '預設顏色',
 			'settings.customColors' => '自訂顏色',
+			'settings.customColorsDisabledByDynamicColor' => '已開啟動態顏色，預設/自訂顏色暫不可用，請先關閉動態顏色',
 			'settings.pickColor' => '選擇顏色',
 			'settings.cancel' => '取消',
 			'settings.confirm' => '確認',
@@ -3945,12 +6382,220 @@ extension on TranslationsZhTw {
 			'settings.recordAndRestorePlaybackProgress' => '記錄和復原播放進度',
 			'settings.autoPlayVideoOnFirstEnter' => '首次進入頁面自動播放影片',
 			'settings.autoPlayVideoOnFirstEnterDesc' => '此設定決定首次進入影片頁面時是否自動開始播放影片。',
+			'settings.autoEnterFullscreen' => '自動進入全螢幕',
+			'settings.autoEnterFullscreenDesc' => '播放器在什麼時候自己進入全螢幕。私密／已刪除影片、外站影片以及子母畫面期間始終不會進入',
+			'settings.autoEnterFullscreenOff' => '關閉',
+			'settings.autoEnterFullscreenOffDesc' => '不自動進入全螢幕',
+			'settings.autoEnterFullscreenOnPlaybackStart' => '播放時再進入',
+			'settings.autoEnterFullscreenOnPlaybackStartDesc' => '播放真正開始的那一刻進入全螢幕',
+			'settings.autoEnterFullscreenOnDetailPageEnter' => '進入詳情頁便進入',
+			'settings.autoEnterFullscreenOnDetailPageEnterDesc' => '開啟影片頁面就進入全螢幕，不等播放開始',
+			'settings.autoEnterFullscreenKind' => '全螢幕類型',
+			'settings.autoEnterFullscreenKindDesc' => '自動進入哪一種全螢幕。僅桌面端',
+			'settings.autoEnterFullscreenKindSystem' => '系統全螢幕',
+			'settings.autoEnterFullscreenKindSystemDesc' => '讓視窗管理員把視窗變成全螢幕',
+			'settings.autoEnterFullscreenKindApp' => '應用全螢幕',
+			'settings.autoEnterFullscreenKindAppDesc' => '視窗大小不變，整個應用變成播放器',
+			'settings.autoEnterPipOnLeave' => '回桌面自動進小窗',
+			'settings.autoEnterPipOnLeaveDesc' => '在影片詳情頁或全螢幕播放時，回到桌面或切到別的應用會自動縮成小窗。暫停時不會；開著應用鎖或後台隱私模式時也不會',
 			'settings.signature' => '小尾巴',
 			'settings.enableSignature' => '小尾巴啟用',
 			'settings.enableSignatureDesc' => '此配置決定回覆時是否自動添加小尾巴',
 			'settings.enterSignature' => '輸入小尾巴',
 			'settings.editSignature' => '編輯小尾巴',
 			'settings.signatureContent' => '小尾巴內容',
+			'settings.signaturePreview' => '效果預覽',
+			'settings.signatureSampleBody' => '這裡是你寫的正文',
+			'settings.signatureRegenerate' => '換一句',
+			'settings.signatureNotSet' => '尚未設定',
+			'settings.signatureRuleHint' => '小尾巴會跟在正文後面，中間自動隔一條分隔線——分隔線由應用程式產生，你只需要寫下面這句話。',
+			'settings.signatureInsertVariable' => '插入變數',
+			'settings.varDate' => '日期',
+			'settings.varTime' => '時間',
+			'settings.varDatetime' => '日期時間',
+			'settings.varWeekday' => '星期',
+			'settings.varPlatform' => '平台',
+			'settings.varPick' => '隨機一句',
+			'settings.varTitle' => '標題',
+			'settings.varAuthor' => '作者',
+			'settings.varTags' => '標籤',
+			'settings.varSection' => '所在分區',
+			'settings.varReplyTo' => '回覆對象',
+			'settings.varPlaytime' => '播放進度',
+			'settings.signatureContextGroup' => '上下文變數',
+			'settings.signatureContextHint' => '值來自你發這條內容時所在的頁面：影片頁給得出標題、作者、標籤和播放進度，論壇給得出分區和樓層。右邊是示範值，填不出的那一段發出去時會自己消失。',
+			'settings.signatureContextValue' => '看頁面而定',
+			'settings.varFloor' => '樓層',
+			'settings.varDuration' => '影片長度',
+			'settings.signatureRecipesHint' => '不知道寫什麼？點一條直接用，再照著改。下面顯示的就是它發出去的樣子。',
+			'settings.recipeWatchingName' => '正在看什麼',
+			'settings.recipeWatchingTemplate' => '正在看《%title%》 · %date%',
+			'settings.recipeTimestampName' => '看到這裡',
+			'settings.recipeTimestampTemplate' => '看到 %playtime% / %duration%',
+			'settings.recipeHitokotoName' => '今日一言',
+			'settings.recipeHitokotoTemplate' => '今日一言：%hitokoto%',
+			'settings.recipeAiName' => '讓 AI 現寫',
+			'settings.recipeAiTemplate' => '%ai_hitokoto%',
+			'settings.recipeReplyName' => '回覆時報個到',
+			'settings.recipeReplyTemplate' => '回 %reply_to% · 發自 %platform%',
+			'settings.recipeMoodName' => '隨機換著說',
+			'settings.recipeMoodTemplate' => '今天心情：%pick:好|普通|不想說%',
+			'settings.signatureRecipesTitle' => '範例',
+			'settings.signatureRecipesMore' => '更多範例',
+			'settings.signatureSceneVideo' => '在影片頁',
+			'settings.signatureSceneForum' => '在論壇',
+			'settings.signatureSceneAuthor' => '在作者頁',
+			'settings.signatureSceneNone' => '沒有上下文',
+			'settings.signatureSceneFromHistory' => '示範內容取自你最近看過的那條。真正發送時用的是你當時所在的頁面。',
+			'settings.signatureSceneFromDemo' => '還沒有瀏覽記錄，先拿一條示範內容頂著。真正發送時用的是你當時所在的頁面。',
+			'settings.signatureDemoVideoTitle' => '月光下的旋轉',
+			'settings.signatureDemoAuthor' => 'Hoshino',
+			'settings.signatureDemoTags' => 'mmd 4k 60fps',
+			'settings.signatureDemoThreadTitle' => '求一個畫質設定的建議',
+			'settings.signatureDemoSection' => '綜合討論',
+			'settings.signatureDemoQuote' => '慢慢來，比較快。',
+			'settings.signatureDemoAiQuote' => '三分半那個轉身，值回票價。',
+			'settings.signatureRecipeGroupWatching' => '看影片時',
+			'settings.signatureRecipeGroupReplying' => '回覆別人時',
+			'settings.signatureRecipeGroupForum' => '逛論壇時',
+			'settings.signatureRecipeGroupDaily' => '每天換一句',
+			'settings.signatureRecipeGroupAi' => '交給 AI 寫',
+			'settings.recipeAuthorTagsName' => '作者和標籤',
+			'settings.recipeAuthorTagsTemplate' => '%author% · %tags%',
+			'settings.recipeFloorName' => '回某一樓',
+			'settings.recipeFloorTemplate' => '%floor% 樓路過 · 回 %reply_to%',
+			'settings.recipeSectionName' => '說清在哪個版塊',
+			'settings.recipeSectionTemplate' => '來自「%section%」',
+			'settings.recipeDailyName' => '日期加一言',
+			'settings.recipeDailyTemplate' => '%date% %weekday% · %hitokoto%',
+			'settings.signatureSources' => '資料來源',
+			'settings.signatureAutoTranslate' => '翻譯成我的語言',
+			'settings.signatureAutoTranslateDesc' => '一言這類資料來源目前只有中文。開著的話，取回來的句子會在送出前先翻譯一遍。',
+			'settings.signatureWizardTitle' => '接一個資料來源',
+			'settings.signatureWizardUrlTitle' => '介面網址',
+			'settings.signatureWizardUrlHint' => '填一個打開後會回傳一句話的網址。點下面的按鈕會真的請求一次，看看它回傳什麼。',
+			'settings.signatureWizardFetch' => '請求一次',
+			'settings.signatureWizardSkipTest' => '跳過，只改名稱',
+			'settings.signatureWizardPickTitle' => '挑一段內容',
+			'settings.signatureWizardPickHint' => '這是剛才那個介面回傳的東西。點中哪一條，小尾巴裡就顯示哪一條。',
+			'settings.signatureWizardPickPlainHint' => '這個介面直接回傳了一段文字，整段就是要顯示的內容。',
+			'settings.signatureWizardWholeBody' => '整段內容',
+			'settings.signatureWizardNameTitle' => '取個名稱',
+			'settings.signatureWizardNameHint' => '名稱只是方便你自己辨認。下面那個引用名稱，才是小尾巴裡用來指向它的詞。',
+			'settings.signatureWizardNext' => '下一步',
+			'settings.signatureWizardDone' => '完成',
+			'settings.signatureWizardStripHtml' => '去掉 HTML 標籤',
+			'settings.signatureWizardAdvanced' => '進階：用正規表示式擷取',
+			'settings.signatureWizardExtractHint' => '正規表示式，取第一個擷取群組',
+			'settings.signatureWizardExtractMissed' => '這條規則沒有比對到，先按原樣使用',
+			'settings.signatureWizardChooseTitle' => '挑一個',
+			'settings.signatureWizardChooseHint' => '點現成的那幾條就用上了。也可以填自己的介面網址。',
+			'settings.signatureWizardCustomSource' => '自己填介面網址',
+			'settings.signatureWizardWithOrigin' => '帶上出處',
+			'settings.signatureWizardRandomItem' => '每次隨機取一條',
+			'settings.signatureWizardSuffixTitle' => '再接一段',
+			'settings.signatureWizardSuffixNone' => '不接',
+			'settings.signatureOptFlavor' => '內容',
+			'settings.signatureOptFlavorAny' => '不限',
+			'settings.signatureOptFlavorOtaku' => '二次元',
+			'settings.signatureOptFlavorLiterary' => '文學詩詞',
+			'settings.signatureOptFlavorMeme' => '網路流行',
+			'settings.signatureOptLength' => '長度',
+			'settings.signatureOptLengthAny' => '不限',
+			'settings.signatureOptLengthShort' => '只要短句',
+			'settings.signatureRestoreDefault' => '恢復預設',
+			'settings.signatureSourceHitokoto' => '一言',
+			'settings.signatureAiSourceName' => 'AI 一言',
+			'settings.signatureEditTextHint' => '這是這則留言裡已經寫好的小尾巴——一言、日期這會兒都只是普通文字，隨便改。清空就是不要小尾巴了。',
+			'settings.signatureResolving' => ({required Object name}) => '正在產生${name}…',
+			'settings.signaturePendingValue' => '（發送時產生）',
+			'settings.signatureAiHint' => '由 AI 現寫的一句話，每則留言都是新的，用的是你設定好的 AI 供應商。點開能看到它拿得到哪些資訊，並告訴它要寫什麼。',
+			'settings.signatureAiUnavailable' => '還沒配 AI 供應商，所以它暫時不會出現在變數面板裡。',
+			'settings.signaturePromptReset' => '恢復預設',
+			'settings.signaturePromptTry' => '試一下',
+			'settings.signaturePromptEdited' => '改過',
+			'settings.signatureAiSheetTitle' => 'AI 一言怎麼寫',
+			'settings.signatureAiSeeTitle' => 'AI 看得到什麼',
+			'settings.signatureAiFactUnavailable' => '這裡給不出',
+			'settings.signatureAiFactTapHint' => '點一項就把它插進下面的要求裡。',
+			'settings.signatureAiReadReply' => '讓它讀對方的原文',
+			'settings.signatureAiReadReplyDesc' => '回覆別人時，把對方那則留言的內容也給它看。預設關閉：那是別人寫的字。',
+			'settings.signatureAiCannotSee' => ({required Object items}) => '看不到：${items}',
+			'settings.signatureAiCannotSeeDraft' => '你正在寫的內容',
+			'settings.signatureAiCannotSeeReply' => '對方的原文',
+			'settings.signatureAiCannotSeeAccount' => '你的帳號資訊',
+			'settings.signatureAiPrivacy' => '看得到的這些只會傳給你在 AI 設定裡配置的供應商。',
+			'settings.signatureAiWhatTitle' => '你想讓它寫什麼',
+			'settings.signatureAiWhatHint' => '用你自己的話寫一兩句就好。點上面的標籤能插進來，這個場合給不出的會自己消失。',
+			'settings.signatureAiWhatPreview' => ({required Object scene}) => '代入「${scene}」後',
+			'settings.signatureAiDefaultInstruction' => '用一句話接著我在看的東西隨口感慨一下，別複述標題。',
+			'settings.signatureAiFormatTitle' => '格式',
+			'settings.signatureAiFormatFixed' => '只寫一行 · 不帶引號 · 不帶署名',
+			'settings.signatureAiLength' => '長短',
+			'settings.signatureAiLengthShort' => '短 · 約 15 字',
+			'settings.signatureAiLengthMedium' => '中 · 約 30 字',
+			'settings.signatureAiLengthLong' => '長 · 約 60 字',
+			'settings.signatureAiLanguage' => '語言',
+			'settings.signatureAiLanguageUi' => '跟介面',
+			'settings.signatureAiLanguageDraft' => '跟內文',
+			'settings.signatureAiLanguageDraftHint' => '看你這則留言寫的是哪種文字就用哪種。內文本身不會傳給 AI；看不出來時跟介面。',
+			'settings.signatureAiAllowEmoji' => '允許 emoji',
+			'settings.signatureAiRecipesTitle' => '玩法',
+			'settings.signatureAiRecipesHint' => '點一張就換成它的要求，再照著改。下面那句是寫好的示例，想看真的就點「試一下」。',
+			'settings.signatureAiExample' => '示例',
+			'settings.signatureAiRecipeNeedsReply' => '要先打開上面的「讓它讀對方的原文」',
+			'settings.signatureAiTryTitle' => '試一下',
+			'settings.signatureAiTryEmpty' => ({required Object scene}) => '還沒試過。會按「${scene}」的情境寫一句。',
+			'settings.signatureAiTryNeedsProvider' => '設定好 AI 供應商之後才能試。',
+			'settings.signatureAiWireTitle' => '這次 AI 實際收到的',
+			'settings.signatureAiWireSystem' => '系統提示詞（由上面的格式產生）',
+			'settings.signatureAiWireUser' => '使用者訊息（看得到的 + 你的要求）',
+			'settings.signatureDemoReplyText' => '這次的運鏡比上一部順多了，燈光是不是也換過了？',
+			'settings.aiRecipeFeelName' => '一句看後感',
+			'settings.aiRecipeFeelInstruction' => '寫一句像剛看完《%title%》隨口冒出來的感慨，別複述標題。',
+			'settings.aiRecipeFeelExample' => '看完才發現，原來夏天也能拍得這麼安靜。',
+			'settings.aiRecipeRoastName' => '毒舌吐槽標題',
+			'settings.aiRecipeRoastInstruction' => '毒舌吐槽一下《%title%》這個標題，損一點但別真的刻薄。',
+			'settings.aiRecipeRoastExample' => '標題取得比內容本身還大膽。',
+			'settings.aiRecipePraiseName' => '彩虹屁誇作者',
+			'settings.aiRecipePraiseInstruction' => '用一句彩虹屁誇誇 %author%，誇得具體一點，別直接喊名字。',
+			'settings.aiRecipePraiseExample' => '這手速跟審美，看起來都不像地球人。',
+			'settings.aiRecipeHaikuName' => '五七五俳句',
+			'settings.aiRecipeHaikuInstruction' => '照著《%title%》寫一句五七五節奏的俳句，三段之間用「/」隔開。',
+			'settings.aiRecipeHaikuExample' => '風扇轉不停 / 螢幕的光落在臉上 / 夜又深一寸',
+			'settings.aiRecipeChuuniName' => '中二台詞',
+			'settings.aiRecipeChuuniInstruction' => '寫一句中二動漫角色會喊出來的台詞，和 %tags% 沾點邊。',
+			'settings.aiRecipeChuuniExample' => '這份熱度，我全部接下了。',
+			'settings.aiRecipeAcrosticName' => '標籤藏頭',
+			'settings.aiRecipeAcrosticInstruction' => '把 %tags% 裡的詞依序藏進句子裡，寫成一句通順的話。',
+			'settings.aiRecipeAcrosticExample' => '夢裡都是這個調調，4K 也裝不下這份心動。',
+			'settings.aiRecipeGreetName' => '按時段問候',
+			'settings.aiRecipeGreetInstruction' => '現在是 %time%，按這個時段打個招呼，再順口感慨一句。',
+			'settings.aiRecipeGreetExample' => '凌晨兩點還在刷，看來今晚又不打算睡了。',
+			'settings.aiRecipeEchoName' => '接對方的梗',
+			'settings.aiRecipeEchoInstruction' => '接住 %reply_to% 剛才說的話，順著往下補一句梗。',
+			'settings.aiRecipeEchoExample' => '你說得對，但我已經循環第三遍了。',
+			'settings.signatureVariablesGroup' => '內建變數',
+			'settings.signatureNeedsNetwork' => '需要連網',
+			'settings.signatureBuiltinSource' => '內建',
+			'settings.signatureSourceIdReserved' => '這個名稱被內建變數佔用了',
+			'settings.signatureSourcesTitle' => '自訂資料來源',
+			'settings.signatureSourcesHint' => '填一個會回傳一句話的介面網址，就能把它接進小尾巴。',
+			'settings.signatureSourcesEmpty' => '還沒有資料來源',
+			'settings.signatureAddSource' => '新增',
+			'settings.signatureEditSource' => '編輯資料來源',
+			'settings.signatureSourceName' => '名稱',
+			'settings.signatureSourceId' => '引用名稱',
+			'settings.signatureSourceIdHint' => '小尾巴裡用這個名稱引用它',
+			'settings.signatureSourceUrl' => '介面網址',
+			'settings.signatureSourcePath' => '取值路徑',
+			'settings.signatureSourcePathHint' => '留空表示整個回傳內容就是那句話；填 data.text 表示取 JSON 裡的那個欄位。',
+			'settings.signatureSourceTest' => '測試',
+			'settings.signatureSourceTestOk' => '取到了',
+			'settings.signatureSourceTestFailed' => '什麼也沒取到',
+			'settings.signatureSourceIdInvalid' => '引用名稱只能用小寫字母、數字和底線',
+			'settings.signatureSourceIdDuplicate' => '這個引用名稱已經被用了',
+			'settings.signatureSourceUrlRequired' => '請填介面網址',
 			'settings.exportConfig' => '匯出應用配置',
 			'settings.exportConfigDesc' => '將設定與歷史紀錄（瀏覽紀錄、播放進度、收藏等）匯出為文件，可用於備份或同步到其他裝置。不包含下載任務。',
 			'settings.importConfig' => '匯入應用配置',
@@ -3980,7 +6625,9 @@ extension on TranslationsZhTw {
 			'settings.fullscreenOrientationLeftLandscape' => '左側橫螢幕',
 			'settings.fullscreenOrientationRightLandscape' => '右側橫螢幕',
 			'settings.screenFit' => '畫面尺寸',
-			'settings.screenFitDesc' => '僅對當前播放器生效，不會儲存為預設設定。',
+			'settings.screenFitDesc' => '選擇視頻畫面在播放區域內的顯示方式。',
+			'settings.rememberScreenFit' => '記住畫面尺寸',
+			'settings.rememberScreenFitDesc' => '開啟後，之後開啟的視頻會沿用目前選擇。',
 			'settings.screenFitFit' => '適應',
 			'settings.screenFitFitDesc' => '保持比例完整顯示畫面',
 			'settings.screenFitStretch' => '拉伸',
@@ -3990,6 +6637,9 @@ extension on TranslationsZhTw {
 			'settings.screenFitRatioDesc' => '強制按該比例拉伸顯示，畫面可能變形',
 			'settings.jumpLink' => '跳轉連結',
 			'settings.language' => '語言',
+			'settings.languageNativeName' => '繁體中文',
+			'settings.followSystemLanguage' => '跟隨系統',
+			'settings.languageChangedMessage' => '語言切換成功，部分功能需重啟應用生效',
 			'settings.languageChanged' => '語言設定已更改，請重新啟動應用以生效。',
 			'settings.keybinding.title' => '鍵盤快捷鍵',
 			'settings.keybinding.entryLabel' => '鍵盤快捷鍵',
@@ -4005,7 +6655,15 @@ extension on TranslationsZhTw {
 			'settings.keybinding.pressNewShortcut' => '請按下新的快捷鍵…',
 			'settings.keybinding.recordingCancelHint' => '按 Esc 取消',
 			'settings.keybinding.mouseHint' => '也可綁定滑鼠側鍵（後退 / 前進）或中鍵',
+			'settings.keybinding.mouseNotSupportedInScope' => '此區域不處理滑鼠按鍵，請改用鍵盤',
+			'settings.keybinding.capabilityKeyboardOnly' => '本區域只接受鍵盤按鍵',
+			'settings.keybinding.capabilityKeyboardAndMouse' => '本區域接受鍵盤按鍵，以及滑鼠中鍵 / 側鍵',
+			'settings.keybinding.capabilityKeyboardAndMouseMobile' => '本區域接受鍵盤按鍵，以及滑鼠中鍵 / 前進鍵（後退鍵已被系統用作返回，無法綁定）',
+			'settings.keybinding.rejectMultipleButtons' => '請一次只按一個滑鼠鍵',
+			'settings.keybinding.rejectPlatformBack' => '該按鍵已被系統用作「返回」，綁定後會返回兩次',
+			'settings.keybinding.detectedLabel' => '偵測到',
 			'settings.keybinding.reservedKey' => '該按鍵為系統保留，無法綁定',
+			'settings.keybinding.reservedForGlobalBack' => ({required Object action}) => '該按鍵是「${action}」的快捷鍵，本區域保留給它，否則在這裡就退不出去了',
 			'settings.keybinding.conflictTitle' => '快捷鍵衝突',
 			'settings.keybinding.conflictMessage' => ({required Object action}) => '該組合已綁定到「${action}」，繼續將解除其原有綁定。',
 			'settings.keybinding.conflictContinue' => '仍然綁定',
@@ -4028,7 +6686,13 @@ extension on TranslationsZhTw {
 			'settings.keybinding.actionGalleryZoomIn' => '放大',
 			'settings.keybinding.actionGalleryZoomOut' => '縮小',
 			'settings.keybinding.actionGalleryResetZoom' => '重置縮放',
+			'settings.keybinding.actionGalleryPlayPause' => '播放 / 暫停',
+			'settings.keybinding.actionGallerySeekBackward' => '快退',
+			'settings.keybinding.actionGallerySeekForward' => '快進',
+			'settings.keybinding.actionGalleryToggleMute' => '靜音切換',
 			'settings.keybinding.actionPlayPause' => '播放 / 暫停',
+			_ => null,
+		} ?? switch (path) {
 			'settings.keybinding.actionSpeedUp' => '加快倍速',
 			'settings.keybinding.actionSpeedDown' => '減慢倍速',
 			'settings.keybinding.actionSeekForward' => '快進',
@@ -4062,15 +6726,13 @@ extension on TranslationsZhTw {
 			'settings.showCenterPlayPauseButtonDesc' => '顯示播放器中央的大號播放/暫停按鈕。',
 			'settings.audioVideoConfig' => '影音配置',
 			'settings.expandBuffer' => '擴大緩衝區',
-			'settings.expandBufferInfo' => '開啟後緩衝區增大，載入時間變長但播放更流暢',
+			'settings.expandBufferInfo' => '開啟後預先載入更多影片，網路不穩時較少卡頓，但會佔用更多記憶體',
 			'settings.videoSyncMode' => '影片同步模式',
 			'settings.videoSyncModeSubtitle' => '影音同步策略',
 			'settings.hardwareDecodingMode' => '硬解模式',
 			'settings.hardwareDecodingModeSubtitle' => '硬體解碼設定',
 			'settings.enableHardwareAcceleration' => '啟用硬體加速',
 			'settings.enableHardwareAccelerationInfo' => '開啟硬體加速可以提高解碼效能，但某些裝置可能不相容',
-			'settings.useOpenSLESAudioOutput' => '使用OpenSLES音訊輸出',
-			'settings.useOpenSLESAudioOutputInfo' => '使用低延遲音訊輸出，可能提高音頻效能',
 			'settings.videoSyncAudio' => '音訊同步',
 			'settings.videoSyncDisplayResample' => '顯示重採樣',
 			'settings.videoSyncDisplayResampleVdrop' => '顯示重採樣(丟幀)',
@@ -4087,7 +6749,7 @@ extension on TranslationsZhTw {
 			'settings.gallerySettings.defaultViewerQuality' => '預設清晰度',
 			'settings.gallerySettings.defaultViewerQualityDesc' => '開啟圖庫檢視器時預設顯示哪一種清晰度。',
 			'settings.blockSettings.title' => '內容封鎖',
-			'settings.blockSettings.subtitle' => '當影片或圖庫的標題命中關鍵字或正規，或來自被封鎖的使用者時，自動隱藏。所有比對都在本機完成，不會上傳。',
+			'settings.blockSettings.subtitle' => '當影片或圖庫的標題命中關鍵字或正規、帶有被封鎖的標籤，或來自被封鎖的使用者時，自動隱藏。所有比對都在本機完成，不會上傳。',
 			'settings.blockSettings.blocked' => '已封鎖',
 			'settings.blockSettings.reveal' => '顯示',
 			'settings.blockSettings.reblock' => '重新封鎖',
@@ -4096,6 +6758,7 @@ extension on TranslationsZhTw {
 			'settings.blockSettings.reasonKeyword' => ({required Object value}) => '標題包含「${value}」',
 			'settings.blockSettings.reasonRegex' => ({required Object value}) => '標題符合正規「${value}」',
 			'settings.blockSettings.reasonUser' => '來自已封鎖的使用者',
+			'settings.blockSettings.reasonTag' => ({required Object value}) => '帶有標籤「${value}」',
 			'settings.blockSettings.addRule' => '新增規則',
 			'settings.blockSettings.editRule' => '編輯規則',
 			'settings.blockSettings.deleteRule' => '刪除規則',
@@ -4103,6 +6766,7 @@ extension on TranslationsZhTw {
 			'settings.blockSettings.keyword' => '關鍵字',
 			'settings.blockSettings.regex' => '正規',
 			'settings.blockSettings.userId' => '使用者',
+			'settings.blockSettings.tag' => '標籤',
 			'settings.blockSettings.value' => '要比對的內容',
 			'settings.blockSettings.caseSensitive' => '區分大小寫',
 			'settings.blockSettings.regexHint' => '例如 預告|花絮',
@@ -4114,6 +6778,12 @@ extension on TranslationsZhTw {
 			'settings.blockSettings.blockUserConfirm' => ({required Object name}) => '確定封鎖「${name}」嗎？TA 的影片和圖庫會在清單和搜尋中被隱藏。',
 			'settings.blockSettings.userBlocked' => '已封鎖該使用者',
 			'settings.blockSettings.userUnblocked' => '已取消封鎖',
+			'settings.blockSettings.selectTags' => '選擇標籤',
+			'settings.blockSettings.tagRequired' => '請至少選擇一個標籤',
+			'settings.blockSettings.blockTag' => '本機封鎖此標籤',
+			'settings.blockSettings.unblockTag' => '取消封鎖此標籤',
+			'settings.blockSettings.tagBlocked' => '已封鎖該標籤',
+			'settings.blockSettings.tagUnblocked' => '已取消封鎖該標籤',
 			'settings.blockSettings.exportRules' => '匯出',
 			'settings.blockSettings.importRules' => '匯入',
 			'settings.blockSettings.importExport' => '匯入 / 匯出',
@@ -4133,8 +6803,8 @@ extension on TranslationsZhTw {
 			'settings.blockSettings.regexEx3Desc' => '比對以「合集」結尾的標題',
 			'settings.blockSettings.regexEx4Pattern' => '第.話',
 			'settings.blockSettings.regexEx4Desc' => '「.」代表任一個字，可比對「第1話」「第X話」',
-			'settings.blockSettings.regexEx5Pattern' => '\d{4}',
-			'settings.blockSettings.regexEx5Desc' => '「\d」是數字，{4} 表示連續 4 位，可比對年份等',
+			'settings.blockSettings.regexEx5Pattern' => '\\d{4}',
+			'settings.blockSettings.regexEx5Desc' => '「\\d」是數字，{4} 表示連續 4 位，可比對年份等',
 			'settings.blockSettings.regexEx1Sample' => '新作預告搶先看',
 			'settings.blockSettings.regexEx2Sample' => '【合集】夏日特輯',
 			'settings.blockSettings.regexEx3Sample' => '夏日泳裝合集',
@@ -4193,6 +6863,8 @@ extension on TranslationsZhTw {
 			'settings.downloadSettings.storagePermissionNotGranted' => '需要儲存權限',
 			'settings.downloadSettings.storagePermissionGrantSuccess' => '儲存權限授權成功',
 			'settings.downloadSettings.storagePermissionGrantFailedButSomeFeaturesMayBeLimited' => '儲存權限授權失敗，部分功能可能受限',
+			'settings.downloadSettings.storagePermissionRationale' => '為了把檔案下載到你選擇的位置，應用程式需要儲存權限。\n\nAndroid 11 以上需要授予「所有檔案存取權」才能寫入公共目錄；未授予時，檔案會儲存到應用程式專用目錄。',
+			'settings.downloadSettings.storagePermissionRationaleLegacy' => '為了把檔案下載到你選擇的位置，應用程式需要儲存權限。\n\n未授予時，檔案會儲存到應用程式專用目錄。',
 			'settings.downloadSettings.grantStoragePermission' => '授權儲存權限',
 			'settings.downloadSettings.customDownloadPath' => '自訂下載位置',
 			'settings.downloadSettings.customDownloadPathDescription' => '啟用後可以為下載的檔案選擇自訂儲存位置',
@@ -4224,6 +6896,8 @@ extension on TranslationsZhTw {
 			'settings.downloadSettings.warningPublicDirectory' => '警告：選擇的是公共目錄，可能無法存取。建議選擇應用程式專用目錄。',
 			'settings.downloadSettings.downloadPathUpdated' => '下載路徑已更新',
 			'settings.downloadSettings.selectPathFailed' => '選擇路徑失敗',
+			'settings.downloadSettings.pickerAlreadyActive' => '目錄選擇器已在執行',
+			'settings.downloadSettings.unsupportedStorageVolume' => '不支援的儲存位置，請選擇裝置儲存空間或 SD 卡中的目錄',
 			'settings.downloadSettings.recommendedPathSet' => '已設定為推薦路徑',
 			'settings.downloadSettings.setRecommendedPathFailed' => '設定推薦路徑失敗',
 			'settings.downloadSettings.templateResetToDefault' => '已重設為預設範本',
@@ -4233,6 +6907,8 @@ extension on TranslationsZhTw {
 			'settings.downloadSettings.testDownloadPathAndPermissions' => '測試下載路徑和權限配置是否正常運作',
 			'settings.downloadSettings.testResults' => '測試結果',
 			'settings.downloadSettings.testCompleted' => '測試完成',
+			'settings.downloadSettings.testMultisegmentDomain' => '值域檢查（多段 / 超段 / 逃逸形狀）',
+			'settings.downloadSettings.testMultisegmentPaths' => '多段結構渲染（issue #126）',
 			'settings.downloadSettings.testPassed' => '項透過',
 			'settings.downloadSettings.testFailed' => '測試失敗',
 			'settings.downloadSettings.testStoragePermissionCheck' => '儲存權限檢查',
@@ -4305,6 +6981,8 @@ extension on TranslationsZhTw {
 			'settings.downloadSettings.downloadPathSetTo' => '下載路徑已設定為',
 			'settings.downloadSettings.setPathFailed' => '設定路徑失敗',
 			'settings.downloadSettings.variableTitle' => '標題',
+			'settings.downloadSettings.variableTitletext' => '純文字標題（過濾特殊符號，適用於外置儲存）',
+			'settings.downloadSettings.variableAuthorcache' => '作者首見名（作者改名不漂移）',
 			'settings.downloadSettings.variableAuthor' => '作者名稱',
 			'settings.downloadSettings.variableUsername' => '作者使用者名稱',
 			'settings.downloadSettings.variableQuality' => '影片品質',
@@ -4319,6 +6997,53 @@ extension on TranslationsZhTw {
 			'settings.downloadSettings.suchAsTitleQuality' => '例如: %title_%quality',
 			'settings.downloadSettings.suchAsTitleId' => '例如: %title_%id',
 			'settings.downloadSettings.suchAsTitleFilename' => '例如: %title_%filename',
+			'settings.downloadSettings.structureSection' => '儲存結構與命名',
+			'settings.downloadSettings.structureSectionDescription' => '下載的檔案會依照下方所選方式自動歸入子資料夾。只影響之後的新下載，已下載的不會動。',
+			'settings.downloadSettings.structureNoticeTitle' => '新功能：可按作者自動歸檔',
+			'settings.downloadSettings.structureNoticeBody' => '在下方選擇即可 · 只影響新下載的檔案，已下載的不會動。',
+			'settings.downloadSettings.presetFlat' => '平鋪',
+			'settings.downloadSettings.presetFlatDesc' => '全部檔案直接放在下載根目錄',
+			'settings.downloadSettings.presetAuthor' => '按作者',
+			'settings.downloadSettings.presetAuthorBadge' => '推薦',
+			'settings.downloadSettings.presetAuthorDesc' => '每位作者一個資料夾 · 改名不漂移',
+			'settings.downloadSettings.presetDate' => '按日期',
+			'settings.downloadSettings.presetDateDesc' => '按下載日期歸檔',
+			'settings.downloadSettings.presetCustomActive' => '目前生效',
+			'settings.downloadSettings.structurePreviewLabel' => '效果預覽',
+			'settings.downloadSettings.structurePreviewNote' => '彩色段＝組織層級，隨所選方式即時變化。',
+			'settings.downloadSettings.pathTooLongWarning' => '相對路徑超過 200 字元，部分裝置可能無法儲存',
+			'settings.downloadSettings.pathTemplateEditorEntry' => '自訂路徑範本',
+			'settings.downloadSettings.pathTemplateEditorEntryDesc' => '自己決定資料夾怎麼分',
+			'settings.downloadSettings.pathTemplateEditor.title' => '路徑範本',
+			'settings.downloadSettings.pathTemplateEditor.subtitle' => '給下載的檔案自動分資料夾',
+			'settings.downloadSettings.pathTemplateEditor.tabVideo' => '影片',
+			'settings.downloadSettings.pathTemplateEditor.tabGallery' => '圖庫',
+			'settings.downloadSettings.pathTemplateEditor.tabImage' => '單張圖片',
+			'settings.downloadSettings.pathTemplateEditor.previewLabel' => '預覽 · 清洗後的真實落盤結果',
+			'settings.downloadSettings.pathTemplateEditor.galleryPreviewLabel' => '預覽 · 圖庫範本＝資料夾名（內部圖片按 ID 命名）',
+			'settings.downloadSettings.pathTemplateEditor.addFolder' => '新增一層資料夾',
+			'settings.downloadSettings.pathTemplateEditor.folderCapReached' => '已達資料夾層數上限',
+			'settings.downloadSettings.pathTemplateEditor.folderSegmentHint' => '%authorcache、變數或固定文字',
+			'settings.downloadSettings.pathTemplateEditor.fileSegmentHint' => '如 %title_%quality',
+			'settings.downloadSettings.pathTemplateEditor.videoCapNote' => ({required Object max}) => '副檔名（.mp4）會自動加上 · 段內輸入 / 自動拆為兩層 · 最多 ${max} 層資料夾',
+			'settings.downloadSettings.pathTemplateEditor.imageCapNote' => ({required Object max}) => '原副檔名會自動加上 · 段內輸入 / 自動拆為兩層 · 最多 ${max} 層資料夾',
+			'settings.downloadSettings.pathTemplateEditor.galleryCapNote' => ({required Object max}) => '圖庫範本全部為資料夾段，最多 ${max} 層 · 內部圖片沿用 圖片ID.副檔名',
+			'settings.downloadSettings.pathTemplateEditor.trayHint' => '點按插入到目前焦點段 · 長按查看說明',
+			'settings.downloadSettings.pathTemplateEditor.emptySegment' => '空段',
+			'settings.downloadSettings.pathTemplateEditor.emptySegmentSaveBlocked' => '無法儲存：存在空段，請刪除或填入內容',
+			'settings.downloadSettings.pathTemplateEditor.tooManySegmentsSaveBlocked' => '無法儲存：路徑段數超過上限（最多 4 段），請合併或刪減',
+			'settings.downloadSettings.pathTemplateEditor.templateInvalidSaveBlocked' => '無法儲存：範本含非法字元或格式無效',
+			'settings.downloadSettings.pathTemplateEditor.variableInserted' => '變數已插入',
+			'settings.downloadSettings.pathTemplateEditor.savedToast' => '已儲存 · 只影響之後的新下載',
+			'settings.downloadSettings.pathTemplateEditor.trayCategoryContent' => '內容',
+			'settings.downloadSettings.pathTemplateEditor.trayCategoryAuthor' => '作者',
+			'settings.downloadSettings.pathTemplateEditor.trayCategoryTime' => '時間',
+			'settings.downloadSettings.pathTemplateEditor.chipTitletext' => '純文字標題',
+			'settings.downloadSettings.pathTemplateEditor.chipAuthorcache' => '作者名·固定',
+			'settings.downloadSettings.pathTemplateEditor.chipDate' => '日期',
+			'settings.downloadSettings.pathTemplateEditor.chipTime' => '時間',
+			'settings.downloadSettings.pathTemplateEditor.chipDatetime' => '日期時間',
+			'settings.downloadSettings.pathTemplateEditor.chipCount' => '序號',
 			'favoriteTags.title' => '收藏標籤',
 			'favoriteTags.emptyIwara' => '還沒有收藏的 Iwara 標籤',
 			'favoriteTags.emptyOreno3d' => '還沒有收藏',
@@ -4326,7 +7051,7 @@ extension on TranslationsZhTw {
 			'favoriteTags.quickPickHint' => '收藏的項目會出現在搜尋的快速選擇中。',
 			'favoriteTags.pickerTitle' => '選擇 Oreno3D',
 			'favoriteTags.searchHint' => '按名稱或原文搜尋',
-			'favoriteTags.worksCount' => ({required Object count}) => '${count} 作品',
+			'favoriteTags.worksCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '${n} 作品', other: '${n} 作品', ), 
 			'favoriteTags.browseEntry' => '瀏覽 原作 / 角色 / 標籤',
 			'favoriteTags.favoritesSection' => '收藏',
 			'favoriteTags.addFavorite' => '新增',
@@ -4379,10 +7104,11 @@ extension on TranslationsZhTw {
 			'firstTimeSetup.theme.subtitle' => '選擇您喜歡的介面主題',
 			'firstTimeSetup.theme.description' => '個人化您的視覺體驗',
 			'firstTimeSetup.player.title' => '播放器設定',
-			_ => null,
-		} ?? switch (path) {
 			'firstTimeSetup.player.subtitle' => '配置播放控制偏好',
 			'firstTimeSetup.player.description' => '您可以在此快速設定常用的播放體驗',
+			'firstTimeSetup.spatial.title' => '空間播放',
+			'firstTimeSetup.spatial.subtitle' => '頭戴裝置上的播放與瀏覽',
+			'firstTimeSetup.spatial.description' => '在頭戴裝置上，影片與圖庫都會放到空間中呈現，而不是畫在這塊懸浮面板上',
 			'firstTimeSetup.completion.title' => '完成設定',
 			'firstTimeSetup.completion.subtitle' => '即將開始您的精彩旅程',
 			'firstTimeSetup.completion.description' => '請閱讀並同意相關協議',
@@ -4391,6 +7117,9 @@ extension on TranslationsZhTw {
 			'firstTimeSetup.completion.checkboxTitle' => '我已閱讀並同意使用者協議與社群規則',
 			'firstTimeSetup.completion.checkboxSubtitle' => '不同意將無法使用本應用',
 			'firstTimeSetup.common.settingsChangeableTip' => '這些設定可在應用設定中隨時修改',
+			'firstTimeSetup.common.previousStep' => '上一步',
+			'firstTimeSetup.common.nextStep' => '下一步',
+			'firstTimeSetup.common.finishSetup' => '完成設定',
 			'firstTimeSetup.common.agreeAgreementSnackbar' => '請先同意使用者協議與社群規則',
 			'proxyHelper.systemProxyDetected' => '檢測到系統代理',
 			'proxyHelper.copied' => '已複製',
@@ -4420,11 +7149,21 @@ extension on TranslationsZhTw {
 			'subscriptions.noSubscribedUsers' => '尚無已訂閱使用者',
 			'subscriptions.showAllSubscribedUsersContent' => '顯示所有已訂閱使用者的內容',
 			'videoDetail.pipMode' => '畫中畫模式',
+			'videoDetail.pipUnsupported' => '裝置不支援畫中畫',
+			'videoDetail.pipEnterFailed' => '進入畫中畫失敗',
+			'videoDetail.pipEnterOnLeaveHint' => '系統暫時沒讓小窗彈出，回到桌面即可進入小窗',
 			'videoDetail.resumeFromLastPosition' => ({required Object position}) => '從上次播放位置繼續播放: ${position}',
+			'videoDetail.resumedFromHistoryTip' => ({required Object position}) => '已從 ${position} 繼續播放',
+			'videoDetail.restartFromBeginning' => '從頭播放',
+			'videoDetail.dismissResumeTip' => '知道了',
 			'videoDetail.localInfo.videoInfo' => '影片資訊',
 			'videoDetail.localInfo.currentQuality' => '目前清晰度',
 			'videoDetail.localInfo.duration' => '時長',
 			'videoDetail.localInfo.resolution' => '解析度',
+			'videoDetail.localInfo.frameRate' => '影格率',
+			'videoDetail.localInfo.frameRateValue' => ({required Object fps}) => '${fps} 幀/秒',
+			'videoDetail.localInfo.frameRateInterpolated' => ({required Object fps, required Object from}) => '${fps} 幀/秒（補幀版，原片 ${from} 幀/秒）',
+			'videoDetail.localInfo.frameRateHasInterpolated' => ({required Object fps, required Object to}) => '${fps} 幀/秒（原片，已有 ${to} 幀/秒補幀版）',
 			'videoDetail.localInfo.fileInfo' => '檔案資訊',
 			'videoDetail.localInfo.fileName' => '檔案名稱',
 			'videoDetail.localInfo.fileSize' => '檔案大小',
@@ -4438,6 +7177,9 @@ extension on TranslationsZhTw {
 			'videoDetail.thisIsAPrivateVideo' => '這是私密影片',
 			'videoDetail.getVideoInfoFailed' => '取得影片資訊失敗，請稍後再試',
 			'videoDetail.noVideoSourceFound' => '未找到對應的影片來源',
+			'videoDetail.sourceFileMissingOnServer' => '影片檔案在 Iwara 伺服器上不存在（HTTP 404），網頁端同樣無法播放。可能是伺服器故障，請稍後再試。',
+			'videoDetail.qualityFileMissingOnServer' => ({required Object quality}) => '「${quality}」這一檔的影片檔案在伺服器上不存在（HTTP 404），可以在畫質選單裡換一檔。',
+			'videoDetail.playbackRetryExhausted' => '影片連續多次無法開啟，已停止自動重試。可以稍後點重試。',
 			'videoDetail.tagCopiedToClipboard' => ({required Object tagId}) => '標籤 "${tagId}" 已複製到剪貼簿',
 			'videoDetail.errorLoadingVideo' => '載入影片時出錯',
 			'videoDetail.play' => '播放',
@@ -4457,11 +7199,14 @@ extension on TranslationsZhTw {
 			'videoDetail.volume' => '音量',
 			'videoDetail.volumeMuted' => '音量已靜音',
 			'videoDetail.restoreDefaultZoom' => '還原',
+			'videoDetail.gestureGuide.sampleVideo' => '範例影片',
 			'videoDetail.gestureGuide.title' => '手勢與互動指引',
 			'videoDetail.gestureGuide.viewGuide' => '檢視手勢與互動指引',
 			'videoDetail.gestureGuide.firstTimeIntro' => '花幾秒了解播放器手勢，之後可隨時在播放器設定裡再次檢視。',
 			'videoDetail.gestureGuide.startWatching' => '知道了，開始觀看',
 			'videoDetail.gestureGuide.basicTitle' => '基礎操作',
+			_ => null,
+		} ?? switch (path) {
 			'videoDetail.gestureGuide.zoomTitle' => '縮放 / 旋轉 / 平移',
 			'videoDetail.gestureGuide.restoreTip' => '點擊右下角「還原」按鈕可復位縮放、旋轉與位置。',
 			'videoDetail.gestureGuide.mTap' => '單擊：顯示 / 隱藏控制列',
@@ -4478,6 +7223,79 @@ extension on TranslationsZhTw {
 			'videoDetail.gestureGuide.dTrackpadRotate' => '觸控板旋轉：旋轉畫面',
 			'videoDetail.gestureGuide.dCtrlWheel' => 'Ctrl + 滾輪：以游標為中心縮放',
 			'videoDetail.gestureGuide.dShiftWheel' => 'Shift + 滾輪：以游標為中心旋轉',
+			'videoDetail.gestureGuide.quest.title' => '熟悉你的 Quest 操作',
+			'videoDetail.gestureGuide.quest.intro' => '看看控制器上的哪個鍵會做什麼，再回到你的空間裡試一試。',
+			'videoDetail.gestureGuide.quest.videoTab' => '空間影片',
+			'videoDetail.gestureGuide.quest.galleryTab' => '空間圖庫',
+			'videoDetail.gestureGuide.quest.scopeNote' => '適用於 Quest 空間中的幕布與視窗。可隨時從播放器設定重新開啟。',
+			'videoDetail.gestureGuide.quest.catalog' => '選擇一個操作',
+			'videoDetail.gestureGuide.quest.lessonCount' => ({required Object current, required Object total}) => '${current} / ${total}',
+			'videoDetail.gestureGuide.quest.previous' => '上一個',
+			'videoDetail.gestureGuide.quest.next' => '下一個操作',
+			'videoDetail.gestureGuide.quest.replay' => '重播示範',
+			'videoDetail.gestureGuide.quest.pauseDemo' => '暫停示範',
+			'videoDetail.gestureGuide.quest.resumeDemo' => '繼續示範',
+			'videoDetail.gestureGuide.quest.looping' => '操作示範',
+			'videoDetail.gestureGuide.quest.still' => '靜態示意',
+			'videoDetail.gestureGuide.quest.done' => '知道了，繼續',
+			'videoDetail.gestureGuide.quest.leftController' => '左手',
+			'videoDetail.gestureGuide.quest.rightController' => '右手',
+			'videoDetail.gestureGuide.quest.trigger' => '食指扳機',
+			'videoDetail.gestureGuide.quest.grip' => '側握鍵',
+			'videoDetail.gestureGuide.quest.bothGrips' => '雙手側握鍵',
+			'videoDetail.gestureGuide.quest.stick' => '搖桿',
+			'videoDetail.gestureGuide.quest.handTracking' => '手勢追蹤',
+			'videoDetail.gestureGuide.quest.ready' => '準備',
+			'videoDetail.gestureGuide.quest.press' => '按下',
+			'videoDetail.gestureGuide.quest.hold' => '保持',
+			'videoDetail.gestureGuide.quest.release' => '放開',
+			'videoDetail.gestureGuide.quest.result' => '查看效果',
+			'videoDetail.gestureGuide.quest.pinch' => '捏合',
+			'videoDetail.gestureGuide.quest.selectTitle' => '用射線點選',
+			'videoDetail.gestureGuide.quest.selectBody' => '將射線對準按鈕，輕扣並放開食指扳機即可選擇。控制面板上的播放、設定和滑桿都可以這樣操作。',
+			'videoDetail.gestureGuide.quest.selectHint' => '食指扳機在圓盤背面；控制器內側的側握鍵用於抓取視窗。',
+			'videoDetail.gestureGuide.quest.panelTitle' => '喚出或收起面板',
+			'videoDetail.gestureGuide.quest.panelBody' => '將射線移到控制面板外，輕扣並放開食指扳機，切換面板的顯示狀態。用手時，在面板外輕捏一下也可以。',
+			'videoDetail.gestureGuide.quest.panelHint' => '短按後放開即可。按住拖動是在操作畫面或視窗，不會切換面板。',
+			'videoDetail.gestureGuide.quest.playTitle' => '播放與暫停',
+			'videoDetail.gestureGuide.quest.playBody' => '射線離開控制面板後，按右手 A 或左手 X，切換影片播放與暫停。也可以直接點控制面板上的播放按鈕。',
+			'videoDetail.gestureGuide.quest.playHint' => '這是預設快捷鍵，可在空間播放器設定中關閉。射線停在面板上時，按鍵優先操作面板。',
+			'videoDetail.gestureGuide.quest.seekTitle' => '用搖桿調整進度',
+			'videoDetail.gestureGuide.quest.seekBody' => '任一搖桿向左或向右輕撥一次，後退或快進 5 秒。持續推住會逐漸加速，預覽目標時間，放開搖桿後才跳轉。',
+			'videoDetail.gestureGuide.quest.seekHint' => '操作這隻搖桿時，讓它的射線離開控制面板；指向面板時搖桿會捲動面板。',
+			'videoDetail.gestureGuide.quest.browseTitle' => '用搖桿翻閱圖庫',
+			'videoDetail.gestureGuide.quest.browseBody' => '任一搖桿向左或向右撥動，查看上一項或下一項，按住可連續翻閱。也可以用射線點選膠片列中的縮圖。',
+			'videoDetail.gestureGuide.quest.browseHint' => '圖庫中的影片也按「項」翻閱。射線指向控制面板時，搖桿用於捲動面板。',
+			'videoDetail.gestureGuide.quest.swipeTitle' => '按住畫面，橫拖翻頁',
+			'videoDetail.gestureGuide.quest.swipeBody' => '對準大圖，按住食指扳機向左拖動，出現翻頁提示後放開，進入下一項；向右拖則返回上一項。捏合拖動也可以。',
+			'videoDetail.gestureGuide.quest.swipeHint' => '圖片在 1× 時才能橫拖翻頁，圖庫裡的影片也支援。拖動時舞台保持原位，放開才換圖。',
+			'videoDetail.gestureGuide.quest.zoomTitle' => '放大圖片細節',
+			'videoDetail.gestureGuide.quest.zoomBody' => '對準圖片中想看的位置，按住食指扳機，再向上推搖桿放大，向下推縮小。縮放以射線按下的位置為中心。',
+			'videoDetail.gestureGuide.quest.zoomHint' => '只放大圖片內容，視窗大小不變。未按住圖片時，搖桿上下調整的是觀看距離。',
+			'videoDetail.gestureGuide.quest.panTitle' => '移動細節與還原',
+			'videoDetail.gestureGuide.quest.panBody' => '圖片放大後，按住食指扳機拖動可查看其他部分。連按兩下圖片可在 2.5× 放大和還原之間切換，手勢追蹤下也可快速捏合兩次。',
+			'videoDetail.gestureGuide.quest.panHint' => '放大狀態下，拖動用於平移；還原到 1× 後，橫拖才會翻頁。',
+			'videoDetail.gestureGuide.quest.slideshowTitle' => '自動播放圖庫',
+			'videoDetail.gestureGuide.quest.slideshowBody' => '看圖片時，按 A / X 開始或暫停幻燈片；在控制面板中選擇 3、5、10 或 20 秒的間隔，也可切換標準畫質或原圖。',
+			'videoDetail.gestureGuide.quest.slideshowHint' => '遇到圖庫中的影片時，A / X 控制這段影片的播放與暫停。快捷鍵需在設定中保持開啟。',
+			'videoDetail.gestureGuide.quest.moveTitle' => '抓起並移動幕布',
+			'videoDetail.gestureGuide.quest.moveBody' => '按住控制器內側的側握鍵，移動控制器，把幕布放到舒服的位置，再放開。觀看時不必瞄準幕布即可抓起它。',
+			'videoDetail.gestureGuide.quest.moveHint' => '瞄準應用視窗或控制面板時，會優先抓取那塊視窗。全景影片用抓握調整朝向。',
+			'videoDetail.gestureGuide.quest.scaleTitle' => '雙手改變幕布大小',
+			'videoDetail.gestureGuide.quest.scaleBody' => '同時按住兩隻控制器的側握鍵，雙手拉開放大，靠攏縮小。手勢追蹤時，也可雙手同時捏住後拉開或靠攏。',
+			'videoDetail.gestureGuide.quest.scaleHint' => '適用於平面或弧形幕布，圖庫舞台也支援。讓射線離開控制面板；這會改變整塊幕布的大小。',
+			'videoDetail.gestureGuide.quest.distanceTitle' => '調整觀看距離',
+			'videoDetail.gestureGuide.quest.distanceBody' => '搖桿向上推遠，向下拉近。抓著某塊視窗時，搖桿上下會調整那塊視窗的距離。音量請在控制面板中調整。',
+			'videoDetail.gestureGuide.quest.distanceHint' => '射線要離開控制面板。圖庫中按住圖片再推搖桿會改為縮放細節；全景影片調整的是觀看視野。',
+			'videoDetail.gestureGuide.quest.resizeTitle' => '拖動窗邊與窗角',
+			'videoDetail.gestureGuide.quest.resizeBody' => '射線靠近窗邊時會亮起邊框。對準邊緣，按住扳機或捏合可移動視窗；對準角落，按住拖動可改變大小。',
+			'videoDetail.gestureGuide.quest.resizeHint' => '應用視窗、控制面板和幕布使用同一套操作。應用視窗可調整寬高，幕布保持畫面比例。',
+			'videoDetail.gestureGuide.quest.navigationTitle' => '返回與空間設定',
+			'videoDetail.gestureGuide.quest.navigationBody' => 'B / Y 每次返回一層：先關閉浮層或返回面板首頁，再收起面板，最後回到應用。左手 Menu 鍵可直接喚出空間設定。',
+			'videoDetail.gestureGuide.quest.navigationHint' => '右手 Meta 鍵由系統處理。使用系統重新置中可把視線前方設為中心，保留幕布大小和距離。',
+			'videoDetail.gestureGuide.quest.handsTitle' => '放下控制器，用手操作',
+			'videoDetail.gestureGuide.quest.handsBody' => '開啟手勢追蹤後，用系統射線瞄準按鈕，食指與拇指捏合並放開即可選擇。播放、進度和圖庫翻頁都可透過控制面板操作。',
+			'videoDetail.gestureGuide.quest.handsHint' => '輕捏面板外可切換面板顯隱；捏住窗邊可移動，捏住窗角可縮放，雙手捏住拉開可放大幕布。',
 			'videoDetail.home' => '首頁',
 			'videoDetail.videoPlayer' => '影片播放器',
 			'videoDetail.videoPlayerInfo' => '播放器資訊',
@@ -4517,7 +7335,7 @@ extension on TranslationsZhTw {
 			'videoDetail.skeleton.fetchingVideoSources' => '取得影片來源中...',
 			'videoDetail.skeleton.loadingVideo' => '正在載入影片...',
 			'videoDetail.skeleton.applyingSolution' => '正在應用此解析度...',
-			'videoDetail.skeleton.addingListeners' => '正在添加監聽器...',
+			'videoDetail.skeleton.addingListeners' => '正在連接影片伺服器...',
 			'videoDetail.skeleton.successFecthVideoDurationInfo' => '成功獲取影片資源，開始載入影片...',
 			'videoDetail.skeleton.successFecthVideoHeightInfo' => '載入完成',
 			'videoDetail.cast.dlnaCast' => '投影',
@@ -4551,6 +7369,22 @@ extension on TranslationsZhTw {
 			'videoDetail.cast.dlnaCastSheet.connectedTo' => ({required Object deviceName}) => '已連接到: ${deviceName}',
 			'videoDetail.cast.dlnaCastSheet.notConnected' => '未連接裝置',
 			'videoDetail.cast.dlnaCastSheet.stopCasting' => '停止投影',
+			'videoDetail.cast.dlnaCastSheet.searchFinished' => ({required Object count}) => '搜尋完成，找到 ${count} 台裝置',
+			'videoDetail.cast.dlnaCastSheet.protocolDlna' => 'DLNA',
+			'videoDetail.cast.dlnaCastSheet.protocolGoogleCast' => 'Google Cast',
+			'videoDetail.cast.dlnaCastSheet.addByIp' => '手動新增',
+			'videoDetail.cast.dlnaCastSheet.addByIpTitle' => '手動新增裝置',
+			'videoDetail.cast.dlnaCastSheet.addByIpDesc' => '輸入電視或機上盒的 IP 位址。通常可在電視的「設定 → 網路 → 網路狀態」中找到。',
+			'videoDetail.cast.dlnaCastSheet.addByIpHint' => '例如 192.168.1.20',
+			'videoDetail.cast.dlnaCastSheet.addByIpAction' => '尋找',
+			'videoDetail.cast.dlnaCastSheet.addByIpInvalid' => '位址格式不正確，請輸入類似 192.168.1.20 的 IPv4 位址',
+			'videoDetail.cast.dlnaCastSheet.addByIpNotFound' => ({required Object host}) => '在 ${host} 上找不到投放裝置',
+			'videoDetail.cast.dlnaCastSheet.troubleshootTitle' => '找不到你的裝置？',
+			'videoDetail.cast.dlnaCastSheet.troubleshoot' => '· 手機（電腦）和電視要連同一個 Wi-Fi；訪客網路、路由器開啟「AP 隔離」都會搜不到\n· 開著 VPN／代理軟體時可能搜不到，請先關閉再試\n· 支援 DLNA 和 Google Cast（Chromecast）；不支援 Apple TV（AirPlay）與部分品牌的私有投放協定，電視需開啟 DLNA／多螢幕互動功能\n· 仍然沒有？點「手動新增」輸入電視的 IP',
+			'videoDetail.cast.dlnaCastSheet.failure.unreachable' => '連不上裝置，請確認在同一個 Wi-Fi，並暫時關閉 VPN',
+			'videoDetail.cast.dlnaCastSheet.failure.timeout' => '裝置沒有回應',
+			'videoDetail.cast.dlnaCastSheet.failure.mediaRejected' => '裝置無法播放這部影片（格式不支援或網址無法開啟）',
+			'videoDetail.cast.dlnaCastSheet.failure.deviceRejected' => '裝置拒絕了投放指令',
 			'videoDetail.likeAvatars.dialogTitle' => '誰悄悄地喜歡',
 			'videoDetail.likeAvatars.dialogDescription' => '好奇他們是誰？來翻翻這本「按讚相簿」吧～',
 			'videoDetail.likeAvatars.closeTooltip' => '關閉',
@@ -4590,7 +7424,6 @@ extension on TranslationsZhTw {
 			'markdown.iwaraSpecialMarkdownSyntax' => 'Iwara 專用語法',
 			'markdown.internalLink' => '站內連結',
 			'markdown.supportAutoConvertLinkBelow' => '支援自動轉換以下類型的連結：',
-			'markdown.convertLinkExample' => '🎬 影片連結\n🖼️ 圖片連結\n👤 使用者連結\n📌 論壇連結\n🎵 播放列錶連結\n💬 帖子連結',
 			'markdown.mentionUser' => '提及使用者',
 			'markdown.mentionUserDescription' => '輸入@後跟使用者名稱，將自動轉換為使用者連結',
 			'markdown.markdownBasicSyntax' => 'Markdown 基本語法',
@@ -4616,6 +7449,9 @@ extension on TranslationsZhTw {
 			'markdown.separatorDescription' => '使用三個或更多 - 號建立分隔線',
 			'markdown.separatorSyntax' => '---',
 			'markdown.syntax' => '語法',
+			'forum.attachQuote' => '攜帶引用',
+			'forum.replyToFloor' => ({required Object floor, required Object username}) => '回覆 #${floor} @${username}',
+			'forum.removeQuote' => '移除引用',
 			'forum.recent' => '最近',
 			'forum.category' => '分類',
 			'forum.lastReply' => '最終回覆',
@@ -4680,6 +7516,8 @@ extension on TranslationsZhTw {
 			'forum.leafDescriptions.other' => '其他未分類的內容',
 			'forum.reply' => '回覆',
 			'forum.pendingReview' => '審核中',
+			'forum.floorNotFound' => '該樓層不存在或已被刪除',
+			'forum.floorNotLoadedYet' => '該樓層在更早的位置，繼續向上載入後才能跳轉',
 			'forum.editedAt' => '編輯時間',
 			'forum.copySuccess' => '已複製到剪貼簿',
 			'forum.copySuccessForMessage' => ({required Object str}) => '已複製到剪貼簿: ${str}',
@@ -4693,7 +7531,6 @@ extension on TranslationsZhTw {
 			'notifications.notifications' => '通知',
 			'notifications.profile' => '個人首頁',
 			'notifications.postedNewComment' => '發表了評論',
-			'notifications.notifiedOn' => '在您的個人首頁上發表了評論',
 			'notifications.inYour' => '在您的',
 			'notifications.video' => '影片',
 			'notifications.repliedYourVideoComment' => '回覆了您的影片評論',
@@ -4703,11 +7540,9 @@ extension on TranslationsZhTw {
 			'notifications.markAllAsRead' => '全部標記已讀',
 			'notifications.markAllAsReadSuccess' => '所有通知已標記為已讀',
 			'notifications.markAllAsReadFailed' => '全部標記已讀失敗',
-			'notifications.markAllAsReadFailedWithException' => ({required Object exception}) => '全部標記已讀失敗: ${exception}',
 			'notifications.markSelectedAsRead' => '標記已讀',
 			'notifications.markSelectedAsReadSuccess' => '已標記為已讀',
 			'notifications.markSelectedAsReadFailed' => '標記已讀失敗',
-			'notifications.markSelectedAsReadFailedWithException' => ({required Object exception}) => '標記已讀失敗: ${exception}',
 			'notifications.markAsRead' => '標記已讀',
 			'notifications.markAsReadSuccess' => '已標記為已讀',
 			'notifications.markAsReadFailed' => '標記已讀失敗',
@@ -4734,6 +7569,8 @@ extension on TranslationsZhTw {
 			'notifications.kApprovedPost' => '投稿已審核',
 			'notifications.kApprovedForumPost' => '論壇發言審核透過',
 			'notifications.kRejectedContent' => '內容審核被拒絕',
+			'notifications.kWarning' => '收到站點警告',
+			'notifications.kWarningHint' => '站方對你的帳號發出了警告，請留意社群規範。詳情請在網頁端查看。',
 			'notifications.kUnknownType' => '未知通知類型',
 			'conversation.errors.pleaseSelectAUser' => '請選擇一個使用者',
 			'conversation.errors.pleaseEnterATitle' => '請輸入標題',
@@ -4754,6 +7591,7 @@ extension on TranslationsZhTw {
 			'conversation.deleteThisMessage' => '刪除此消息',
 			'conversation.deleteThisMessageSubtitle' => '此操作不可復原',
 			'conversation.writeMessageHere' => '在此處輸入消息',
+			'conversation.lastMessageFromMe' => '我：',
 			'conversation.sendMessage' => '發送消息',
 			'splash.errors.initializationFailed' => '初始化失敗，請重啟應用',
 			'splash.preparing' => '準備中...',
@@ -4809,6 +7647,10 @@ extension on TranslationsZhTw {
 			'download.errors.deleteTaskError' => '任務刪除失敗',
 			'download.errors.taskNotFound' => '任務未找到',
 			'download.errors.canNotRefreshVideoTask' => '無法重新整理影片任務',
+			'download.errors.videoRemovedCanNotRefresh' => '影片已被刪除或不存在，無法重新取得下載連結',
+			'download.errors.videoInaccessibleCanNotRefresh' => '影片無法存取，可能已設為私密或需要重新登入',
+			'download.errors.videoQualityGone' => '該畫質已不再提供，請重新加入下載',
+			'download.errors.refreshLinkNetworkFailed' => '網路異常，暫時無法重新取得下載連結，請稍後再試',
 			'download.errors.taskAlreadyProcessing' => '任務已處理中',
 			'download.errors.failedToLoadTasks' => '載入任務失敗',
 			'download.errors.partialDownloadFailedWithMessage' => ({required Object message}) => '部分下載失敗: ${message}',
@@ -4818,6 +7660,14 @@ extension on TranslationsZhTw {
 			'download.downloadList' => '下載列表',
 			'download.viewDownloadList' => '查看下載列表',
 			'download.download' => '下載',
+			'download.selectDownloadTitle' => '選擇下載',
+			'download.qualitySectionLabel' => '清晰度',
+			'download.categorySectionLabel' => '分類',
+			'download.saveToPreviewLabel' => '將儲存到',
+			'download.saveToPreviewSuggested' => ({required Object name}) => '建議檔名：${name}（可在系統對話框修改）',
+			'download.saveToPreviewChange' => '更改…',
+			'download.lastUsedBadge' => '上次選擇',
+			'download.pickedBadge' => '已選擇',
 			'download.forceDeleteTask' => '強制刪除任務',
 			'download.startDownloading' => '開始下載...',
 			'download.clearAllFailedTasks' => '清除全部失敗任務',
@@ -4869,14 +7719,73 @@ extension on TranslationsZhTw {
 			'download.searchTasks' => '搜尋下載任務...',
 			'download.statusLabel' => ({required Object label}) => '狀態: ${label}',
 			'download.allStatus' => '所有狀態',
+			_ => null,
+		} ?? switch (path) {
 			'download.typeLabel' => ({required Object label}) => '類型: ${label}',
 			'download.allTypes' => '所有類型',
+			'download.taskType' => '類型',
 			'download.video' => '影片',
 			'download.gallery' => '圖庫',
 			'download.other' => '其他',
 			'download.clearFilters' => '清除篩選',
 			'download.pauseAll' => '全部暫停',
 			'download.resumeAll' => '全部開始',
+			'download.remainingTime' => ({required Object time}) => '剩 ${time}',
+			'download.timeline.today' => '今天',
+			'download.timeline.yesterday' => '昨天',
+			'download.timeline.thisWeek' => '本週',
+			'download.timeline.thisMonth' => '本月',
+			'download.errorTypes.network' => '網路異常，可重試',
+			'download.errorTypes.serverRejected' => '伺服器拒絕，可能需要重新登入',
+			'download.errorTypes.notFound' => '資源已失效或被刪除',
+			'download.errorTypes.diskFull' => '儲存空間不足',
+			'download.errorTypes.fileInUse' => '檔案被其他程式佔用',
+			'download.errorTypes.permission' => '沒有寫入權限',
+			'download.errorTypes.cancelled' => '已取消',
+			'download.errorTypes.unknown' => '未知錯誤',
+			'download.errorDetailCopied' => '已複製錯誤詳情',
+			'download.errorDetailCopyHint' => '長按複製錯誤詳情',
+			'download.restoredPaused.banner' => ({required Object num}) => '上次離開時有 ${num} 個任務未完成，已暫停',
+			'download.restoredPaused.resume' => '全部繼續',
+			'download.restoredPaused.dismiss' => '忽略',
+			'download.actions.open' => '開啟',
+			'download.actions.play' => '播放',
+			'download.actions.openWith' => '用其他應用程式開啟',
+			'download.actions.redownload' => '重新下載',
+			'download.actions.relocate' => '移動檔案到…',
+			'download.actions.categorize' => '歸類到…',
+			'download.actions.viewOnline' => '查看線上頁面',
+			'download.actions.delete' => '刪除…',
+			'download.actions.redownloadStarted' => ({required Object count}) => '已開始重新下載 ${count} 項',
+			'download.actions.redownloadNone' => '沒有可重新下載的項目',
+			'download.actions.deleteTitle' => ({required Object count}) => '刪除 ${count} 項下載？',
+			'download.actions.deleteSummary' => ({required Object count, required Object size}) => '共 ${count} 項 · ${size}',
+			'download.actions.deleteSummaryNoSize' => ({required Object count}) => '共 ${count} 項',
+			'download.actions.deleteGalleryNote' => ({required Object count}) => '其中 ${count} 個圖庫的大小未計入',
+			'download.actions.deleteFiles' => '同時刪除磁碟檔案',
+			'download.actions.deleteFilesDesc' => '關閉後只移除列表記錄，檔案留在原處',
+			'download.actions.deleteFilesAllMissing' => '檔案已經不在了，只會移除記錄',
+			'download.actions.deleteDone' => ({required Object count}) => '已刪除 ${count} 項',
+			'download.actions.deletePartial' => ({required Object failed}) => '${failed} 項的檔案刪不掉（可能正被佔用），記錄已保留',
+			'download.actions.removeRecordAnyway' => '仍移除記錄',
+			'download.actions.fileMissing' => '檔案已不在',
+			'download.actions.filePending' => '暫時找不到檔案，可能還能找回',
+			'download.actions.statusActive' => '進行中',
+			'download.actions.statusCompleted' => '已完成',
+			'download.actions.needsAttention' => '需處理',
+			'download.actions.needsAttentionCount' => ({required Object count}) => '需處理 · ${count}',
+			'download.actions.organize' => '整理',
+			'download.actions.checkIntegrity' => '檢查檔案完整性…',
+			'download.actions.migrateToCurrent' => '遷移到目前下載目錄…',
+			'download.actions.migrateNone' => '所有已下載內容都在目前下載目錄裡',
+			'download.notice.failed' => ({required Object count}) => '${count} 個任務下載失敗',
+			'download.notice.retryAll' => '全部重試',
+			'download.notice.view' => '查看',
+			'download.notice.missing' => ({required Object count}) => '${count} 項已下載內容的檔案不見了',
+			'download.notice.handle' => '處理…',
+			'download.notice.outside' => ({required Object count}) => '舊下載目錄裡還有 ${count} 項',
+			'download.notice.migrate' => '遷移',
+			'download.notice.dismiss' => '忽略',
 			'download.emptyTaskList' => '暫無下載任務',
 			'download.noMatchingTasks' => '沒有符合的任務',
 			'download.deleteByDate.menuTitle' => '依日期刪除',
@@ -4893,15 +7802,148 @@ extension on TranslationsZhTw {
 			'download.deleteByDate.invalidRange' => '開始日期不能晚於結束日期',
 			'download.deleteByDate.confirmTitle' => '確認刪除',
 			'download.deleteByDate.confirmContent' => ({required Object count}) => '確定刪除這 ${count} 個下載任務及其檔案嗎？此操作無法復原。',
-			_ => null,
-		} ?? switch (path) {
 			'download.deleteByDate.deleting' => ({required Object done, required Object total}) => '正在刪除 ${done}/${total}…',
 			'download.deleteByDate.resultSuccess' => ({required Object count}) => '已刪除 ${count} 個任務',
 			'download.deleteByDate.resultPartial' => ({required Object deleted, required Object skipped}) => '已刪除 ${deleted} 個任務，略過 ${skipped} 個（被佔用）',
+			'download.relocation.moveFiles' => '移動檔案',
+			'download.relocation.moveFilesEllipsis' => '移動檔案…',
+			'download.relocation.chooseDestination' => '把檔案移動到',
+			'download.relocation.currentDownloadDir' => '目前下載目錄',
+			'download.relocation.otherFolder' => '選擇其他資料夾…',
+			'download.relocation.pickerUnsupported' => '此裝置無法選擇資料夾，下載內容只能留在應用程式自己的目錄中。',
+			'download.relocation.planning' => '正在檢查檔案…',
+			'download.relocation.confirmTitle' => '移動檔案？',
+			'download.relocation.confirmNote' => '會實際在磁碟上移動檔案，觀看進度、VR 設定和收藏會一起跟過去。',
+			'download.relocation.nothingToMove' => '所選內容都無法移動，每一項的原因見下方。',
+			'download.relocation.move' => '移動',
+			'download.relocation.moving' => ({required Object done, required Object total}) => '正在移動 ${done}/${total}',
+			'download.relocation.stop' => '停止',
+			'download.relocation.stopping' => '目前這一項完成後停止…',
+			'download.relocation.resultTitle' => '移動完成',
+			'download.relocation.resultMoved' => ({required Object count}) => '已移動 ${count} 項',
+			'download.relocation.cancelled' => '已停止。已移動的項目都是完整的。',
+			'download.relocation.alreadyRunning' => '已有一個移動工作在進行',
+			'download.relocation.destination' => '目標位置',
+			'download.relocation.statMove' => '將移動',
+			'download.relocation.statSkip' => '略過',
+			'download.relocation.statRenamed' => '改名',
+			'download.relocation.statMoved' => '已移動',
+			'download.relocation.statFailed' => '未移動',
+			'download.relocation.statLeftover' => '殘留',
+			'download.relocation.sectionMove' => '將移動',
+			'download.relocation.sectionSkip' => '將略過',
+			'download.relocation.sectionMoved' => '已移動',
+			'download.relocation.sectionFailed' => '未移動（仍在原處）',
+			'download.relocation.sectionLeftover' => '沒刪乾淨的舊資料夾',
+			'download.relocation.leftoverHint' => '新位置的那份是完整的，這些殘留可以放心刪除。',
+			'download.relocation.from' => '從',
+			'download.relocation.to' => '到',
+			'download.relocation.renamedBadge' => ({required Object name}) => '目標處已有同名項目，將另存為「${name}」',
+			'download.relocation.showPaths' => '顯示路徑',
+			'download.relocation.hidePaths' => '收起路徑',
+			'download.relocation.revealInFolder' => '在資料夾中顯示',
+			'download.relocation.copyPath' => '複製路徑',
+			'download.relocation.pathCopied' => '已複製路徑',
+			'download.relocation.stateDownloading' => ({required Object percent}) => '下載中 ${percent}%',
+			'download.relocation.statePending' => '等待下載',
+			'download.relocation.statePaused' => ({required Object percent}) => '已暫停於 ${percent}%',
+			'download.relocation.stateFailed' => '下載失敗',
+			'download.relocation.skipAlreadyThere' => '已經在這個資料夾中',
+			'download.relocation.skipInsideSource' => '目標資料夾就在這個圖庫自己的資料夾裡面',
+			'download.relocation.reasonBusy' => '正在進行其他操作（刪除或移動）',
+			'download.relocation.reasonSourceLocked' => '檔案正被占用（如正在播放），舊位置刪不掉，本項已撤回，什麼都沒改。',
+			'download.relocation.reasonNoSpace' => '目標位置空間不足，其餘的已全部停止。',
+			'download.relocation.reasonVerifyFailed' => '複製出的檔案與原檔大小不一致，複製件已丟棄。',
+			'download.relocation.reasonIoError' => '讀寫檔案出錯，什麼都沒改。',
+			'download.relocation.systemMessage' => ({required Object message}) => '系統訊息：${message}',
+			'download.relocation.outsideTitle' => ({required Object count}) => '有 ${count} 項已下載內容不在這個目錄中',
+			'download.relocation.outsideSubtitle' => '它們在原位置照樣能播放。移到這裡可以把內容集中在一處。',
+			'download.relocation.moveHere' => '移到這裡',
+			'download.relocation.missingTitle' => '找不到檔案',
+			'download.relocation.recordedLocation' => '記錄的位置',
+			'download.relocation.legendExists' => '仍然存在',
+			'download.relocation.legendMissing' => '已不存在',
+			'download.relocation.diagVolume' => ({required Object volume}) => '儲存空間「${volume}」目前無法使用，記憶卡或外接硬碟可能沒有連接。',
+			'download.relocation.diagVolumeShort' => ({required Object volume}) => '儲存空間「${volume}」未連接',
+			'download.relocation.diagContainer' => '應用程式更新後，系統移動了應用程式的儲存位置。檔案還在這裡：',
+			'download.relocation.diagContainerShort' => '應用程式更新後儲存位置變了',
+			'download.relocation.diagNoAccess' => '應用程式沒有讀取這個位置的權限。授予「所有檔案存取權」後再檢查一次。',
+			'download.relocation.diagNoAccessShort' => '沒有讀取該位置的權限',
+			'download.relocation.diagFolder' => ({required Object folder}) => '資料夾「${folder}」已經不存在了。',
+			'download.relocation.diagFolderShort' => ({required Object folder}) => '資料夾「${folder}」已不存在',
+			'download.relocation.diagFile' => ({required Object name}) => '資料夾還在，但裡面沒有「${name}」。',
+			'download.relocation.diagFileShort' => '原資料夾裡沒有它',
+			'download.relocation.diagCandidates' => '在那個資料夾裡找到了像是它的（可能被改了名）：',
+			'download.relocation.diagNoCandidates' => '那個資料夾裡沒有大小相同的檔案。',
+			'download.relocation.useThis' => '就是它',
+			'download.relocation.fixPath' => '修復路徑',
+			'download.relocation.checkAgain' => '再檢查一次',
+			'download.relocation.grantPermission' => '授予權限',
+			'download.relocation.locate' => '去其他資料夾找…',
+			'download.relocation.deleteRecord' => '刪除記錄',
+			'download.relocation.locateNotFound' => '那個資料夾裡沒有這項下載的檔案',
+			'download.relocation.located' => '已找到，記錄已指向新位置',
+			'download.relocation.stillMissing' => '仍然找不到',
+			'download.relocation.downloadedOn' => ({required Object date}) => '下載於 ${date}',
+			'download.relocation.galleryImages' => ({required Object count}) => '${count} 張圖',
+			'download.relocation.unfinishedDownloading' => ({required Object percent}) => '下載中 ${percent}%：先暫停，已下的部分一起搬，搬完自動繼續',
+			'download.relocation.unfinishedPending' => '等待下載：搬完重新排隊',
+			'download.relocation.unfinishedPaused' => ({required Object percent}) => '已暫停於 ${percent}%：已下的部分一起搬，搬完仍保持暫停',
+			'download.relocation.unfinishedFailed' => '下載失敗：已下的部分一起搬',
+			'download.relocation.noDataYet' => '還沒有下載任何內容，只改儲存位置',
+			'download.relocation.missingGroup' => ({required Object count}) => '找不到檔案的 ${count} 項',
+			'download.relocation.missingSkip' => '不處理',
+			'download.relocation.missingRedownload' => '重新下載到目標位置',
+			'download.relocation.missingRemove' => '移除記錄',
+			'download.relocation.missingRemoveVolumeNote' => ({required Object count}) => '其中 ${count} 項所在的儲存空間未連接，不會被移除',
+			'download.relocation.failedGroup' => ({required Object count}) => '下載失敗的 ${count} 項',
+			'download.relocation.failedMoveOnly' => '只移動',
+			'download.relocation.failedMoveAndRetry' => '移動後重新下載',
+			'download.relocation.failedRemove' => '移除任務',
+			'download.relocation.failedRemoveNote' => '會一併刪除已下載的半截檔案',
+			'download.relocation.execute' => '執行',
+			'download.relocation.actionWillRedownload' => '將重新下載到目標位置',
+			'download.relocation.actionWillRemove' => '將移除這條記錄',
+			'download.relocation.actionWillKeep' => '儲存空間未連接，保留不移除',
+			'download.relocation.actionWillRetry' => '移動後重新下載',
+			'download.relocation.actionWillRemoveTask' => '將移除任務',
+			'download.relocation.statRedownload' => '重新下載',
+			'download.relocation.statRemoved' => '已移除',
+			'download.relocation.sectionRedownloaded' => '已開始重新下載',
+			'download.relocation.sectionRedownloadFailed' => '沒能開始重新下載',
+			'download.relocation.redownloadFailedHint' => '多半是下載連結已失效（作品被刪除或設為私密），可以稍後在下載列表中重試。',
+			'download.relocation.sectionRemoved' => '已移除',
+			'download.relocation.sectionKept' => '保留（儲存空間未連接）',
+			'download.relocation.redownload' => '重新下載',
+			'download.relocation.redownloadStarted' => '已開始重新下載',
+			'download.relocation.redownloadNotStarted' => '沒能開始重新下載',
+			'download.relocation.diagFileShortWithCandidates' => '原資料夾裡有大小相同的檔案，可能被改了名',
+			'download.relocation.cleanupMenu' => '清理失效記錄…',
+			'download.relocation.cleanupScanning' => ({required Object done, required Object total}) => '正在檢查 ${done}/${total}',
+			'download.relocation.cleanupTitle' => '清理失效記錄',
+			'download.relocation.cleanupNone' => ({required Object count}) => '檢查了 ${count} 項已完成的下載，檔案都在。',
+			'download.relocation.statChecked' => '已檢查',
+			'download.relocation.statMissing' => '找不到',
+			'download.relocation.statKeep' => '建議保留',
+			'download.relocation.cleanupGroupGone' => '檔案已不在',
+			'download.relocation.cleanupGroupRecoverable' => '可能還能找回',
+			'download.relocation.cleanupRecoverableHint' => '儲存空間未連接、沒有權限、或可能被改了名，預設不選。點開單項可查看詳情並找回。',
+			'download.relocation.selectAll' => '全選',
+			'download.relocation.selectNone' => '全不選',
+			'download.relocation.removeSelected' => ({required Object count}) => '移除所選（${count}）',
+			'download.relocation.redownloadSelected' => ({required Object count}) => '重新下載所選（${count}）',
+			'download.relocation.processing' => ({required Object done, required Object total}) => '正在處理 ${done}/${total}',
+			'download.relocation.cleanupRemoved' => ({required Object count}) => '已移除 ${count} 條記錄',
+			'download.relocation.cleanupRedownloaded' => ({required Object count}) => '已開始重新下載 ${count} 項',
+			'download.relocation.tapForDetail' => '查看詳情',
+			'download.relocation.deleteRecordFailed' => '刪除記錄失敗，請稍後再試',
+			'download.relocation.sectionNotAttempted' => '未處理（已停止，原樣未動）',
+			'download.relocation.unexpectedError' => ({required Object message}) => '中途出錯停止：${message}。已移動的項目都是完整的。',
 			'download.category.manageTitle' => '管理分類',
 			'download.category.label' => '分類',
 			'download.category.uncategorized' => '未分類',
 			'download.category.manage' => '管理',
+			'download.category.createShortcut' => '新建',
 			'download.category.newCategoryHint' => '新分類名稱',
 			'download.category.createSuccess' => '分類已建立',
 			'download.category.createFailed' => '建立分類失敗',
@@ -4917,9 +7959,83 @@ extension on TranslationsZhTw {
 			'download.category.renameSuccess' => '已重新命名',
 			'download.category.renameFailed' => '重新命名失敗',
 			'download.category.deleteTitle' => '刪除分類',
-			'download.category.deleteConfirm' => ({required Object title, required Object count}) => '刪除分類「${title}」？該分類下的 ${count} 個下載將移到「未分類」，檔案不會被刪除。',
+			'download.category.deleteConfirm' => ({required Object title, required Object count}) => '刪除分類「${title}」？該分類下的 ${count} 項內容將移到「未分類」，檔案不會被刪除。',
 			'download.category.deleteSuccess' => '分類已刪除',
 			'download.category.deleteFailed' => '刪除分類失敗',
+			'download.location.sectionTitle' => '儲存位置',
+			'download.location.behaviorSection' => '下載行為',
+			'download.location.namingSection' => '檔案命名',
+			'download.location.advancedSection' => '進階',
+			'download.location.advancedSubtitle' => '寫入診斷等工具',
+			'download.location.volumeInternal' => '內部儲存空間',
+			'download.location.volumeSdCard' => 'SD 卡',
+			'download.location.volumeExternalDrive' => '外接磁碟',
+			'download.location.appSpace' => '應用程式專屬空間',
+			'download.location.downloadsFolder' => '下載',
+			'download.location.askEveryTime' => '每次詢問',
+			'download.location.askEveryTimeDesc' => ({required Object location}) => '每次下載時選擇儲存位置；批次下載存到 ${location}',
+			'download.location.firstDownloadNotice' => ({required Object location}) => '已開始下載，檔案存到「${location}」，可在下載設定中更改',
+			'download.location.freeSpace' => ({required Object size}) => '剩餘 ${size}',
+			'download.location.statusWritable' => '可寫入',
+			'download.location.statusNeedsPermission' => '需要授權',
+			'download.location.statusFallback' => '已暫時改存',
+			'download.location.statusLowSpace' => '空間不足',
+			'download.location.statusChecking' => '檢查中',
+			'download.location.grant' => '授權',
+			'download.location.fix' => '修復',
+			'download.location.changeLocation' => '變更位置',
+			'download.location.openInFileManager' => '在檔案管理器中開啟',
+			'download.location.moreActions' => '更多',
+			'download.location.copyPath' => '複製路徑',
+			'download.location.pathCopied' => '已複製路徑',
+			'download.location.manualInput' => '手動輸入路徑（進階）',
+			'download.location.restoreDefault' => '還原預設',
+			'download.location.runDiagnostics' => '執行診斷',
+			'download.location.restoredDefault' => '已還原預設位置',
+			'download.location.sheetTitle' => '選擇下載位置',
+			'download.location.chooseOtherFolder' => '選擇其他資料夾…',
+			'download.location.chooseOtherFolderDesc' => '用系統檔案選擇器挑一個',
+			'download.location.optionRecommendedDesc' => '推薦 · 無需授權',
+			'download.location.optionRecommendedLegacyDesc' => '推薦 · 需要儲存權限',
+			'download.location.optionAppPrivateDesc' => '解除安裝時刪除 · 相簿看不到',
+			'download.location.optionRemovableDesc' => '需要「所有檔案存取權」',
+			'download.location.optionDesktopDownloadsDesc' => '推薦 · 系統的下載資料夾',
+			'download.location.optionAskEveryTimeDesc' => '每次下載時挑一個資料夾',
+			'download.location.current' => '目前',
+			'download.location.fallbackBanner' => '上次下載暫時存到了應用程式空間，因為選定的資料夾暫時無法使用。',
+			'download.location.fallbackReasonPermission' => '缺少儲存權限',
+			'download.location.fallbackReasonVolumeMissing' => '儲存裝置沒有連接',
+			'download.location.fallbackReasonCannotCreate' => '無法建立資料夾',
+			'download.location.fallbackReasonNotWritable' => '資料夾無法寫入',
+			'download.location.fallbackDetail' => ({required Object reason}) => '已暫時改存：${reason}',
+			'download.location.errorUnresolvable' => '這個位置來自雲端硬碟或其他 App，無法直接寫入。請選擇手機儲存空間或 SD 卡裡的資料夾。',
+			'download.location.errorNotWritable' => '這個資料夾無法寫入（唯讀、受系統保護或已中斷連線），位置沒有變更。',
+			'download.location.errorVolumeMissing' => '找不到這個儲存裝置（已移除或沒有連接），位置沒有變更。',
+			'download.location.permissionTitle' => '需要授權',
+			'download.location.permissionAllFiles' => '要寫到這個資料夾需開啟「所有檔案存取權」，不想開可改用「下載 › LoveIwara」。',
+			'download.location.permissionLegacy' => '要寫到這個資料夾需要儲存權限，不想開可改用應用程式專屬空間。',
+			'download.location.useDownloadsInstead' => '改用 下載 › LoveIwara',
+			'download.location.useAppSpaceInstead' => '改用應用程式專屬空間',
+			'download.location.goToSettings' => '去授權',
+			'download.location.permissionDenied' => '沒有取得權限，位置沒有變更。',
+			'download.location.checking' => '正在檢查這個位置…',
+			'download.location.confirmTitle' => '改用這個位置？',
+			'download.location.confirmFree' => ({required Object size}) => '剩餘空間 ${size}',
+			'download.location.confirmOutside' => ({required Object count}) => '有 ${count} 項已下載內容還在舊位置',
+			'download.location.confirmOutsideDesc' => '之後的下載會存到新位置。已經下載的內容要怎麼處理？',
+			'download.location.moveThem' => '搬過去',
+			'download.location.keepThem' => '保留在原處',
+			'download.location.decideLater' => '之後再說',
+			'download.location.useThisLocation' => '使用這個位置',
+			'download.location.locationChanged' => '下載位置已變更',
+			'download.location.manualTitle' => '手動輸入路徑',
+			'download.location.manualLabel' => '資料夾路徑',
+			'download.location.manualHint' => '例如 /storage/emulated/0/Download/LoveIwara',
+			'download.location.manualSubmit' => '檢查並使用',
+			'download.location.manualEmpty' => '請輸入路徑',
+			'download.location.manualNotAbsolute' => '請輸入完整的絕對路徑',
+			'download.location.fixStillFailing' => '這個位置仍然無法使用，請換一個。',
+			'download.location.fixed' => '位置已恢復正常',
 			'download.maxConcurrentDownloads' => '最大同時下載數',
 			'download.maxConcurrentDownloadsDesc' => '同時進行下載的任務數量（1-5）',
 			'download.stillInDevelopment' => '開發中',
@@ -4960,8 +8076,17 @@ extension on TranslationsZhTw {
 			'downloadNotifications.failedBody' => ({required Object name}) => '${name} 下載失敗',
 			'downloadNotifications.completedToast' => ({required Object name}) => '${name} 已下載完成',
 			'downloadNotifications.failedToast' => ({required Object name}) => '${name} 下載失敗',
+			'downloadNotifications.savedToFolder' => ({required Object dir}) => '已儲存到 ${dir}',
+			'downloadNotifications.savedAsRenamed' => ({required Object name}) => '已儲存為 ${name}（原位置已有同名檔案）',
+			'downloadNotifications.savedToAppFolder' => ({required Object target, required Object reason}) => '已儲存到應用程式資料夾 — 無法寫入 ${target}（${reason}）',
+			'downloadNotifications.viewFolder' => '查看資料夾',
+			'downloadNotifications.fixInSettings' => '前往設定修復',
 			'downloadNotifications.channelName' => '下載狀態',
 			'downloadNotifications.channelDescription' => '下載完成與失敗的通知',
+			'downloadNotifications.progressChannelName' => '下載進度',
+			'downloadNotifications.progressChannelDescription' => '有下載在進行時常駐顯示，確保關閉螢幕或切到其他應用時下載不中斷',
+			'downloadNotifications.ongoingTitle' => ({required Object count}) => '正在下載 ${count} 項',
+			'downloadNotifications.ongoingQueued' => ({required Object count}) => '${count} 項等待中',
 			'favorite.errors.addFailed' => '追加失敗',
 			'favorite.errors.addSuccess' => '追加成功',
 			'favorite.errors.deleteFolderFailed' => '刪除資料夾失敗',
@@ -4999,6 +8124,11 @@ extension on TranslationsZhTw {
 			'favorite.editFolderSuccess' => '資料夾更新成功',
 			'favorite.editFolderFailed' => '資料夾更新失敗',
 			'favorite.searchTags' => '搜尋標籤',
+			'favorite.noTagsInFolder' => '本收藏夾內的作品還沒有標籤',
+			'favorite.tagFilterMatchAll' => '僅顯示同時包含全部所選標籤的作品',
+			'favorite.clearSelectedTags' => '清除已選標籤',
+			'favorite.selectedTagCount' => ({required Object count}) => '已選 ${count} 個',
+			'favorite.noMatchingTags' => '沒有符合的標籤',
 			'translation.currentService' => '目前服務',
 			'translation.testConnection' => '測試連接',
 			'translation.testConnectionSuccess' => '測試連線成功',
@@ -5103,6 +8233,8 @@ extension on TranslationsZhTw {
 			'translation.freeEndpoint' => 'Free - 免費端點，可能有頻率限制',
 			'translation.proEndpoint' => 'Pro - 需要 dl_session，更穩定',
 			'translation.officialEndpoint' => 'Official - 官方 API 格式',
+			_ => null,
+		} ?? switch (path) {
 			'translation.finalRequestUrl' => '最終請求URL',
 			'translation.apiKeyOptional' => 'API Key (可選)',
 			'translation.apiKeyOptionalHint' => '用於訪問受保護的 DeepLX 服務',
@@ -5188,6 +8320,12 @@ extension on TranslationsZhTw {
 			'mediaPlayer.checkNetworkConnection' => '請檢查網路連線後重試',
 			'mediaPlayer.appMayLackMediaPermission' => '應用可能缺少必要的媒體播放權限',
 			'mediaPlayer.tryOtherVideoPlayer' => '請嘗試使用其他影片播放器',
+			'mediaPlayer.unrecognizedVideoFormat' => '無法識別的影片檔案',
+			'mediaPlayer.unrecognizedVideoFormatSuggestion' => '可能是連結已失效，或回傳的根本不是影片。請重試，或用其他應用程式開啟。',
+			'mediaPlayer.accessDenied' => '伺服器拒絕了這次存取（403）',
+			'mediaPlayer.accessDeniedSuggestion' => '播放連結多半已經過期。點「重試」重新取一次，或用其他應用程式開啟。',
+			'mediaPlayer.mute' => '靜音',
+			'mediaPlayer.unmute' => '取消靜音',
 			'mediaPlayer.video' => '影片',
 			'mediaPlayer.serverSelector' => 'CDN 伺服器選擇',
 			'mediaPlayer.serverSelectorDescription' => '選擇延遲最低的伺服器以獲得最佳播放體驗',
@@ -5212,6 +8350,7 @@ extension on TranslationsZhTw {
 			'mediaPlayer.localVideoPathEmpty' => '本地影片路徑為空',
 			'mediaPlayer.localVideoFileNotExists' => ({required Object path}) => '本地影片檔案不存在: ${path}',
 			'mediaPlayer.unableToPlayLocalVideo' => ({required Object error}) => '無法播放本地影片: ${error}',
+			'mediaPlayer.unableToPlayNasVideo' => ({required Object error}) => '無法播放 NAS 上的影片：${error}',
 			'mediaPlayer.dropVideoFileHere' => '拖放影片檔案至此處播放',
 			'mediaPlayer.supportedFormats' => '支援格式: MP4, MKV, AVI, MOV, WEBM 等',
 			'mediaPlayer.noSupportedVideoFile' => '未找到支援的影片檔案',
@@ -5223,6 +8362,17 @@ extension on TranslationsZhTw {
 			'mediaPlayer.videoLoadErrorWithDetail' => ({required Object event}) => '影片載入錯誤: ${event}',
 			'mediaPlayer.playbackFailureDiagnosticsHint' => '多次播放失敗，建議前往 設定 > 診斷與回饋 匯出日誌回報',
 			'mediaPlayer.openSettingsAction' => '查看',
+			'mediaPlayer.notice.semanticsPrefix' => ({required Object message}) => '播放提示：${message}',
+			'mediaPlayer.notice.networkUnstable' => '請檢查網路，播放可能卡頓',
+			'mediaPlayer.notice.audioTrackUnavailable' => '無法播放聲音，畫面繼續播放',
+			'mediaPlayer.notice.hardwareDecodeFellBack' => '已切換為軟體解碼，可能更耗電',
+			'mediaPlayer.notice.videoDecodeProblem' => '可嘗試切換畫質，畫面可能破圖',
+			'mediaPlayer.notice.repeatedPlaybackProblems' => '匯出日誌回報：播放多次出錯',
+			'mediaPlayer.notice.issuesSheetTitle' => '播放問題',
+			'mediaPlayer.notice.issueOccurrences' => ({required Object count}) => '出現 ${count} 次',
+			'mediaPlayer.notice.issueAtPosition' => ({required Object position}) => '位於 ${position}',
+			'mediaPlayer.notice.noIssuesRecorded' => '暫無問題記錄',
+			'mediaPlayer.notice.exportLogsAction' => '匯出日誌',
 			'diagnostics.infoSectionTitle' => '診斷資訊',
 			'diagnostics.appVersionLabel' => '應用版本',
 			'diagnostics.memoryUsage' => ({required Object memMB}) => '記憶體使用量: ${memMB}MB',
@@ -5231,7 +8381,12 @@ extension on TranslationsZhTw {
 			'diagnostics.secureStorageHealthy' => '可用',
 			'diagnostics.secureStorageRecovered' => '已自癒重置（歷史資料已清除）',
 			'diagnostics.secureStorageUnavailable' => '不可用（登入狀態使用降級加密保存）',
+			'diagnostics.secureStoragePlatformOptOut' => '依平台策略使用本機加密（macOS 不使用系統鑰匙圈）',
 			'diagnostics.secureStorageDualWrite' => '（雙寫保護已啟用）',
+			'diagnostics.schemaHealthLabel' => '資料庫結構',
+			'diagnostics.schemaHealthOk' => '正常',
+			'diagnostics.schemaHealthRepairedNow' => '本次啟動被安全網補建（遷移未生效）',
+			'diagnostics.schemaHealthRepairedBefore' => '曾被安全網補建',
 			'diagnostics.logPolicySectionTitle' => '日誌策略',
 			'diagnostics.configServiceUnavailable' => '設定服務未初始化，無法調整日誌策略',
 			'diagnostics.enableLoggingTitle' => '啟用日誌記錄',
@@ -5367,6 +8522,8 @@ extension on TranslationsZhTw {
 			'log.newSizeLimit' => ({required Object size}) => '新的大小限制: ${size}',
 			'log.confirmToContinue' => '確定要繼續嗎？',
 			'log.logSizeLimitSetSuccess' => ({required Object size}) => '日誌大小上限已設定為 ${size}',
+			'emoji.recentlyUsed' => '最近使用',
+			'emoji.insertedCount' => ({required Object count}) => '已插入 ${count} 個',
 			'emoji.name' => '表情',
 			'emoji.size' => '大小',
 			'emoji.small' => '小',
@@ -5407,8 +8564,6 @@ extension on TranslationsZhTw {
 			'emoji.groupName' => '分組名稱',
 			'emoji.enterGroupName' => '請輸入分組名稱',
 			'emoji.create' => '建立',
-			_ => null,
-		} ?? switch (path) {
 			'emoji.editGroupName' => '編輯分組名稱',
 			'emoji.save' => '儲存',
 			'emoji.deleteGroup' => '刪除分組',
@@ -5434,6 +8589,9 @@ extension on TranslationsZhTw {
 			'displaySettings.navigationOrderSettings' => '導航排序設定',
 			'displaySettings.customNavigationOrder' => '自訂導航順序',
 			'displaySettings.customNavigationOrderDesc' => '調整底部導航欄和側邊欄中頁面的顯示順序',
+			'displaySettings.mediaCardSettings' => '媒體卡片',
+			'displaySettings.followingMarkTitle' => '標記已關注的作者',
+			'displaySettings.followingMarkDesc' => '關注的人頭像右下角帶一枚勾勾，特別關注是星星；訂閱頁只顯示星星，作者頁不標作者本人',
 			'layoutSettings.title' => '版面配置設定',
 			'layoutSettings.descriptionTitle' => '版面配置說明',
 			'layoutSettings.descriptionContent' => '這裡的配置將決定影片、圖庫列表頁面中顯示的欄數。您可以選擇自動模式讓系統根據螢幕寬度自動調整，或選擇手動模式固定欄數。',
@@ -5481,6 +8639,11 @@ extension on TranslationsZhTw {
 			'layoutSettings.delete' => '刪除',
 			'layoutSettings.cancel' => '取消',
 			'layoutSettings.save' => '儲存',
+			'bottomNav.video' => '影片',
+			'bottomNav.gallery' => '圖庫',
+			'bottomNav.subscription' => '訂閱',
+			'bottomNav.community' => '社區',
+			'bottomNav.localMedia' => '本機',
 			'navigationOrderSettings.title' => '導航排序設定',
 			'navigationOrderSettings.customNavigationOrder' => '自訂導航順序',
 			'navigationOrderSettings.customNavigationOrderDesc' => '拖曳調整底部導航欄和側邊欄中各個頁面的顯示順序',
@@ -5498,12 +8661,14 @@ extension on TranslationsZhTw {
 			'navigationOrderSettings.show' => '顯示',
 			'navigationOrderSettings.hide' => '隱藏',
 			'navigationOrderSettings.hidden' => '已隱藏',
-			'navigationOrderSettings.hideHint' => '點擊眼睛圖示可顯示或隱藏論壇和新聞',
+			'navigationOrderSettings.hideHint' => '點擊眼睛圖示可顯示或隱藏社區和本機檔案',
 			'navigationOrderSettings.videoDescription' => '瀏覽熱門影片內容',
 			'navigationOrderSettings.galleryDescription' => '瀏覽圖片和畫廊',
 			'navigationOrderSettings.subscriptionDescription' => '查看追蹤使用者的最新內容',
 			'navigationOrderSettings.forumDescription' => '參與社群討論',
 			'navigationOrderSettings.newsDescription' => '瀏覽官方新聞、文章與公告廣播',
+			'navigationOrderSettings.communityDescription' => '論壇討論與官方新聞、文章、公告廣播',
+			'navigationOrderSettings.localMediaDescription' => '瀏覽這台裝置上的影片與圖片',
 			'news.title' => '新聞',
 			'news.newsUpdates' => '最新動態',
 			'news.articles' => '文章',
@@ -5582,7 +8747,10 @@ extension on TranslationsZhTw {
 			'searchFilter.sortTypes.relevance' => '相關性',
 			'searchFilter.sortTypes.latest' => '最新',
 			'searchFilter.sortTypes.views' => '觀看次數',
+			_ => null,
+		} ?? switch (path) {
 			'searchFilter.sortTypes.likes' => '按讚數',
+			'searchFilter.drawerSubtitle' => '變更即時生效',
 			'tagSelector.selectTags' => '選擇標籤',
 			'tagSelector.clickToSelectTags' => '點擊選擇標籤',
 			'tagSelector.addTag' => '新增標籤',
@@ -5650,6 +8818,8 @@ extension on TranslationsZhTw {
 			'anime4k.presetNames.mode_a_fast_darken' => 'Mode A (Fast) + 線條加深',
 			'anime4k.presetNames.mode_a_hq_thin' => 'Mode A (HQ) + 線條細化',
 			'anime4k.performanceTip' => '💡 提示：根據裝置性能選擇合適的預設，低端裝置建議選擇輕量級預設。',
+			'anime4k.compatibilityTip' => '⚠️ 部分行動裝置 GPU（如麒麟 980 / Mali-G76）無法渲染任何自訂著色器。若開啟後出現「有聲音但畫面全黑」，請在此關閉 Anime4K。',
+			'anime4k.autoDisabledOnRenderFailure' => '目前裝置 GPU 無法渲染 Anime4K 著色器，已自動關閉。',
 			'siteMode.title' => '站點模式',
 			'siteMode.mainSite' => '主站',
 			'siteMode.aiSite' => 'AI站',
@@ -5694,9 +8864,21 @@ extension on TranslationsZhTw {
 			'defaultBlacklistReminder.content' => '你的帳號目前仍在使用網站為每個新使用者自動設定的預設標籤黑名單。是否前往黑名單管理頁查看並調整？',
 			'defaultBlacklistReminder.goManage' => '去管理',
 			'defaultBlacklistReminder.dismiss' => '暫不處理',
+			'hideSensitiveReminder.contentFilter' => '內容過濾',
+			'hideSensitiveReminder.desc' => '開啟後，所有帶敏感標籤的影片和圖片都不會出現在搜尋和列表裡。這和標籤黑名單無關：即使黑名單裡沒有這些標籤，也照樣看不到。與 iwara 網站的帳號設定同步。',
+			'hideSensitiveReminder.blacklistHint' => '只隱藏你自己加進去的標籤',
+			'hideSensitiveReminder.turnedOff' => '已關閉「隱藏敏感內容」，重新整理列表後生效',
+			'hideSensitiveReminder.turnedOn' => '已開啟「隱藏敏感內容」',
+			'hideSensitiveReminder.updateFailed' => ({required Object error}) => '更新「隱藏敏感內容」失敗：${error}',
+			'hideSensitiveReminder.reminderTitle' => '「隱藏敏感內容」是開著的',
+			'hideSensitiveReminder.reminderContent' => '你的 iwara 帳號開著「隱藏敏感內容」，它會把所有帶敏感標籤的影片和圖片從搜尋和列表裡整個藏起來。這和標籤黑名單是兩回事：就算黑名單裡沒有這些標籤，開著它也照樣搜不到、看不到。\n\n只提醒這一次，之後可以在標籤黑名單頁或個人資料頁隨時開關。',
+			'hideSensitiveReminder.keepOn' => '保持開啟',
+			'hideSensitiveReminder.goSettings' => '前往設定',
+			'hideSensitiveReminder.turnOff' => '關閉它',
 			'colorVisionAssist.title' => '色覺輔助',
 			'colorVisionAssist.description' => '為色覺障礙使用者矯正影片畫面色彩，可與 Anime4K 同時開啟',
 			'colorVisionAssist.galleryDescription' => '為色覺障礙使用者矯正圖庫圖片色彩（與播放器開關相互獨立）',
+			'colorVisionAssist.galleryDescriptionSpatial' => '為色覺障礙使用者矯正圖庫圖片色彩。僅作用於這塊面板裡的 2D 大圖頁——空間幕布上的畫面由原生渲染，不套這個濾鏡',
 			'colorVisionAssist.disable' => '關閉',
 			'colorVisionAssist.disableDescription' => '不進行色彩矯正',
 			'colorVisionAssist.protanopia' => '紅色覺輔助',
@@ -5707,6 +8889,942 @@ extension on TranslationsZhTw {
 			'colorVisionAssist.tritanopiaDescription' => '適用於藍色覺異常（難以分辨藍色與黃色）',
 			'colorVisionAssist.appliedToast' => ({required Object filterName}) => '已套用${filterName}，畫面即時生效',
 			'colorVisionAssist.disabledToast' => '已關閉色覺輔助濾鏡',
+			'externalPlayer.title' => '用其他應用程式開啟',
+			'externalPlayer.description' => '把目前影片交給本機的其它播放器，例如 VR 頭顯上的 Skybox、Pigasus，手機上的 MX Player、VLC',
+			'externalPlayer.openWithOtherApp' => '選擇其他應用程式開啟',
+			'externalPlayer.openWithOtherAppDescription' => '彈出系統選擇器，挑一個播放器接手',
+			'externalPlayer.openWithSystemPlayer' => '用系統預設播放器開啟',
+			'externalPlayer.openWithSystemPlayerDescription' => '交給系統關聯的預設影片程式',
+			'externalPlayer.copyLink' => '複製影片連結',
+			'externalPlayer.copyLinkDescription' => '給只能貼上連結的播放器用，例如 Skybox、DeoVR',
+			'externalPlayer.linkCopied' => '影片連結已複製',
+			'externalPlayer.sourceLocal' => '本機檔案',
+			'externalPlayer.sourceOnline' => '線上直連',
+			'externalPlayer.sourceOnlineWithQuality' => ({required Object quality}) => '線上直連 · ${quality}',
+			'externalPlayer.onlineLinkExpiryHint' => '線上直連有時效，外部播放器可能播到一半失效；先下載再轉交最穩',
+			'externalPlayer.vrPlayerHint' => 'VR 播放器沒出現在選擇器裡的話，用「複製影片連結」再到播放器內貼上開啟',
+			'externalPlayer.noHandler' => '找不到能開啟影片的應用程式',
+			'externalPlayer.handoffFailed' => ({required Object message}) => '轉交失敗：${message}',
+			'externalPlayer.handoffFailedUnknown' => '轉交失敗',
+			'externalPlayer.sourceUnavailable' => '拿不到目前影片的位址，請稍後重試',
+			'externalPlayer.localFileMissing' => '本機檔案不存在，可能已被刪除',
+			'externalPlayer.handedOff' => '已交給外部播放器',
+			'externalPlayer.desktopSectionTitle' => '外部播放器',
+			'externalPlayer.managePlayers' => '管理外部播放器',
+			'externalPlayer.managePlayersDescWindows' => 'HereSphere、DeoVR、Whirligig 這類 PCVR 播放器不是系統預設關聯程式，指定它們的 .exe 之後，就能從播放器裡把目前影片直接轉交過去',
+			'externalPlayer.managePlayersDescMac' => '指定 IINA、VLC、mpv 這類播放器的應用程式，之後就能從播放器裡把目前影片直接轉交過去',
+			'externalPlayer.managePlayersDescLinux' => '指定 mpv、VLC、Celluloid 這類播放器的可執行檔，之後就能從播放器裡把目前影片直接轉交過去',
+			'externalPlayer.pickExecutableHintWindows' => '選播放器安裝目錄裡的 .exe 主程式，例如 HereSphere.exe、vlc.exe。桌面捷徑（.lnk）不行',
+			'externalPlayer.pickExecutableHintMac' => '在「應用程式」裡選播放器的 .app，例如 IINA.app；裡面真正的可執行檔會自動定位',
+			'externalPlayer.pickExecutableHintLinux' => '選播放器的可執行檔，例如 /usr/bin/mpv；用 which mpv 就能查到它在哪裡',
+			'externalPlayer.emptyStateGuide' => ({required Object examples}) => '設定好之後，播放頁的「用其他應用程式開啟」裡會直接多出對應的項目。常見的有：${examples}',
+			'externalPlayer.detectNothingFoundGuide' => '沒偵測到已安裝的播放器。裝在自訂目錄、或者是免安裝的綠色版都偵測不到，用「新增播放器」手動指定即可',
+			'externalPlayer.detectNothingNew' => '沒有發現新的播放器，裝了的都已經在清單裡了',
+			'externalPlayer.detectFailed' => '偵測失敗，可以改用「新增播放器」手動指定',
+			'externalPlayer.advancedOptions' => '進階選項',
+			'externalPlayer.playerNameHint' => '留空就用檔名',
+			'externalPlayer.executablePathRequired' => '請先選擇播放器的可執行檔',
+			'externalPlayer.playerCount' => ({required Object count}) => '已設定 ${count} 個',
+			'externalPlayer.noPlayerConfigured' => '還沒有設定任何外部播放器',
+			'externalPlayer.autoDetect' => '自動偵測',
+			'externalPlayer.detecting' => '偵測中…',
+			'externalPlayer.detectFound' => ({required Object count}) => '偵測到 ${count} 個播放器',
+			'externalPlayer.detectNothingFound' => '沒有偵測到新的播放器，可以手動新增',
+			'externalPlayer.autoDetectedTag' => '自動偵測',
+			'externalPlayer.addPlayer' => '新增播放器',
+			'externalPlayer.editPlayer' => '編輯播放器',
+			'externalPlayer.playerName' => '名稱',
+			'externalPlayer.executablePath' => '可執行檔',
+			'externalPlayer.browse' => '瀏覽',
+			'externalPlayer.argumentTemplate' => '啟動參數',
+			'externalPlayer.argumentTemplateHint' => '用 {input} 代表影片路徑或連結；留空就是把它當唯一參數傳給播放器',
+			'externalPlayer.nameAndPathRequired' => '名稱和可執行檔都不能為空',
+			'externalPlayer.testLaunch' => '測試啟動',
+			'externalPlayer.testLaunched' => '播放器已啟動',
+			'externalPlayer.testFailed' => '啟動失敗，請檢查可執行檔路徑',
+			'externalPlayer.executableMissing' => '可執行檔不存在',
+			'externalPlayer.openWithNamed' => ({required Object name}) => '用 ${name} 開啟',
+			'externalPlayer.managePlayersEntry' => '管理外部播放器…',
+			'watchLater.title' => '稍後再看',
+			'watchLater.addToWatchLater' => '稍後再看',
+			'watchLater.removeFromWatchLater' => '移出稍後再看',
+			'watchLater.addedToWatchLater' => '已加入稍後再看',
+			'watchLater.alreadyInWatchLater' => '已經在稍後再看裡了',
+			'watchLater.removedFromWatchLater' => '已移出稍後再看',
+			'watchLater.removedCount' => ({required Object count}) => '已移出 ${count} 筆',
+			'watchLater.viewWatchLaterList' => '檢視清單',
+			'watchLater.addFailed' => '加入稍後再看失敗',
+			'watchLater.invalidItem' => '已失效',
+			'watchLater.clearWatched' => '清除已看完',
+			'watchLater.watchedCleared' => ({required Object count}) => '已清除 ${count} 筆看完的內容',
+			'watchLater.noWatchedToClear' => '沒有已看完的內容',
+			'watchLater.emptyVideo' => '還沒有加入稍後再看的影片',
+			'watchLater.emptyGallery' => '還沒有加入稍後再看的圖庫',
+			'watchLater.filterAll' => '全部',
+			'watchLater.filterUnwatched' => '未看完',
+			'watchLater.sortRecentlyAdded' => '最近加入',
+			'watchLater.sortEarliestAdded' => '最早加入',
+			'watchLater.watched' => '已看完',
+			'watchLater.playlistLoadFailed' => '播放清單載入失敗',
+			'watchLater.noPlaylists' => '還沒有播放清單',
+			'watchLater.undo' => '復原',
+			'watchLater.clearWatchedConfirm' => '要清除這個分類下所有已看完的內容嗎？此操作無法復原。',
+			'watchLater.emptyUnwatchedVideo' => '沒有未看完的影片',
+			'watchLater.emptyUnwatchedGallery' => '沒有未看完的圖庫',
+			'watchLater.queueLoadFailed' => '載入失敗，點擊重試',
+			'mediaMenu.like' => '按讚',
+			'mediaMenu.unlike' => '取消按讚',
+			'mediaMenu.viewAuthor' => '檢視作者主頁',
+			'mediaMenu.inFolders' => ({required Object count}) => '${count} 個收藏夾',
+			'mediaMenu.inPlaylists' => ({required Object count}) => '${count} 個播放清單',
+			'mediaMenu.downloaded' => '已下載',
+			'mediaPreview.preview' => '預覽',
+			'mediaPreview.openDetail' => '開啟',
+			'mediaPreview.moreActions' => '更多操作',
+			'mediaPreview.previousImage' => '上一張',
+			'mediaPreview.nextImage' => '下一張',
+			'playbackQueue.galleryImageCount' => ({required Object count}) => '${count} 張',
+			'playbackQueue.upNext' => '接著看',
+			'playbackQueue.sourceTab' => '來源',
+			'playbackQueue.emptyQueue' => '這個池裡沒有可播的影片',
+			'playbackQueue.emptyGalleryQueue' => '這個池裡沒有可看的圖庫',
+			'playbackQueue.nowPlaying' => '正在播放',
+			'playbackQueue.myPlaylists' => '我的播放清單',
+			'playbackQueue.authorPlaylists' => '作者的播放清單',
+			'playbackQueue.openQueue' => '接著看',
+			'playbackQueue.continueInQueue' => '在目前影片池內續播',
+			'playbackQueue.continueInQueueSubtitle' => '一部播完自動播池裡的下一部；開啟後「播放結束重播」不再生效',
+			'playbackQueue.repeatDisabledByQueue' => '已開啟「池內續播」，重播不再生效',
+			'playbackQueue.playNext' => '下一部',
+			'playbackQueue.queueEnded' => '已經是這個池裡的最後一部了',
+			'playbackQueue.playNextHint' => '點擊播放下一部，長按開啟「接著看」',
+			'playbackQueue.authorVideos' => '作者的影片',
+			'playbackQueue.authorGalleries' => '作者的圖庫',
+			'playbackQueue.favoriteFolders' => '收藏夾',
+			'playbackQueue.localFiles' => '本機檔案',
+			'playbackQueue.currentFolder' => '目前檔案所在資料夾',
+			'playbackQueue.playThisFolder' => '查看本資料夾下的影片池',
+			'playbackQueue.browseThisFolder' => '查看本資料夾下的圖庫池',
+			'playbackQueue.downloads' => '已下載',
+			'playbackQueue.otherPlaylists' => '他人的播放清單',
+			'playbackQueue.nothingHere' => '暫無內容',
+			'vrFormat.playInSpace' => '在空間播放器中播放',
+			'vrFormat.handingOff' => '正在交給空間…',
+			'vrFormat.title' => '播放模式',
+			'vrFormat.spatialSectionTitle' => '空間播放',
+			'vrFormat.spatialSectionDesc' => '頭戴裝置上的影片不會畫在這塊面板裡，而是交給空間播放器呈現在幕布上。',
+			'vrFormat.spatialPanelEntry' => '空間控制面板',
+			'vrFormat.spatialPanelEntryDesc' => '幕布的遠近、大小、曲率、背景環境，以及倍速、循環、面板自動隱藏，都在空間控制面板裡調。',
+			'vrFormat.spatialGuideEntry' => '頭戴裝置操作指引',
+			'vrFormat.spatialGuideEntryDesc' => '控制器按鍵、抓取移動幕布、搖桿快轉與翻頁',
+			'vrFormat.spatialFlatOmitted' => '觸控手勢、畫質增強與音視訊參數只對 2D 播放器生效；空間播放器用的是另一套引擎，因此不在這裡列出。',
+			'vrFormat.spatialGallerySectionTitle' => '空間畫廊',
+			'vrFormat.spatialGalleryPanelDesc' => '幻燈片間隔、短片單條循環、幕布曲率都在空間控制面板裡調。',
+			'vrFormat.autoEnterGallery' => '點開圖庫圖片自動進入空間畫廊',
+			'vrFormat.autoEnterGalleryDesc' => '在 Quest 上，點一張圖就把整本圖庫放到空間中的幕布上瀏覽：縮圖膠卷、幻燈片、搖桿翻頁，而不是在這塊面板裡開大圖頁。',
+			'vrFormat.panelSettings' => '面板與背景',
+			'vrFormat.panelSettingsDesc' => '這塊應用面板放多遠，背後透出多少真實房間',
+			'vrFormat.panelDistance' => '面板距離',
+			'vrFormat.panelDistanceValue' => ({required Object meters}) => '${meters} 公尺',
+			'vrFormat.panelResetPlacement' => '重設位置',
+			'vrFormat.panelResetBackground' => '恢復預設',
+			'vrFormat.panelBackground' => '背景不透明度',
+			'vrFormat.panelBackgroundHint' => '0%：純黑環境，只剩畫面 · 100%：環境光下的真實房間',
+			'vrFormat.panelUnavailable' => '面板此刻不在場，稍後再試',
+			'vrFormat.desc' => '選擇這部影片的畫面要按什麼幾何來放。網站不提供這項資訊，自動辨識只給一個預設檔，最終以你的選擇為準。',
+			'vrFormat.sectionFlat' => '平面',
+			'vrFormat.sectionStereo' => '平面立體',
+			'vrFormat.sectionPanorama' => 'VR 全景',
+			'vrFormat.flat' => '一般影片',
+			'vrFormat.flatDesc' => '不做任何處理，按原樣播放',
+			'vrFormat.flatSideBySide' => '左右 3D',
+			'vrFormat.flatSideBySideDesc' => '一幀裡左右各一隻眼，只顯示左眼並還原比例',
+			'vrFormat.flatTopBottom' => '上下 3D',
+			'vrFormat.flatTopBottomDesc' => '一幀裡上下各一隻眼，只顯示上半幅並還原比例',
+			'vrFormat.vr180SideBySide' => 'VR180 左右',
+			'vrFormat.vr180SideBySideDesc' => '半球全景 + 左右雙眼，最常見的 VR 片源',
+			'vrFormat.vr180Mono' => 'VR180 單目',
+			'vrFormat.vr180MonoDesc' => '半球全景，整幀只有一隻眼',
+			'vrFormat.vr360Mono' => 'VR360 單目',
+			'vrFormat.vr360MonoDesc' => '環繞一圈的全景，整幀只有一隻眼',
+			'vrFormat.vr360TopBottom' => 'VR360 上下',
+			'vrFormat.vr360TopBottomDesc' => '環繞一圈的全景 + 上下雙眼',
+			'vrFormat.resetView' => '重設視角',
+			'vrFormat.resetViewDesc' => '把環視方向與視野角復位到正前方',
+			'vrFormat.resetToAuto' => '恢復自動辨識',
+			'vrFormat.resetToAutoDesc' => '忘掉這部影片的手動選擇，交回給自動判斷',
+			'vrFormat.manualBadge' => '已手動指定',
+			'vrFormat.panoramaHint' => '拖曳畫面即可環視，捏合改變視野',
+			'vrFormat.gyroControl' => '重力感應控制視角',
+			'vrFormat.gyroControlDesc' => 'VR 全景播放時轉動手機即可環視，拖動畫面仍可微調',
+			'vrFormat.gyroPromptTitle' => '開啟重力感應？',
+			'vrFormat.gyroPromptBody' => '是否開啟重力感應，獲得更好的 VR 模擬體驗？此功能可以在設定中關閉。',
+			'vrFormat.gyroPromptEnable' => '開啟',
+			'vrFormat.gyroPromptDecline' => '不用了',
+			'vrFormat.panoramaGestureNotice' => '環視時畫面區的拖曳用於轉頭，快轉請用進度條',
+			'vrFormat.shaderUnsupported' => '本機不支援即時環視，已退回單眼顯示',
+			'vrFormat.handoffTooltip' => '換個方式播放',
+			'vrFormat.suggestedBadge' => '建議',
+			'vrFormat.suggestedEntryDesc' => ({required Object format}) => '可能是 ${format}，點這裡切過去',
+			'vrFormat.suggestionTitle' => ({required Object format}) => '這可能是 VR 影片（${format}）',
+			'vrFormat.suggestionTitleShort' => '這可能是 VR 影片',
+			'vrFormat.suggestionAction' => '以 VR 播放',
+			'vrFormat.suggestionDismiss' => '不再提示',
+			'localMedia.browse.pinnedSection' => '常用目錄',
+			'localMedia.browse.sourcesSection' => '資料夾',
+			'localMedia.browse.pin' => '設為常用',
+			'localMedia.browse.unpin' => '取消常用',
+			'localMedia.browse.pinned' => '已設為常用目錄',
+			'localMedia.browse.unpinned' => '已取消常用',
+			'localMedia.browse.folderCount' => ({required Object count}) => '${count} 個資料夾',
+			'localMedia.browse.videoCount' => ({required Object count}) => '${count} 部影片',
+			'localMedia.browse.imageCount' => ({required Object count}) => '${count} 張圖片',
+			'localMedia.browse.emptyFolder' => '這個資料夾是空的',
+			'localMedia.browse.videosSection' => '影片',
+			'localMedia.browse.imagesSection' => '圖片',
+			'localMedia.browse.galleriesSection' => '圖庫',
+			'localMedia.browse.filterAll' => '全部',
+			'localMedia.browse.searchInFolder' => '在這個資料夾裡搜尋',
+			'localMedia.browse.searchHint' => '依名稱搜尋',
+			'localMedia.browse.clearSearch' => '清除搜尋',
+			'localMedia.browse.searchNoResult' => ({required Object query}) => '沒有符合「${query}」的內容',
+			'localMedia.browse.viewAllFolders' => ({required Object count}) => '查看全部 ${count} 個資料夾',
+			'localMedia.browse.viewAllVideos' => ({required Object count}) => '查看全部 ${count} 個影片',
+			'localMedia.browse.viewAllImages' => ({required Object count}) => '查看全部 ${count} 張圖片',
+			'localMedia.browse.viewAllGalleries' => ({required Object count}) => '查看全部 ${count} 個圖庫',
+			'localMedia.browse.location' => '位置',
+			'localMedia.browse.sourceMissing' => '這個來源已經不在了',
+			'localMedia.browse.notScannedYet' => '還沒掃描過這個資料夾',
+			'localMedia.browse.scanning' => '正在讀取這個資料夾…',
+			'localMedia.browse.deleteFileTitle' => '刪除這個檔案？',
+			'localMedia.browse.deleteFileBody' => ({required Object name}) => '「${name}」會從這台裝置上真的被刪除，無法復原。',
+			'localMedia.browse.hideFolder' => '隱藏此資料夾',
+			'localMedia.browse.unhideFolder' => '取消隱藏',
+			'localMedia.browse.showHiddenFolders' => '顯示隱藏的資料夾',
+			'localMedia.browse.includeDotFolders' => '掃描 . 開頭的資料夾',
+			'localMedia.browse.dotFoldersIncluded' => '開始掃描 . 開頭的資料夾',
+			'localMedia.browse.dotFoldersExcluded' => '不再掃描 . 開頭的資料夾',
+			'localMedia.browse.showDotFolders' => '顯示 . 開頭的資料夾',
+			'localMedia.browse.dotFoldersSkipped' => ({required Object count}) => '這裡還有 ${count} 個以 . 開頭的資料夾沒有掃描',
+			'localMedia.browse.scanDotFoldersAction' => '為此來源開啟',
+			'localMedia.browse.otherAppsPrivateNotice' => 'Android 11 起，系統不允許任何應用程式讀取其他應用程式在 Android/data、Android/obb 裡的檔案，本應用程式也無法繞過。請在原應用程式裡把影片下載或匯出到 Download 等公共目錄，再把那個資料夾加進來。邊看邊快取的資料通常是分片，即使讀到也無法播放。',
+			'localMedia.browse.folderHidden' => '已隱藏，掃描也會跳過它',
+			'localMedia.browse.folderUnhidden' => '已取消隱藏',
+			'localMedia.browse.hiddenFolderBadge' => '已隱藏',
+			'localMedia.browse.deleteFolder' => '刪除資料夾',
+			'localMedia.browse.deleteFolderTitle' => '刪除這個資料夾？',
+			'localMedia.browse.deleteFolderBody' => ({required Object name}) => '「${name}」連同裡面的所有內容都會從這台裝置上真的被刪除，無法復原。',
+			'localMedia.browse.deleteFolderIncludesOthers' => '裡面的其它檔案也會一併刪除',
+			'localMedia.browse.folderDeleted' => '已刪除資料夾',
+			'localMedia.browse.deleteFolderFailed' => '刪除失敗，可能沒有權限，或裡面的檔案正被占用',
+			'localMedia.browse.deleteGalleryTitle' => '刪除這個圖庫？',
+			'localMedia.browse.deleteGalleryBody' => ({required Object name}) => '「${name}」的下載記錄和本地圖片文件都會被刪除，無法復原。',
+			'localMedia.browse.galleryResourceMissing' => '本地資源已不存在，已清理該記錄',
+			'localMedia.browse.viewDownloadDetail' => '查看下載詳情',
+			'localMedia.browse.viewOnlineGallery' => '在網頁中查看',
+			'localMedia.browse.pickFolderTitle' => '選擇資料夾',
+			'localMedia.browse.useThisFolder' => '使用這個資料夾',
+			'localMedia.browse.noSubfolders' => '這裡沒有子資料夾',
+			'localMedia.browse.storageRoot' => '裝置儲存空間',
+			'localMedia.browse.homeFolder' => '個人資料夾',
+			'localMedia.browse.filesystemRoot' => '根目錄',
+			'localMedia.browse.folderUnreadable' => '這個資料夾讀不動',
+			'localMedia.browse.setCover' => '設定封面',
+			'localMedia.browse.setAsFolderCover' => '設為資料夾封面',
+			'localMedia.browse.folderCoverSet' => '已設為資料夾封面',
+			'localMedia.browse.setFolderCoverPick' => '設為封面…',
+			'localMedia.browse.restoreAutoCover' => '恢復自動封面',
+			'localMedia.browse.autoCoverRestored' => '已恢復自動封面',
+			'localMedia.browse.rescanFolder' => '重新掃描此目錄',
+			'localMedia.browse.coverPickerTitle' => '挑一幀做封面',
+			'localMedia.browse.folderCoverPickerTitle' => '選擇封面',
+			'localMedia.browse.coverPickerEmpty' => '這個目錄裡還沒有可用的圖片。影片的縮圖可能還在背景產生，稍後再來看看。',
+			'localMedia.browse.coverSaved' => '封面已更新',
+			'localMedia.browse.coverSaveFailed' => '封面儲存失敗',
+			'localMedia.browse.coverUnavailable' => '這個檔案讀不出畫面',
+			'localMedia.browse.deleted' => '已刪除',
+			'localMedia.browse.deleteFailed' => '刪除失敗，檔案可能正被占用或沒有權限',
+			'localMedia.browse.openFolder' => '開啟',
+			'localMedia.browse.favorite' => '精選',
+			'localMedia.browse.unfavorite' => '取消精選',
+			'localMedia.browse.favorited' => '已加入精選',
+			'localMedia.browse.unfavorited' => '已取消精選',
+			'localMedia.browse.sortBy' => '排序方式',
+			'localMedia.browse.sortAscending' => '升序',
+			'localMedia.browse.sortDescending' => '降序',
+			'localMedia.browse.sortFieldName' => '檔名',
+			'localMedia.browse.sortFieldModified' => '修改日期',
+			'localMedia.browse.sortFieldDuration' => '時長',
+			'localMedia.browse.sortFieldSize' => '檔案大小',
+			'localMedia.browse.sortFieldResolution' => '解析度',
+			'localMedia.browse.sortFieldFileType' => '檔案類型',
+			'localMedia.browse.sortFieldFps' => '幀率',
+			'localMedia.browse.sortFieldFavorited' => '精選時間',
+			'localMedia.browse.emptyAllVideos' => '還沒有掃描到影片。到「檔案目錄」裡新增一個資料夾試試。',
+			'localMedia.browse.emptyAllImages' => '還沒有掃描到圖片。到「檔案目錄」裡新增一個資料夾試試。',
+			'localMedia.browse.emptyFavorites' => '還沒有精選。在影片的「⋮」選單裡可以把它加進來。',
+			'localMedia.browse.emptyPinned' => '還沒有常用資料夾。在「檔案目錄」裡長按一個資料夾，選「設為常用」。',
+			'localMedia.browse.emptyDownloadedVideos' => '還沒有下載完成的影片。',
+			'localMedia.browse.emptyDownloadedGalleries' => '還沒有下載完成的圖庫。',
+			'localMedia.browse.folderInfo' => '資料夾資訊',
+			'localMedia.browse.folderInfoName' => '名稱',
+			'localMedia.browse.folderInfoPath' => '路徑',
+			'localMedia.browse.folderInfoSource' => '所屬來源',
+			'localMedia.browse.folderInfoContents' => '內容',
+			'localMedia.browse.folderInfoSize' => '佔用空間',
+			'localMedia.browse.folderInfoScannedAt' => '最近掃描',
+			'localMedia.browse.folderInfoNeverScanned' => '還沒掃描過',
+			'localMedia.browse.folderInfoNoPath' => '這個來源沒有可開啟的目錄',
+			'localMedia.browse.copyPath' => '複製路徑',
+			'localMedia.browse.pathCopied' => '路徑已複製',
+			'localMedia.tabFolders' => '檔案目錄',
+			'localMedia.tabFavoriteVideos' => '精選影片',
+			'localMedia.tabAllVideos' => '所有影片',
+			'localMedia.tabAllImages' => '所有圖片',
+			'localMedia.tabDownloadedVideos' => '下載完成影片',
+			'localMedia.tabDownloadedGalleries' => '下載完成圖庫',
+			'localMedia.title' => '本機檔案',
+			'localMedia.sourceOnline' => 'Iwara 線上',
+			'localMedia.manageSources' => '管理來源',
+			'localMedia.moveToCategory' => '移到分類',
+			'localMedia.manageCategories' => '管理分類',
+			'localMedia.suggestedFolders' => '偵測到含有影片的資料夾',
+			'localMedia.sortRecentlyAdded' => '最近加入',
+			'localMedia.sortRecentlyPlayed' => '最近播放',
+			'localMedia.sortName' => '名稱',
+			'localMedia.sortDuration' => '時長',
+			'localMedia.sortSize' => '大小',
+			'localMedia.sortFolder' => '資料夾',
+			'localMedia.sortRecentlyModified' => '最近修改',
+			'localMedia.sortCount' => '數量',
+			'localMedia.folderCardItemCount' => ({required Object count}) => '${count} 張',
+			'localMedia.downloadsSource' => '已下載',
+			'localMedia.builtInSourceHint' => '「已下載」由下載模組自動維護',
+			'localMedia.filterByCategory' => '依分類篩選',
+			'localMedia.longPressToCategorize' => '長按可移到分類',
+			'localMedia.uncategorized' => '未分類',
+			'localMedia.setCategoryFailed' => '設定分類失敗',
+			'localMedia.categoryUpdated' => '已更新分類',
+			'localMedia.addFolder' => '新增資料夾',
+			'localMedia.addDeviceVideos' => '掃描裝置影片',
+			'localMedia.mediaStoreSourceName' => '裝置影片',
+			'localMedia.scanQueued' => '排隊等待掃描',
+			'localMedia.itemInfo' => '檔案資訊',
+			'localMedia.revealInFolder' => '在資料夾中顯示',
+			'localMedia.rescanAll' => '全部重新掃描',
+			'localMedia.rescanAllStarted' => ({required Object count}) => '開始重新掃描 ${count} 個來源',
+			'localMedia.searchLibrary' => '搜尋',
+			'localMedia.searchIncludeSubfolders' => '含子資料夾',
+			'localMedia.searchThisFolderOnly' => '僅此資料夾',
+			'localMedia.searchResultCount' => ({required Object count}) => '找到 ${count} 項',
+			'localMedia.savedServers' => '已儲存的 NAS',
+			'localMedia.newServer' => '連接新的 NAS',
+			'localMedia.itemInfoLabels.size' => '大小',
+			'localMedia.itemInfoLabels.resolution' => '解析度',
+			'localMedia.itemInfoLabels.duration' => '時長',
+			'localMedia.itemInfoLabels.modified' => '修改時間',
+			'localMedia.itemInfoLabels.lastPlayed' => '上次播放',
+			'localMedia.itemInfoLabels.neverPlayed' => '還沒看過',
+			'localMedia.itemInfoLabels.completed' => '已看完',
+			'localMedia.addSource' => '新增來源',
+			'localMedia.addSourceKinds' => '資料夾 · NAS',
+			'localMedia.openSettings' => '去設定開啟',
+			'localMedia.removeSourceLoses' => ({required Object items}) => '以下內容會一起清除，重新新增也找不回來：${items}',
+			'localMedia.loseProgress' => ({required Object count}) => '${count} 筆觀看進度',
+			'localMedia.loseFavorites' => ({required Object count}) => '${count} 個精選',
+			'localMedia.losePinned' => ({required Object count}) => '${count} 個常用目錄',
+			'localMedia.loseHidden' => ({required Object count}) => '${count} 個隱藏設定',
+			'localMedia.loseCovers' => ({required Object count}) => '${count} 張手選封面',
+			'localMedia.renameSource' => '重新命名',
+			'localMedia.renameSourceTitle' => '重新命名來源',
+			'localMedia.renameSourceLabel' => '名稱',
+			'localMedia.renamed' => '已重新命名',
+			'localMedia.nasAggregateHint' => 'NAS 上的內容只收錄開啟過的資料夾。沒開啟過的資料夾，裡面的影片和圖片不會出現在這裡。',
+			'localMedia.rescanDone' => ({required Object name}) => '「${name}」已更新',
+			'localMedia.unknownSourceHint' => '這個來源需要更新版本的應用才能使用',
+			'localMedia.missing.title' => '找不到這個檔案',
+			'localMedia.missing.rescanFolder' => '重新掃描資料夾',
+			'localMedia.missing.relistNas' => '重新列出這個資料夾',
+			'localMedia.missing.removeFromList' => '從列表移除',
+			'localMedia.missing.removed' => '已從列表移除，磁碟上的檔案沒有變動',
+			'localMedia.missing.found' => '找到了',
+			'localMedia.missing.nasGone' => ({required Object name}) => 'NAS 上已經找不到「${name}」：可能被刪除、移動或改了名。重新列一遍這個資料夾，就能看到它現在的樣子。',
+			'localMedia.webdav.addNas' => '連接 NAS（WebDAV）',
+			'localMedia.webdav.connectTitle' => '連接 NAS',
+			'localMedia.webdav.editTitle' => '重新登入 NAS',
+			'localMedia.webdav.hint' => '在 NAS 管理頁開啟 WebDAV 服務後，填入它的位址和帳號。',
+			'localMedia.webdav.address' => '位址',
+			'localMedia.webdav.addressHint' => '例如 192.168.1.10:5005',
+			'localMedia.webdav.username' => '使用者名稱',
+			'localMedia.webdav.password' => '密碼',
+			'localMedia.webdav.displayName' => '名稱（可選）',
+			'localMedia.webdav.connect' => '連接',
+			'localMedia.webdav.invalidAddress' => '位址格式不對',
+			'localMedia.webdav.errorAuth' => '使用者名稱或密碼不對',
+			_ => null,
+		} ?? switch (path) {
+			'localMedia.webdav.errorUnreachable' => '連不上伺服器：檢查位址和連接埠，以及裝置和 NAS 是否在同一網路',
+			'localMedia.webdav.errorNotWebdav' => '這個位址不是 WebDAV 服務',
+			'localMedia.webdav.errorGeneric' => ({required Object code}) => '連接失敗（${code}）',
+			'localMedia.webdav.errorCredUnreadable' => '讀取已儲存的密碼失敗，請稍後重試',
+			'localMedia.webdav.certTitle' => '信任這個伺服器？',
+			'localMedia.webdav.certBody' => '伺服器的憑證不受系統信任（NAS 自簽憑證常見這種情況）。請確認下面的指紋與 NAS 管理頁顯示的一致：',
+			'localMedia.webdav.certChangedBody' => '這個伺服器的憑證和上次信任的不一樣。如果你沒有更換過 NAS 的憑證，可能有人在冒充它，請不要繼續。',
+			'localMedia.webdav.trust' => '信任',
+			'localMedia.webdav.pickRootTitle' => '選擇要加入的資料夾',
+			'localMedia.webdav.serverRoot' => '根目錄',
+			'localMedia.webdav.alreadyAdded' => '這個 NAS 資料夾已經加入過了',
+			'localMedia.webdav.relogin' => '重新登入',
+			'localMedia.webdav.stateAuthFailed' => '需要重新登入',
+			'localMedia.webdav.stateCertUntrusted' => '伺服器憑證已變更',
+			'localMedia.webdav.stateUnreachable' => '連不上 NAS',
+			'localMedia.webdav.stateCredUnreadable' => '讀取密碼失敗',
+			'localMedia.webdav.connected' => '已連接',
+			'localMedia.webdav.errorForbidden' => '這個帳號沒有 WebDAV 存取權限：請在 NAS 的 WebDAV 設定裡為它開啟權限',
+			'localMedia.webdav.errorTls' => '安全連線失敗：檢查位址開頭的 http:// 或 https:// 是否與 NAS 設定一致',
+			'localMedia.webdav.errorTryHttps' => '如果 NAS 只開了 HTTPS，請在位址前加上 https://',
+			'localMedia.webdav.previousStep' => '上一步',
+			'localMedia.webdav.bannerUnreachable' => '連不上 NAS，下面是上次看到的內容',
+			'localMedia.webdav.bannerAuthFailed' => '登入已失效，重新登入後才能看到最新內容',
+			'localMedia.webdav.bannerCertUntrusted' => 'NAS 的憑證變了，確認之後才能繼續',
+			'localMedia.webdav.bannerCredUnreadable' => '讀取儲存的密碼失敗，重新登入一次即可',
+			'localMedia.mediaStoreUnavailable' => '裝置媒體索引僅在 Android 上可用',
+			'localMedia.mediaStorePermissionDenied' => '未授予影片存取權限',
+			'localMedia.mediaStorePermissionNeeded' => '需要授權才能讀取裝置影片',
+			'localMedia.mediaStoreGrantAction' => '授權',
+			'localMedia.rescan' => '重新掃描',
+			'localMedia.scanning' => ({required Object count}) => '掃描中… 已找到 ${count} 個',
+			'localMedia.scanFailed' => ({required Object reason}) => '掃描失敗：${reason}',
+			'localMedia.scanTruncated' => ({required Object count}) => '這個資料夾太大了，只收了前 ${count} 個檔案。',
+			'localMedia.sourceOverlaps' => ({required Object name}) => '已被資料夾「${name}」涵蓋',
+			'localMedia.addedAsPinnedFolder' => ({required Object name, required Object source}) => '「${name}」在「${source}」裡面，已加到常用資料夾',
+			'localMedia.alreadyPinnedFolder' => ({required Object name}) => '「${name}」已經在常用資料夾裡了',
+			'localMedia.sourceAlreadyAdded' => ({required Object name}) => '已經新增過「${name}」',
+			'localMedia.sourceContainsExisting' => ({required Object name}) => '裡面已經有新增過的資料夾「${name}」，暫時不能再新增它的上層資料夾',
+			'localMedia.addSourceFailed' => '新增資料夾失敗',
+			'localMedia.fileMissing' => '這個檔案已經不在磁碟上了',
+			'localMedia.permissionDenied' => '未授予檔案存取權限，新增資料夾前需要先開啟',
+			'localMedia.noVideosFound' => '這個資料夾裡沒有影片',
+			'localMedia.emptyTitle' => '新增資料夾或連接 NAS，看你已有的影片',
+			'localMedia.emptyPrivacyNote' => '只在本機讀取，不上傳任何東西。',
+			'localMedia.removeSourceTitle' => ({required Object name}) => '移除「${name}」？',
+			'localMedia.removeSourceBody' => '檔案本身一個不動，只是把它從本機媒體庫移出去。',
+			'localMedia.remove' => '移除',
+			'localMedia.removeFolder' => '移除來源',
+			'localMedia.removeFolderSelectTitle' => '選擇要移除的來源',
+			'localMedia.longPressToRemove' => '長按可移除這個資料夾',
+			'localMedia.clearProgress' => '清除本機觀看記錄',
+			'localMedia.clearProgressCount' => ({required Object count}) => '共 ${count} 筆',
+			'localMedia.clearProgressEmpty' => '還沒有任何本機觀看記錄',
+			'localMedia.clearProgressTitle' => '清除本機觀看記錄？',
+			'localMedia.clearProgressBody' => '只刪觀看進度和「已看完」標記，磁碟上的檔案和已加入的資料夾一個不動。',
+			'localMedia.clearProgressDone' => ({required Object count}) => '已清除 ${count} 筆本機觀看記錄',
+			'localMedia.clearAction' => '清除',
+			'localMedia.iosManualRescanNotice' => 'iOS 不會自動發現新檔案，新增或刪除檔案後需要手動重新掃描。',
+			'historyPage.removeFromHistory' => '從歷史中刪除',
+			'historyPage.removed' => '已從歷史中刪除',
+			'historyPage.watchedTo' => ({required Object time}) => '看到 ${time}',
+			'historyPage.finished' => '已看完',
+			'historyPage.clearTabTitle' => ({required Object tab}) => '清空「${tab}」',
+			'historyPage.clearTabConfirm' => ({required Object tab}) => '將刪除「${tab}」中的全部歷史記錄，以及對應影片的觀看進度。此操作無法復原。',
+			'historyPage.rangeByLastViewed' => '依最後瀏覽時間篩選',
+			'ai.title' => 'AI',
+			'ai.providers' => '供應商',
+			'ai.providersHint' => '新增一個或多個 AI 供應商，再為每項功能指定用哪一個。',
+			'ai.addProvider' => '新增供應商',
+			'ai.noProviders' => '還沒有供應商。新增一個之後，翻譯、搜尋和小尾巴才能用上 AI。',
+			'ai.pickPreset' => '選擇供應商',
+			'ai.providerNameLabel' => '名稱',
+			'ai.apiKey' => 'API 金鑰',
+			'ai.baseUrl' => '端點位址',
+			'ai.model' => '模型',
+			'ai.modelPick' => '選擇模型',
+			'ai.modelEmpty' => '沒抓到模型列表，直接填模型名也可以',
+			'ai.advanced' => '進階',
+			'ai.reasoning' => '推理模型',
+			'ai.streaming' => '串流輸出',
+			'ai.structuredOutput' => '結構化輸出',
+			'ai.structuredOutputHint' => 'AI 搜尋要用它。不少中轉端點並不支援，搜尋老是失敗就關掉。',
+			'ai.temperature' => '溫度',
+			'ai.maxTokens' => '輸出上限（token）',
+			'ai.maxTokensAuto' => '自動（模型上限）',
+			'ai.test' => '測試',
+			'ai.testOk' => '連線正常',
+			'ai.deleteProvider' => '刪除供應商',
+			'ai.usedBy' => '正在用於',
+			'ai.taskBindings' => '功能分配',
+			'ai.taskBindingsHint' => '每項功能可以指定不同的供應商。',
+			'ai.taskTranslate' => '翻譯',
+			'ai.taskSearch' => 'AI 搜尋',
+			'ai.taskSignature' => '小尾巴',
+			'ai.taskAuto' => '自動',
+			'ai.usage' => '用量',
+			'ai.usageCalls' => '呼叫',
+			'ai.usageTokens' => 'token',
+			'ai.usageFailures' => '失敗',
+			'ai.usageReset' => '清空統計',
+			'ai.usageEmpty' => '還沒有呼叫紀錄',
+			'ai.openSettings' => '前往 AI 設定',
+			'ai.notConfigured' => '未設定',
+			'ai.searchTitle' => 'AI 搜尋',
+			'ai.searchHint' => '用一句話描述你想找什麼，AI 會替你填好搜尋詞和篩選條件。',
+			'ai.searchPlaceholder' => '例如：播放量破萬的最新 MMD',
+			'ai.searchApply' => '用這些條件搜尋',
+			'ai.searchEmpty' => '沒能從這句話裡解析出搜尋條件，換個說法試試',
+			'ai.searchFilters' => '篩選條件',
+			'ai.searchSwitchSegment' => ({required Object segment}) => '切換到「${segment}」',
+			'ai.searchGenerating' => '正在理解…',
+			'ai.searchRetrying' => '上一次失敗了，正在重試…',
+			'ai.searchRetryReason' => ({required Object reason}) => '失敗原因：${reason}',
+			'ai.searchStageWaiting' => '已送出請求，等待回應…',
+			'ai.searchStageThinkingNext' => '正在繼續思考…',
+			'ai.searchStageReasoning' => '正在推理…',
+			'ai.searchStageTool' => '正在試搜…',
+			'ai.searchStageDrafting' => ({required Object chars}) => '正在寫答案 · 已 ${chars} 字',
+			'ai.searchStageParsing' => '正在整理結果…',
+			'ai.searchThinking' => '思考過程',
+			'ai.searchKeywordNeedsQuotes' => '這個關鍵詞沒加引號，iwara 會把它拆碎了鬆散匹配——按這個排序，第一頁多半與它無關。給它加上英文雙引號，或者改成按相關度排序。',
+			'ai.searchToolProbing' => ({required Object query}) => '試搜 ${query}',
+			'ai.searchToolFound' => ({required Object count, required Object titles}) => '約 ${count} 筆 · ${titles}',
+			'ai.searchToolFailed' => ({required Object reason}) => '試搜失敗：${reason}',
+			'ai.searchToolFilterCount' => ({required Object count}) => '${count} 個篩選',
+			'ai.searchToolExpanded' => ({required Object tags}) => '按 ${tags} 補搜',
+			'ai.searchToolLookupTags' => ({required Object terms}) => '查標籤 ${terms}',
+			'ai.searchToolTagMissing' => '詞庫裡沒有',
+			'ai.searchToolFindUser' => ({required Object name}) => '查作者 ${name}',
+			'ai.searchToolUsersFound' => ({required Object count, required Object users}) => '${count} 位 · ${users}',
+			'ai.searchPlanTitle' => '搜尋方案',
+			'ai.searchPlanEstimate' => ({required Object count}) => '約 ${count} 筆',
+			'ai.searchToolCount' => ({required Object count}) => '查了 ${count} 次',
+			'ai.searchWillExpandTags' => '會自動按標籤補搜',
+			'ai.searchTraceReasoning' => '推理',
+			'ai.searchFiltersDropped' => ({required Object count}) => '已移除 ${count} 條本板塊沒有的篩選。',
+			'ai.revealKey' => '顯示',
+			'ai.hideKey' => '隱藏',
+			'ai.connection' => '連線',
+			'ai.providerEnabled' => '啟用',
+			'ai.providerEnabledHint' => '關掉之後設定還在，只是不再用這一家。',
+			'ai.providerModelCount' => ({required Object count}) => '${count} 個模型',
+			'ai.noModels' => '沒有模型',
+			'ai.noModelsHint' => '還沒有模型。從伺服器拉一張清單，或者直接填模型名。',
+			'ai.missingApiKey' => '缺少金鑰',
+			'ai.providerGone' => '這家供應商已經不在了。',
+			'ai.deleteProviderConfirm' => '刪除這家供應商？它底下的模型和功能分配會一起消失。',
+			'ai.getApiKey' => '去拿一個金鑰',
+			'ai.providerDocs' => '文件',
+			'ai.models' => '模型',
+			'ai.fetchModels' => '從伺服器拉取',
+			'ai.fetchModelsHint' => '從這個端點真有的模型裡挑，不用猜名字。',
+			'ai.addModel' => '手填模型名',
+			'ai.deleteModel' => '移除模型',
+			'ai.modelUnknown' => '目錄裡沒有這條，能力未知',
+			'ai.serverDefaultModel' => '伺服器預設模型',
+			'ai.resetToDefault' => '重設為預設',
+			'ai.contextWindow' => ({required Object tokens}) => '上下文 ${tokens}',
+			'ai.capFunctionCall' => '函式呼叫',
+			'ai.capReasoning' => '推理',
+			'ai.capStructuredOutput' => 'JSON 輸出',
+			'ai.capVision' => '看圖',
+			'ai.capFileInput' => '讀檔案',
+			'ai.triOn' => '開',
+			'ai.triOff' => '關',
+			'ai.triAutoOn' => '自動（開）',
+			'ai.triAutoOff' => '自動（關）',
+			'ai.triAutoUnknown' => '自動（未知）',
+			'ai.endpointPreview' => ({required Object url}) => '實際會請求 ${url}',
+			'ai.endpointTrailingSlash' => '結尾這個斜線會讓路徑裡多出一個 //。',
+			'ai.endpointMissingVersion' => '沒有版本段——多數 OpenAI 相容端點要帶 /v1。',
+			'ai.modelOverrideHint' => '下面每一項都可以不填。不動它就跟著模型自己的能力和內建目錄走。',
+			'ai.followCatalog' => ({required Object value}) => '跟隨目錄：${value}',
+			'ai.userOverride' => '你改過了',
+			'ai.sendTemperature' => '下發 temperature',
+			'ai.sendTemperatureHint' => '有的端點收到這個參數會直接拒絕請求。',
+			'ai.maxTokensFromCatalog' => ({required Object tokens}) => '目錄裡寫的是 ${tokens}',
+			'ai.contextWindowLabel' => '上下文長度',
+			'ai.contextWindowUnknown' => '目錄裡沒記，照模型文件填',
+			'ai.maxTokensHint' => '留空＝跟隨目錄。填 0 ＝ 根本不發這個參數，由伺服器用該模型自己的上限。',
+			'ai.catalogVersion' => ({required Object version}) => '供應商目錄 ${version}',
+			'ai.catalogMissing' => '供應商目錄還沒就緒。',
+			'ai.searchModel' => '搜尋模型',
+			'ai.searchProvider' => '搜尋供應商',
+			'ai.customProvider' => '自訂（OpenAI 相容端點）',
+			'ai.customProviderHint' => '清單裡沒有的中轉或自建閘道走這條。',
+			'ai.wizardNext' => '下一步',
+			'ai.wizardApiKeyTitle' => '填金鑰',
+			'ai.wizardModelsTitle' => '選模型',
+			'ai.wizardVerifyTitle' => '驗證',
+			'ai.wizardModelsHint' => '這些是端點自己報上來的，挑你想用的。',
+			'ai.wizardModelsFallbackHint' => '沒拉到清單，這些是這一家常見的模型。',
+			'ai.wizardNoModels' => '拿不到清單。跳過這一步，回頭手填模型名也行——模型名留空同樣能用，伺服器會挑它的預設模型。',
+			'ai.wizardVerifyHint' => '真發一次請求。清單裡有的模型不一定能用，而這家端點認不認 JSON schema，也只有發一次才知道。',
+			'ai.wizardCheckChat' => '發一條測試訊息',
+			'ai.wizardCheckSchema' => '偵測 JSON 輸出支援',
+			'ai.wizardCheckSchemaWarn' => '這家端點會忽略 JSON schema。AI 搜尋仍然能用（走提示詞契約那條路），只是慢一點。',
+			'ai.unsavedBadge' => 'Unsaved changes',
+			'ai.unsavedTitle' => 'Unsaved changes',
+			'ai.unsavedBody' => 'This page has changes you haven\'t saved yet. Leaving now discards them.',
+			'ai.saveAndLeave' => 'Save and leave',
+			'ai.discardChanges' => 'Discard',
+			'ai.savedToast' => 'Saved',
+			'followSearch.scopeLoaded' => '已載入',
+			'followSearch.scopeAll' => '整個清單',
+			'followSearch.hint' => '搜尋暱稱或 @使用者名稱',
+			'followSearch.loaded' => '已載入資料',
+			'followSearch.all' => '全量搜尋',
+			'followSearch.loadedCount' => ({required Object count, required Object total}) => '已載入 ${count} / ${total}',
+			'followSearch.noLoadedMatches' => '已載入資料中沒有符合的結果，可嘗試全量搜尋。',
+			'followSearch.noAllMatches' => '完整清單中沒有符合的結果。',
+			'followSearch.noLocalMatches' => '沒有符合的特別關注。',
+			'followSearch.probing' => '正在探測介面支援的最大分頁大小…',
+			'followSearch.complete' => ({required Object count, required Object size, required Object rounds}) => '全量資料已就緒：${count} 位使用者 · 每頁 ${size} 筆 · 共 ${rounds} 次請求',
+			'followSearch.incomplete' => '全量資料尚未載入完整，仍可搜尋已載入結果。',
+			'followSearch.progress' => ({required Object current, required Object total, required Object size, required Object done, required Object rounds, required Object time}) => '${current} / ${total} 位使用者 · 每頁 ${size} 筆 · 請求 ${done} / 約 ${rounds} 輪 · 預計還需 ${time}',
+			'followSearch.longWait' => '清單較大時可能需要等待很久。預估已增加等待餘裕，並會依實際請求速度更新。',
+			'followSearch.failed' => '載入未完成，可搜尋已載入結果或重試。',
+			'followSearch.cancelled' => '已取消載入，已取得的資料會保留。',
+			'followSearch.seconds' => ({required Object value}) => '${value} 秒',
+			'followSearch.minutes' => ({required Object value}) => '${value} 分鐘',
+			'followSearch.continueSearch' => '繼續載入',
+			'pagedSearch.mediaHint' => '搜尋標題或作者',
+			'pagedSearch.authorWorksHint' => '搜尋該作者的作品',
+			'pagedSearch.nameHint' => '搜尋名稱',
+			'pagedSearch.noMatches' => '沒有符合的結果。',
+			'pagedSearch.scopeLoaded' => '已載入',
+			'pagedSearch.scopeAll' => '整個清單',
+			'pagedSearch.all' => '全量搜尋',
+			'pagedSearch.loadedCount' => ({required Object count, required Object total}) => '已載入 ${count} / ${total}',
+			'pagedSearch.noLoadedMatches' => '已載入資料中沒有符合的結果，可嘗試全量搜尋。',
+			'pagedSearch.noAllMatches' => '完整清單中沒有符合的結果。',
+			'pagedSearch.probing' => '正在探測介面支援的最大分頁大小…',
+			'pagedSearch.complete' => ({required Object count, required Object size, required Object rounds}) => '全量資料已就緒：${count} 項 · 每頁 ${size} 筆 · 共 ${rounds} 次請求',
+			'pagedSearch.incomplete' => '全量資料尚未載入完整，仍可搜尋已載入結果。',
+			'pagedSearch.progress' => ({required Object current, required Object total, required Object size, required Object done, required Object rounds, required Object time}) => '${current} / ${total} 項 · 每頁 ${size} 筆 · 請求 ${done} / 約 ${rounds} 輪 · 預計還需 ${time}',
+			'pagedSearch.longWait' => '清單較大時可能需要等待很久。預估已增加等待餘裕，並會依實際請求速度更新。',
+			'pagedSearch.failed' => '載入未完成，可搜尋已載入結果或重試。',
+			'pagedSearch.cancelled' => '已取消載入，已取得的資料會保留。',
+			'pagedSearch.seconds' => ({required Object value}) => '${value} 秒',
+			'pagedSearch.minutes' => ({required Object value}) => '${value} 分鐘',
+			'pagedSearch.continueSearch' => '繼續載入',
+			'poll.title' => '投票',
+			'poll.chooseThenVote' => '選一個選項，再點「投票」',
+			'poll.vote' => '投票',
+			'poll.voteIrreversible' => '投出後無法修改',
+			'poll.youVoted' => '你已投票',
+			'poll.totalVotes' => ({required Object count}) => '共 ${count} 票',
+			'poll.loginToVote' => '登入後投票',
+			'poll.notFound' => '這個投票已被刪除',
+			'poll.loadFailed' => '投票載入失敗',
+			'poll.alreadyVoted' => '你已經投過這個投票了',
+			'poll.voteFailed' => '投票未能送出',
+			'poll.copyLink' => '複製投票連結',
+			'poll.translateFailed' => '投票翻譯失敗',
+			'frameInterp.title' => '補幀任務',
+			'frameInterp.action' => '補幀（產生 2 倍幀率版本）',
+			'frameInterp.playInterpolated' => '播放補幀版本',
+			'frameInterp.playOriginal' => '播放原影片',
+			'frameInterp.deleteInterpolated' => '同時刪除補幀版本',
+			'frameInterp.deleteInterpolatedDesc' => '補幀後的影片檔案和它的任務紀錄一起刪除',
+			'frameInterp.deleteInterpolatedOnly' => '刪除補幀版本',
+			'frameInterp.deleteInterpolatedOnlyTitle' => '刪除補幀版本？',
+			'frameInterp.deleteInterpolatedOnlyBody' => '只刪除補幀後的影片檔案和它的任務紀錄，原影片保留不動。之後還可以重新補幀。',
+			'frameInterp.interpolatedDeleted' => '已刪除補幀版本',
+			'frameInterp.deleteInterpolatedFailed' => '補幀版本沒有刪掉，檔案可能正被佔用或沒有權限',
+			'frameInterp.viewTasks' => '查看補幀任務',
+			'frameInterp.badge' => '補幀',
+			'frameInterp.fpsBadge' => ({required Object fps}) => '${fps} 幀',
+			'frameInterp.specLine' => ({required Object width, required Object height, required Object from, required Object to}) => '${width}×${height} · ${from} → ${to} fps',
+			'frameInterp.runningDetail' => ({required Object percent, required Object speed}) => '${percent}% · ${speed} fps',
+			'frameInterp.preparing' => '準備中…',
+			'frameInterp.outputMissing' => '補幀檔案已不存在',
+			'frameInterp.empty' => '還沒有補幀任務',
+			'frameInterp.emptyHint' => '在「本機檔案」或「下載列表」中對影片選擇「補幀」。',
+			'frameInterp.clearFinished' => '清除已結束的記錄',
+			'frameInterp.status.pending' => '排隊中',
+			'frameInterp.status.running' => '處理中',
+			'frameInterp.status.completed' => '已完成',
+			'frameInterp.status.failed' => '失敗',
+			'frameInterp.status.cancelled' => '已取消',
+			'frameInterp.actions.play' => '播放',
+			'frameInterp.actions.cancel' => '取消',
+			'frameInterp.actions.retry' => '重試',
+			'frameInterp.actions.delete' => '刪除記錄',
+			'frameInterp.actions.revealInFolder' => '在資料夾中顯示',
+			'frameInterp.confirm.cancelTitle' => '取消這個任務？',
+			'frameInterp.confirm.cancelContent' => '已處理的進度會遺失，之後可以從頭重試。',
+			'frameInterp.confirm.deleteTitle' => '刪除這筆記錄？',
+			'frameInterp.confirm.deleteContent' => '原始影片不會受到影響。',
+			'frameInterp.confirm.deleteOutput' => '同時刪除補幀檔案',
+			'frameInterp.confirm.clearTitle' => '清除已結束的記錄？',
+			'frameInterp.confirm.clearContent' => '補幀檔案會保留在磁碟上，只會移除記錄。',
+			'frameInterp.confirm.enqueueTitle' => '加入補幀？',
+			'frameInterp.confirm.enqueueAction' => '開始補幀',
+			'frameInterp.confirm.fpsUnit' => '幀/秒',
+			'frameInterp.confirm.saveNote' => '另存為新檔案，原影片保留不動',
+			'frameInterp.confirm.resetTitle' => '暫不支援斷點續傳，以下情況會從頭開始：',
+			'frameInterp.confirm.resetBackground' => '切到其他 App 或鎖定螢幕',
+			'frameInterp.confirm.resetClosed' => '關閉 App，或 App 被系統清理',
+			'frameInterp.toast.queued' => '已加入補幀佇列',
+			'frameInterp.toast.completed' => ({required Object title}) => '補幀完成：${title}',
+			'frameInterp.toast.failed' => ({required Object title}) => '補幀失敗：${title}',
+			'frameInterp.reject.sourceMissing' => '影片檔案已不存在',
+			'frameInterp.reject.alreadyInterpolated' => '這已經是補幀後的影片',
+			'frameInterp.reject.alreadyQueued' => '此影片已在補幀佇列中',
+			'frameInterp.reject.alreadyDone' => '此影片已有補幀版本',
+			'frameInterp.reject.hdr' => '目前不支援 HDR 影片',
+			'frameInterp.reject.resolutionTooLarge' => '解析度過高，無法補幀',
+			'frameInterp.reject.unreadable' => '無法讀取此影片',
+			'frameInterp.reject.noGpu' => '找不到可用的顯示卡（需要支援 Vulkan）',
+			'frameInterp.error.unknown' => '發生了一點問題',
+			'frameInterp.error.openInput' => '無法開啟影片',
+			'frameInterp.error.noVideo' => '檔案中沒有影片軌',
+			'frameInterp.error.decoder' => '影片解碼失敗',
+			'frameInterp.error.hdrUnsupported' => '目前不支援 HDR 影片',
+			'frameInterp.error.noGpu' => '找不到可用的顯示卡',
+			'frameInterp.error.model' => '補幀模型載入失敗，可嘗試重新安裝元件',
+			'frameInterp.error.encoder' => '沒有可用的影片編碼器',
+			'frameInterp.error.openOutput' => '無法建立輸出檔案',
+			'frameInterp.error.write' => '寫入失敗，可能是磁碟空間不足',
+			'frameInterp.error.interpolate' => '處理失敗，可能是顯示記憶體不足',
+			'frameInterp.error.componentUnavailable' => '補幀元件無法使用',
+			'frameInterp.error.interrupted' => '應用程式關閉導致任務中斷',
+			'frameInterp.error.finalizeFailed' => '成品檔案儲存失敗',
+			'frameInterp.error.sourceMissing' => '影片檔案已不存在',
+			'frameInterp.error.backgrounded' => '應用程式切到了背景，回到前景後會自動重新開始',
+			'frameInterp.error.remoteUnreachable' => '連不上處理補幀的電腦',
+			'frameInterp.error.remoteUnauthorized' => '電腦已撤銷配對，請重新配對',
+			'frameInterp.error.remoteRejected' => '電腦沒能處理這部影片',
+			'frameInterp.error.remoteCancelled' => '在電腦上被取消了',
+			'frameInterp.notification.title' => '正在補幀',
+			'frameInterp.notification.titleWithQueue' => ({required Object count}) => '正在補幀 · ${count} 個排隊',
+			'frameInterp.notification.waiting' => '等待開始',
+			'frameInterp.component.unsupported' => '此裝置暫不支援補幀',
+			'frameInterp.remote.entry' => '交給電腦補幀',
+			'frameInterp.remote.title' => '區域網路補幀',
+			'frameInterp.remote.preferRemote' => '補幀交給電腦',
+			'frameInterp.remote.unpair' => '取消配對',
+			'frameInterp.remote.unpairConfirm' => ({required Object name}) => '取消與「${name}」的配對？之後的補幀會在本機處理。',
+			'frameInterp.remote.myComputer' => '我的電腦',
+			'frameInterp.remote.address' => '位址',
+			'frameInterp.remote.nearby' => '附近的電腦',
+			'frameInterp.remote.manualAdd' => '手動輸入位址',
+			'frameInterp.remote.addressHint' => '例如 192.168.1.5:47821',
+			'frameInterp.remote.addressInvalid' => '位址格式不對',
+			'frameInterp.remote.probeFailed' => '這個位址上沒有找到補幀服務',
+			'frameInterp.remote.pairTooMany' => '嘗試次數太多，請稍等片刻，用電腦上新的配對碼再試',
+			'frameInterp.remote.pairUnreachable' => '連不上這台電腦',
+			'frameInterp.remote.pairError' => '配對失敗',
+			'frameInterp.remote.hostTitle' => '區域網路補幀服務',
+			'frameInterp.remote.hostStartFailed' => ({required Object error}) => '服務沒能啟動：${error}',
+			'frameInterp.remote.pairingCode' => '配對碼',
+			'frameInterp.remote.firewallHint' => '手機搜不到這台電腦時，檢查系統防火牆是否放行了本應用，或在手機上手動輸入上面的位址。',
+			'frameInterp.remote.pairedDevices' => '已配對的手機',
+			'frameInterp.remote.revoke' => '撤銷',
+			'frameInterp.remote.revokeConfirm' => ({required Object name}) => '撤銷後「${name}」不能再把補幀交給這台電腦，需要重新配對。',
+			'frameInterp.remote.thisDevice' => '本機',
+			'frameInterp.remote.online' => '線上',
+			'frameInterp.remote.offline' => '連不上',
+			'frameInterp.remote.troubleshoot' => '搜不到電腦？',
+			'frameInterp.remote.checkSameWifi' => '手機和電腦連同一個 Wi-Fi',
+			'frameInterp.remote.checkVpn' => '關掉手機上的 VPN 或代理',
+			'frameInterp.remote.checkFirewall' => '電腦防火牆放行本應用',
+			'frameInterp.remote.checkRouter' => '路由器沒開 AP 隔離，不是訪客網路',
+			'frameInterp.remote.pairedAt' => ({required Object time}) => '配對於 ${time}',
+			'frameInterp.remote.copyAddress' => '複製位址',
+			'frameInterp.remote.firstUseHostTitle' => '讓手機也能用這台電腦補幀？',
+			'frameInterp.remote.firstUseHostBody' => '開啟「區域網路補幀服務」後，同一 Wi-Fi 下的手機可以把補幀交給這台電腦來算，比在手機上快得多。之後可以在「設定 › 區域網路補幀」裡隨時關閉。',
+			'frameInterp.remote.firstUseHostAction' => '開啟服務',
+			'frameInterp.remote.firstUseNotNow' => '暫不',
+			'frameInterp.remote.firstUseClientTitle' => '交給電腦補幀？',
+			'frameInterp.remote.firstUseClientBody' => '在手機上補幀很慢，一段影片可能要算很久。如果同一 Wi-Fi 下有一台裝了本應用的電腦，可以讓它來算。',
+			'frameInterp.remote.firstUseClientLocal' => '在手機上補幀',
+			'frameInterp.remote.firstUseClientConnect' => '連接電腦',
+			'frameInterp.remote.checkDesktopService' => '在電腦上開啟本應用，進入「設定 › 區域網路補幀」，開啟「區域網路補幀服務」',
+			'frameInterp.remote.hostHelpTitle' => '這個頁面是做什麼的？',
+			'frameInterp.remote.hostHelpWhat' => '讓同一個 Wi-Fi 下的手機把補幀任務交給這台電腦：電腦算得快，手機不發燙也不耗電。',
+			'frameInterp.remote.hostHelpStep1' => '在這裡開啟「區域網路補幀服務」',
+			'frameInterp.remote.hostHelpStep2' => '在手機上進入「設定 › 區域網路補幀」，點這台電腦，輸入這裡顯示的配對碼',
+			'frameInterp.remote.hostHelpStep3' => '之後手機發起的補幀會在這台電腦上執行，完成後手機自動取回成品',
+			'frameInterp.remote.hostHelpKeepOpen' => '處理期間讓本應用保持執行；手機和電腦要連同一個 Wi-Fi',
+			'frameInterp.remote.fromDevice' => ({required Object name}) => '來自 ${name}',
+			'frameInterp.remote.uploading' => ({required Object percent}) => '正在傳到電腦 · ${percent}%',
+			'frameInterp.remote.queued' => ({required Object count}) => '在電腦上排隊 · 前面還有 ${count} 個',
+			'frameInterp.remote.remotePreparing' => '電腦準備中…',
+			'frameInterp.remote.processing' => ({required Object percent, required Object speed}) => '電腦處理中 · ${percent}% · ${speed} 幀/秒',
+			'frameInterp.remote.downloading' => ({required Object percent}) => '正在取回 · ${percent}%',
+			'tagsPromo.line' => '標籤太少？管理標籤麻煩？推薦作者試試我們的網頁擴充功能',
+			'tagsPromo.title' => '讓作者更方便地打標籤',
+			'tagsPromo.tagline' => '給創作者的 Iwara 網頁端增強 · 電腦瀏覽器使用',
+			'tagsPromo.intro' => '把它推薦給作者，作者為作品挑標籤、整理標籤都會省事很多。',
+			'tagsPromo.fTags' => '多語言標籤選擇',
+			'tagsPromo.fPublish' => '分步發布',
+			'tagsPromo.fDrafts' => '草稿與範本',
+			'tagsPromo.fWall' => '作品管理牆',
+			'tagsPromo.open' => '查看擴充功能',
+			'userRole.user' => '一般使用者',
+			'userRole.current' => '目前身分',
+			'userRole.limitedCan' => '可以留言、發論壇文章和回覆，也能上傳作品',
+			'userRole.limitedReview' => '發出的內容要先經版主審核：幾分鐘到幾天不等',
+			'userRole.limitedPromote' => '升級看的是留言和論壇回覆：通過審核的夠多後自動升為一般使用者，不是靠上傳影片或圖庫',
+			'userRole.limitedBanned' => '曾被封鎖的帳號會降到這裡，且不會自動升級',
+			'userRole.restrictedBasic' => '只能使用網站最基礎的功能',
+			'userRole.restrictedNoInteract' => '不能與其他使用者有任何互動',
+			'userRole.restrictedWho' => '用於被封鎖的帳號或特殊情況',
+			'userRole.admin' => '管理員',
+			'userRole.adminDesc' => '可以使用網站的全部功能。',
+			'userRole.officer' => '管理官',
+			'userRole.officerDesc' => '可以管理網站頁面和規則等後台功能，並擁有最高級別的處理權限。',
+			'userRole.moderator' => '版主',
+			'userRole.moderatorDesc' => '負責基礎的社群管理：封鎖使用者、編輯或刪除使用者發布的內容。',
+			'userRole.janitor' => '社群助理',
+			'userRole.janitorDesc' => '可以存取一般人看不到的頁面（如私人影片、管理面板），並能發出警告；同時享有進階會員的全部權益。',
+			'userRole.limited' => '受限使用者',
+			'userRole.restricted' => '限制使用者',
+			'donate.button' => '打賞',
+			'donate.title' => ({required Object name}) => '支持 ${name}',
+			'donate.lead' => 'Iwara 上的打賞使用站內貨幣 Wura 完成，需要到網頁版操作。',
+			'donate.step1Title' => '準備 Wura',
+			'donate.step1' => '在 Iwara 商店購買 Wura 兌換券，兌換碼會寄到信箱',
+			'donate.step2Title' => '兌換到錢包',
+			'donate.step2' => '在網頁版兌換兌換碼，餘額會出現在你的錢包裡',
+			'donate.step3Title' => '在主頁上打賞',
+			'donate.step3' => ({required Object name}) => '打開 ${name} 的主頁，點「捐」，填好數量和留言即可',
+			'donate.whatIsWura' => '什麼是 Wura？',
+			'donate.loadFailed' => '說明沒有載入，可以先到網頁版看看',
+			'donate.openWeb' => '前往網頁版打賞',
+			'donate.whyOnlySome' => ({required Object program}) => '為什麼有的作者有這個按鈕，有的沒有？只有加入 Iwara「${program}」的作者才能收打賞，所以按鈕只會出現在他們的影片、圖庫和主頁上。',
+			'donate.programName' => '創作者計畫',
+			'tagPicker.title' => '標籤',
+			'tagPicker.searchHint' => '搜尋標籤',
+			'tagPicker.clearSearch' => '清除搜尋',
+			'tagPicker.translatedShort' => '譯',
+			'tagPicker.originalShort' => '原',
+			'tagPicker.showTranslated' => '顯示譯名',
+			'tagPicker.showOriginal' => '顯示原名',
+			'tagPicker.browseAll' => '瀏覽全部標籤',
+			'tagPicker.browseByGroup' => '按分組瀏覽',
+			'tagPicker.back' => '返回',
+			'tagPicker.close' => '關閉',
+			'tagPicker.recommended' => '推薦',
+			'tagPicker.allGroups' => '全部分組',
+			'tagPicker.searchTitle' => '搜尋',
+			'tagPicker.noMatch' => '沒有符合的標籤',
+			'tagPicker.unknownTag' => '未收錄',
+			'tagPicker.exclude' => '排除',
+			'tagPicker.toInclude' => '改為包含',
+			'tagPicker.toExclude' => '改為排除',
+			'tagPicker.select' => '選取',
+			'tagPicker.deselect' => '取消選取',
+			'tagPicker.removeTag' => ({required Object name}) => '移除 ${name}',
+			'tagPicker.modeAll' => '全部',
+			'tagPicker.modeAny' => '任一',
+			'tagPicker.modeLabel' => '多個標籤的比對方式',
+			'tagPicker.clear' => '清空',
+			'tagPicker.cancel' => '取消',
+			'tagPicker.apply' => '套用',
+			'tagPicker.done' => '完成',
+			'tagPicker.selectedCount' => ({required Object n}) => '已選 ${n} 個',
+			'tagPicker.limitUsed' => ({required Object used, required Object limit}) => '已用 ${used} / ${limit}',
+			'tagPicker.limitReached' => ({required Object limit}) => '最多 ${limit} 個',
+			'tagPicker.alreadyListed' => '已在名單裡',
+			'tagPicker.sameAs' => ({required Object name}) => '同 ${name}',
+			'tagPicker.otherBlock' => '其他',
+			'tagPicker.drillInto' => ({required Object name, required Object n}) => '${name} 底下的 ${n} 個標籤',
+			'tagPicker.toc' => '本頁目錄',
+			'tagPicker.needCategory' => '選一個分類',
+			'tagPicker.home.pool' => '常用',
+			'tagPicker.home.recent' => '最近',
+			'tagPicker.home.used' => '用過',
+			'tagPicker.home.sens' => '敏感',
+			'tagPicker.home.folderTop' => '夾內標籤',
+			'tagPicker.home.hot' => '熱門',
+			'tagPicker.home.mine' => '我的常用',
+			'tagPicker.work.characters' => '角色',
+			'tagPicker.work.sequels' => '分部 · 續作',
+			'tagPicker.work.others' => '其他',
+			'tagPicker.display.actions' => '標籤操作',
+			'tagPicker.display.watch' => '看影片',
+			'tagPicker.display.favorite' => '常用',
+			'tagPicker.display.block' => '封鎖',
+			'tagPicker.display.copy' => '複製',
+			'tagPicker.display.watchTag' => ({required Object name}) => '看「${name}」的影片',
+			'tagPicker.display.addFavorite' => '加入常用',
+			'tagPicker.display.removeFavorite' => '移出常用',
+			'tagPicker.display.blockTag' => '封鎖這個標籤',
+			'tagPicker.display.copyId' => '複製原名',
+			'tagPicker.display.copied' => ({required Object id}) => '已複製 ${id}',
+			'tagPicker.manage.blockTitle' => '封鎖標籤',
+			'tagPicker.manage.add' => '加入',
+			'tagPicker.manage.replaceTitle' => '換一個標籤',
+			'tagPicker.manage.replace' => '替換',
+			'tagPicker.manage.details' => '詳情',
+			'tagPicker.manage.unblockTag' => '取消封鎖這個標籤',
+			'tagPicker.groups.work' => '作品',
+			'tagPicker.groups.character' => '角色',
+			'tagPicker.groups.music' => '音樂',
+			'tagPicker.groups.genre' => '題材',
+			'tagPicker.groups.appearance' => '外觀',
+			'tagPicker.groups.outfit' => '服裝',
+			'tagPicker.groups.adult' => '成人',
+			'tagPicker.groups.creator' => '作者',
+			'tagPicker.groups.format' => '規格',
+			'tagPicker.groups.category' => '分類',
+			'tagPicker.groups.other' => '其他',
+			'tagPicker.subs.work_game' => '遊戲',
+			'tagPicker.subs.work_anime_manga' => '動漫',
+			'tagPicker.subs.work_vtuber' => 'VTuber',
+			'tagPicker.subs.work_vocal_synth' => '虛擬歌手',
+			'tagPicker.subs.work_film_tv' => '影視',
+			'tagPicker.subs.work_other' => '其他',
+			_ => null,
+		} ?? switch (path) {
+			'tagPicker.subs.character_game' => '遊戲',
+			'tagPicker.subs.character_anime_manga' => '動漫',
+			'tagPicker.subs.character_vtuber' => 'VTuber',
+			'tagPicker.subs.character_vocal_synth' => '虛擬歌手',
+			'tagPicker.subs.character_film_tv' => '影視',
+			'tagPicker.subs.character_original' => '原創',
+			'tagPicker.subs.character_other' => '其他',
+			'tagPicker.subs.music_song' => '歌曲',
+			'tagPicker.subs.music_artist' => '歌手 · 團體',
+			'tagPicker.subs.appearance_hair_eyes' => '髮色 · 瞳色',
+			'tagPicker.subs.appearance_body' => '身材',
+			'tagPicker.subs.appearance_species' => '種族 · 獸耳',
+			'tagPicker.subs.appearance_other' => '其他',
+			'tagPicker.subs.outfit_swimwear' => '泳裝',
+			'tagPicker.subs.outfit_underwear' => '內衣',
+			'tagPicker.subs.outfit_uniform' => '制服',
+			'tagPicker.subs.outfit_traditional' => '傳統服飾',
+			'tagPicker.subs.outfit_costume' => '角色服',
+			'tagPicker.subs.outfit_accessory' => '配飾',
+			'tagPicker.subs.outfit_exposure' => '穿著狀態',
+			'tagPicker.subs.outfit_other' => '其他',
+			'tagPicker.subs.act_sex' => '性愛',
+			'tagPicker.subs.act_oral' => '口',
+			'tagPicker.subs.act_anal' => '後庭',
+			'tagPicker.subs.act_masturbation' => '自慰',
+			'tagPicker.subs.act_toy' => '道具',
+			'tagPicker.subs.act_group' => '多人',
+			'tagPicker.subs.act_position' => '體位',
+			'tagPicker.subs.act_other' => '其他行為',
+			'tagPicker.subs.fetish_relationship' => '關係',
+			'tagPicker.subs.fetish_domination' => '支配',
+			'tagPicker.subs.fetish_body' => '身體',
+			'tagPicker.subs.fetish_fluid' => '體液',
+			'tagPicker.subs.fetish_monster' => '異種',
+			'tagPicker.subs.fetish_other' => '其他癖好',
+			'tagPicker.subs.genre_dance' => '舞蹈',
+			'tagPicker.subs.genre_story' => '劇情',
+			'tagPicker.subs.genre_music_video' => 'MV · 翻跳',
+			'tagPicker.subs.genre_animation' => '畫風 · 動畫',
+			'tagPicker.subs.genre_parody' => '惡搞',
+			'tagPicker.subs.genre_setting' => '場景 · 節日',
+			'tagPicker.subs.genre_other' => '其他',
+			'tagPicker.subs.format_quality' => '畫質',
+			'tagPicker.subs.format_orientation' => '畫幅',
+			'tagPicker.subs.format_camera' => '鏡頭 · 視角',
+			'tagPicker.subs.format_vr' => 'VR',
+			'tagPicker.subs.format_tool' => '工具',
+			'tagPicker.subs.format_other' => '其他',
 			_ => null,
 		};
 	}

@@ -1,11 +1,12 @@
-import 'package:flutter/material.dart';
+import 'dart:io' show Process;
+
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:local_notifier/local_notifier.dart';
 import 'package:i_iwara/app/routes/app_router.dart';
 import 'package:i_iwara/app/routes/app_routes.dart';
+import 'package:i_iwara/app/services/download_path_service.dart';
 import 'package:i_iwara/app/services/permission_service.dart';
-import 'package:i_iwara/app/ui/pages/download/download_task_list_page.dart';
 import 'package:i_iwara/utils/logger_utils.dart';
 import 'package:i_iwara/i18n/strings.g.dart' as slang;
 
@@ -95,7 +96,10 @@ class DownloadNotificationService extends GetxService {
 
   /// Android 弹通知前确保已有权限：已授权直接放行；未授权则本会话仅请求一次，
   /// 之后（用户拒绝/永久拒绝）不再打扰，避免每次下载完成都弹框。
-  Future<bool> _ensureAndroidPermission() async {
+  ///
+  /// 下载一开跑就会经 `DownloadKeepAlive` 调到这里：进度常驻通知要在下载过程中
+  /// 显示，等到第一次下载完成才要权限就晚了。两处共用同一个「只问一次」。
+  Future<bool> ensureAndroidPermission() async {
     if (!Get.isRegistered<PermissionService>()) return true;
     final ps = Get.find<PermissionService>();
     if (await ps.hasNotificationPermission()) return true;
@@ -112,7 +116,8 @@ class DownloadNotificationService extends GetxService {
     try {
       if (GetPlatform.isAndroid) {
         if (Get.isRegistered<PermissionService>()) {
-          return Get.find<PermissionService>().requestNotificationPermission();
+          return await Get.find<PermissionService>()
+              .requestNotificationPermission();
         }
         return true;
       }
@@ -145,14 +150,35 @@ class DownloadNotificationService extends GetxService {
   }
 
   /// 下载完成系统通知。
+  ///
+  /// [savePath]/[isDirectory]（issue #126）：传了就把落盘的相对目录写进通知
+  /// 正文，并在 Windows 上挂「查看文件夹」动作；其余平台无可靠的文件夹唤起
+  /// 能力，按「平台降级」只带目录文案。
   Future<void> showDownloadComplete({
     required String taskId,
     required String title,
+    String? savePath,
+    bool isDirectory = false,
   }) async {
+    var body = slang.t.downloadNotifications.completedBody(name: title);
+    if (savePath != null && Get.isRegistered<DownloadPathService>()) {
+      try {
+        final dirInfo = await Get.find<DownloadPathService>()
+            .describeRelativeDir(savePath, isDirectory: isDirectory);
+        final relativeDir = dirInfo?.relativeDir ?? '';
+        if (relativeDir.isNotEmpty) {
+          body =
+              '$body · ${slang.t.downloadNotifications.savedToFolder(dir: relativeDir)}';
+        }
+      } catch (e) {
+        LogUtils.w('计算通知落盘目录失败: $e', 'DownloadNotificationService');
+      }
+    }
     await _show(
       taskId: taskId,
       title: slang.t.downloadNotifications.completedTitle,
-      body: slang.t.downloadNotifications.completedBody(name: title),
+      body: body,
+      revealPath: savePath,
     );
   }
 
@@ -180,6 +206,7 @@ class DownloadNotificationService extends GetxService {
     required String taskId,
     required String title,
     required String body,
+    String? revealPath,
   }) async {
     if (!_initialized) {
       await init();
@@ -188,13 +215,23 @@ class DownloadNotificationService extends GetxService {
       if (_useLocalNotifier) {
         final notification = LocalNotification(title: title, body: body);
         notification.onClick = () => _navigateWhenReady(Routes.DOWNLOAD_TASK_LIST);
+        // 「查看文件夹」动作（issue #126）：仅 Windows 供得出，点击在文件管理器
+        // 里定位落盘位置；其余平台的降级见 [showDownloadComplete]。
+        if (revealPath != null) {
+          notification.actions = [
+            LocalNotificationAction(
+              text: slang.t.downloadNotifications.viewFolder,
+            ),
+          ];
+          notification.onClickAction = (_) => _revealInExplorer(revealPath);
+        }
         await notification.show();
         return;
       }
 
       // Android 13+：通知默认开启但需运行时权限。开关默认开，用户可能从未进过
       // 设置页，故首次实际要弹通知时若未授权则在此就地请求一次（in-context）。
-      if (GetPlatform.isAndroid && !await _ensureAndroidPermission()) {
+      if (GetPlatform.isAndroid && !await ensureAndroidPermission()) {
         return;
       }
 
@@ -207,7 +244,18 @@ class DownloadNotificationService extends GetxService {
         importance: Importance.defaultImportance,
         priority: Priority.defaultPriority,
       );
-      const darwinDetails = DarwinNotificationDetails();
+      // iOS / macOS：应用在**前台**时不弹系统横幅。
+      //
+      // 这三个开关只作用于前台（见 flutter_local_notifications 的 dartdoc:
+      // "while app is in the foreground"），后台投递不受影响。默认
+      // `defaultPresentAlert = true` 会让下载完成时同时出现「iOS 原生横幅」和
+      // 「应用内 toast」——同一件事说两遍，而且原生横幅的样式我们一点都改不了，
+      // 和 App 自己的提示长得完全不一样（issue #116 里用户看到的就是它）。
+      // 仍然投进通知中心（presentList 保持默认 true），用户回头还能翻到。
+      const darwinDetails = DarwinNotificationDetails(
+        presentAlert: false,
+        presentBanner: false,
+      );
       const linuxDetails = LinuxNotificationDetails();
       final details = NotificationDetails(
         android: androidDetails,
@@ -284,47 +332,30 @@ class DownloadNotificationService extends GetxService {
     }
   }
 
-  /// 判断是否已经在下载列表页
-  bool isAlreadyOnDownloadPage() {
-    // 方法 1: 检查 GoRouter 的当前配置
+  /// 在资源管理器里选中落盘的文件（只有 Windows 走得到这里）。
+  ///
+  /// 通知动作只挂在 local_notifier 那一支上，而 [_useLocalNotifier] 恒等于
+  /// `isWindows`——所以这里不写 macOS / Linux 分支：写了也永不执行，只会让人
+  /// 误以为那两个平台有这个能力。它们的降级见 [showDownloadComplete]（只在
+  /// 通知正文里报出落盘目录）。
+  Future<void> _revealInExplorer(String target) async {
     try {
-      final config = appRouter.routerDelegate.currentConfiguration;
-      // 检查所有匹配的路由
-      for (final match in config.matches) {
-        if (match.matchedLocation == Routes.DOWNLOAD_TASK_LIST) {
-          return true;
-        }
-      }
-      if (config.uri.path == Routes.DOWNLOAD_TASK_LIST) {
-        return true;
-      }
-    } catch (_) {
-      // 忽略检查错误
+      // ⛔ `/select,` 和路径必须拼成**同一个**参数。分成两个参数传，命令行里
+      // 会在逗号后多出一个空格，explorer 认不出这个开关，转而打开「文档」
+      // 而不是定位目标文件。
+      await Process.run('explorer.exe', ['/select,$target']);
+    } catch (e) {
+      LogUtils.w('从通知打开文件夹失败: $e', 'DownloadNotificationService');
     }
-
-    // 方法 2: 检查 widget 树中是否有 DownloadTaskListPage
-    try {
-      final shellContext = shellNavigatorKey.currentContext;
-      if (shellContext != null) {
-        bool found = false;
-        void visitor(Element element) {
-          if (element.widget is DownloadTaskListPage) {
-            found = true;
-            return;
-          }
-          element.visitChildren(visitor);
-        }
-        shellContext.visitChildElements(visitor);
-        if (found) {
-          return true;
-        }
-      }
-    } catch (_) {
-      // 忽略检查错误
-    }
-
-    return false;
   }
+
+  /// 用户此刻看着的是不是下载列表页。
+  ///
+  /// ⛔ 只认**最上面**那一页。此前是「导航栈里有下载列表页就算在」，还顺着
+  /// 元素树找了一遍：从下载列表点进视频播放之后，列表页压在下面、元素也还挂着，
+  /// 这时点「下载完成」的通知 / toast 会被判成「已经在了」，什么都不发生。
+  bool isAlreadyOnDownloadPage() =>
+      _currentLocation() == Routes.DOWNLOAD_TASK_LIST;
 
   String _currentLocation() {
     try {

@@ -5,23 +5,23 @@
 list(APPEND FLUTTER_PLUGIN_LIST
   app_links
   battery_plus
+  bonsoir_windows
   connectivity_plus
   desktop_drop
   dynamic_color
   file_selector_windows
   flutter_inappwebview_windows
   flutter_secure_storage_windows
-  irondash_engine_context
+  local_auth_windows
   local_notifier
   media_kit_libs_windows_video
-  media_kit_video
+  pasteboard
   permission_handler_windows
-  screen_brightness_windows
   screen_retriever_windows
-  share_plus
-  super_native_extensions
   url_launcher_windows
+  share_plus
   volume_controller
+  media_kit_video
   window_manager
 )
 

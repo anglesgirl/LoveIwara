@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
-import 'package:i_iwara/app/ui/widgets/md_toast_widget.dart';
-import 'package:oktoast/oktoast.dart';
+import 'package:i_iwara/app/ui/widgets/app_toast.dart';
 
 class MessageService extends GetxService {
   final List<_QueuedMessage> _messageQueue = [];
@@ -13,11 +12,11 @@ class MessageService extends GetxService {
     _processQueue();
   }
 
-  void showMessage(String message, MDToastType type) {
+  void showMessage(String message, AppToastType type) {
     if (!_isReady) {
       _messageQueue.add(_QueuedMessage(message, type));
     } else {
-      _showToast(message, type);
+      showAppToast(message, type: type);
     }
   }
 
@@ -26,29 +25,24 @@ class MessageService extends GetxService {
   /// （例如已身处目标页面，无需再引导跳转）。
   void showActionableMessage(
     String message,
-    MDToastType type, {
+    AppToastType type, {
     VoidCallback? onTap,
     IconData? actionIcon,
   }) {
-    showToastWidget(
-      MDToastWidget(
-        message: message,
-        type: type,
-        onTap: onTap,
-        rightIcon: actionIcon != null
-            ? Icon(actionIcon, color: Colors.white, size: 18)
-            : null,
-      ),
-      position: ToastPosition.bottom,
-      handleTouch: onTap != null,
+    showAppToast(
+      message,
+      type: type,
+      position: AppToastPosition.bottom,
+      actionIcon: actionIcon,
+      onAction: onTap,
     );
   }
 
-  void queueMessage(String message, MDToastType type) {
+  void queueMessage(String message, AppToastType type) {
     _messageQueue.add(_QueuedMessage(message, type));
   }
 
-  void queuePendingSiteModeToast(String message, MDToastType type) {
+  void queuePendingSiteModeToast(String message, AppToastType type) {
     _pendingSiteModeToast = _QueuedMessage(message, type);
   }
 
@@ -59,26 +53,28 @@ class MessageService extends GetxService {
     }
 
     _pendingSiteModeToast = null;
-    _showToast(pendingToast.message, pendingToast.type);
+    showAppToast(pendingToast.message, type: pendingToast.type);
   }
 
+  /// 启动前攒下的消息在路由就绪后一次性放出来。
+  ///
+  /// 以前这里要按 2.6 秒间隔一条条错峰——那时同一时刻只能存在一条 toast，一次
+  /// 性发出去的结果是用户只看得到最后一条。现在提示会自己堆叠（见
+  /// [appToastMaxVisible]），不需要再排队等。
   void _processQueue() {
-    if (!_isReady) return;
+    if (!_isReady || _messageQueue.isEmpty) return;
 
-    for (var message in _messageQueue) {
-      _showToast(message.message, message.type);
-    }
+    final pending = List<_QueuedMessage>.from(_messageQueue);
     _messageQueue.clear();
-  }
-
-  void _showToast(String message, MDToastType type) {
-    showToastWidget(MDToastWidget(message: message, type: type));
+    for (final message in pending) {
+      showAppToast(message.message, type: message.type);
+    }
   }
 }
 
 class _QueuedMessage {
   final String message;
-  final MDToastType type;
+  final AppToastType type;
 
   _QueuedMessage(this.message, this.type);
 }
