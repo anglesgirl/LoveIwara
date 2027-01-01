@@ -594,11 +594,21 @@ class AppStartupCoordinator implements AppStartupRunner {
     final configService = Get.find<ConfigService>();
 
     if (ProxyUtil.isSupportedPlatform()) {
-      final bool useProxy =
+      bool useProxy =
           configService.settings[ConfigKey.USE_PROXY]?.value ?? false;
-      String? proxyUrl;
-      if (useProxy) {
-        proxyUrl = configService.settings[ConfigKey.PROXY_URL]?.value;
+      String? proxyUrl = configService.settings[ConfigKey.PROXY_URL]?.value;
+      // 存量迁移：默认值首跑就落盘，先装上游版（代理关/地址空）再覆盖 fork 的
+      // 用户，内置 ECH 代理默认永远不会生效。Android 上地址为空 = 没配过代理，
+      // 直接启用内置代理并落盘；配过自定义代理的不动。
+      if (Platform.isAndroid && (proxyUrl == null || proxyUrl.isEmpty)) {
+        useProxy = true;
+        proxyUrl = '127.0.0.1:8080';
+        configService[ConfigKey.USE_PROXY] = true;
+        configService[ConfigKey.PROXY_URL] = proxyUrl;
+        LogUtils.i('存量配置无代理地址，启用内置 ECH 代理: $proxyUrl', '启动初始化');
+      }
+      if (!useProxy) {
+        proxyUrl = null;
       }
 
       if (useProxy && proxyUrl != null && proxyUrl.isNotEmpty) {

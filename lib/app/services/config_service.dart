@@ -163,6 +163,19 @@ class ConfigService extends GetxService {
       final storedValue = stored[key.key] as String;
       settings[key]!.value = _parseStoredSettingOrDefault(key, storedValue);
     }
+    // fork 存量迁移：更新检查/仓库链接曾指上游，存量值盖过新默认会让 fork
+    // 用户被上游版本提示更新、点开也是上游包。见到上游地址就重置为 fork 默认。
+    for (final key in [
+      ConfigKey.REMOTE_REPO_RELEASE_URL,
+      ConfigKey.REMOTE_REPO_URL,
+      ConfigKey.REMOTE_REPO_UPDATE_LOGS_YAML_URL,
+    ]) {
+      final value = settings[key]!.value;
+      if (value is String && value.contains('FoxSensei001')) {
+        settings[key]!.value = key.defaultValue;
+        await saveSetting(key, key.defaultValue);
+      }
+    }
   }
 
   /// 解析一条已存储的配置值；失败时记录日志并回退默认值。
@@ -1039,13 +1052,13 @@ extension ConfigKeyExtension on ConfigKey {
       case ConfigKey.THEATER_MODE_KEY:
         return true;
       case ConfigKey.REMOTE_REPO_RELEASE_URL:
-        return 'https://github.com/FoxSensei001/i_iwara/releases';
+        return 'https://github.com/anglesgirl/LoveIwara/releases';
       case ConfigKey.REMOTE_REPO_URL:
-        return 'https://github.com/FoxSensei001/i_iwara';
+        return 'https://github.com/anglesgirl/LoveIwara';
       case ConfigKey.SETTINGS_SELECTED_INDEX_KEY:
         return 0;
       case ConfigKey.REMOTE_REPO_UPDATE_LOGS_YAML_URL:
-        return 'https://raw.githubusercontent.com/FoxSensei001/i_iwara/master/update_logs.yaml';
+        return 'https://gh.anglesya.win/anglesgirl/LoveIwara/raw/master/update_logs.yaml';
       case ConfigKey.IGNORED_VERSION:
         return '';
       case ConfigKey.LAST_CHECK_UPDATE_TIME:

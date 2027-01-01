@@ -6,6 +6,7 @@ import echproxy.Echproxy
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -13,8 +14,8 @@ import java.io.File
  * 内置 ECH 代理：App 启动时自动拉起 ech-proxy-go
  * 监听 127.0.0.1:8080（只本机可用）
  *
- * Flutter 侧 dio 通过 X-Ech-Target 头走本代理 → DoH 干净解析 + ECH 直连
- * media_kit 播放器通过 http-proxy 指向本代理（CONNECT → DoH 去污染）
+ * Flutter 侧 dio/图片经 CONNECT 隧道走本代理（DoH 干净解析去污染）；
+ * media_kit 播放器走 path-prefix（Go 上游 ECH 直连，见 _toPlayerProxyUrl）
  */
 class IwaraApplication : Application() {
 
@@ -50,28 +51,43 @@ class IwaraApplication : Application() {
     /** 后台线程启动 ECH 代理（不能卡主线程） */
     private fun startEchProxy() {
         scope.launch {
-            try {
-                val cachePath = File(cacheDir, "ech-cache").absolutePath
-                // 普通 CONNECT 隧道模式（无 MITM、零证书）：客户端 TLS 直连真实服务器，
-                // DoH 干净解析去污染；iwara 是纯 DNS 污染不需要 MITM/ECH
-                Echproxy.setMitm(false)
-                // gomobile：仅返回 error 的 Go 函数映射为 Unit，错误通过异常抛出
-                Echproxy.start(LISTEN, DOH, cachePath, false)
-                proxyRunning = true
-                proxyStatus = "running on $LISTEN"
-                Log.i(TAG, "ECH proxy started: $proxyStatus")
-            } catch (e: Throwable) {
-                proxyStatus = "start failed: $e"
-                Log.e(TAG, "ECH proxy start failed: $e")
+            // ech-proxy-go 已移除 MITM：CONNECT 隧道零证书，
+            // path-prefix 由 Go 做上游 ECH。首次启动 DoH/ECH 配置可能未就绪，
+            // 失败重试两次（间隔 700ms），别一次失败就整会话没代理。
+            var lastError: Throwable? = null
+            for (attempt in 1..3) {
+                try {
+                    val cachePath = File(cacheDir, "ech-cache").absolutePath
+                    Echproxy.start(LISTEN, DOH, cachePath, false)
+                    // Start 是异步拉起的：以 Go 侧 IsRunning 为准，别谎报运行中
+                    // （端口被占时 ListenAndServe 会立刻失败）。
+                    delay(300)
+                    if (Echproxy.isRunning()) {
+                        proxyRunning = true
+                        proxyStatus = "running on $LISTEN"
+                        Log.i(TAG, "ECH proxy started: $proxyStatus")
+                        return@launch
+                    }
+                    lastError = IllegalStateException(Echproxy.lastStatus())
+                } catch (e: Throwable) {
+                    lastError = e
+                }
+                proxyRunning = false
+                proxyStatus = "start failed (attempt $attempt): $lastError"
+                Log.e(TAG, "ECH proxy $proxyStatus")
+                if (attempt < 3) delay(700)
             }
         }
     }
 
     /** Flutter 查询代理状态 */
     fun getStatus(): Map<String, Any?> {
+        // 状态以 Go 侧为准，本地标志只作兜底说明
+        val running = try { Echproxy.isRunning() } catch (e: Throwable) { proxyRunning }
+        proxyRunning = running
         return mapOf(
-            "running" to proxyRunning,
-            "status" to proxyStatus
+            "running" to running,
+            "status" to if (running) "running on $LISTEN" else proxyStatus
         )
     }
 
@@ -84,7 +100,8 @@ class IwaraApplication : Application() {
         }
     }
 
-    fun isProxyRunning(): Boolean = proxyRunning
+    fun isProxyRunning(): Boolean =
+        try { Echproxy.isRunning() } catch (e: Throwable) { proxyRunning }
 
     fun proxyPort(): Int = LISTEN.substringAfterLast(':').toIntOrNull() ?: 8080
 
