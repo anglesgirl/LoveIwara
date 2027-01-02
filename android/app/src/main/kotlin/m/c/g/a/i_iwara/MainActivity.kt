@@ -257,12 +257,21 @@ class MainActivity : FlutterFragmentActivity() {
                         }
                         "test" -> {
                             val host = call.argument<String>("host") ?: "www.iwara.tv"
+                            // proxyTest 是阻塞 HTTP：mainScope 是主线程，直接跑会被
+                            // StrictMode 抛 NetworkOnMainThreadException（首页其实已通，
+                            // 只是测试按钮自己在主线程发请求）。切 IO 再回主线程交结果。
                             mainScope.launch {
-                                result.success(proxyTest(host))
+                                result.success(withContext(Dispatchers.IO) { proxyTest(host) })
                             }
                         }
                         "diagnostics" -> {
-                            result.success((application as IwaraApplication).diag())
+                            mainScope.launch {
+                                result.success(
+                                        withContext(Dispatchers.IO) {
+                                            (application as IwaraApplication).diag()
+                                        }
+                                )
+                            }
                         }                        else -> result.notImplemented()
                     }
                 }
