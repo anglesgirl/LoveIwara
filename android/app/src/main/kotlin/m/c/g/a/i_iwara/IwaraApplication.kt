@@ -32,8 +32,8 @@ class IwaraApplication : Application() {
             private set
 
         /** DoH 端点：seed TXT 下发的 Cloudflare Gateway（海外干净、JSON 格式） */
-        // DoH 端点不硬编码：传空给 Go，先用阿里+360 基础 DoH，
-        // 种子 TXT 拉到 Gateway 端点后热更新（私人端点不进源码/APK）。
+        // DoH 端点不硬编码：传空给 Go，Go 同步拉种子 TXT 拿干净 DoH 再启动
+        // （私人端点不进源码/APK；严禁先用基础 DoH，首请求会被污染）。
         private const val DOH = ""
     }
 
