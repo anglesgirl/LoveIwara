@@ -316,7 +316,7 @@ class AppStartupCoordinator implements AppStartupRunner {
         detail: 'Proxy / Preferences',
       ),
     );
-    _configureProxy();
+    await _configureProxy();
     _cleanupActions.add(() async {
       HttpOverrides.global = MyHttpOverrides(null);
       HttpClientFactory.instance.setProxy(null);
@@ -621,6 +621,20 @@ class AppStartupCoordinator implements AppStartupRunner {
           : null;
 
       if (useProxy && proxyUrl != null && proxyUrl.isNotEmpty) {
+        // 冷启动竞态：Go 代理在 Application 里异步拉种子+启动，首页请求
+        // 抢在监听就绪前发出必网络错误、点重试才进。内置模式先等就绪
+        // （最多 20s，超时放行让错误可见，不无限卡启动）。
+        if (EchProxyRouting.builtinProxy != null) {
+          const channel = MethodChannel('i_iwara/ech_proxy');
+          final deadline = DateTime.now().add(const Duration(seconds: 20));
+          while (DateTime.now().isBefore(deadline)) {
+            try {
+              final r = await channel.invokeMethod('getStatus') as Map?;
+              if (r?['running'] == true) break;
+            } catch (_) {}
+            await Future<void>.delayed(const Duration(milliseconds: 200));
+          }
+        }
         HttpOverrides.global = MyHttpOverrides(proxyUrl);
         HttpClientFactory.instance.setProxy(proxyUrl);
         LogUtils.i('代理设置完成: $proxyUrl', '启动初始化');
