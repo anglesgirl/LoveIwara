@@ -51,16 +51,23 @@ abstract class BaseProxyWidgetState<T extends BaseProxyWidget>
       proxyCheckMessage = null;
     });
     try {
-      final client = ProxyUtil.createTestClient(address);
+      // 内置 Go ECH 代理（127.0.0.1:8080）只服务 iwara 域名，拿 Google
+      // 测必然失败、误导用户以为代理坏了。内置模式改走 path-prefix
+      // 测 www.iwara.tv；外部代理是通用代理，仍测 Google。
+      final isBuiltin = address == '127.0.0.1:8080';
+      final client = isBuiltin ? Dio() : ProxyUtil.createTestClient(address);
       _testClient = client;
       final response = await client.get<dynamic>(
-        'https://www.google.com',
+        isBuiltin ? 'http://$address/www.iwara.tv/' : 'https://www.google.com',
         options: Options(followRedirects: false, validateStatus: (_) => true),
       );
       if (!mounted) return;
       setState(() {
-        proxyCheckSucceeded =
-            response.statusCode == 200 || response.statusCode == 302;
+        proxyCheckSucceeded = isBuiltin
+            ? (response.statusCode != null &&
+                  response.statusCode! >= 200 &&
+                  response.statusCode! < 400)
+            : response.statusCode == 200 || response.statusCode == 302;
         proxyCheckMessage = proxyCheckSucceeded
             ? t.settings.proxyEditor.testSuccess
             : t.settings.testProxyFailedWithStatusCode(
