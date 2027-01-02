@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:archive/archive_io.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:path/path.dart' as p;
 import 'package:i_iwara/common/constants.dart';
@@ -184,6 +185,26 @@ class LogExportService {
           final f = File('${_paths.hangEventsFile}.$i');
           if (!await f.exists()) break;
         }
+      }
+
+      // Go ECH 代理诊断日志必须随包：视频 502 的 [route] 记录只在这里，
+      // app.log 里没有（日志关闭时更是空包）。失败也写文件说明原因。
+      try {
+        const channel = MethodChannel('i_iwara/ech_proxy');
+        final diag = await channel.invokeMethod<String>('diagnostics');
+        final f = await _writeTempFile(
+          tempDir: tempDir,
+          fileName: 'ech_proxy.log',
+          content: diag ?? '(diagnostics returned null)',
+        );
+        encoder.addFileSync(f, 'logs/ech_proxy.log');
+      } catch (e) {
+        final f = await _writeTempFile(
+          tempDir: tempDir,
+          fileName: 'ech_proxy.log',
+          content: 'diagnostics unavailable: $e',
+        );
+        encoder.addFileSync(f, 'logs/ech_proxy.log');
       }
 
       encoder.closeSync();
